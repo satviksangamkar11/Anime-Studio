@@ -144,3 +144,109 @@ def test_window_slot_is_slowed_and_fixed_stretch():
     assert spec["window"] == (56.0, 64.0)
     c = ss.conform_plan(_entry(detected_key="D min", categories=["sitar"]), spec, 176.0)
     assert c is not None and abs(c["stretch"] - 0.88) < 1e-9 and c["shift"] == 0
+
+
+def test_indian_sound_uses_valid_tokens_only():
+    assert not ss.indian_sound(_entry(name="KSHMR Ghatam Loop.wav"))
+    assert not ss.indian_sound(_entry(name="KSHMR Choir Loop - Dark Hum.wav"))
+    assert not ss.indian_sound(_entry(name="KSHMR Conch 01.wav"))
+    assert not ss.indian_sound(_entry(name="Bagal Bachha Folk 01.wav"))
+    assert not ss.indian_sound(_entry(name="KSHMR War Horn - Cataclysm (D).wav"))
+    assert ss.indian_sound(_entry(name="KSHMR Tabla - Open Low.wav"))
+    assert ss.indian_sound(_entry(name="KSHMR Santoor (D).wav"))
+
+
+def test_perc_words_are_valid_tokens_only():
+    assert set(ss.PERC_WORDS) == {"tabla", "dhol", "pakhawaj", "ghungroo"}
+
+
+def test_plan_check_tokens_match_sample_index():
+    from score import sample_index as si
+    from score import plan_check as pc
+    assert tuple(pc.INDIAN_INSTRUMENT_TOKENS) == tuple(si.INDIAN_INSTRUMENT_TOKENS)
+    assert tuple(pc.NON_INDIAN_TOKENS) == tuple(si.NON_INDIAN_TOKENS)
+
+
+def _blend_war_horn_spec():
+    spec = {"kind": "oneshot", "cats": ["war_horn", "vocal_chant", "sitar"], "indian": True, "tonal": False,
+            "kw": [], "density": 1.0, "zone": [200, 1500], "note": "test"}
+    layers, sections = ss.parse_blend({"layers": ["indian_lead"], "sections": [{"indian_lead": spec}]})
+    return sections[0]["indian_lead"]
+
+
+def test_blend_indian_slot_takes_only_files_with_a_valid_token():
+    spec = _blend_war_horn_spec()
+    assert spec["zone"] == (200, 1500)
+    war = _entry(path="D:/lib/KSHMR War Horn - Cataclysm (D).wav", name="KSHMR War Horn - Cataclysm (D).wav",
+                 categories=["war_horn"])
+    hum = _entry(path="D:/lib/KSHMR Choir Loop - Dark Hum.wav", name="KSHMR Choir Loop - Dark Hum.wav",
+                 categories=["vocal_chant"])
+    vox = _entry(path="D:/lib/KSHMR Vocal Hum - Alive.wav", name="KSHMR Vocal Hum - Alive.wav",
+                 categories=["vocal_chant"])
+    santoor = _entry(path="D:/lib/KSHMR Santoor (D).wav", name="KSHMR Santoor (D).wav", categories=["sitar"])
+    tabla = _entry(path="D:/lib/KSHMR Tabla - Open Low.wav", name="KSHMR Tabla - Open Low.wav", categories=["sitar"])
+    assert not ss.passes_filter(war, spec, True)
+    assert not ss.passes_filter(hum, spec, True)
+    assert not ss.passes_filter(vox, spec, True)
+    assert ss.passes_filter(santoor, spec, True)
+    assert ss.passes_filter(tabla, spec, True)
+
+
+def test_blend_section_count_mismatch_exits_2(tmp_path):
+    import json
+    plan = {"sections": [{"section_id": "1", "start_s": 0.0, "end_s": 6.0, "bpm": 60, "act": "HOOK",
+                          "genre": "ambient"}], "events": []}
+    blend = {"layers": ["bed"], "sections": [{"bed": None}, {"bed": None}]}
+    (tmp_path / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    (tmp_path / "blend.json").write_text(json.dumps(blend), encoding="utf-8")
+    code = ss.main(["--plan", str(tmp_path / "plan.json"), "--blend", str(tmp_path / "blend.json"),
+                    "--out-dir", str(tmp_path / "out")])
+    assert code == 2
+
+
+def test_blend_rejects_unknown_kind():
+    import pytest
+    with pytest.raises(ValueError):
+        ss.parse_blend({"layers": ["bed"], "sections": [{"bed": {"kind": "wobble", "cats": []}}]})
+
+
+def _sel(sections):
+    """selection with one slot per (section, layer, active, indian) tuple; B6 Indian-rule tests."""
+    slots = {}
+    for sec, layer, active, indian in sections:
+        sid = f"S{sec}-{layer}"
+        slots[sid] = {"section": sec, "layer": layer, "status": "active" if active else "off",
+                      "indian": indian, "options": []}
+    return {"slots": slots}
+
+
+def test_b6_option_b_section_without_indian_is_a_warning_not_an_error():
+    sel = _sel([(1, "indian_perc", True, True), (2, "bed", True, False)])
+    warnings = []
+    errors = ss.check_selection(sel, option_b=True, warnings=warnings)
+    assert errors == []
+    assert any(w.startswith("INDIAN_LAYER_ABSENT") and "S2" in w for w in warnings)
+
+
+def test_b6_option_b_fails_only_when_no_indian_slot_in_whole_reel():
+    sel = _sel([(1, "bed", True, False), (2, "bed", True, False)])
+    warnings = []
+    errors = ss.check_selection(sel, option_b=True, warnings=warnings)
+    assert any("no active Indian slot" in e for e in errors)
+
+
+def test_b6_without_policy_per_section_error_stays():
+    sel = _sel([(1, "indian_perc", True, True), (2, "bed", True, False)])
+    errors = ss.check_selection(sel)
+    assert errors == ["S2: no Indian layer"]
+
+
+def test_b6_policy_detection_reads_option_b_rule_ref(tmp_path):
+    import json
+    bible = {"indian_identity_policy": {"rule_ref": "Rule 49(2) Option B (Arc-Wide)"}}
+    bp = tmp_path / "bible.json"
+    bp.write_text(json.dumps(bible), encoding="utf-8")
+    assert ss.option_b_policy(str(bp)) is True
+    bp.write_text(json.dumps({"indian_identity_policy": {"rule_ref": "Rule 49(1)"}}), encoding="utf-8")
+    assert ss.option_b_policy(str(bp)) is False
+    assert ss.option_b_policy(str(tmp_path / "missing.json")) is False

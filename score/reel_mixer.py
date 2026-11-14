@@ -63,8 +63,8 @@ DUCK_WIN_FLOOR_DB = 6.0   # a frame's voice reference is floored at the window v
 GAP_BUS_OFFSET_DB = 3.0   # gap frames over the voice average are pulled to the voice average minus this
 _CORE_JSON = Path(__file__).resolve().parent.parent / "core" / "core.json"
 LUFS_TARGET = json.loads(_CORE_JSON.read_text(encoding="utf-8"))["delivery"]["audio"]["lufs"]  # one target: core.json
-TP_MAX = -1.5             # true-peak ceiling for loudnorm and the final limiter
-LIMIT_START = 10 ** (-1.5 / 20)  # alimiter ceiling to start from
+TP_MAX = json.loads(_CORE_JSON.read_text(encoding="utf-8"))["delivery"]["audio"]["true_peak_db"]  # core.json ceiling (-1.5 dBTP)
+LIMIT_START = 10 ** (TP_MAX / 20)  # alimiter ceiling to start from
 
 
 def db(p):
@@ -432,6 +432,39 @@ def loudness(path):
                          check=True).stderr
     j = json.loads(err[err.rfind("{"): err.rfind("}") + 1])
     return {k: float(j[k]) for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")}
+
+
+def bus_by_subtraction(mix_path, voice_only_path):
+    """Bus level of a mix by subtraction: bus = mix - voice_only (same length and rate, else an error entry).
+
+    Rule 50(3): the voice fader is never muted to measure the bus, and the BGM stem is never normalised to
+    -14 (owner 2026-11-13: delivery is core.json, -16 LUFS / -1.5 dBTP). Measured with ffmpeg loudnorm via
+    loudness(); the bus is written to a temp wav only for that measurement. Returns bus_lufs, bus_peak_db,
+    voice_lufs, mix_lufs, ok and errors (None values when not measured)."""
+    import tempfile
+    out = {"bus_lufs": None, "bus_peak_db": None, "voice_lufs": None, "mix_lufs": None, "ok": False, "errors": []}
+    try:
+        mix, mix_sr = sf.read(str(mix_path), dtype="float64")
+        voice, voice_sr = sf.read(str(voice_only_path), dtype="float64")
+    except Exception as e:  # unreadable input is reported, not raised
+        out["errors"].append(f"unreadable input: {e}")
+        return out
+    if mix_sr != voice_sr:
+        out["errors"].append(f"sample rate mismatch: mix {mix_sr} vs voice {voice_sr}")
+    if mix.shape != voice.shape:
+        out["errors"].append(f"length or channel mismatch: mix {mix.shape} vs voice {voice.shape}")
+    if out["errors"]:
+        return out
+    bus = mix - voice
+    with tempfile.TemporaryDirectory() as tmp:
+        bus_wav = Path(tmp) / "bus.wav"
+        sf.write(str(bus_wav), bus, mix_sr)
+        bus_m = loudness(bus_wav)
+    voice_m = loudness(voice_only_path)
+    mix_m = loudness(mix_path)
+    out.update(bus_lufs=round(bus_m["input_i"], 2), bus_peak_db=round(bus_m["input_tp"], 2),
+               voice_lufs=round(voice_m["input_i"], 2), mix_lufs=round(mix_m["input_i"], 2), ok=True)
+    return out
 
 
 def encode(video_src, wav, out, meas, abr, limit):

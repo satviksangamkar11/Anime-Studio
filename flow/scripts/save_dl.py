@@ -2,9 +2,11 @@
 import base64, re, sys
 from pathlib import Path
 
-pat = re.compile(r'name\\*"\s*:\s*\\*"([A-Za-z0-9_\-]+_[0-9a-f]+_2K\.jpg)\\*"\s*,\s*\\*"data\\*"\s*:\s*\\*"data:image/jpeg;base64,([A-Za-z0-9+/=]+)')
+pat = re.compile(r'name\\*"\s*:\s*\\*"([^"\\/]+?_[0-9a-f]+_2K\.jpg)\\*"\s*,\s*\\*"data\\*"\s*:\s*\\*"data:image/jpeg;base64,([A-Za-z0-9+/=]+)')
+pat2 = re.compile(r'data\\*"\s*:\s*\\*"data:image/jpeg;base64,([A-Za-z0-9+/=]+)\\*"\s*,\s*\\*"name\\*"\s*:\s*\\*"([^"\\/]+?_[0-9a-f]+_2K\.jpg)\\*"')
 for f in sys.argv[1:]:
-    hits = pat.findall(Path(f).read_text(encoding="utf-8"))
+    txt = Path(f).read_text(encoding="utf-8")
+    hits = pat.findall(txt) + [(n, b) for b, n in pat2.findall(txt)]
     if not hits:
         print("NO IMAGE", f)
     for name, b64 in hits:

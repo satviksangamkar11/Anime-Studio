@@ -1269,3 +1269,251 @@ def test_nw5_round3_dark_pad_has_no_bb3_and_keeps_the_a3_harmonic(pack_reel):
         assert pads == [51, 55], pads
         mids = [n for n in pack_reel["tracks"]["bass"] if n["pitch"] == 57 and _overlaps(n, a, b)]
         assert mids, (a, b)
+
+
+# ---------------------------------------------------------------- B3 (M1 r2 brief items 1-15, 2026-11-13)
+
+R2_SCORE = ROOT / "stories" / "kalika_puran_bhag1" / "reel2_final_v2" / "score"
+B3_SONIC = {"at_s": 0.0, "type": "sonic_logo"}
+B3_MUNIS = {"at_s": 0.0, "type": "theme_entry", "theme": "MUNIS", "role": "pad"}  # SMALL shot 1 is a reveal: it needs an entry
+
+
+def _b3_bible(**themes):
+    bib = json.loads(BIBLE.read_text(encoding="utf-8"))
+    bib["themes"].update(themes)
+    return bib
+
+
+def _b3(events, bible=None, **extra):
+    """SMALL fixture with the given events added to the sonic logo and the reveal entry; extra plan keys override."""
+    plan = copy.deepcopy(SMALL_PLAN)
+    plan["events"] = [copy.deepcopy(B3_SONIC), copy.deepcopy(B3_MUNIS)] + events
+    plan.update(extra)
+    bib = bible if bible is not None else json.loads(BIBLE.read_text(encoding="utf-8"))
+    return nw.write_notes(plan, copy.deepcopy(SMALL_CUE), bib)
+
+
+def test_b3_item1_indian_lead_is_a_role_with_its_own_channel_and_track():
+    rep = _b3([{"at_s": 0.5, "type": "hit", "role": "indian_lead"}])
+    assert rep["ok"], rep["errors"]
+    assert "indian_lead" in nw.ROLES
+    assert [n["t_s"] for n in rep["tracks"]["indian_lead"]] == [0.5]
+    assert nw.MIDI_CHANNEL["indian_lead"] != 9
+    assert nw.MIDI_CHANNEL["drums"] == 9
+    bible = json.loads((R2_SCORE / "music_bible_r2_v2_1.json").read_text(encoding="utf-8"))
+    assert "indian_lead" in nw.busy_roles(bible)
+
+
+def test_b3_item2_transform_dict_and_base_notes_fallback():
+    bib = _b3_bible(TSTA={"base_notes": ["D4", "E4"], "roles": ["lead"], "transforms": {"tdict": {"notes": ["F4", "G4"]}}})
+    rep = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTA", "role": "lead"}], bible=bib)
+    assert rep["ok"], rep["errors"]
+    assert [n["pitch"] for n in rep["tracks"]["lead"]] == [62, 64]
+    rep = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTA", "role": "lead", "transform": "tdict"}], bible=bib)
+    assert rep["ok"], rep["errors"]
+    assert [n["pitch"] for n in rep["tracks"]["lead"]] == [65, 67]
+
+
+def test_b3_item3_rhythm_beats_set_onsets_and_lengths_and_mismatch_errors():
+    bib = _b3_bible(TSTR={"degrees": "D4 E4 F4", "roles": ["lead"]})
+    rep = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTR", "role": "lead", "rhythm_beats": [1, 0.5, 2]}],
+              bible=bib)
+    assert rep["ok"], rep["errors"]
+    rows = rep["tracks"]["lead"]
+    assert [n["t_s"] for n in rows] == [0.0, 0.5, 0.75]
+    assert [n["dur_s"] for n in rows] == [0.45, 0.225, 0.25]  # last note hangs to the voice gap at 1.0 s (Decision 28)
+    bad = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTR", "role": "lead", "rhythm_beats": [1, 0.5]}],
+              bible=bib)
+    assert _codes(bad["errors"]) == ["THEME_RHYTHM_MISMATCH"]
+
+
+def test_b3_item4_hit_notes_under_voice_keep_harmonics_to_a4_and_drop_above():
+    rep = _b3([{"at_s": 2.0, "type": "hit", "role": "hits", "notes": ["D3", "F4", "C5"]},
+               {"at_s": 4.5, "type": "hit", "role": "hits", "preceded_by_dropout_s": 0.4, "notes": ["D3", "F4", "C5"]}])
+    assert rep["ok"], rep["errors"]
+    under = sorted((n["pitch"], n["vel"]) for n in rep["tracks"]["hits"] if abs(n["t_s"] - 2.0) < 1e-6)
+    assert under == [(50, 110), (65, 50)]  # F4 is a harmonic under voice at min(vel, 50); C5 (72) is dropped
+    gap = sorted(n["pitch"] for n in rep["tracks"]["hits"] if abs(n["t_s"] - 4.5) < 1e-6)
+    assert gap == [50, 65, 72]
+    assert {"HIT_HARMONIC_UNDER_VOICE", "HIT_FORCED_LOW"} <= set(_codes(rep["warnings"]))
+
+
+def test_b3_item5_end_sting_notes_replace_the_cluster_and_empty_writes_nothing():
+    rep = _b3([{"at_s": 5.0, "type": "end_sting", "notes": ["A4"]}])
+    assert rep["ok"], rep["errors"]
+    assert sorted(n["pitch"] for n in rep["tracks"]["hits"] if abs(n["t_s"] - 5.0) < 1e-6) == [69]
+    rep = _b3([{"at_s": 5.0, "type": "end_sting", "notes": []}])
+    assert rep["ok"], rep["errors"]
+    assert not [n for n in rep["tracks"].get("hits", []) if abs(n["t_s"] - 5.0) < 1e-6]
+
+
+def test_b3_item6_closing_clip_follows_a_longer_end_sting_tail():
+    plan = {"schema_version": 1,
+            "sections": [{"start_s": 0.0, "end_s": 12.0, "bpm": 120, "feel": "normal", "roles_on": ["pad"],
+                          "density_per_beat": [1, 1], "intensity": [0.5, 0.5]}],
+            "events": [{"at_s": 0.0, "type": "sonic_logo"}, {"at_s": 9.2, "type": "end_sting", "tail_s": 1.0}],
+            "cuts": []}
+    cue_ = {"total_s": 12.0, "voice": {"union": []}, "retention": {"last_speech_end_s": 9.0}, "cuts": [],
+            "shots": [{"id": "SHOT-001", "start_s": 0.0, "end_s": 12.0, "hook_type": "closing",
+                       "opening_hook": False, "closing_hook": True}]}
+    rep = nw.write_notes(plan, cue_, json.loads(BIBLE.read_text(encoding="utf-8")))
+    assert rep["ok"], rep["errors"]
+    ends = [n["t_s"] + n["dur_s"] for n in rep["tracks"]["pad"]]
+    assert max(ends) == pytest.approx(10.2, abs=1e-6)  # max(9.0 + 0.45, 9.2 + 1.0)
+
+
+def test_b3_item7_sonic_logo_step_builds_sub_and_bells_to_the_logo_end():
+    bib = json.loads(BIBLE.read_text(encoding="utf-8"))
+    bib["sonic_logo"] = {"notes": "D2 D4 A4 Bb4 A4", "length_s": 0.8, "role": "lead", "step_s": 0.05}
+    rep = _b3([], bible=bib)
+    assert rep["ok"], rep["errors"]
+    rows = [(n["t_s"], n["pitch"], round(n["dur_s"], 6)) for n in rep["tracks"]["lead"]]
+    assert rows == [(0.0, 38, 0.8), (0.0, 62, 0.05), (0.05, 69, 0.05), (0.1, 70, 0.05), (0.15, 69, 0.65)]  # B7: re-strike
+
+
+def test_b3_item8_sustain_under_voice_is_soft_and_capped_at_d4():
+    sus = [{"role": "horn", "notes": ["D3", "D4", "F4"], "start_s": 2.0, "end_s": 3.0, "vel": 100,
+            "allow_under_voice": True}]
+    rep = _b3([], sustains=sus)
+    assert rep["ok"], rep["errors"]
+    horn = sorted((n["pitch"], n["t_s"], n["dur_s"], n["vel"]) for n in rep["tracks"]["horn"])
+    assert horn == [(50, 2.0, 1.0, 50), (62, 2.0, 1.0, 50)]  # F4 (65) above D4 is dropped
+    assert "SUSTAIN_TOO_HIGH" in _codes(rep["warnings"])
+    plain = _b3([], sustains=[dict(sus[0], allow_under_voice=False)])
+    assert [n["pitch"] for n in plain["tracks"].get("horn", [])] == [50]  # D4 and F4 are gated under the voice window
+    drop = _b3([{"at_s": 2.5, "type": "hit", "role": "hits", "preceded_by_dropout_s": 0.4}],
+               sustains=[dict(sus[0], notes=["D3"])])
+    assert [n["t_s"] for n in drop["tracks"]["horn"]] == [2.0, 2.5]  # the drop-out still cuts the sustain
+    bad = _b3([], sustains=[dict(sus[0], role="kazoo")])
+    assert _codes(bad["errors"]) == ["SUSTAIN_BAD"]
+
+
+def test_b3_item9_shot_rules_off_skips_the_hook_rule_with_a_warning():
+    turn = [{"at_s": 6.0, "type": "hit", "role": "hits"}]
+    on = _b3(turn)
+    assert [n["pitch"] for n in on["tracks"]["pad"] if n["t_s"] == 6.0] == [51, 55]
+    off = _b3(turn, shot_rules_off={"SHOT-002": "owner test"})
+    assert off["ok"], off["errors"]
+    assert not [n for n in off["tracks"]["pad"] if n["pitch"] in (51, 55) and n["t_s"] >= 6.0 - 1e-9]
+    msgs = [w["message"] for w in off["warnings"] if w["code"] == "SHOT_RULE_SKIPPED"]
+    assert any("owner test" in m for m in msgs)
+
+
+def test_b3_item10_grid_origin_aligns_drums_and_ostinato():
+    plan = {"schema_version": 1,
+            "sections": [{"start_s": 0.0, "end_s": 4.0, "bpm": 120, "feel": "normal", "genre": "hypnotic_techno",
+                          "grid_origin_s": -0.2, "roles_on": ["drums", "ostinato"], "density_per_beat": [1, 1],
+                          "intensity": [0.5, 0.5]}],
+            "events": [{"at_s": 0.0, "type": "sonic_logo"}], "cuts": []}
+    cue_ = {"total_s": 4.0, "voice": {"union": []}, "cuts": [],
+            "shots": [{"id": "SHOT-001", "start_s": 0.0, "end_s": 4.0, "hook_type": "reversal",
+                       "opening_hook": False, "closing_hook": False}]}
+    bib = json.loads(BIBLE.read_text(encoding="utf-8"))
+    rep = nw.write_notes(plan, cue_, bib)
+    assert rep["ok"], rep["errors"]
+    assert [n["t_s"] for n in rep["tracks"]["drums"] if n["pitch"] == 36][:3] == [0.3, 0.8, 1.3]
+    assert [n["t_s"] for n in rep["tracks"]["ostinato"]][:3] == [0.3, 0.8, 1.3]
+    plan["sections"][0]["grid_origin_s"] = 0.5  # after the section start: not allowed
+    assert "PLAN_SHAPE" in _codes(nw.write_notes(plan, cue_, bib)["errors"])
+
+
+def test_b3_item11_act_names_that_are_not_cue_acts_do_not_break_the_plan():
+    secs = copy.deepcopy(SMALL_PLAN["sections"])
+    secs[0]["act"] = "AFTERGLOW"
+    rep = _b3([], sections=secs)
+    assert rep["ok"], rep["errors"]
+
+
+def test_b3_item12_octave_partner_on_horn_not_on_pad():
+    bib = _b3_bible(TSTE={"degrees": "Eb3", "roles": ["horn", "pad"]})
+    horn = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTE", "role": "horn"}], bible=bib)
+    assert horn["ok"], horn["errors"]
+    assert sorted(n["pitch"] for n in horn["tracks"]["horn"] if n["t_s"] == 0.0) == [51, 63]
+    pad = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTE", "role": "pad"}], bible=bib)
+    assert pad["ok"], pad["errors"]
+    pads = [n["pitch"] for n in pad["tracks"]["pad"] if n["t_s"] == 0.0]
+    assert 51 in pads and 63 not in pads
+
+
+def test_b3_item13_theme_velocities_replace_computed_and_partners_follow():
+    bib = _b3_bible(TSTV={"degrees": "D3 E3", "roles": ["lead"]})
+    rep = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTV", "role": "lead", "velocities": [40, 90]}],
+              bible=bib)
+    assert rep["ok"], rep["errors"]
+    vel = {(n["t_s"], n["pitch"]): n["vel"] for n in rep["tracks"]["lead"]}
+    assert vel == {(0.0, 50): 40, (0.5, 52): 90, (0.0, 62): 28, (0.5, 64): 63}
+    bad = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTV", "role": "lead", "velocities": [40]}], bible=bib)
+    assert _codes(bad["errors"]) == ["THEME_RHYTHM_MISMATCH"]
+
+
+def test_b3_item14_phrases_are_timed_gated_and_partnered():
+    rep = _b3([], phrases=[{"role": "lead", "start_s": 0.0, "notes": ["D4", "F4"], "rhythm_beats": [1, 1],
+                            "velocities": [70, 80], "why": "test"}])
+    assert rep["ok"], rep["errors"]
+    rows = [(n["t_s"], n["pitch"], n["dur_s"], n["vel"]) for n in rep["tracks"]["lead"]]
+    assert rows == [(0.0, 62, 0.45, 70), (0.5, 65, 0.5, 80)]
+    low = _b3([], phrases=[{"role": "lead", "start_s": 0.0, "notes": ["D3"]}])
+    assert low["ok"], low["errors"]
+    assert sorted(n["pitch"] for n in low["tracks"]["lead"] if n["t_s"] == 0.0) == [50, 62]
+    bad = _b3([], phrases=[{"role": "lead", "start_s": 0.0, "notes": ["H9"]}])
+    assert "PHRASE_BAD" in _codes(bad["errors"])
+
+
+def test_b3_item15_cues_list_every_tagged_source():
+    bib = _b3_bible(TSTV={"degrees": "D3 E3", "roles": ["lead"]})
+    rep = _b3([{"at_s": 0.0, "type": "theme_entry", "theme": "TSTV", "role": "lead"},
+               {"at_s": 8.0, "type": "hit", "role": "hits"},
+               {"at_s": 9.5, "type": "end_sting"}],
+              bible=bib,
+              phrases=[{"role": "lead", "start_s": 0.0, "notes": ["D4"]}],
+              sustains=[{"role": "horn", "notes": ["D3"], "start_s": 6.0, "end_s": 7.0, "vel": 60,
+                         "allow_under_voice": True}])
+    assert rep["ok"], rep["errors"]
+    assert {c["kind"] for c in rep["cues"]} == {"logo", "theme", "phrase", "hit", "sting", "sustain"}
+    theme = next(c for c in rep["cues"] if c["kind"] == "theme" and c["theme"] == "TSTV")
+    assert theme["theme"] == "TSTV" and theme["role"] == "lead" and theme["start_s"] == 0.0
+    assert theme["pitches"] == [50, 52] and theme["transform"] is None
+
+
+def test_b7_volume_macro_is_accepted_and_passes_through(cue, bible):
+    # plan_check accepts macro 1-4 or the string "volume"; note_writer passes a volume automation through unchanged.
+    plan = copy.deepcopy(REEL_PLAN)
+    plan["automation"] = [{"role": "drone", "macro": "volume", "points": [[1.0, 0.6], [4.0, 0.2]]}]
+    rep = nw.write_notes(plan, cue, bible)
+    assert rep["ok"], rep["errors"]
+    assert rep["automation"] == [{"role": "drone", "macro": "volume", "points": [[1.0, 0.6], [4.0, 0.2]]}]
+    bad = copy.deepcopy(plan)
+    bad["automation"][0]["macro"] = "loud"
+    rep = nw.write_notes(bad, cue, bible)
+    assert _codes(rep["errors"]) == ["AUTOMATION_MACRO"]
+
+
+def test_b7_brand_logo_is_a_role_with_its_own_channel():
+    assert "brand_logo" in nw.ROLES
+    assert nw.MIDI_CHANNEL["brand_logo"] != 9
+    assert nw.MIDI_CHANNEL["drums"] == 9
+    channels = [nw.MIDI_CHANNEL[r] for r in nw.ROLES]
+    assert len(set(channels)) == len(channels)
+
+
+def test_b7_repeated_bell_pitch_is_a_re_strike_not_a_merge():
+    # B7 follow-up: bible notes D2 D4 A4 Bb4 A4, step 0.05. The second A4 is its own note at 0.15, not merged.
+    bib = json.loads(BIBLE.read_text(encoding="utf-8"))
+    bib["sonic_logo"] = {"notes": "D2 D4 A4 Bb4 A4", "length_s": 0.8, "role": "brand_logo", "step_s": 0.05}
+    rep = _b3([], bible=bib)
+    assert rep["ok"], rep["errors"]
+    a4 = [round(n["t_s"], 6) for n in rep["tracks"]["brand_logo"] if n["pitch"] == 69]
+    assert a4 == [0.05, 0.15]
+    assert len(rep["tracks"]["brand_logo"]) == 5
+
+
+def test_b7_sonic_logo_on_brand_logo_role_is_its_own_track(cue, bible):
+    bib = copy.deepcopy(bible)
+    bib["sonic_logo"]["role"] = "brand_logo"
+    rep = nw.write_notes(copy.deepcopy(REEL_PLAN), cue, bib)
+    assert rep["ok"], rep["errors"]
+    logo = rep["tracks"]["brand_logo"]
+    assert min(n["t_s"] for n in logo) == 0.0
+    # sub is the lowest sonic note (D2 = 38): it must sit on brand_logo, not on hits
+    assert any(n["t_s"] == 0.0 and n["pitch"] == 38 for n in logo)
+    assert not any(n["t_s"] == 0.0 and n["pitch"] == 38 for n in rep["tracks"].get("hits", []))

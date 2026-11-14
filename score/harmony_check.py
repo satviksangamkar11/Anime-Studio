@@ -203,7 +203,10 @@ def _expand_themes(plan, bible, secs, flags):
         tr = ev.get("transform")
         if tr is not None:
             trs = entry.get("transforms") if isinstance(entry.get("transforms"), dict) else {}
-            pitches = parse_pitches(trs.get(tr)) if isinstance(tr, str) else None
+            tv = trs.get(tr) if isinstance(tr, str) else None
+            if isinstance(tv, dict):  # Reel 2 transforms are {"notes": [...], ...} (note_writer reads the same key)
+                tv = tv.get("notes")
+            pitches = nw._theme_pitches(tv)
             if pitches is None:
                 flags.append(_flag("2 themes", "bad", at, role, None, None,
                                    f"{where}: transform {tr!r} is not a bible transform of {name}"))
@@ -218,10 +221,15 @@ def _expand_themes(plan, bible, secs, flags):
         sec = _sec_at(secs, at)
         bpm = sec["bpm"] if sec else 60.0
         step = 60.0 / bpm * nw.FEEL_STEP.get(ev.get("feel", "normal"), 1.0)
+        rb = ev.get("rhythm_beats")  # a bad list is reported by note_writer (THEME_RHYTHM_MISMATCH); fall back to felt steps
+        beats = rb if isinstance(rb, list) and len(rb) == len(pitches) and all(
+            isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0 for x in rb) else None
+        starts = nw.note_starts(len(pitches), ev.get("feel", "normal") if ev.get("feel") in nw.FEEL_STEP else "normal",
+                                beats, 60.0 / bpm)
         idx = len(entries)
         steps = []
         for k, p in enumerate(pitches):
-            t = at + k * step
+            t = at + starts[k]
             steps.append({"k": k, "t": t, "p": p, "key": (idx, k, "degree"), "role": role})
             q = None if role == "pad" else partner_of(p)  # item A: a pad entry sounds its bible pitches exactly
             if q is not None:

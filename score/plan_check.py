@@ -79,12 +79,35 @@ Decisions (the stricter reading wherever the checklist is open):
       Any other type is EVENT_TYPE_UNKNOWN.
   D19 Identity: plan home_key must equal bible home_key (HOME_KEY_MISMATCH); plan episode must equal cue episode when
       both are present, compared as strings (EPISODE_MISMATCH).
+  D27 Bible tempo_map (M1-r2 brief B2): an entry is a number or a dict {"bpm", "grid_origin_s", "allowed_feels",
+      "parent_act"}. A section act that is not a cue act is valid when its tempo_map entry has parent_act naming a cue
+      act (AFTERGLOW under DROP). The span check and the cue candidates then use the parent act; the bible bpm, genre,
+      feel and grid checks use the section's own act. An unknown act without parent_act: ACT_UNKNOWN.
+  D28 allowed_feels (dict entry): a section feel outside the list is FEEL_NOT_ALLOWED.
+  D29 grid_origin_s (optional per section): a finite number at or before the section start (PLAN_SHAPE). When the bible
+      entry gives grid_origin_s, the section value must match within one frame (GRID_ORIGIN_MISMATCH). Every cue cut at
+      the section start or strictly inside it sits within one frame of origin + k * 30 / bpm (GRID_OFF). A section
+      without grid_origin_s gets no check.
+  D30 Pitch classes (names C..B with sharps or flats; compared by semitone, so Gb equals F#): a section may carry
+      pitch_classes and harmonic_subzones [{"id", "start_s", "end_s", "pitch_classes"}]. Subzones must lie inside their
+      section and must not overlap (SUBZONE_SHAPE). A theme_entry's notes must lie in the pitch classes of the innermost
+      zone holding its time (subzone over section), else HARMONY_CLASH. No pitch_classes: no check.
+  D31 THEME_ROLE_PAD: a theme_entry with role "pad" whose bible theme has disallow_pad_role true. Theme notes come from
+      the bible transform (a dict with notes, or a string), else the theme degrees string or base_notes list.
+  D32 indian_instruments (section, optional list of strings): each item needs a valid token as a whole word (underscores
+      read as spaces) and no excluded token, else INDIAN_NOT_AUTHENTIC. The bible indian_identity_policy lists override
+      INDIAN_INSTRUMENT_TOKENS and NON_INDIAN_TOKENS when present.
+  D33 Accepted extras: hit "notes" and "why", section "genre_colour" and "section_id". Plan "sustains": a list of
+      {role, notes, start_s, end_s, vel, allow_under_voice}; role not in track_roles is BIBLE_REF, a bad shape or a span
+      outside 0..total_s is PLAN_SHAPE. Plan "shot_rules_off": {shot_id: reason string} (PLAN_SHAPE otherwise).
+  D34 Theme "rhythm_beats": a list of positive finite numbers, one per theme note, else PLAN_SHAPE.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -115,6 +138,14 @@ WINDOW_OPTIONAL = frozenset({"rehook_at_s", "peak_at_s"})  # variant A (a window
 VARIANTS = ("A", "B")  # A = window plan judged against bible ab_test_m1.A_tempo_map; B (or none) = full reel
 MAX_DEPTH = 40
 SECTION_FIELDS = ("harmony", "density_per_beat", "intensity")
+INDIAN_INSTRUMENT_TOKENS = ("bansuri", "flute", "santoor", "sitar", "sarangi", "tanpura", "tabla", "dhol", "ghungroo",
+                            "pakhawaj", "shehnai")  # D32, owner rule 49(2) Option B; the bible policy lists override
+NON_INDIAN_TOKENS = ("war horn", "choir", "hum", "didgeridoo", "cello", "brass", "baby piano")
+PITCH_SEMITONE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7,
+                  "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11}  # D30: pitch classes compare by semitone
+NOTE_LETTER_SEMI = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+NOTE_ACCIDENTAL = {"#": 1, "b": -1, None: 0}
+NOTE_RE = re.compile(r"^([A-G])(#|b)?(-?\d+)$")
 
 
 # ---------------------------------------------------------------- small helpers
@@ -384,6 +415,66 @@ def _bible_genres(tm):
     return out
 
 
+def _tm_entry(tm, act):
+    """bible tempo_map[act] as a dict (a bare number becomes {"bpm": n}); None when the bible has no entry."""
+    if tm is None:
+        return None
+    v = tm.get(act)
+    if _is_num(v):
+        return {"bpm": v}
+    return v if isinstance(v, dict) else None
+
+
+def _cue_act(act, acts, tm):
+    """The cue act a section's act stands for (D27): itself, or the parent_act of its tempo_map entry; None if neither."""
+    if act in acts:
+        return act
+    parent = _as_dict(_as_dict(tm).get(act)).get("parent_act")
+    return parent if _is_str(parent) and parent in acts else None
+
+
+def _str_list(x):
+    return isinstance(x, list) and all(_is_str(v) for v in x)
+
+
+def _note_pc(name):
+    """Semitone class 0-11 of a note name such as Eb4 or F#3, or None when the name does not parse."""
+    if not isinstance(name, str):
+        return None
+    m = NOTE_RE.match(name.strip())
+    if m is None:
+        return None
+    return (NOTE_LETTER_SEMI[m.group(1)] + NOTE_ACCIDENTAL[m.group(2)]) % 12
+
+
+def _pcs_ok(x):
+    return isinstance(x, list) and len(x) > 0 and all(isinstance(n, str) and n in PITCH_SEMITONE for n in x)
+
+
+def _pcs_set(x):
+    return {PITCH_SEMITONE[n] for n in x}
+
+
+def _zone_ok(z):
+    """A harmonic subzone with its own well-formed fields (its place in the section is checked separately)."""
+    return (isinstance(z, dict) and _is_str(z.get("id")) and _is_num(z.get("start_s")) and _is_num(z.get("end_s"))
+            and z["start_s"] < z["end_s"] and _pcs_ok(z.get("pitch_classes")))
+
+
+def _has_word(text, token):
+    """True when token occurs in text as a whole word (no letter on either side)."""
+    return re.search(r"(?<![a-z])" + re.escape(token.lower()) + r"(?![a-z])", text) is not None
+
+
+def _indian_tokens(bible):
+    """D32: (valid, excluded) Indian tokens: the bible indian_identity_policy lists when present, else the module lists."""
+    policy = _as_dict(bible.get("indian_identity_policy"))
+    valid = policy.get("valid_indian_instrument_tokens")
+    excluded = policy.get("excluded_non_indian_tokens")
+    return (valid if _str_list(valid) else INDIAN_INSTRUMENT_TOKENS,
+            excluded if _str_list(excluded) else NON_INDIAN_TOKENS)
+
+
 def _ab_tempo(bible):
     """bible.ab_test_m1.A_tempo_map (variant A's tempo and genre per act), or None when absent."""
     ab = bible.get("ab_test_m1")
@@ -439,16 +530,20 @@ def _shot_windows(cue):
 
 
 def _bible_tempo_ok(s, tm, windows, where, errors):
-    """D10: the bible tempo_map (bpm and genre per act). Skipped for any key the bible lacks."""
+    """D10 and D27-D28: the bible tempo_map (bpm, genre and allowed_feels of the section's own act). Skipped for any key the bible lacks."""
     if tm is None:
         return
     act, bpm, genre = s["act"], s["bpm"], s["genre"]
-    if _is_num(tm.get(act)):
+    entry = _tm_entry(tm, act)
+    if entry is not None and _is_num(entry.get("bpm")):
         alts = _as_list(_as_dict(tm.get("alternatives")).get(act))
-        allowed = [tm[act]] + [a for a in alts if _is_num(a)]
+        allowed = [entry["bpm"]] + [a for a in alts if _is_num(a)]
         if not any(abs(bpm - a) <= 1e-6 for a in allowed):
             errors.append(_err("TEMPO_NOT_IN_BIBLE", where,
-                               f"bpm {bpm} is not tempo_map[{act}] {tm[act]} or one of its alternatives {alts}"))
+                               f"bpm {bpm} is not tempo_map[{act}] {entry['bpm']} or one of its alternatives {alts}"))
+    feels = entry.get("allowed_feels") if entry is not None else None
+    if isinstance(feels, list) and s["feel"] not in feels:
+        errors.append(_err("FEEL_NOT_ALLOWED", where, f"feel {s['feel']!r} is not allowed for {act}: {feels}"))
     genres = _as_dict(tm.get("genre"))
     if act not in genres or genre == genres[act]:
         return
@@ -462,11 +557,11 @@ def _bible_tempo_ok(s, tm, windows, where, errors):
                            f"nor the shot_genres of a shot this section overlaps"))
 
 
-def _section_in_act_span(s, spans, where, errors):
-    """PCR2-1: the cue act whose span holds the section's start must be the section's act, and the section may not
-    run past that span's end (a section may not cross an act boundary)."""
+def _section_in_act_span(s, cue_act, spans, where, errors):
+    """PCR2-1 and D27: the cue act (the section's act, or its parent act) whose span holds the section's start must be
+    cue_act, and the section may not run past that span's end (a section may not cross an act boundary)."""
     holder = [(act, b) for act, a, b in spans if a <= s["start_s"] < b]
-    if holder and holder[0][0] == s["act"] and s["end_s"] <= holder[0][1] + EXACT_S:
+    if holder and holder[0][0] == cue_act and s["end_s"] <= holder[0][1] + EXACT_S:
         return True
     where_act = holder[0] if holder else ("none", None)
     errors.append(_err("SECTION_ACT_MISMATCH", where,
@@ -480,12 +575,13 @@ def _check_tempo(secs, acts, cands, ccuts, tm, windows, spans, errors):
     authorised = _bible_genres(tm)
     for i, s in secs:
         where = f"plan.sections[{i}]"
-        if s["act"] not in acts:
+        cue_act = _cue_act(s["act"], acts, tm)
+        if cue_act is None:
             errors.append(_err("ACT_UNKNOWN", where, f"act {s['act']!r} is not an act in the cue sheet"))
             continue
-        if not _section_in_act_span(s, spans, where, errors):
+        if not _section_in_act_span(s, cue_act, spans, where, errors):
             continue
-        by_genre = cands.get(s["act"], {})
+        by_genre = cands.get(cue_act, {})
         if s["genre"] in by_genre:
             pool = by_genre[s["genre"]]
         elif s["genre"] in authorised:
@@ -666,6 +762,180 @@ def _check_gods(events, secs, errors):
                 and abs(float(x["at_s"]) - float(e["at_s"])) <= GOD_DROP_WINDOW_S + 1e-9 and _intrudes_on_god(x)]
         if near:
             errors.append(_err("GOD_DROP", where, "a drop, a bright hit or a non-half hits/brass event lies within 1.0 s of a god's theme entry"))
+
+
+def _cue_fps(cue):
+    """B6: the cue sheet frame rate; 24 when it is missing or not a positive number."""
+    fps = cue.get("fps") if isinstance(cue, dict) else None
+    return float(fps) if _is_num(fps) and fps > 0 else 24.0
+
+
+def _check_grid(secs, ccuts, tm, errors, fps=24):
+    """D29: grid_origin_s is at or before the section start and matches the bible origin when the bible gives one;
+    every cue cut at or inside a section with a grid sits within one frame of its 8th-note grid (30 / bpm s).
+    B6: a cut with at_frame is timed at at_frame / fps (exact), else at its at_s."""
+    for i, s in secs:
+        origin = s.get("grid_origin_s")
+        if origin is None:
+            continue
+        where = f"plan.sections[{i}].grid_origin_s"
+        if not (_is_num(origin) and origin <= s["start_s"] + EXACT_S):
+            errors.append(_err("PLAN_SHAPE", where, "must be a number at or before the section start"))
+            continue
+        entry = _tm_entry(tm, s["act"])
+        bible_origin = entry.get("grid_origin_s") if entry is not None else None
+        if _is_num(bible_origin) and abs(origin - bible_origin) > TOL_S:
+            errors.append(_err("GRID_ORIGIN_MISMATCH", where,
+                               f"{origin} is not the bible grid origin {bible_origin} for {s['act']}"))
+        if not s["bpm"] > 0:
+            continue
+        step = 30.0 / s["bpm"]
+        for c in ccuts:
+            at = float(c["at_frame"]) / fps if _is_num(c.get("at_frame")) else float(c["at_s"])
+            if not (s["start_s"] - EXACT_S <= at < s["end_s"] - EXACT_S):
+                continue
+            grid_t = origin + round((at - origin) / step) * step
+            if abs(at - grid_t) > TOL_S:
+                errors.append(_err("GRID_OFF", f"cue_sheet.cuts at {at}",
+                                   f"{(at - grid_t) * 1000:.1f} ms off the 8th-note grid of plan.sections[{i}]"))
+
+
+def _theme_notes(e, bible):
+    """D31: the note names a theme_entry plays: the bible transform's notes (a dict with notes, or a string), else the
+    theme's degrees string or base_notes list. Unparseable names are dropped. None when the bible gives no notes."""
+    theme = _as_dict(_as_dict(bible.get("themes")).get(e["theme"]))
+    tname = e.get("transform")
+    tr = _as_dict(theme.get("transforms")).get(tname) if _is_str(tname) else None
+    if isinstance(tr, dict) and isinstance(tr.get("notes"), list):
+        names = tr["notes"]
+    elif isinstance(tr, str):
+        names = tr.replace(",", " ").split()
+    elif isinstance(theme.get("degrees"), str):
+        names = theme["degrees"].replace(",", " ").split()
+    elif isinstance(theme.get("base_notes"), list):
+        names = theme["base_notes"]
+    else:
+        return None
+    return [n for n in names if _note_pc(n) is not None]
+
+
+def _pitch_zone_at(t, secs):
+    """D30: the innermost pitch zone holding time t: a harmonic subzone over its section. (label, semitones) or None."""
+    for _, s in secs:
+        for z in _as_list(s.get("harmonic_subzones")):
+            if _zone_ok(z) and z["start_s"] <= t < z["end_s"]:
+                return z["id"], _pcs_set(z["pitch_classes"])
+    for i, s in secs:
+        if s["start_s"] <= t < s["end_s"] and _pcs_ok(s.get("pitch_classes")):
+            return f"plan.sections[{i}]", _pcs_set(s["pitch_classes"])
+    return None
+
+
+def _check_subzones(s, subs, where, errors):
+    """D30: harmonic_subzones is a list; each zone is well formed, lies inside its section, and no two overlap."""
+    if not isinstance(subs, list):
+        errors.append(_err("SUBZONE_SHAPE", where, "harmonic_subzones must be a list"))
+        return
+    good = []
+    for k, z in enumerate(subs):
+        zw = f"{where}.harmonic_subzones[{k}]"
+        if not _zone_ok(z):
+            errors.append(_err("SUBZONE_SHAPE", zw, "needs an id, numeric start_s < end_s, and pitch_classes"))
+            continue
+        if z["start_s"] < s["start_s"] - EXACT_S or z["end_s"] > s["end_s"] + EXACT_S:
+            errors.append(_err("SUBZONE_SHAPE", zw, "must lie inside its section"))
+        good.append((k, z))
+    for a in range(len(good)):
+        for b in range(a + 1, len(good)):
+            (_, za), (kb, zb) = good[a], good[b]
+            if za["start_s"] < zb["end_s"] - EXACT_S and zb["start_s"] < za["end_s"] - EXACT_S:
+                errors.append(_err("SUBZONE_SHAPE", f"{where}.harmonic_subzones[{kb}]",
+                                   f"overlaps subzone {za['id']!r}"))
+
+
+def _check_section_extras(secs, bible, errors):
+    """D30 and D32: section pitch_classes and harmonic_subzones; section indian_instruments (authenticity tokens)."""
+    valid, excluded = _indian_tokens(bible)
+    for i, s in secs:
+        where = f"plan.sections[{i}]"
+        if s.get("pitch_classes") is not None and not _pcs_ok(s["pitch_classes"]):
+            errors.append(_err("PLAN_SHAPE", f"{where}.pitch_classes",
+                               "must be a non-empty list of note names C..B (sharp or flat)"))
+        if s.get("harmonic_subzones") is not None:
+            _check_subzones(s, s["harmonic_subzones"], where, errors)
+        ind = s.get("indian_instruments")
+        if ind is None:
+            continue
+        if not _str_list(ind):
+            errors.append(_err("PLAN_SHAPE", f"{where}.indian_instruments", "must be a list of instrument names"))
+            continue
+        for x in ind:
+            text = x.lower().replace("_", " ")
+            has_valid = any(_has_word(text, t) for t in valid)
+            has_bad = any(_has_word(text, t) for t in excluded)
+            if not has_valid or has_bad:
+                errors.append(_err("INDIAN_NOT_AUTHENTIC", f"{where}.indian_instruments",
+                                   f"{x!r} needs a valid Indian token and no excluded token (rule 49(2))"))
+
+
+def _check_theme_events(events, secs, bible, errors):
+    """D30, D31, D34: a theme's notes fit the pitch zone of its entry; a pad role is refused where the bible bans it;
+    rhythm_beats are positive and match the theme's note count."""
+    themes = _as_dict(bible.get("themes"))
+    for i, e in events:
+        if _etype(e) != "theme_entry":
+            continue
+        where = f"plan.events[{i}] {e['theme']}"
+        theme = _as_dict(themes.get(e["theme"]))
+        if e.get("role") == "pad" and theme.get("disallow_pad_role") is True:
+            errors.append(_err("THEME_ROLE_PAD", where, "a pad role is banned for this theme (bible disallow_pad_role)"))
+        notes = _theme_notes(e, bible)
+        rb = e.get("rhythm_beats")
+        if rb is not None:
+            positive = isinstance(rb, list) and all(_is_num(x) and x > 0 for x in rb)
+            if not positive or (notes is not None and len(rb) != len(notes)):
+                count = "unknown" if notes is None else str(len(notes))
+                errors.append(_err("PLAN_SHAPE", f"plan.events[{i}].rhythm_beats",
+                                   f"must be positive numbers, one per theme note ({count} notes)"))
+        if notes is None:
+            continue
+        zone = _pitch_zone_at(float(e["at_s"]), secs)
+        if zone is None:
+            continue
+        label, pcs = zone
+        for n in notes:
+            if _note_pc(n) not in pcs:
+                errors.append(_err("HARMONY_CLASH", where, f"note {n} is not in the pitch classes of {label}"))
+
+
+def _check_sustains(plan, total_s, bible, errors):
+    """D33: plan sustains {role, notes, start_s, end_s, vel, allow_under_voice}: role in track_roles, 0 <= start < end <= total."""
+    sus = plan.get("sustains")
+    if sus is None:
+        return
+    if not isinstance(sus, list):
+        errors.append(_err("PLAN_SHAPE", "plan.sustains", "must be a list"))
+        return
+    roles = _as_dict(bible.get("track_roles"))
+    for k, x in enumerate(sus):
+        where = f"plan.sustains[{k}]"
+        if not (isinstance(x, dict) and _is_str(x.get("role")) and _is_num(x.get("start_s")) and _is_num(x.get("end_s"))):
+            errors.append(_err("PLAN_SHAPE", where, "needs a role and numeric start_s and end_s"))
+            continue
+        if x["role"] not in roles:
+            errors.append(_err("BIBLE_REF", f"{where}.role", f"role {x['role']!r} is not in track_roles"))
+            continue
+        if not (0 <= x["start_s"] < x["end_s"] <= total_s + EXACT_S):
+            errors.append(_err("PLAN_SHAPE", where, f"needs 0 <= start_s < end_s <= {total_s}"))
+
+
+def _check_shot_rules_off(plan, errors):
+    """D33: shot_rules_off maps a shot id to the reason its hook rule is skipped (a non-empty string)."""
+    off = plan.get("shot_rules_off")
+    if off is None:
+        return
+    if not (isinstance(off, dict) and all(_is_str(v) for v in off.values())):
+        errors.append(_err("PLAN_SHAPE", "plan.shot_rules_off", "must map shot ids to a non-empty reason string"))
 
 
 def _check_rehook(plan, retention, errors):
@@ -855,11 +1125,14 @@ def _check(plan, cue, bible):
     _check_coverage(secs, total_s, errors)
     spans = [(a["act"], float(a["start_s"]), float(a["end_s"])) for a in cue["acts"]]
     _check_tempo(secs, acts, cands, ccuts, tm, _shot_windows(cue), spans, errors)
+    _check_grid(secs, ccuts, tm, errors, fps=_cue_fps(cue))
+    _check_section_extras(secs, bible, errors)
     _check_cuts(cuts, ccuts, errors)
     _check_impacts(events, impacts, union, errors, warnings)
     _check_dropouts(events, errors)
     _check_busy(secs, events, bible, union, errors)
     _check_gods(events, secs, errors)
+    _check_theme_events(events, secs, bible, errors)
     if not window:  # variant A has no re-hook or end sting (both are in the full reel)
         _check_rehook(plan, retention, errors)
         _check_end(events, retention, total_s, errors)
@@ -868,6 +1141,8 @@ def _check(plan, cue, bible):
     _check_logo(events, errors)
     _check_nothing_new(cuts, secs, events, warnings)
     _check_refs(plan, secs, events, autos, bible, errors)
+    _check_sustains(plan, total_s, bible, errors)
+    _check_shot_rules_off(plan, errors)
 
     for i, s in secs:
         if not _is_str(s.get("why")):

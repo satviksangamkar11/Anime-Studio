@@ -1060,3 +1060,298 @@ def test_variant_a_plan_has_no_rehook_or_end_sting_requirement(v4_cue, bible, a_
 
 def _codes_of(rep):
     return [e["code"] for e in rep["errors"]]
+
+
+# ---------------------------------------------------------------- B2 rules (decisions D27-D34)
+
+def _themed_bible(bible):
+    """A copy of the bible with three test themes: a plain note, a pad-banned theme, and a two-note theme."""
+    bib = copy.deepcopy(bible)
+    bib["themes"]["TESTNOTE"] = {"degrees": "F#3"}
+    bib["themes"]["TESTPAD"] = {"degrees": "D3", "disallow_pad_role": True}
+    bib["themes"]["TESTDUO"] = {"degrees": "F#3 G3"}
+    return bib
+
+
+def _set_event_theme(plan, theme, role):
+    """The GOOD plan's entry at 3.5 s (HOOK section 0) is re-pointed at a test theme."""
+    e = event_of(plan, 3.5, "theme_entry")
+    e["theme"] = theme
+    e["role"] = role
+
+
+def test_d27_dict_tempo_map_bpm_passes(cue, bible):
+    bib = copy.deepcopy(bible)
+    bib["tempo_map"]["HOOK"] = {"bpm": 60}
+    assert pc.check_plan(good_plan(), cue, bib)["ok"] is True
+
+
+def test_d27_dict_tempo_map_wrong_bpm_fails(cue, bible):
+    bib = copy.deepcopy(bible)
+    bib["tempo_map"]["HOOK"] = {"bpm": 62}
+    assert set(_codes_of(pc.check_plan(good_plan(), cue, bib))) == {"TEMPO_NOT_IN_BIBLE"}
+
+
+def _afterglow_plan():
+    p = good_plan()
+    p["sections"][5]["act"] = "AFTERGLOW"  # 34-48 s sits inside the cue DROP span 34-64 s
+    p["sections"][6]["genre"] = "drum_and_bass"  # same bpm and genre across the 48 s boundary: no cut needed
+    return p
+
+
+def _afterglow_bible(bible):
+    bib = copy.deepcopy(bible)
+    bib["tempo_map"]["AFTERGLOW"] = {"bpm": 176, "parent_act": "DROP"}
+    bib["tempo_map"]["genre"]["AFTERGLOW"] = "drum_and_bass"
+    return bib
+
+
+def test_d27_sub_act_with_cue_parent_passes(cue, bible):
+    rep = pc.check_plan(_afterglow_plan(), cue, _afterglow_bible(bible))
+    assert rep["ok"] is True, rep["errors"]
+
+
+def test_d27_sub_act_without_parent_is_act_unknown(cue, bible):
+    bib = _afterglow_bible(bible)
+    del bib["tempo_map"]["AFTERGLOW"]["parent_act"]
+    assert set(_codes_of(pc.check_plan(_afterglow_plan(), cue, bib))) == {"ACT_UNKNOWN"}
+
+
+def test_d28_feel_outside_allowed_feels_fails(cue, bible):
+    bib = copy.deepcopy(bible)
+    bib["tempo_map"]["DROP"] = {"bpm": 176, "allowed_feels": ["half"]}
+    assert set(_codes_of(pc.check_plan(good_plan(), cue, bib))) == {"FEEL_NOT_ALLOWED"}
+
+
+def test_d28_feel_inside_allowed_feels_passes(cue, bible):
+    bib = copy.deepcopy(bible)
+    bib["tempo_map"]["DROP"] = {"bpm": 176, "allowed_feels": ["normal", "half"]}
+    assert pc.check_plan(good_plan(), cue, bib)["ok"] is True
+
+
+def test_d29_grid_origin_on_grid_passes(cue, bible):
+    p = good_plan()
+    p["sections"][1]["grid_origin_s"] = 0.0  # cut at 6.0 s is on the 0.5 s grid
+    assert pc.check_plan(p, cue, bible)["ok"] is True
+
+
+def test_d29_cut_off_the_8th_note_grid_fails(cue, bible):
+    p = good_plan()
+    p["sections"][1]["grid_origin_s"] = 0.1  # grid points 0.1, 0.6, ...: the 6.0 s cut is 0.1 s off
+    assert set(_codes_of(pc.check_plan(p, cue, bible))) == {"GRID_OFF"}
+
+
+def test_d29_grid_origin_after_section_start_is_shape(cue, bible):
+    p = good_plan()
+    p["sections"][1]["grid_origin_s"] = 6.5
+    assert set(_codes_of(pc.check_plan(p, cue, bible))) == {"PLAN_SHAPE"}
+
+
+def test_d29_grid_origin_differs_from_bible_fails(cue, bible):
+    bib = copy.deepcopy(bible)
+    bib["tempo_map"]["HOOK"] = {"bpm": 60, "grid_origin_s": 0.5}
+    p = good_plan()
+    p["sections"][0]["grid_origin_s"] = 0.0
+    assert set(_codes_of(pc.check_plan(p, cue, bib))) == {"GRID_ORIGIN_MISMATCH"}
+
+
+def test_d30_note_inside_section_pitch_classes_passes(cue, bible):
+    p = good_plan()
+    p["sections"][0]["pitch_classes"] = ["D", "F#", "A"]
+    _set_event_theme(p, "TESTNOTE", "lead")
+    assert pc.check_plan(p, cue, _themed_bible(bible))["ok"] is True
+
+
+def test_d30_note_outside_section_pitch_classes_is_clash(cue, bible):
+    p = good_plan()
+    p["sections"][0]["pitch_classes"] = ["D", "F", "A"]
+    _set_event_theme(p, "TESTNOTE", "lead")
+    assert set(_codes_of(pc.check_plan(p, cue, _themed_bible(bible)))) == {"HARMONY_CLASH"}
+
+
+def test_d30_innermost_subzone_decides(cue, bible):
+    p = good_plan()
+    p["sections"][0]["pitch_classes"] = ["D", "F", "A"]
+    p["sections"][0]["harmonic_subzones"] = [{"id": "Z1", "start_s": 3.0, "end_s": 6.0, "pitch_classes": ["F#"]}]
+    _set_event_theme(p, "TESTNOTE", "lead")
+    assert pc.check_plan(p, cue, _themed_bible(bible))["ok"] is True
+
+
+def test_d30_subzone_clash_fails(cue, bible):
+    p = good_plan()
+    p["sections"][0]["pitch_classes"] = ["D", "F#", "A"]
+    p["sections"][0]["harmonic_subzones"] = [{"id": "Z1", "start_s": 3.0, "end_s": 6.0, "pitch_classes": ["G"]}]
+    _set_event_theme(p, "TESTNOTE", "lead")
+    rep = pc.check_plan(p, cue, _themed_bible(bible))
+    assert set(_codes_of(rep)) == {"HARMONY_CLASH"}
+    assert "Z1" in rep["errors"][0]["message"]
+
+
+def test_d30_subzone_outside_its_section_is_shape(cue, bible):
+    p = good_plan()
+    p["sections"][0]["pitch_classes"] = ["D", "F#", "A"]
+    p["sections"][0]["harmonic_subzones"] = [{"id": "Z1", "start_s": 3.0, "end_s": 7.0, "pitch_classes": ["F#"]}]
+    _set_event_theme(p, "TESTNOTE", "lead")
+    assert set(_codes_of(pc.check_plan(p, cue, _themed_bible(bible)))) == {"SUBZONE_SHAPE"}
+
+
+def test_d30_overlapping_subzones_are_shape(cue, bible):
+    p = good_plan()
+    p["sections"][0]["pitch_classes"] = ["D", "F#", "A"]
+    p["sections"][0]["harmonic_subzones"] = [
+        {"id": "Z1", "start_s": 1.0, "end_s": 4.0, "pitch_classes": ["D", "F#", "A"]},
+        {"id": "Z2", "start_s": 3.0, "end_s": 5.0, "pitch_classes": ["D", "F#", "A"]},
+    ]
+    _set_event_theme(p, "TESTNOTE", "lead")
+    assert set(_codes_of(pc.check_plan(p, cue, _themed_bible(bible)))) == {"SUBZONE_SHAPE"}
+
+
+def test_d30_flat_name_matches_sharp_pitch(cue, bible):
+    p = good_plan()
+    p["sections"][0]["pitch_classes"] = ["Gb", "D", "A"]  # F#3 is the same pitch class as Gb
+    _set_event_theme(p, "TESTNOTE", "lead")
+    assert pc.check_plan(p, cue, _themed_bible(bible))["ok"] is True
+
+
+def test_d30_unknown_pitch_class_name_is_shape(cue, bible):
+    p = good_plan()
+    p["sections"][0]["pitch_classes"] = ["Cb", "D", "F#"]
+    _set_event_theme(p, "TESTNOTE", "lead")
+    assert set(_codes_of(pc.check_plan(p, cue, _themed_bible(bible)))) == {"PLAN_SHAPE"}
+
+
+def test_d31_pad_role_on_pad_banned_theme_fails(cue, bible):
+    p = good_plan()
+    _set_event_theme(p, "TESTPAD", "pad")
+    assert set(_codes_of(pc.check_plan(p, cue, _themed_bible(bible)))) == {"THEME_ROLE_PAD"}
+
+
+def test_d31_pad_role_on_theme_without_ban_passes(cue, bible):
+    p = good_plan()
+    _set_event_theme(p, "TESTNOTE", "pad")
+    assert pc.check_plan(p, cue, _themed_bible(bible))["ok"] is True
+
+
+def test_d34_rhythm_beats_matching_notes_pass(cue, bible):
+    p = good_plan()
+    _set_event_theme(p, "TESTDUO", "lead")
+    event_of(p, 3.5, "theme_entry")["rhythm_beats"] = [1.0, 0.5]
+    assert pc.check_plan(p, cue, _themed_bible(bible))["ok"] is True
+
+
+def test_d34_rhythm_beats_length_mismatch_is_shape(cue, bible):
+    p = good_plan()
+    _set_event_theme(p, "TESTDUO", "lead")
+    event_of(p, 3.5, "theme_entry")["rhythm_beats"] = [1.0]
+    assert set(_codes_of(pc.check_plan(p, cue, _themed_bible(bible)))) == {"PLAN_SHAPE"}
+
+
+def test_d34_rhythm_beats_not_positive_is_shape(cue, bible):
+    p = good_plan()
+    _set_event_theme(p, "TESTDUO", "lead")
+    event_of(p, 3.5, "theme_entry")["rhythm_beats"] = [0.0, 1.0]
+    assert set(_codes_of(pc.check_plan(p, cue, _themed_bible(bible)))) == {"PLAN_SHAPE"}
+
+
+def test_d32_indian_instrument_passes(cue, bible):
+    p = good_plan()
+    p["sections"][0]["indian_instruments"] = ["bansuri"]
+    assert pc.check_plan(p, cue, bible)["ok"] is True
+
+
+def test_d32_non_indian_instrument_fails(cue, bible):
+    p = good_plan()
+    p["sections"][0]["indian_instruments"] = ["war horn"]
+    assert set(_codes_of(pc.check_plan(p, cue, bible))) == {"INDIAN_NOT_AUTHENTIC"}
+
+
+def test_d32_excluded_token_beside_valid_token_fails(cue, bible):
+    p = good_plan()
+    p["sections"][0]["indian_instruments"] = ["choir bansuri"]
+    assert set(_codes_of(pc.check_plan(p, cue, bible))) == {"INDIAN_NOT_AUTHENTIC"}
+
+
+def test_d32_token_must_be_a_whole_word(cue, bible):
+    p = good_plan()
+    p["sections"][0]["indian_instruments"] = ["humming bansuri"]  # "hum" inside "humming" is not the excluded word
+    assert pc.check_plan(p, cue, bible)["ok"] is True
+
+
+def test_d32_bible_policy_overrides_the_token_lists(cue, bible):
+    bib = copy.deepcopy(bible)
+    bib["indian_identity_policy"] = {"valid_indian_instrument_tokens": ["sitar"], "excluded_non_indian_tokens": []}
+    p = good_plan()
+    p["sections"][0]["indian_instruments"] = ["bansuri"]
+    assert set(_codes_of(pc.check_plan(p, cue, bib))) == {"INDIAN_NOT_AUTHENTIC"}
+    p["sections"][0]["indian_instruments"] = ["sitar"]
+    assert pc.check_plan(p, cue, bib)["ok"] is True
+
+
+def test_d33_extra_fields_are_accepted(cue, bible):
+    p = good_plan()
+    p["sections"][0]["genre_colour"] = "ambient drone"
+    p["sections"][0]["section_id"] = "1"
+    event_of(p, 34.0, "hit")["notes"] = ["D3"]
+    event_of(p, 34.0, "hit")["why"] = "drop-out then the hit"
+    r = pc.check_plan(p, cue, bible)
+    assert r["ok"] is True and r["warnings"] == []
+
+
+def test_d33_sustain_passes(cue, bible):
+    p = good_plan()
+    p["sustains"] = [{"role": "pad", "notes": ["D3"], "start_s": 1.0, "end_s": 2.0, "vel": 40, "allow_under_voice": False}]
+    assert pc.check_plan(p, cue, bible)["ok"] is True
+
+
+def test_d33_sustain_unknown_role_is_bible_ref(cue, bible):
+    p = good_plan()
+    p["sustains"] = [{"role": "kazoo", "notes": ["D3"], "start_s": 1.0, "end_s": 2.0, "vel": 40}]
+    assert set(_codes_of(pc.check_plan(p, cue, bible))) == {"BIBLE_REF"}
+
+
+def test_d33_sustain_backwards_is_shape(cue, bible):
+    p = good_plan()
+    p["sustains"] = [{"role": "pad", "notes": ["D3"], "start_s": 2.0, "end_s": 1.0, "vel": 40}]
+    assert set(_codes_of(pc.check_plan(p, cue, bible))) == {"PLAN_SHAPE"}
+
+
+def test_d33_sustain_past_reel_end_is_shape(cue, bible):
+    p = good_plan()
+    p["sustains"] = [{"role": "pad", "notes": ["D3"], "start_s": 60.0, "end_s": 71.0, "vel": 40}]
+    assert set(_codes_of(pc.check_plan(p, cue, bible))) == {"PLAN_SHAPE"}
+
+
+def test_d33_shot_rules_off_reason_passes(cue, bible):
+    p = good_plan()
+    p["shot_rules_off"] = {"SHOT-003": "owner 11-13: the dark pad is off here"}
+    assert pc.check_plan(p, cue, bible)["ok"] is True
+
+
+def test_d33_shot_rules_off_non_string_reason_is_shape(cue, bible):
+    p = good_plan()
+    p["shot_rules_off"] = {"SHOT-003": 5}
+    assert set(_codes_of(pc.check_plan(p, cue, bible))) == {"PLAN_SHAPE"}
+
+
+# B6: GRID_OFF uses the cue cut's exact frame time (at_frame / fps) when present.
+def _grid_sec(bpm=60):
+    return [(0, {"start_s": 0.0, "end_s": 20.0, "act": "HOOK", "bpm": bpm, "grid_origin_s": 0.0})]
+
+
+def test_b6_grid_off_uses_at_frame_inside_one_frame_passes():
+    # 11.542 s is 42 ms off the 0.5 s grid, but frame 277 (24 fps) is 41.667 ms: inside one frame
+    errs = []
+    pc._check_grid(_grid_sec(), [{"at_s": 11.542, "at_frame": 277}], {}, errs)
+    assert errs == []
+
+
+def test_b6_grid_off_without_at_frame_uses_at_s_and_fails():
+    errs = []
+    pc._check_grid(_grid_sec(), [{"at_s": 11.542}], {}, errs)
+    assert [e["code"] for e in errs] == ["GRID_OFF"]
+
+
+def test_b6_grid_off_at_frame_two_frames_off_fails():
+    errs = []
+    pc._check_grid(_grid_sec(), [{"at_s": 11.583, "at_frame": 278}], {}, errs)
+    assert [e["code"] for e in errs] == ["GRID_OFF"]

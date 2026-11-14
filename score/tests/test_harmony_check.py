@@ -159,3 +159,25 @@ def test_phrygian_bii_pad_over_d_pedal_is_intended_colour():
     assert _flags(hc.check_tracks(pedal, _plan("D minor"), _cue(), BIBLE_MIN), "3 chords")
     close = {"bass": [_note(1.0, 2.0, 57)], "pad": [_note(1.0, 2.0, 58)]}
     assert _flags(hc.check_tracks(close, phry, _cue(), BIBLE_MIN), "3 chords", "a")
+
+
+def test_dict_form_transform_notes_are_read():
+    # Reel 2 bible: a transform is {"notes": [...], ...}, not a plain list. Its notes must be read, not flagged.
+    bible = {"themes": {"KAMA": {"degrees": "D4 F4 A4", "roles": ["lead"], "transforms": {
+        "up": {"notes": ["E4", "G4", "B4"], "harmony": "D Dorian", "role": "lead", "octave_partner_notes": ["E3"]}}}}}
+    events = [{"type": "theme_entry", "at_s": 2.0, "theme": "KAMA", "role": "lead", "feel": "normal", "transform": "up"}]
+    good = {"lead": [_note(2.0, 0.9, 64), _note(3.0, 0.9, 67), _note(4.0, 0.9, 71)]}
+    res = hc.check_tracks(good, _plan(events=events), _cue(), bible)
+    assert not [f for f in res["flags"] if "not a bible transform" in f["reason"]], res["flags"]
+    assert res["themes"][0]["want"] == "E4 G4 B4", res["themes"]
+
+
+def test_rhythm_beats_theme_expects_cumulative_beat_onsets():
+    # note_writer item 40: note k starts at sum(rhythm_beats[:k]) beats (60 BPM here: 1 beat = 1 s), feel ignored.
+    bible = {"themes": {"KAMA": {"degrees": "D4 F4 A4", "roles": ["lead"]}}}
+    events = [{"type": "theme_entry", "at_s": 2.0, "theme": "KAMA", "role": "lead", "feel": "quad",
+               "rhythm_beats": [1.0, 2.0, 0.5]}]
+    good = {"lead": [_note(2.0, 0.9, 62), _note(3.0, 0.9, 65), _note(5.0, 0.9, 69)]}  # starts at 0, 1, 3 beats
+    res = hc.check_tracks(good, _plan(events=events), _cue(), bible)
+    assert not _flags(res, "2 themes"), res["flags"]
+    assert res["themes"][0]["want"] == "D4 F4 A4"

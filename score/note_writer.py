@@ -119,6 +119,30 @@ Decisions:
 39. Theme velocity (NWR3-R-3, round 7): round(55 + 45 * upper intensity of the section at the note time). The entry at
     plan peak_at_s (SHIVA at 48.0 s) plays at velocity 120 with its octave partners, the loudest attack of the reel.
     Hits stay at 110 or below. The voice cap (Decision 31) still applies to the soft roles only.
+40. Rhythm and velocity (M1 r2 brief B3 items 3 and 13): a theme_entry or phrase may carry "rhythm_beats" (one positive
+    number per note): note k starts at the entry + sum(rhythm_beats[:k]) beats of the section's bpm (feel ignored), lasts
+    0.9 of its slot, the last note its full slot. "velocities" (one int 1-127 per note) replace the computed velocity;
+    the octave partner is round(0.7 * velocity). A length mismatch or a bad value is THEME_RHYTHM_MISMATCH.
+41. Phrases (item 14): plan "phrases" [{role, start_s, notes, rhythm_beats, velocities}] are non-theme MIDI phrases,
+    timed like rhythm_beats entries (no rhythm_beats = one beat per note). They are gated, cut and merged like theme
+    notes of their role, get the phone partner rule on non-pad roles, and do not hang (their last note keeps its slot).
+42. Transforms and base notes (item 2): a transform may be {"notes": [...]} or a list; a theme without "degrees" uses
+    its "base_notes" list.
+43. Hit notes (item 4): a hit with "notes" replaces the default pitch. Under a voice window, notes above D3 (50) up to A4
+    (69) are kept as harmonics (tag hitharm: not gated, velocity min(vel, 50), HIT_HARMONIC_UNDER_VOICE); notes above A4
+    are dropped (HIT_FORCED_LOW).
+44. End sting notes (item 5): "notes" replace the whole cluster (bright notes included); [] writes no notes. The sting
+    tail "tail_s" (default 0.45 s) sets the closing clip with last_speech_end_s + 0.45 (item 6).
+45. Sonic logo step (item 7): with bible sonic_logo "step_s" the lowest note is the sub; the others start at step_s
+    multiples (in bible order, a repeated pitch keeps its first onset) and last until the logo end (at + length_s).
+46. Sustains (item 8): plan "sustains" [{role, notes, start_s, end_s, vel, allow_under_voice}] are written as given.
+    With allow_under_voice the voice gate is bypassed (tag sustain), velocity is capped at 50 under voice and pitches
+    above D4 (62) are dropped (SUSTAIN_TOO_HIGH). Drop-outs still cut them. No phone partner.
+47. Shot rules off (item 9): plan "shot_rules_off" {shot_id: reason} skips that shot's hook rule (SHOT_RULE_SKIPPED).
+48. Grid origin (item 10): a section "grid_origin_s" (<= section start, else PLAN_SHAPE) anchors the drum, folk, ostinato
+    and ramp grids: onsets are origin + k * step, the first one at or after the section start.
+49. Cues (item 15): write_notes returns "cues" [{kind: theme|phrase|sustain|logo|hit|sting, theme, transform, role,
+    start_s, end_s, pitches}] with the planned times (before the voice, drop-out and shot cuts).
 """
 from __future__ import annotations
 
@@ -140,7 +164,7 @@ BRIGHT_PITCH = 74                  # D5, bright bell in a voice gap
 MAX_DROPOUT_S = 0.45
 TAIL_S = 0.45
 ROLES = ("drone", "pad", "bass", "drums", "ostinato", "pluck", "lead", "brass", "hits",
-         "risers", "vocal", "piano", "folk_perc", "horn")
+         "risers", "vocal", "piano", "folk_perc", "horn", "indian_lead", "brand_logo")
 DEFAULT_BUSY = frozenset({"drums", "ostinato", "pluck", "lead", "hits"})
 GATED_EXTRA = frozenset({"brass", "horn"})  # not busy in the bible, but low brass and horn only under voice
 LOW_OK = frozenset({"drums", "hits", "brass", "horn", "vocal", "folk_perc"})
@@ -181,6 +205,10 @@ DRONE_PITCH = 38                   # D2
 MID_PITCH = 57                     # A3: octave plus a fifth above the bass root
 KICK = 36                          # C2
 PHONE_MIN = 55                     # G3: theme notes below this get an octave-up partner (Decision 20)
+HARM_MAX = 69                      # A4: hit harmonics allowed under voice (item 4); above it they are dropped
+SUSTAIN_MAX = 62                   # D4: sustains with allow_under_voice (item 8)
+HARM_TAG = "hitharm"               # tag head of hit harmonics under voice: not gated
+TAIL_DEFAULT = 0.45                # end sting tail when the plan gives none (item 6)
 _NOTE = re.compile(r"^([A-Ga-g])([#b]?)(-?\d+)$")
 _NOTE_TOKEN = re.compile(r"(?<![A-Za-z])([A-G][#b]?-?\d+)(?!\d)")
 _SEMI = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -218,14 +246,55 @@ def note_to_midi(name):
 
 
 def _theme_pitches(text):
-    """MIDI pitches of the note names in a bible degrees string, or None when there are none or one is unreadable."""
-    if not isinstance(text, str):
+    """MIDI pitches of the note names in a bible degrees string or a list of names (item 2), or None when there are
+    none or one is unreadable."""
+    if isinstance(text, str):
+        names = _NOTE_TOKEN.findall(text)
+    elif isinstance(text, list) and all(isinstance(x, str) for x in text):
+        names = text
+    else:
         return None
-    names = _NOTE_TOKEN.findall(text)
     pitches = [note_to_midi(n) for n in names]
     if not pitches or None in pitches:
         return None
     return pitches
+
+
+def _pitch_list(raw):
+    """MIDI pitches of a list of note names (may be empty), or None when it is not a list or one name is unreadable."""
+    if not isinstance(raw, list) or not all(isinstance(x, str) for x in raw):
+        return None
+    out = [note_to_midi(x) for x in raw]
+    return None if None in out else out
+
+
+def note_starts(n, feel, beats, beat):
+    """Start offsets (s) of n theme or phrase notes: cumulative rhythm_beats slots (item 40, feel ignored), else one
+    felt step per note. beat = seconds per beat. Shared with harmony_check so both expand onsets the same way."""
+    if beats is None:
+        step = beat * FEEL_STEP[feel]
+        return [k * step for k in range(n)]
+    starts, acc = [], 0.0
+    for b in beats:
+        starts.append(acc)
+        acc += b * beat
+    return starts
+
+
+def _rhythm_vel(ev, n, where, errors):
+    """(beats, velocities) of a theme entry or phrase with n notes (items 3 and 13); either may be None when absent.
+    None overall means a length or value error, already reported as THEME_RHYTHM_MISMATCH."""
+    beats, vels = ev.get("rhythm_beats"), ev.get("velocities")
+    if beats is not None and not (isinstance(beats, list) and len(beats) == n
+                                  and all(_num(x) and x > 0 for x in beats)):
+        errors.append(_err("THEME_RHYTHM_MISMATCH", where, f"rhythm_beats needs {n} positive numbers, one per note"))
+        return None
+    if vels is not None and not (isinstance(vels, list) and len(vels) == n and all(
+            isinstance(x, int) and not isinstance(x, bool) and 1 <= x <= 127 for x in vels)):
+        errors.append(_err("THEME_RHYTHM_MISMATCH", where, f"velocities needs {n} ints from 1 to 127, one per note"))
+        return None
+    return ([float(x) for x in beats] if beats is not None else None,
+            list(vels) if vels is not None else None)
 
 
 def _windows(raw, where, errors):
@@ -261,12 +330,13 @@ def _section_at(sections, t):
 
 
 def _is_theme(sg):
-    return sg[5] is not None and sg[5][0] == "theme"
+    """Theme and phrase notes (phrases are gated and cut like theme notes, item 14)."""
+    return sg[5] is not None and sg[5][0] in ("theme", "phrase")
 
 
-def _result(ok, tracks, markers, automation, errors, warnings, stats):
+def _result(ok, tracks, markers, automation, errors, warnings, stats, cues=None):
     return {"ok": ok, "errors": errors, "warnings": warnings, "tracks": tracks, "markers": markers,
-            "automation": automation, "stats": stats}
+            "automation": automation, "stats": stats, "cues": cues or []}
 
 
 # ---------------------------------------------------------------- plan readers
@@ -307,9 +377,14 @@ def _sections(raw, total, errors):
             errors.append(_err("SECTION_INTENSITY", where, "intensity must be two numbers in 0-1"))
             continue
         imean = (inten[0] + inten[1]) / 2
+        origin = s.get("grid_origin_s")
+        if origin is not None and not (_num(origin) and origin <= a + EPS):
+            errors.append(_err("PLAN_SHAPE", where, "grid_origin_s must be a finite number <= the section start"))
+            continue
         genre = s.get("genre")
         out.append({"start": float(a), "end": float(min(b, total)), "bpm": float(bpm), "feel": feel,
                     "genre": genre if isinstance(genre, str) else None,
+                    "origin": None if origin is None else float(origin),
                     "roles": list(roles), "dlo": float(dens[0]),
                     "dhi": float(dens[1]) if len(dens) > 1 else float(dens[0]),
                     "ihi": float(inten[1]), "imean": imean,
@@ -374,11 +449,25 @@ def _events(raw, total, themes, errors):
             errors.append(_err("EVENT_BAND", where, "band must be 'low' or absent"))
             continue
         item = {"type": typ, "at": float(at), "drop": float(drop), "role": role, "feel": feel,
-                "band": band, "where": where, "idx": i, "pitches": None, "theme": None}
+                "band": band, "where": where, "idx": i, "pitches": None, "theme": None, "transform": None,
+                "beats": None, "vels": None, "notes": None, "tail": TAIL_DEFAULT}
+        if typ in ("hit", "end_sting") and ev.get("notes") is not None:  # items 4 and 5
+            notes = _pitch_list(ev.get("notes"))
+            if notes is None:
+                errors.append(_err("EVENT_NOTES", where, "notes must be a list of note names"))
+                continue
+            item["notes"] = notes
+        if typ == "end_sting":  # item 6
+            tail = ev.get("tail_s", TAIL_DEFAULT)
+            if not (_num(tail) and tail >= 0):
+                errors.append(_err("EVENT_TAIL", where, "tail_s must be a number >= 0"))
+                continue
+            item["tail"] = float(tail)
         if typ == "theme_entry":
             name = ev.get("theme")
             entry = themes.get(name) if isinstance(name, str) else None
-            pitches = _theme_pitches(entry.get("degrees")) if isinstance(entry, dict) else None
+            src = entry.get("degrees", entry.get("base_notes")) if isinstance(entry, dict) else None  # item 2
+            pitches = _theme_pitches(src)
             if pitches is None:
                 errors.append(_err("THEME_UNKNOWN", where, f"theme {name!r} has no note degrees in the bible"))
                 continue
@@ -390,15 +479,91 @@ def _events(raw, total, themes, errors):
             if "transform" in ev:  # Decision 35
                 tr = ev.get("transform")
                 trs = entry.get("transforms") if isinstance(entry.get("transforms"), dict) else {}
-                tpitches = _theme_pitches(trs.get(tr)) if isinstance(tr, str) else None
+                tv = trs.get(tr) if isinstance(tr, str) else None
+                if isinstance(tv, dict):  # item 2: a transform may be {"notes": [...], ...}
+                    tv = tv.get("notes")
+                tpitches = _theme_pitches(tv)
                 if tpitches is None:
                     errors.append(_err("THEME_TRANSFORM_BAD", where,
                                        f"transform {tr!r} is not a bible transform of {name} with readable notes"))
                     continue
                 pitches = tpitches
+            rv = _rhythm_vel(ev, len(pitches), where, errors)
+            if rv is None:
+                continue
             item["pitches"] = pitches
             item["theme"] = name
+            item["transform"] = ev.get("transform") if "transform" in ev else None
+            item["beats"], item["vels"] = rv
         out.append(item)
+    return out
+
+
+def _phrases(raw, total, errors):
+    """Plan phrases (item 14) as event items of type 'phrase'. No rhythm_beats: one beat per note."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        errors.append(_err("PLAN_PHRASES", "plan.phrases", "must be a list"))
+        return []
+    out = []
+    for i, ph in enumerate(raw):
+        where = f"plan.phrases[{i}]"
+        if not isinstance(ph, dict):
+            errors.append(_err("PHRASE_BAD", where, "not an object"))
+            continue
+        role, at = ph.get("role"), ph.get("start_s")
+        if not (isinstance(role, str) and role in ROLES):
+            errors.append(_err("ROLE_BAD", where, f"role must be one of {ROLES}"))
+            continue
+        if not (_num(at) and 0 <= at <= total):
+            errors.append(_err("PHRASE_BAD", where, f"start_s must be inside 0-{total:g}"))
+            continue
+        pitches = _pitch_list(ph.get("notes"))
+        if not pitches:
+            errors.append(_err("PHRASE_BAD", where, "notes must be a non-empty list of note names"))
+            continue
+        rv = _rhythm_vel(ph, len(pitches), where, errors)
+        if rv is None:
+            continue
+        beats, vels = rv
+        out.append({"type": "phrase", "at": float(at), "drop": 0.0, "role": role, "feel": "normal", "band": None,
+                    "where": where, "idx": i, "pitches": pitches, "theme": None, "transform": None,
+                    "beats": beats if beats is not None else [1.0] * len(pitches), "vels": vels,
+                    "notes": None, "tail": TAIL_DEFAULT})
+    return out
+
+
+def _sustains(raw, total, bible, errors, warnings):
+    """Plan sustains (item 8): [{role, notes, start_s, end_s, vel, allow_under_voice}] as ready notes with pitches."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        errors.append(_err("SUSTAIN_BAD", "plan.sustains", "must be a list"))
+        return []
+    track_roles = bible.get("track_roles") if isinstance(bible, dict) else None
+    out = []
+    for i, su in enumerate(raw):
+        where = f"plan.sustains[{i}]"
+        role = su.get("role") if isinstance(su, dict) else None
+        ok = (isinstance(su, dict) and isinstance(role, str) and role in ROLES and _num(su.get("start_s"))
+              and _num(su.get("end_s")) and 0 <= su["start_s"] < su["end_s"] <= total
+              and isinstance(su.get("vel"), int) and not isinstance(su.get("vel"), bool) and 1 <= su["vel"] <= 127)
+        pitches = _pitch_list(su.get("notes")) if ok else None
+        if not ok or not pitches:
+            errors.append(_err("SUSTAIN_BAD", where, "needs a role in ROLES, start_s < end_s inside the reel, vel 1-127 "
+                                                      "and a non-empty notes list"))
+            continue
+        if isinstance(track_roles, dict) and role not in track_roles:
+            errors.append(_err("BIBLE_REF", where, f"role {role} is not in the bible track_roles"))
+            continue
+        allow = su.get("allow_under_voice") is True
+        if allow and any(p > SUSTAIN_MAX for p in pitches):
+            warnings.append(_err("SUSTAIN_TOO_HIGH", where, f"pitches above D4 dropped: "
+                                                            f"{[p for p in pitches if p > SUSTAIN_MAX]}"))
+            pitches = [p for p in pitches if p <= SUSTAIN_MAX]
+        out.append({"role": role, "pitches": pitches, "start": float(su["start_s"]), "end": float(su["end_s"]),
+                    "vel": su["vel"], "allow": allow})
     return out
 
 
@@ -445,8 +610,8 @@ def _automation(raw, total, errors):
             errors.append(_err("AUTOMATION_ROLE", where, f"role must be one of {ROLES}"))
             continue
         macro = a.get("macro")
-        if not (isinstance(macro, int) and not isinstance(macro, bool) and 1 <= macro <= 4):
-            errors.append(_err("AUTOMATION_MACRO", where, "macro must be 1-4"))
+        if not (macro == "volume" or (isinstance(macro, int) and not isinstance(macro, bool) and 1 <= macro <= 4)):
+            errors.append(_err("AUTOMATION_MACRO", where, "macro must be 1-4 or \"volume\""))
             continue
         pts = a.get("points")
         good = isinstance(pts, list) and pts and all(
@@ -495,13 +660,22 @@ def _sonic(bible, errors):
     if not isinstance(s, dict):
         errors.append(_err("SONIC_LOGO", "bible.sonic_logo", "missing"))
         return None
-    pitches = sorted({note_to_midi(t) for t in _NOTE_TOKEN.findall(str(s.get("notes", "")))} - {None})
+    seq = [p for p in (note_to_midi(t) for t in _NOTE_TOKEN.findall(str(s.get("notes", "")))) if p is not None]
     length = s.get("length_s", 0.8)
-    if not pitches or not _num(length) or length <= 0:
+    if not seq or not _num(length) or length <= 0:
         errors.append(_err("SONIC_LOGO", "bible.sonic_logo", "needs note names in notes and a positive length_s"))
         return None
     role = s.get("role") if s.get("role") in ROLES else "hits"
-    return {"sub": pitches[0], "bells": pitches[1:], "length": float(length), "role": role}
+    sub = min(seq)
+    step = s.get("step_s")
+    if _num(step) and step >= 0:  # item 7: bells in bible order at k * step_s; a repeated pitch keeps its first onset
+        rest = list(seq)
+        rest.remove(sub)
+        # B7 follow-up: a repeated pitch is a re-strike (kept), each bell lasts until the next bell starts
+        bells = [(k * float(step), p) for k, p in enumerate(rest)]
+    else:
+        bells = [(0.0, p) for p in sorted(set(seq) - {sub})]
+    return {"sub": sub, "bells": bells, "length": float(length), "role": role, "restrike": _num(step) and step >= 0}
 
 
 def _quiet(bible, errors):
@@ -549,9 +723,11 @@ def _peak_rehook(plan, sections, events, errors):
 
 # ---------------------------------------------------------------- note generation
 
-def _ramp_onsets(a, b, beat, lo, hi):
-    """Onset times from a to b, one per beat / density, density ramping linearly from lo to hi across [a, b)."""
-    out, t, span = [], a, b - a
+def _ramp_onsets(a, b, beat, lo, hi, origin=None):
+    """Onset times from a to b, one per beat / density, density ramping linearly from lo to hi across [a, b). With a
+    grid origin (item 10) the first onset is the first beat-grid point at or after a."""
+    out, span = [], b - a
+    t = a if origin is None else _grid_at_or_after(a, origin, beat)
     while t < b - EPS:
         out.append(t)
         frac = min(1.0, max(0.0, (t - a) / span))
@@ -559,12 +735,19 @@ def _ramp_onsets(a, b, beat, lo, hi):
     return out
 
 
-def _ostinato_segs(a, b, beat, lo, hi, vel, pitch_for):
-    times = _ramp_onsets(a, b, beat, lo, hi)
+def _grid_at_or_after(s, origin, step, frac=0.0):
+    """Time origin + (k + frac) * step, the first grid point at or after s."""
+    k = math.ceil((s - origin) / step - frac - 1e-9)
+    return origin + (k + frac) * step
+
+
+def _ostinato_segs(a, b, beat, lo, hi, vel, pitch_for, origin=None):
+    times = _ramp_onsets(a, b, beat, lo, hi, origin)
+    o = a if origin is None else origin
     out = []
     for i, t in enumerate(times):
         nxt = times[i + 1] if i + 1 < len(times) else b
-        out.append(("ostinato", t, min(b, t + 0.8 * (nxt - t)), pitch_for(i, t, a, beat), max(1, vel - 10), None))
+        out.append(("ostinato", t, min(b, t + 0.8 * (nxt - t)), pitch_for(i, t, o, beat), max(1, vel - 10), None))
     return out
 
 
@@ -582,18 +765,20 @@ def _sus_pitch(i, t, a, beat):
     return p
 
 
-def _grid(s, e, step, frac=0.0):
-    """(k, time) for times s + (k + frac) * step that fall before e."""
-    out, k = [], 0
+def _grid(s, e, step, frac=0.0, origin=None):
+    """(k, time) for times origin + (k + frac) * step that fall in [s, e). The origin defaults to s (item 10)."""
+    o = s if origin is None else origin
+    out, k = [], math.ceil((s - o) / step - frac - 1e-9)
     while True:
-        t = s + (k + frac) * step
+        t = o + (k + frac) * step
         if t >= e - EPS:
             return out
-        out.append((k, t))
+        if t >= s - EPS:
+            out.append((k, t))
         k += 1
 
 
-def _drum_segs(genre, roles, s, e, beat, dlo, dhi, v):
+def _drum_segs(genre, roles, s, e, beat, dlo, dhi, v, origin=None):
     """Genre drum pattern for one section (Decision 22). Only roles listed in roles_on are written."""
     segs = []
 
@@ -602,38 +787,38 @@ def _drum_segs(genre, roles, s, e, beat, dlo, dhi, v):
             segs.append((role, t, min(e, t + dur), pitch, max(1, min(127, v + dv)), None))
 
     if genre == "hypnotic_techno":
-        for _, t in _grid(s, e, beat):
+        for _, t in _grid(s, e, beat, 0.0, origin):
             add("drums", t, DRUM_KICK, 10)
-        for _, t in _grid(s, e, beat, 0.5):
+        for _, t in _grid(s, e, beat, 0.5, origin):
             add("drums", t, DRUM_HAT, -12, 0.05)
     elif genre == "melodic_techno":
-        for k, t in _grid(s, e, beat):
+        for k, t in _grid(s, e, beat, 0.0, origin):
             add("drums", t, DRUM_KICK, 10)
             if k % 4 in (1, 3):
                 add("drums", t, DRUM_CLAP, 0)
-        for _, t in _grid(s, e, beat, 0.5):
+        for _, t in _grid(s, e, beat, 0.5, origin):
             add("drums", t, DRUM_OPEN_HAT, -12, 0.2)
     elif genre == "club_folk_groove":
-        for _, t in _grid(s, e, beat):
+        for _, t in _grid(s, e, beat, 0.0, origin):
             add("drums", t, DRUM_KICK, 10)
-        for k, t in _grid(s, e, beat * 2 / 3):  # 3 against 4: six onsets per 4-beat bar
+        for k, t in _grid(s, e, beat * 2 / 3, 0.0, origin):  # 3 against 4: six onsets per 4-beat bar
             if k % 6 == 0:
                 add("folk_perc", t, FOLK_LOW, 10)
             else:
                 add("folk_perc", t, FOLK_MID, 0)
     elif genre == "drum_and_bass":
-        for k, t in _grid(s, e, beat):
+        for k, t in _grid(s, e, beat, 0.0, origin):
             if k % 4 in (0, 2):
                 add("drums", t, DRUM_KICK, 10)
             if k % 4 in (1, 3):
                 add("drums", t, DRUM_SNARE, 0)
-        for k, t in _grid(s, e, beat, 0.5):
+        for k, t in _grid(s, e, beat, 0.5, origin):
             if k % 4 == 1:  # the 'and' of beat 2
                 add("drums", t, DRUM_KICK, 0)
-        for t in _ramp_onsets(s, e, beat, dlo, dhi):
+        for t in _ramp_onsets(s, e, beat, dlo, dhi, origin):
             add("drums", t, DRUM_HAT, -15, 0.05)
     elif genre == "half_time_dnb":
-        for k, t in _grid(s, e, beat):
+        for k, t in _grid(s, e, beat, 0.0, origin):
             if k % 4 == 0:
                 add("drums", t, DRUM_KICK, 10)
             if k % 4 == 2:
@@ -641,12 +826,12 @@ def _drum_segs(genre, roles, s, e, beat, dlo, dhi, v):
             if k % 2 == 1:
                 add("drums", t, DRUM_HAT, -15, 0.05)
     elif genre == "ambient" and "drums" in roles:  # Decision 30: heartbeat, soft lub-dub on each beat
-        for _, t in _grid(s, e, beat):
+        for _, t in _grid(s, e, beat, 0.0, origin):
             for off in (0.0, 0.25 * beat):
                 if t + off < e - EPS:
                     segs.append(("drums", t + off, min(e, t + off + 0.1), DRUM_KICK, min(60, v), HEART))
     elif genre == "unplugged":
-        for _, t in _grid(s, e, beat):
+        for _, t in _grid(s, e, beat, 0.0, origin):
             add("drums", t, DRUM_TICK, -20, 0.05)
     return segs
 
@@ -668,15 +853,14 @@ def _base_segments(sections):
                 segs.append(("bass", t, min(e, t + 0.8 * step), DRONE_PITCH, v, None))
                 segs.append(("bass", t, min(e, t + 0.8 * step), MID_PITCH, max(1, round(0.6 * v)), None))
                 t += step
+        origin = sec.get("origin")
         if sec.get("genre") in GENRES:
-            segs += _drum_segs(sec["genre"], roles, s, e, beat, sec["dlo"], sec["dhi"], v)
-        elif "drums" in roles:  # no genre in the plan: the old kick on every felt step
-            t = s
-            while t < e - EPS:
+            segs += _drum_segs(sec["genre"], roles, s, e, beat, sec["dlo"], sec["dhi"], v, origin)
+        elif "drums" in roles:  # no genre in the plan: the old kick on every felt step (item 10: on the origin grid)
+            for _, t in _grid(s, e, step, 0.0, origin):
                 segs.append(("drums", t, min(e, t + 0.1), KICK, min(127, v + 10), None))
-                t += step
         if "ostinato" in roles:
-            segs += _ostinato_segs(s, e, beat, sec["dlo"], sec["dhi"], v, _base_pitch)
+            segs += _ostinato_segs(s, e, beat, sec["dlo"], sec["dhi"], v, _base_pitch, origin)
     return segs
 
 
@@ -697,14 +881,75 @@ def _theme_vel(sections, t):
     return 100 if sec is None else int(round(55 + 45 * sec["ihi"]))
 
 
+def _cue(kind, theme, transform, role, start, end, pitches):
+    """One record of notes_r2.json 'cues' (item 15): planned times, before the voice, drop-out and shot cuts."""
+    return {"kind": kind, "theme": theme, "transform": transform, "role": role, "start_s": round(start, 6),
+            "end_s": round(end, 6), "pitches": [int(p) for p in pitches]}
+
+
+def _sched(ev, sections, voice, peak, kind, ledger, warnings):
+    """Notes of a theme entry (kind theme, last note hangs: Decision 28) or a phrase (kind phrase): one note per felt
+    step, or per rhythm_beats slot (items 3, 14). Returns (segments, planned end of each original note)."""
+    at, role, where = ev["at"], ev["role"], ev["where"]
+    sec = _section_at(sections, at)
+    if sec is None:
+        warnings.append(_err("EVENT_OUTSIDE_SECTIONS", where, "no section covers this time; 60 BPM used"))
+    beat = 60.0 / (60.0 if sec is None else sec["bpm"])
+    pitches, n = ev["pitches"], len(ev["pitches"])
+    starts = note_starts(n, ev["feel"], ev["beats"], beat)
+    if ev["beats"] is None:
+        step = beat * FEEL_STEP[ev["feel"]]
+        lens = [0.9 * step] * n
+    else:
+        lens = [0.9 * b * beat for b in ev["beats"]]
+        lens[-1] = ev["beats"][-1] * beat  # the last note its full slot
+    loud = ev["vels"] is None and peak is not None and abs(at - peak) <= FRAME_S + EPS  # Decision 39: the peak entry
+    segs, ends = [], []
+    for k, p in enumerate(pitches):
+        t = at + starts[k]
+        tag = (kind, ev["idx"], k, ev["theme"])
+        end_k = t + lens[k]
+        if kind == "theme" and k == n - 1:  # Decision 28: the last note hangs
+            end_k = _hang_end(t, end_k, voice, sec["end"] if sec is not None else math.inf)
+            if ev["theme"] in GOD_THEMES:  # Decision 32: drums go silent until this note ends
+                ledger["god"].append((at, end_k))
+        vel = ev["vels"][k] if ev["vels"] is not None else (120 if loud else _theme_vel(sections, t))
+        ends.append(end_k)
+        segs.append((role, t, end_k, p, vel, tag))
+        if p < PHONE_MIN and role != "pad":  # fix 4: a pad entry sounds its bible pitches exactly (item 12)
+            partner = p + 12 if p + 12 >= PHONE_MIN else p + 24
+            segs.append((role, t, end_k, partner, 120 if loud else max(1, round(0.7 * vel)), tag + ("octave",)))
+    return segs, ends
+
+
 def _event_segments(events, sections, sonic, voice, warnings, ledger, lse, peak):
     segs = []
     for ev in events:
         at, role, where, typ = ev["at"], ev["role"], ev["where"], ev["type"]
         if typ == "sonic_logo":
-            segs.append((sonic["role"], at, at + sonic["length"], sonic["sub"], 90, ("sonic",)))
-            for p in sonic["bells"]:
-                segs.append((sonic["role"], at, at + sonic["length"], p, 70, ("sonic",)))
+            end = at + sonic["length"]
+            segs.append((sonic["role"], at, end, sonic["sub"], 90, ("sonic",)))
+            bells = sonic["bells"]
+            for i, (off, p) in enumerate(bells):
+                bend = at + bells[i + 1][0] if sonic["restrike"] and i + 1 < len(bells) else end
+                segs.append((sonic["role"], at + off, bend, p, 70, ("sonic",)))
+            ledger["cues"].append(_cue("logo", None, None, sonic["role"], at, end,
+                                       [sonic["sub"]] + [p for _, p in sonic["bells"]]))
+        elif typ == "hit" and ev["notes"] is not None:  # item 4
+            under = _inside(voice, at)
+            harm = [p for p in ev["notes"] if under and LOW_MAX < p <= HARM_MAX]
+            dropped = [p for p in ev["notes"] if under and p > HARM_MAX]
+            if harm:
+                warnings.append(_err("HIT_HARMONIC_UNDER_VOICE", where, f"harmonics {harm} under voice at velocity 50"))
+            if dropped:
+                warnings.append(_err("HIT_FORCED_LOW", where, f"notes {dropped} above A4 dropped under voice"))
+            kept = [p for p in ev["notes"] if not (under and p > HARM_MAX)]
+            for p in kept:
+                if under and p > LOW_MAX:
+                    segs.append((role, at, at + 0.25, p, min(110, SOFT_UNDER_VOICE), (HARM_TAG,)))
+                else:
+                    segs.append((role, at, at + 0.25, p, 110, None))
+            ledger["cues"].append(_cue("hit", None, None, role, at, at + 0.25, kept))
         elif typ == "hit":
             low = ev["band"] == "low"
             if low or _inside(voice, at):
@@ -714,34 +959,22 @@ def _event_segments(events, sections, sonic, voice, warnings, ledger, lse, peak)
             else:
                 pitch = BRIGHT_PITCH
             segs.append((role, at, at + 0.25, pitch, 110, None))
+            ledger["cues"].append(_cue("hit", None, None, role, at, at + 0.25, [pitch]))
         elif typ == "theme_entry":
-            sec = _section_at(sections, at)
-            if sec is None:
-                warnings.append(_err("EVENT_OUTSIDE_SECTIONS", where, "no section covers this time; 60 BPM used"))
-                bpm = 60.0
-            else:
-                bpm = sec["bpm"]
-            step = (60.0 / bpm) * FEEL_STEP[ev["feel"]]
             ledger["theme_total"][ev["idx"]] = len(ev["pitches"])
             ledger["theme_meta"][ev["idx"]] = (ev["theme"], at)
-            loud = peak is not None and abs(at - peak) <= FRAME_S + EPS  # Decision 39: the peak entry
-            for k, p in enumerate(ev["pitches"]):
-                t = at + k * step
-                tag = ("theme", ev["idx"], k, ev["theme"])
-                end_k = t + 0.9 * step
-                if k == len(ev["pitches"]) - 1:  # Decision 28: the last note hangs
-                    end_k = _hang_end(t, end_k, voice, sec["end"] if sec is not None else math.inf)
-                    if ev["theme"] in GOD_THEMES:  # Decision 32: drums go silent until this note ends
-                        ledger["god"].append((at, end_k))
-                vel = 120 if loud else _theme_vel(sections, t)
-                segs.append((role, t, end_k, p, vel, tag))
-                if p < PHONE_MIN and role != "pad":  # fix 4: a pad entry sounds its bible pitches exactly
-                    partner = p + 12 if p + 12 >= PHONE_MIN else p + 24
-                    segs.append((role, t, end_k, partner, 120 if loud else max(1, round(0.7 * vel)),
-                                 tag + ("octave",)))
+            new, ends = _sched(ev, sections, voice, peak, "theme", ledger, warnings)
+            segs += new
+            ledger["cues"].append(_cue("theme", ev["theme"], ev["transform"], role, at, max(ends), ev["pitches"]))
+        elif typ == "phrase":
+            new, ends = _sched(ev, sections, voice, peak, "phrase", ledger, warnings)
+            segs += new
+            ledger["cues"].append(_cue("phrase", None, None, role, at, max(ends), ev["pitches"]))
         elif typ == "end_sting":
-            for p in END_CLUSTER + (END_BRIGHT if at > lse + EPS else ()):  # Decision 34
+            pitches = ev["notes"] if ev["notes"] is not None else END_CLUSTER + (END_BRIGHT if at > lse + EPS else ())  # Decision 34; item 5
+            for p in pitches:
                 segs.append((role, at, at + 0.3, p, 110, ("end",)))
+            ledger["cues"].append(_cue("sting", None, None, role, at, at + 0.3, pitches))
     return segs
 
 
@@ -814,7 +1047,7 @@ def _quiet_pass(segs, quiet, rule, ledger, warnings):
     return segs
 
 
-def _closing(segs, s, e, sec, lse, total, ledger):
+def _closing(segs, s, e, sec, lse, total, ledger, sting_end=None):
     v = sec["vel"]
 
     def pred(sg):
@@ -828,7 +1061,8 @@ def _closing(segs, s, e, sec, lse, total, ledger):
 
     segs, _ = _cut_out(segs, pred, s, e, ledger)
     segs += [("pad", s, e, p, max(1, v - 10), None) for p in OUTRO_PAD]
-    tail = lse + TAIL_S
+    tail = lse + TAIL_S if sting_end is None else max(lse + TAIL_S, sting_end)  # item 6: the sting's own tail
+    tail = min(tail, total)
     if tail < total - EPS:
         segs, _ = _cut_out(segs, lambda sg: True, tail, total, ledger)
     return segs
@@ -845,16 +1079,21 @@ def _clip_to_sections(segs, sections):
     return out
 
 
-def _shot_pass(segs, shots, sections, events, voice, lse, total, quiet, ledger, errors, warnings):
+def _shot_pass(segs, shots, sections, events, voice, lse, total, quiet, ledger, errors, warnings,
+               off=None, sting_end=None):
+    off = off or {}
     for sh in shots:
         s, e, hook, where = sh["start"], sh["end"], sh["hook"], sh["id"]
         sec = _section_at(sections, s)
         if sec is None:
             continue
+        if where in off:  # item 9: plan shot_rules_off skips this shot's hook rule
+            warnings.append(_err("SHOT_RULE_SKIPPED", where, f"hook rule skipped by plan shot_rules_off: {off[where]}"))
+            continue
         beat = 60.0 / sec["bpm"]
         v = sec["vel"]
         if sh["closing"] or hook == "closing":
-            segs = _closing(segs, s, e, sec, lse, total, ledger)
+            segs = _closing(segs, s, e, sec, lse, total, ledger, sting_end)
         elif hook == "reveal":
             entries = [ev["at"] for ev in events if ev["type"] == "theme_entry" and s - EPS <= ev["at"] < e - EPS]
             if not entries:
@@ -957,7 +1196,10 @@ def _fit(segs, dropouts, voice, gated, total, ledger, warnings):
         if role in SOFT_ROLES and in_voice:
             v = min(v, SOFT_UNDER_VOICE)
         exempt = role in LOW_OK and p <= LOW_MAX
-        if role in gated and not exempt and in_voice:
+        bypass = tag is not None and (tag[0] == HARM_TAG or (tag[0] == "sustain" and tag[1]))  # items 4 and 8
+        if bypass and in_voice and tag[0] == "sustain":
+            v = min(v, SOFT_UNDER_VOICE)
+        if role in gated and not exempt and in_voice and not bypass:
             a, _ = in_voice
             _mark(ledger, tag, "voice")
             if t < a - EPS:
@@ -966,7 +1208,7 @@ def _fit(segs, dropouts, voice, gated, total, ledger, warnings):
             else:
                 stats["voice_drops"] += 1
             continue
-        kept[role].append((t, end, p, v, tag is not None and tag[0] == "theme"))
+        kept[role].append((t, end, p, v, tag is not None and tag[0] in ("theme", "phrase")))
 
     tracks = {}
     for role in ROLES:
@@ -1006,12 +1248,16 @@ def _build(plan, cue, bible, errors, warnings, stats):
     ret = cue.get("retention") if isinstance(cue.get("retention"), dict) else {}
     lse = ret.get("last_speech_end_s") if _num(ret.get("last_speech_end_s")) else total
     sections = _sections(plan.get("sections"), total, errors)
-    events = _events(plan.get("events"), total, bible["themes"], errors)
+    events = _events(plan.get("events"), total, bible["themes"], errors) + _phrases(plan.get("phrases"), total, errors)
     cuts = _cuts(plan.get("cuts"), cue, total, errors, warnings)
     automation = _automation(plan.get("automation"), total, errors)
     shots = _shots(cue.get("shots"), total, errors)
     sonic = _sonic(bible, errors)
     quiet = _quiet(bible, errors)
+    sustains = _sustains(plan.get("sustains"), total, bible, errors, warnings)
+    off = plan.get("shot_rules_off") if plan.get("shot_rules_off") is not None else {}
+    if not isinstance(off, dict):
+        errors.append(_err("SHOT_OFF_BAD", "plan.shot_rules_off", "must be a {shot_id: reason} object"))
     _peak_rehook(plan, sections, events, errors)
     if not any(ev["type"] == "sonic_logo" for ev in events):
         errors.append(_err("NO_SONIC_LOGO", "plan.events", "the sonic logo event at 0 s is missing"))
@@ -1024,17 +1270,23 @@ def _build(plan, cue, bible, errors, warnings, stats):
     busy = busy_roles(bible)
     gated = busy | GATED_EXTRA
     ledger = {"altered": set(), "swell_drop": set(), "theme_total": {}, "theme_meta": {}, "god": [],
-              "stats": stats}
+              "stats": stats, "cues": []}
     dropouts = [(ev["at"] - ev["drop"], ev["at"]) for ev in events if ev["drop"] > 0]
     segs = _base_segments(sections)
     peak = plan.get("peak_at_s") if _num(plan.get("peak_at_s")) else None
     segs += _event_segments(events, sections, sonic, voice, warnings, ledger, lse, peak)
+    for su in sustains:  # item 8
+        for p in su["pitches"]:
+            segs.append((su["role"], su["start"], su["end"], p, su["vel"], ("sustain", su["allow"])))
+        ledger["cues"].append(_cue("sustain", None, None, su["role"], su["start"], su["end"], su["pitches"]))
     for a, b in ledger["god"]:  # Decision 32
         segs, _ = _cut_out(segs, lambda sg: sg[0] in GOD_SILENT_ROLES, a, b, ledger)
     segs += _swell_segments(cuts)
     segs = _colour_splits(segs, cuts)
     segs = _quiet_pass(segs, quiet, _quiet_rule(bible), ledger, warnings)
-    segs = _shot_pass(segs, shots, sections, events, voice, lse, total, quiet, ledger, errors, warnings)
+    sting_ends = [ev["at"] + ev["tail"] for ev in events if ev["type"] == "end_sting"]
+    segs = _shot_pass(segs, shots, sections, events, voice, lse, total, quiet, ledger, errors, warnings,
+                      off=off, sting_end=max(sting_ends) if sting_ends else None)
     if errors:
         return None
     segs = _clip_to_sections(segs, sections)
@@ -1053,7 +1305,7 @@ def _build(plan, cue, bible, errors, warnings, stats):
     stats["notes"] = sum(len(v) for v in tracks.values())
     stats["per_role"] = {r: len(v) for r, v in tracks.items()}
     automation_out = automation
-    return tracks, markers, automation_out
+    return tracks, markers, automation_out, ledger["cues"]
 
 
 def write_notes(plan, cue_sheet, bible):
@@ -1067,8 +1319,8 @@ def write_notes(plan, cue_sheet, bible):
         errors.append(_err("INTERNAL", "write_notes", f"{type(exc).__name__}: {exc}"))
     if errors or built is None:
         return _result(False, {}, [], [], errors, warnings, stats)
-    tracks, markers, automation = built
-    return _result(True, tracks, markers, automation, errors, warnings, stats)
+    tracks, markers, automation, cues = built
+    return _result(True, tracks, markers, automation, errors, warnings, stats, cues)
 
 
 # ---------------------------------------------------------------- MIDI writer (stdlib only)

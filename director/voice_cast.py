@@ -81,7 +81,7 @@ def load_plan(pack: Path) -> dict:
     lines = []
     for s in shots:
         a, sid = s["audio_and_dialogue_track"], s["id"]
-        if a["narration_by_lang"].get("en", {}).get("text"):
+        if ((a["narration_by_lang"] or {}).get("en") or {}).get("text"):
             lines.append({"id": f"{sid}-N", "voice": "NARRATOR", **{lg: a["narration_by_lang"][lg]["text"] for lg in LANGS}})
         for k, d in enumerate(a["dialogue_by_lang"]["en"], 1):
             lines.append({"id": f"{sid}-D{k}", "voice": d["speaker"].replace("CHAR-", ""),
@@ -423,7 +423,7 @@ def load_slots(pack: Path, windows: Path | None = None) -> dict:
     out = {}
     for s in json.loads((pack / "shots.json").read_text(encoding="utf-8")):
         a = s["audio_and_dialogue_track"]
-        if a["narration_by_lang"]["en"].get("text"):
+        if ((a["narration_by_lang"] or {}).get("en") or {}).get("text"):
             t = a["narration_by_lang"]["en"]["time_range"]
             out[s["id"] + "-N"] = t[1] - t[0]
         for k, d in enumerate(a["dialogue_by_lang"]["en"], 1):
@@ -525,8 +525,12 @@ def main() -> int:
             p.add_argument("--to")
     pre = sub.add_parser("preflight", help="read-only GET per voice: writes <out>/preflight.json")
     pre.add_argument("--pack", required=True)
+    pre.add_argument("--voices")
+    pre.add_argument("--out")
     rec = sub.add_parser("pilot-record", help="offline: writes <out>/pilot.json from the manifest")
     rec.add_argument("--pack", required=True)
+    rec.add_argument("--voices")
+    rec.add_argument("--out")
     rec.add_argument("--heard", default="", help="comma list, e.g. en/NARRATOR,hi/BRAHMA")
     rec.add_argument("--names-ok", default="", help="comma list of lang/VOICE whose hard names the owner approved")
     a = ap.parse_args()

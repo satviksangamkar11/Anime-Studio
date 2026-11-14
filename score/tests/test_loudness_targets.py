@@ -9,8 +9,8 @@ sys.path.insert(0, str(TEST_DIR))
 sys.path.insert(0, str(PROJECT_ROOT))
 
 
-def _is_negative_float_literal(node, value=14.0):
-    """Check if an AST node represents the literal -value (e.g., -14.0)."""
+def _is_negative_float_literal(node, value=16.0):
+    """Check if an AST node represents the literal -value (e.g., -16.0)."""
     if isinstance(node, ast.Constant) and isinstance(node.value, float) and node.value == -value:
         return True
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
@@ -33,7 +33,7 @@ def _find_py_files(root):
     return py_files
 
 
-def test_only_audition_constant_is_minus_14():
+def test_only_audition_constant_is_minus_16():
     root = PROJECT_ROOT
     py_files = _find_py_files(root)
 
@@ -45,19 +45,19 @@ def test_only_audition_constant_is_minus_14():
         except Exception:
             continue
         for node in ast.walk(tree):
-            if _is_negative_float_literal(node, 14.0):
+            if _is_negative_float_literal(node, 16.0):
                 occurrences.append((f, node))
 
-    # There must be exactly one -14.0 literal in the whole scanned codebase.
+    # There must be exactly one -16.0 literal in the whole scanned codebase.
     assert len(occurrences) == 1, (
-        f"Expected exactly one -14.0 literal, found {len(occurrences)}: "
+        f"Expected exactly one -16.0 literal, found {len(occurrences)}: "
         f"{[str(o[0]) for o in occurrences]}"
     )
 
     f, node = occurrences[0]
     expected_rel = Path("score/stem_builder.py")
     assert f.relative_to(root) == expected_rel, (
-        f"Found -14.0 in {f}, expected only in {expected_rel}"
+        f"Found -16.0 in {f}, expected only in {expected_rel}"
     )
 
     # Verify that this literal is the value of an assignment to AUDITION_NODUCK_LUFS.
@@ -74,7 +74,7 @@ def test_only_audition_constant_is_minus_14():
                         found_assignment = True
                         break
     assert found_assignment, (
-        "The -14.0 literal is not assigned to AUDITION_NODUCK_LUFS"
+        "The -16.0 literal is not assigned to AUDITION_NODUCK_LUFS"
     )
 
 
@@ -109,7 +109,7 @@ def test_write_noduck_call_passes_named_target():
 
 def test_deliverables_use_core():
     """Card X-20: the deliverable loudness target (Gate D, h3.shot_table_spec.LOUDNESS) equals core/core.json delivery.audio.lufs.
-    (-14 stays audition-only in stem_builder; owner confirms.)"""
+    (owner 11-13: -16 LUFS; the audition copy is the same value.)"""
     import json
     import sys
     sys.path.insert(0, str(PROJECT_ROOT))

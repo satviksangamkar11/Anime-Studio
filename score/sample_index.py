@@ -34,6 +34,12 @@ DEFAULT_ROOTS = [
 ]
 AUDIO_EXT = (".wav", ".aif", ".aiff")
 
+# Owner rule 49(2), Option B: a file counts as Indian only with one of these whole words (underscores read as spaces).
+INDIAN_INSTRUMENT_TOKENS = ("bansuri", "flute", "santoor", "sitar", "sarangi", "tanpura", "tabla", "dhol",
+                            "ghungroo", "pakhawaj", "shehnai")
+# Never Indian, even next to a valid token. Category words (war_horn, vocal_chant) stay categories.
+NON_INDIAN_TOKENS = ("war horn", "choir", "hum", "didgeridoo", "cello", "brass", "baby piano")
+
 # Never used: folders or files with lyrics or words (all 3 languages share one score), and film or song material.
 EXCLUDE_WORDS = ("hooks with lyrics", "lyric", "lyrics", "with vox", "vocal phrase", "word")
 
@@ -117,6 +123,18 @@ def categorize(rel_parts):
 def _excluded(rel_parts):
     text = " ".join(p.lower() for p in rel_parts)
     return any(w in text for w in EXCLUDE_WORDS)
+
+
+def _has_word(text, word):
+    return re.search(r"(?<![a-z])" + re.escape(word) + r"(?![a-z])", text) is not None
+
+
+def is_indian_instrument(text):
+    """True only when a valid Indian instrument token is a whole word and no excluded token is."""
+    norm = (text or "").lower().replace("_", " ")
+    if any(_has_word(norm, w) for w in NON_INDIAN_TOKENS):
+        return False
+    return any(_has_word(norm, w) for w in INDIAN_INSTRUMENT_TOKENS)
 
 
 def index_roots(roots, probe=sf.info):

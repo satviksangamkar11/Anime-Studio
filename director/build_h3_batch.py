@@ -7,6 +7,7 @@ import base64
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -18,6 +19,8 @@ import h3_director  # noqa: E402
 import run_kaggle  # noqa: E402
 from h3 import shot_mode  # noqa: E402
 from h3.compile_h3_sing8 import compile_fl2va_prompt  # noqa: E402
+from h3.router import ref_inventory  # noqa: E402
+from h3.schema_and_linter import clean_text  # noqa: E402
 from timeline_lock_io import load_lock  # noqa: E402
 
 
@@ -32,6 +35,12 @@ def jpeg_b64(path, size=(768, 1344)):
     im = Image.open(path).convert("RGB")
     w, h = im.size
     tw, th = size
+    if Path(path).parent.name == "refs":   # Ref2VA reference pictures keep their own aspect: scaled down to the render height, never cropped
+        k = min(1.0, th / max(w, h))
+        im = im.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=90)
+        return base64.b64encode(buf.getvalue()).decode("ascii")
     if w * th > h * tw:      # centred crop to the target aspect (864x1536 is 0.5625, 768x1344 is 0.5714), never a stretch
         cw = round(h * tw / th)
         im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
@@ -48,6 +57,13 @@ def jpg_embedder(root, images, base="/kaggle/working"):
     """run_kaggle.embedder that keeps the .jpg suffix (render pre-flight 2026-11-09: JPEG bytes under a .png name might be picked by
     extension). images maps flat name -> (relative source, base64 JPEG)."""
     def embed(rel):
+        if Path(rel).suffix.lower() == ".mp4":   # Ref2VA reference video: the file's own bytes, base64 (no re-encode)
+            flat = Path(rel).as_posix().replace("/", "__")
+            if flat not in images:
+                images[flat] = (rel, base64.b64encode((Path(root) / rel).read_bytes()).decode("ascii"))
+            elif images[flat][0] != rel:
+                raise ValueError(f"{rel} and {images[flat][0]} would both be {flat}")
+            return f"{base}/Wan2GP/inputs/{flat}"
         flat = Path(rel).with_suffix(".jpg").as_posix().replace("/", "__")
         if flat not in images:
             images[flat] = (rel, run_kaggle.png_b64(Path(root) / rel))
@@ -131,10 +147,34 @@ def shot_seed(shot_id, seed_version="1"):
 
 
 PIKA_MIN_FRAMES = 124
+REFVIDEO_MIN_S, REFVIDEO_MAX_S = 2.0, 15.0
+
+
+def check_refvideo(pack, rel):
+    """One Ref2VA reference video inside the pack: relative mp4 path, file present, 2-15 s, video-only (no audio stream). Uses ffprobe."""
+    if not isinstance(rel, str) or not rel.endswith(".mp4") or rel.startswith("/") or ".." in rel or not re.fullmatch(r"[A-Za-z0-9_./-]+", rel):
+        raise ValueError(f"reference video {rel!r}: relative [A-Za-z0-9_./-] path ending in .mp4 required")
+    path = Path(pack) / rel
+    if not path.is_file():
+        raise ValueError(f"reference video {rel!r} is missing from the pack")
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type:format=duration", "-of", "json", str(path)],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        raise ValueError(f"reference video {rel!r}: ffprobe failed: {out.stderr.strip()[:200]}")
+    info = json.loads(out.stdout or "{}")
+    kinds = [s.get("codec_type") for s in info.get("streams", [])]
+    if "audio" in kinds:
+        raise ValueError(f"reference video {rel!r} has an audio stream: the batch passes video only")
+    if "video" not in kinds:
+        raise ValueError(f"reference video {rel!r} has no video stream")
+    duration = float(info.get("format", {}).get("duration") or 0)
+    if not REFVIDEO_MIN_S <= duration <= REFVIDEO_MAX_S:
+        raise ValueError(f"reference video {rel!r} lasts {duration:.2f}s: must be {REFVIDEO_MIN_S:g}-{REFVIDEO_MAX_S:g} s")
+    return rel
 
 
 def legacy_rows(story, episode_id, resolution="768x1344", ids=None, routes=None, lock=None, env=None, seed_version="1",
-                allow_107=False):
+                allow_107=False, pack=None):
     """(rows, post_ids) for run_kaggle.build: fl2va + pika6, prompt_override = the compiled H3 prompt. routes: the shot_router output
     (a dict with a "routes" map by shot id; required). A POST route is left out and its id returned. The mode and strength come from
     the route; every row passes shot_mode.frame_row. A soft end (input_video_strength other than None or 1.0) is refused: Wan2GP
@@ -164,6 +204,31 @@ def legacy_rows(story, episode_id, resolution="768x1344", ids=None, routes=None,
         if frames < PIKA_MIN_FRAMES and not allow_107:   # B-13: the Pika preset recommends 124-362 frames at 24 fps
             raise ValueError(f"{sid}: {frames} pixel frames < {PIKA_MIN_FRAMES}, the Pika preset floor (5.17 s); "
                              "re-lock with --preset pika6 or pass --allow-107")
+        if route.get("h3_mode") == "Ref2VA":   # reference sheets (owner 2026-11-12): refs/<name>.png in the pack, no start or end frame
+            refs = ref_inventory(sh)["images"]
+            if not refs:
+                raise ValueError(f"{sid}: route {route.get('route')} is Ref2VA but the shot lists no reference_images")
+            if route.get("image_prompt_type"):
+                raise ValueError(f"{sid}: a Ref2VA row here takes references only (image_prompt_type must be empty)")
+            chars = story["registry"]["characters"]
+            present = sh["continuity_and_seam_lock"]["subjects_present"]
+            subjects = [f"<Subject {i}> is {clean_text(chars[c]['short_disambiguator'])} in <Picture {i}>"
+                        for i, c in enumerate(present, 1) if i <= len(refs)]
+            prompt = re.sub(r"\n[ \t]*\n+", "\n", compile_fl2va_prompt(sh, story["registry"])["compiled_prompt"].replace("\r\n", "\n").replace("\r", "\n"))
+            row = {"id": sid, "mode": "ref2va", "route": "pika6", "aspect": "9:16", "resolution": resolution,
+                   "render_frames": frames, "refs": refs, "subjects": subjects, "prompt_override": prompt,
+                   "seed": sh["seed"] if "seed" in sh else shot_seed(sid, seed_version)}
+            videos = ref_inventory(sh)["videos"]
+            if len(videos) > 1:
+                raise ValueError(f"{sid}: {len(videos)} reference videos; the batch takes one (Ref2VA)")
+            if videos:
+                if pack is None:
+                    raise ValueError(f"{sid}: a reference video needs the pack folder (pass pack to legacy_rows)")
+                row["refvideo"] = check_refvideo(pack, videos[0])
+            rows.append(row)
+            continue
+        if ref_inventory(sh)["videos"]:
+            raise ValueError(f"{sid}: reference videos are Ref2VA only; route {route.get('route')} is not")
         strength = route.get("input_video_strength")
         shot = {"id": sid, "image_prompt_type": route.get("image_prompt_type") or "S", "pixel_frames": frames,
                 "start": f"keyframes/{sid}-A.png", "end": f"keyframes/{sid}-B.png", "input_video_strength": strength}
@@ -226,8 +291,9 @@ def add_settings_sha(manifest, script, pin=WAN2GP_PIN, rows=None, pack=None):
         parts = {"pin": pin, "profile": profile_sha, "settings": sh["settings_sha256"]}
         row = row_of.get(sh["id"])
         if row is not None and pack is not None:
-            keys = ["start"] + (["end"] if row.get("image_prompt_type") == "SE" else [])
-            parts["keys"] = [hashlib.sha256((Path(pack) / row[k]).read_bytes()).hexdigest() for k in keys]
+            keys = (["start"] if "start" in row else []) + (["end"] if row.get("image_prompt_type") == "SE" else [])
+            files = [row[k] for k in keys] + list(row.get("refs") or []) + ([row["refvideo"]] if row.get("refvideo") else [])   # Ref2VA rows: the reference sheets and the reference video are hashed too
+            parts["keys"] = [hashlib.sha256((Path(pack) / f).read_bytes()).hexdigest() for f in files]
         sh["render_version"] = _sha(parts)
     manifest["settings_sha256"] = _sha(settings)
     manifest["render_version"] = _sha({"pin": pin, "profile": profile_sha, "settings": manifest["settings_sha256"],
@@ -271,7 +337,7 @@ def main(argv=None):
     if routes.get("lock_sha256") != lock.get("input_sha256"):
         raise ValueError("stale routes: the routes file was made from another lock; rerun shot_router.py")
     rows, post_ids = legacy_rows(story, a.episode, a.resolution, set(filter(None, a.ids.split(","))), routes=routes, lock=lock,
-                                seed_version=a.seed_version, allow_107=a.allow_107)
+                                seed_version=a.seed_version, allow_107=a.allow_107, pack=a.pack)
     if post_ids:
         print("POST (no render, not in the batch):", ", ".join(post_ids))
     manifest = {}

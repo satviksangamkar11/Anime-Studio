@@ -31,6 +31,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 from scipy.signal import find_peaks
 
 from score.key_estimate import estimate_key
+from score.sample_index import is_indian_instrument
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EP_DIR = os.path.join(ROOT, "stories", "kalika_puran_bhag1", "pack_opus_high_20261108_v4_deva", "score", "ep1")
@@ -147,6 +148,37 @@ EXTRA_SPEC = dict(_L("window", ["sitar"], True, True, ["sitar", "pluck", "curse"
                   window=(56.0, 64.0))
 
 
+BLEND_KINDS = ("bed", "loop", "pulse", "oneshot", "riser", "hit", "sting")
+
+
+def parse_blend(data):
+    """Blend table from JSON {"layers": [...], "sections": [{layer: spec or null}, ...]} -> (layers, sections).
+
+    spec = {"kind", "cats", "indian", "tonal", "kw", "density", "zone", "note"}. A missing layer key is off.
+    Raises ValueError on an unknown layer name or kind.
+    """
+    layers = list(data["layers"])
+    for name in layers:
+        if name not in ZONE_ORDER:
+            raise ValueError(f"unknown blend layer {name!r}")
+    sections = []
+    for i, sec in enumerate(data["sections"]):
+        row = {}
+        for layer in layers:
+            raw = sec.get(layer)
+            if raw is None:
+                row[layer] = None
+                continue
+            if raw.get("kind") not in BLEND_KINDS:
+                raise ValueError(f"section {i + 1} {layer}: unknown kind {raw.get('kind')!r}")
+            spec = _L(raw["kind"], raw.get("cats", []), raw.get("indian"), raw.get("tonal", False),
+                      raw.get("kw", []), raw.get("density", 1.0), raw.get("zone", (200, 3000)))
+            spec["note"] = raw.get("note", "")
+            row[layer] = spec
+        sections.append(row)
+    return layers, sections
+
+
 # ---------------------------------------------------------------- pure helpers
 def is_lyric(entry):
     text = (entry.get("name", "") + " " + entry.get("path", "")).lower()
@@ -161,11 +193,7 @@ def is_premium(entry):
     return any(k in entry.get("pack", "").lower() for k in PREMIUM_PACK_KEYS)
 
 
-# whole-word match (underscores read as spaces); 'om' dropped (matched 'Room'); 'mantra' dropped (spoken words)
-INDIAN_SOUND_RE = re.compile(
-    r"(?<![a-z])(?:tabla|dhol|dholak|ghatam|sitar|bansuri|flute|shehnai|santoor|tanpura|chants?|hum|conch|"
-    r"war horn|folk|mridang|kanjira|bagal bachha)(?![a-z])")
-PERC_WORDS = ("tabla", "ghatam", "dhol", "bagal", "kanjira", "mridang", "dholak")
+PERC_WORDS = ("tabla", "dhol", "pakhawaj", "ghungroo")  # valid Indian tokens only (sample_index)
 # measured round 3: S3 tabla stem sat at -53 dBFS (needs above -40); S8 outro bed sat 12 dB low at the riding clamp
 SLOT_LEVEL_DB = {  # round 4: Indian layers above -40 dBFS in their section, S8 piano audible; windows stay on riding
     "S1-indian_lead": 3.0, "S2-indian_perc": 11.5, "S3-indian_perc": 15.0, "S4-indian_lead": 10.0,
@@ -174,9 +202,8 @@ SLOT_LEVEL_DB = {  # round 4: Indian layers above -40 dBFS in their section, S8 
 
 
 def indian_sound(entry):
-    """True only when the file path or name has an Indian instrument word (the pack name alone does not count)."""
-    text = (entry.get("path", "") + " " + entry.get("name", "")).lower().replace("_", " ")
-    return INDIAN_SOUND_RE.search(text) is not None
+    """True only when the file path or name has a valid Indian instrument token (pack name alone does not count)."""
+    return is_indian_instrument(entry.get("path", "") + " " + entry.get("name", ""))
 
 
 def parse_key(text):
@@ -338,8 +365,20 @@ def parse_slot(sid):
     return int(m.group(1)) - 1, m.group(2)
 
 
-def check_selection(selection):
-    """Errors for the rules that do not depend on audio: no file twice, one Indian layer per section."""
+def option_b_policy(bible_path):
+    """B6: True when the bible's indian_identity_policy rule_ref names Option B (arc-wide). False when missing or unreadable."""
+    try:
+        with open(bible_path, encoding="utf-8") as fh:
+            policy = json.load(fh).get("indian_identity_policy")
+    except (OSError, ValueError, AttributeError):
+        return False
+    return isinstance(policy, dict) and "Option B" in str(policy.get("rule_ref", ""))
+
+
+def check_selection(selection, option_b=False, warnings=None):
+    """Errors for the rules that do not depend on audio: no file twice, one Indian layer per section.
+    B6: with option_b, a section without an Indian layer is a warning (INDIAN_LAYER_ABSENT, appended to warnings)
+    and the error only comes when the whole reel has no active Indian slot."""
     errors = []
     seen = {}
     for sid, slot in selection["slots"].items():
@@ -351,11 +390,18 @@ def check_selection(selection):
                 errors.append(f"{sid}: shift {opt['shift']} over {MAX_SHIFT}")
             if opt.get("feel_bpm") and abs(opt["stretch"] - 1.0) > STRETCH_LIMIT + 1e-9:
                 errors.append(f"{sid}: stretch {opt['stretch']} over limit")
-    for i in range(len(BLEND)):
+    n_sections = max((slot["section"] for slot in selection["slots"].values()), default=0)
+    for i in range(n_sections):
         sec_slots = [slot for slot in selection["slots"].values() if slot["section"] == i + 1]
         if sec_slots and not any(s["layer"] in ("indian_perc", "indian_lead", "bed") and s["status"] == "active"
                                  and s["indian"] for s in sec_slots):
-            errors.append(f"S{i + 1}: no Indian layer")
+            if option_b:
+                if warnings is not None:
+                    warnings.append(f"INDIAN_LAYER_ABSENT S{i + 1}: no Indian layer (Option B: arc-wide)")
+            else:
+                errors.append(f"S{i + 1}: no Indian layer")
+    if option_b and not any(s["indian"] and s["status"] == "active" for s in selection["slots"].values()):
+        errors.append("no active Indian slot in the whole reel (Option B)")
     return errors
 
 
@@ -445,21 +491,30 @@ def conformed_key(path, conform, kind, seconds, tempo):
 
 
 # ---------------------------------------------------------------- selection
-def select_all(plan, entries, log=print):
-    """Full selection and rendering. Returns the selection dict (also written by main)."""
+def select_all(plan, entries, log=print, sections=None, layers=LAYERS, snip_dir=SNIP_DIR):
+    """Full selection and rendering. Returns the selection dict (also written by main).
+
+    sections=None: the reel 1 BLEND table, with the extra sitar window slot. Otherwise a parsed blend
+    (parse_blend), one dict per plan section, and no extra slot.
+    """
+    if sections is None:
+        sections, use_extra = BLEND, True
+    else:
+        use_extra = False
     conf_vals = [e["detected_confidence"] for e in entries if e.get("detected_confidence") is not None]
     conf_ref = float(np.percentile(conf_vals, 75)) if conf_vals else 0.1
     used = set()
     cache = {}
     slots = {}
-    os.makedirs(SNIP_DIR, exist_ok=True)
+    os.makedirs(snip_dir, exist_ok=True)
     for idx, sec in enumerate(plan["sections"]):
         tempo = float(sec["bpm"])
-        for layer in LAYERS + (EXTRA_LAYER,) * (idx == EXTRA_IDX):
+        for layer in tuple(layers) + (EXTRA_LAYER,) * (use_extra and idx == EXTRA_IDX):
             sid = slot_id(idx, layer)
-            spec = BLEND[idx][layer] if layer in LAYERS else EXTRA_SPEC
+            spec = sections[idx].get(layer) if layer != EXTRA_LAYER else EXTRA_SPEC
             base = {"section": idx + 1, "layer": layer, "start_s": sec["start_s"], "end_s": sec["end_s"],
-                    "tempo": tempo, "genre": sec["genre"], "act": sec["act"], "indian": False}
+                    "tempo": tempo, "genre": sec["genre"], "act": sec["act"], "indian": False,
+                    "section_id": sec.get("section_id")}
             if spec is None:
                 slots[sid] = dict(base, status="off", kind=None, relaxed=False, chosen=None, options=[],
                                   note="layer off in this section (plan roles_on)")
@@ -503,7 +558,7 @@ def select_all(plan, entries, log=print):
                         continue
                     rank = len(options) + 1
                     snip_name = f"{sid}_{rank}.mp3"
-                    snip_path = os.path.join(SNIP_DIR, snip_name)
+                    snip_path = os.path.join(snip_dir, snip_name)
                     snippet_key = None
                     if spec["tonal"]:
                         # key of the CONFORMED audio over the whole loop (>= 2 cycles, up to 30 s), not the 6 s snippet
@@ -555,7 +610,8 @@ def write_board(selection, path=BOARD_PATH):
              f"D minor (minor sources) or F major (major sources), shift at most {MAX_SHIFT}. Tempo stretch at most",
              f"{int(STRETCH_LIMIT * 100)} %, feel may be x2 or /2. Chosen rank = the one in the stems (rank 1 by default).", ""]
     for sid, slot in selection["slots"].items():
-        head = (f"## {sid}: {slot['layer']} | section {slot['section']} {slot['act']} "
+        plan_id = "" if slot.get("section_id") is None else f" (plan {slot['section_id']})"
+        head = (f"## {sid}: {slot['layer']} | section {slot['section']}{plan_id} {slot['act']} "
                 f"{slot['start_s']}-{slot['end_s']} s | {slot['genre']} {slot['tempo']:.0f} BPM")
         lines += [head]
         if slot["status"] == "off":
@@ -634,14 +690,14 @@ ROOTS_HZ = {"D1": 36.7078, "D2": 73.4162}   # bass roots the fallback may pitch 
 MAX_808_SHIFT = 5
 
 
-def fill_empty_bass(selection, entries, log=print):
+def fill_empty_bass(selection, entries, log=print, snip_dir=SNIP_DIR):
     """Bass fallback: sub or 808 one-shots pitched to the NEAREST of D1/D2 (|shift| <= 5, smallest first).
 
     Only for bass slots with no option from the loop route. Ties prefer pitching down. Returns the number filled.
     """
     used = {o["path"] for sl in selection["slots"].values() for o in sl["options"]}
     filled = 0
-    os.makedirs(SNIP_DIR, exist_ok=True)
+    os.makedirs(snip_dir, exist_ok=True)
     for sid, slot in selection["slots"].items():
         if slot["layer"] != "bass" or slot["status"] != "empty":
             continue
@@ -671,8 +727,8 @@ def fill_empty_bass(selection, entries, log=print):
                 break
             rank = len(options) + 1
             snip_name = f"{sid}_{rank}.mp3"
-            render_snippet(e["path"], 1.0, shift, os.path.join(SNIP_DIR, snip_name))
-            snip, _ = sf.read(os.path.join(SNIP_DIR, snip_name), dtype="float64", always_2d=True)
+            render_snippet(e["path"], 1.0, shift, os.path.join(snip_dir, snip_name))
+            snip, _ = sf.read(os.path.join(snip_dir, snip_name), dtype="float64", always_2d=True)
             f0_after = estimate_f0(snip.mean(axis=1), SR)
             if f0_after is None or abs(12.0 * math.log2(f0_after / root_hz)) > 1.0:
                 continue
@@ -698,7 +754,7 @@ def fill_empty_bass(selection, entries, log=print):
     return filled
 
 
-def fill_s3_pattern(selection, entries, log=print):
+def fill_s3_pattern(selection, entries, log=print, snip_dir=SNIP_DIR):
     """S3 Indian layer: tabla/ghatam/dhol/Indian perc one-shots on an eighth-note grid (kind grid8).
 
     Two new one-shots are ranks 1-2 (darkest first); the Dharma techno loop that was there is kept as rank 3.
@@ -726,14 +782,14 @@ def fill_s3_pattern(selection, entries, log=print):
         cen = float((freqs * mag).sum() / (mag.sum() + 1e-12))
         scored.append((cen, e))
     scored.sort(key=lambda t: t[0])
-    os.makedirs(SNIP_DIR, exist_ok=True)
+    os.makedirs(snip_dir, exist_ok=True)
     options = []
     for cen, e in scored:
         if len(options) >= 2:
             break
         rank = len(options) + 1
         snip_name = f"S3-indian_perc_{rank}.mp3"
-        render_snippet(e["path"], 1.0, 0, os.path.join(SNIP_DIR, snip_name))
+        render_snippet(e["path"], 1.0, 0, os.path.join(snip_dir, snip_name))
         used.add(e["path"])
         options.append({
             "rank": rank, "file": os.path.basename(e["path"]), "path": e["path"], "pack": e["pack"],
@@ -752,6 +808,21 @@ def fill_s3_pattern(selection, entries, log=print):
     return len(options)
 
 
+def _option_b_for(args, plan=None):
+    """B6: Option B applies when --bible (or the plan's 'bible' field, resolved next to the plan) names an Option B policy.
+    plan: the loaded plan dict when the caller has it; otherwise read from args.plan (missing file -> no policy)."""
+    if plan is None:
+        try:
+            with open(args.plan, encoding="utf-8") as fh:
+                plan = json.load(fh)
+        except (OSError, ValueError):
+            plan = {}
+    bible_path = args.bible
+    if bible_path is None and isinstance(plan, dict) and isinstance(plan.get("bible"), str):
+        bible_path = os.path.join(os.path.dirname(os.path.abspath(args.plan)), plan["bible"])
+    return bool(bible_path) and option_b_policy(bible_path)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--set", action="append", default=[], metavar="SLOT=RANK",
@@ -759,42 +830,73 @@ def main(argv=None):
     ap.add_argument("--index", default=INDEX_PATH)
     ap.add_argument("--plan", default=os.path.join(EP_DIR, "score_plan.json"))
     ap.add_argument("--fill-bass", action="store_true", help="run only the bass fallback on selection.json")
+    ap.add_argument("--blend", default=None, help="blend table JSON (reel 2): one entry per plan section")
+    ap.add_argument("--out-dir", default=None, help="where selection.json, SELECTION_BOARD.md and snippets/ go")
+    ap.add_argument("--bible", default=None, help="music bible JSON (B6: Option B policy; default: plan field 'bible')")
+    ap.add_argument("--recheck", action="store_true", help="re-run the rule checks on selection.json only (no measuring)")
     args = ap.parse_args(argv)
+    out_dir = args.out_dir or SOUND_DIR
+    sel_path = os.path.join(out_dir, "selection.json")
+    board_path = os.path.join(out_dir, "SELECTION_BOARD.md")
+    snip_dir = os.path.join(out_dir, "snippets")
+    if args.recheck:
+        sel = load_selection(sel_path)
+        option_b = _option_b_for(args)
+        wl = []
+        errs = check_selection(sel, option_b=option_b, warnings=wl)
+        for w in wl:
+            print("WARNING", w)
+        for e in errs:
+            print("ERROR", e)
+        print(f"recheck option_b={option_b} errors {len(errs)} warnings {len(wl)}")
+        return 1 if errs else 0
     if args.fill_bass:
-        sel = load_selection()
+        sel = load_selection(sel_path)
         with open(args.index, encoding="utf-8") as fh:
             entries = json.load(fh)["entries"]
-        n = fill_s3_pattern(sel, entries, log=lambda m: print(m, flush=True))
-        n += fill_empty_bass(sel, entries, log=lambda m: print(m, flush=True))
-        with open(SELECTION_PATH, "w", encoding="utf-8") as fh:
+        n = fill_s3_pattern(sel, entries, log=lambda m: print(m, flush=True), snip_dir=snip_dir)
+        n += fill_empty_bass(sel, entries, log=lambda m: print(m, flush=True), snip_dir=snip_dir)
+        with open(sel_path, "w", encoding="utf-8") as fh:
             json.dump(sel, fh, indent=1, ensure_ascii=False)
-        write_board(sel)
+        write_board(sel, board_path)
         print("bass fallback filled", n)
         return 0
     if args.set:
-        sel = load_selection()
+        sel = load_selection(sel_path)
         for item in args.set:
             sid, rank = item.split("=")
             set_chosen(sel, sid, int(rank))
-        with open(SELECTION_PATH, "w", encoding="utf-8") as fh:
+        with open(sel_path, "w", encoding="utf-8") as fh:
             json.dump(sel, fh, indent=1, ensure_ascii=False)
-        write_board(sel)
+        write_board(sel, board_path)
         print("chosen updated:", args.set)
         return 0
     with open(args.plan, encoding="utf-8") as fh:
         plan = json.load(fh)
+    layers, sections = LAYERS, None
+    if args.blend:
+        with open(args.blend, encoding="utf-8") as fh:
+            layers, sections = parse_blend(json.load(fh))
+        if len(sections) != len(plan["sections"]):
+            print(f"ERROR blend has {len(sections)} sections, plan has {len(plan['sections'])}")
+            return 2
     with open(args.index, encoding="utf-8") as fh:
         entries = json.load(fh)["entries"]
-    os.makedirs(SOUND_DIR, exist_ok=True)
-    selection = select_all(plan, entries, log=lambda m: print(m, flush=True))
-    fill_s3_pattern(selection, entries, log=lambda m: print(m, flush=True))
-    fill_empty_bass(selection, entries, log=lambda m: print(m, flush=True))
-    for sid, db in SLOT_LEVEL_DB.items():  # per-slot trim so the S3 Indian layer and the outro bed reach their level
-        selection["slots"][sid]["level_db"] = db
-    errors = check_selection(selection)
-    with open(SELECTION_PATH, "w", encoding="utf-8") as fh:
+    os.makedirs(out_dir, exist_ok=True)
+    log = lambda m: print(m, flush=True)  # noqa: E731
+    selection = select_all(plan, entries, log=log, sections=sections, layers=layers, snip_dir=snip_dir)
+    if sections is None:  # reel 1 only: the S3 pattern, bass fallback and per-slot trims are tuned for reel 1
+        fill_s3_pattern(selection, entries, log=log, snip_dir=snip_dir)
+        fill_empty_bass(selection, entries, log=log, snip_dir=snip_dir)
+        for sid, db in SLOT_LEVEL_DB.items():  # per-slot trim so the S3 Indian layer and the outro bed reach their level
+            selection["slots"][sid]["level_db"] = db
+    wl = []
+    errors = check_selection(selection, option_b=_option_b_for(args, plan), warnings=wl)
+    for w in wl:
+        print("WARNING", w)
+    with open(sel_path, "w", encoding="utf-8") as fh:
         json.dump(selection, fh, indent=1, ensure_ascii=False)
-    write_board(selection)
+    write_board(selection, board_path)
     n_active = sum(1 for s in selection["slots"].values() if s["status"] == "active")
     n_opts = sum(len(s["options"]) for s in selection["slots"].values())
     print(f"slots {len(selection['slots'])} active {n_active} options {n_opts} errors {len(errors)}")

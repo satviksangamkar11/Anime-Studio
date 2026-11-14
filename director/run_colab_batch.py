@@ -401,12 +401,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("batch")
     ap.add_argument("--results", required=True, help="local folder for the clips and logs")
-    ap.add_argument("--go", action="store_true"); ap.add_argument("--gpu", default="G4", choices=("G4",))
+    ap.add_argument("--go", action="store_true"); ap.add_argument("--gpu", default="G4", choices=("G4", "A100"))
     ap.add_argument("--min-free-gb", type=float, required=True, help="free space the results drive must keep (owner decision D5: no default)")
     ap.add_argument("--requirements", required=True, help="the pinned requirements.txt of Wan2GP")
     ap.add_argument("--canary-proof", default=None, help="proof of a one-shot canary (required with --go for a batch of more than one shot)")
     ap.add_argument("--write-canary-proof", action="store_true", help="offline: write --canary-proof from a one-shot batch whose clip is verified")
     ap.add_argument("--owner-ok", action="store_true", help="with --write-canary-proof: the owner has watched the clip")
+    ap.add_argument("--owner-waives-canary", action="store_true", help="owner order (printed, log it): run a multi-shot --go without a one-shot canary proof")
     ap.add_argument("--fallback-history", default=None, help="fallback_history.json of the batch (renders per shot); none = no renders recorded")
     ap.add_argument("--drift-step", default=None, choices=DRIFT_ORDER, help="the one variable this re-render changes (required for a re-render)")
     ap.add_argument("--owner-render-flag", action="store_true", help="the owner allows a 4th render of a shot")
@@ -462,7 +463,9 @@ def main(argv=None):
             print("CANARY: none needed (one shot)")
         print("dry run printed")
         return 0
-    if len(shots) > 1:
+    if len(shots) > 1 and a.owner_waives_canary:
+        print("CANARY WAIVED BY THE OWNER'S ORDER (--owner-waives-canary): no one-shot proof for this batch; log it")
+    elif len(shots) > 1:
         proof = None
         if a.canary_proof:
             try:

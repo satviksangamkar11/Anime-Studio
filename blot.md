@@ -239,3 +239,29 @@ Source of the numbers: research/IMPLEMENTATION_CHECKLIST_2026-11-12.md (cards M-
 (8) VOICE: ElevenLabs jobs carry explicit settings, a seed from the line id, language_code only for eleven_v3/v4, optional pronunciation dictionary locators (max 3) and an output format; job keys changed on 2026-11-12, so a re-run would buy already bought clips again (do not re-run reel 1). No ElevenLabs run without an explicit go.
 (9) WATERMARK: the proven system is the only system: LaMa from the original, lama_on_clean hybrid, PNG master, watermark_log.jsonl, needs_review for a human look; alpha-only only with --allow-alpha-only.
 (10) PROCESS: updates to the owner only for a decision or a blocker; new coder agents are Sonnet 5.5 medium (Haiku only for Flow browser work); free reviewers Dots + Luna medium + Super thinking-on, claims verified before acting (Dots over-flags); Opus only when the owner orders it; the reel-analysis system is closed and not touched; no Colab/ElevenLabs/Flow run and no commit/push without an explicit go.
+
+### RULE 60: COLAB + GOOGLE DRIVE (owner 2026-11-12, append-only)
+(11) COLAB + GOOGLE DRIVE (owner 2026-11-12, RULE 60, applies from the next run; the SHOT-002..005 run of 2026-11-12 20:03 is not changed): every Colab render session mounts Google Drive (colab drivemount -s NAME) and each clip is copied to Drive the minute its shot ends, in addition to the fetch to the PC. State this rule in the run plan before --go.
+
+### RULE 61: EPISODE FORMAT (owner 2026-11-12, append-only)
+(1) Every episode after the first opens with a short narrator recap of the previous episode (en: 'In the last episode ...'; hi: 'पिछले एपिसोड में हमने देखा ...'; mr: 'मागच्या भागात आपण पाहिलं ...') and then the hook. (2) Every episode ends with the open question only: the owner REMOVED the next-episode teaser line on 2026-11-12 (no 'Next episode' line). (3) Hook and ending must be gripping: stakes and a question, not a summary. Reel 1 is locked and unchanged. Recap and teaser facts come from the story plan only.
+
+### RULE 62: REEL 2 NEW-SCENE RULES (owner 2026-11-12, append-only)
+(1) New scenes are written in the OFFICIAL MiniMax Ref2VA format: six sections, [reference generation] tag, one retention line per subject, two style sentences before [Shot 1], 350-500 words, [Shot N] At MM:SS.mmm cuts only for new information, camera words like shakes strongly / pushes in at slow speed.
+(2) Light and glow words are banned only on faces, eyes and hands; they are allowed on the set.
+(3) Reference pictures: characters first in subject order, environment last, clean views without text labels, aspect kept. A reference video is motion-only (blurred, no audio, 2-15 s) and never carries characters.
+(4) Both new clips are rendered in ONE Colab run.
+(5) The Flow R1 project opens only as flow.google.com/u/1/project/9d936443-27e4-4192-a040-a72aa77f086f.
+(6) Sub-agents are Haiku medium only.
+(7) Before generating any voice line check the shot voice_rest windows and keep a tail of at least 0.5 s; measure the real wavs after generating; never speed up the voice.
+(8) After killing a runner re-check colab sessions one minute later and stop strays by name.
+(9) Every plan and state change is written to PROJECT_LOG.md (NOW block), the plan file and memory in the same turn.
+
+### RULE 64: MUSIC PRODUCTION (owner 2026-11-13, append-only; from the Reel 2 music phase, see MISTAKES_AND_LESSONS section 11)
+(1) Score every reel with the Reel 1 layer pipeline (score/stem_builder.py, runner reel2_final_v2/score/stembuild/run_r2.py) on a DENSE blend (all 7 layers where the scene allows). (2) No melodies from repitched one-shots; performed loops with labelled + measured keys only. (3) No risers or sweeps unless the owner asks; pads are sustained, never "Fill" files. (4) Groove slots take drums-only files; reject "[Full]"/"Full"/song-starter full mixes. (5) Match mood per section to the shot (sad scenes = minor sets). (6) Levels: music about 2 dB under the voice per speech window with the voice-band carve (-8 dB 3 kHz, -4 dB 1.2 kHz, -4 dB 350 Hz, leads included); clip SFX gain 0.175; delivery -14 LUFS. (7) Before sending: per-stem tonality check, a music-only audition file, and say if nobody has listened.
+
+### RULE 65: MIXING HAPPENS IN ABLETON (owner 2026-11-13, append-only)
+Music mixing (EQ, compression, sidechain, reverb, delay, panning, width, bus and master chain) is done in Ableton Live with stock devices, planned per track first (MIX_PLAN) and verified by rendering the music bus and comparing it with the voice-only render. Code only prepares CLEAN source stems (score/stembuild/prep_mix_stems.py: conformed loops placed on the reel clock, no EQ, no sidechain, no gate, no riding) plus a voice key for the sidechain. Delivery: music bus WAV -> assemble_reel2_v2.py --music. Save before each export; new set per mix pass.
+
+### RULE 66: REEL 2 CAPTIONS = REEL 1 SPEC, FONT PICKED BY COMPARISON (owner 2026-11-13, append-only)
+(1) Burned captions reuse director/build_final_reel.py's caption spec v2 unchanged (word-pop: white text, spoken word green #3CFF4E at 108%, black outline, lower-centre position on the 1080x1920 delivery frame) rather than a new layout; a genuinely new look is only built after measuring the real video (per-shot luma/busy-ness of the caption band) and showing 3+ real-frame previews before any final render. (2) Caption font is chosen by rendering a side-by-side comparison sheet (candidates researched on the web, not just what's already in styles/fonts/) in the approved colours, checking Devanagari glyph coverage with fontTools before offering a font for hi/mr, and asking the owner to pick; picked font 2026-11-13: Baloo 2 ExtraBold (CapBaloo2_XB.ttf, a static wght=800 instance of the Baloo 2 variable font, OFL from github.com/google/fonts).

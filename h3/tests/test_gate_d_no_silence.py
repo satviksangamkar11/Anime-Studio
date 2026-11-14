@@ -56,7 +56,7 @@ def test_quiet_span_is_only_a_warning(tmp_path):
 
 
 def _ebur(lra):
-    return ("  I:         -14.0 LUFS\n"
+    return ("  I:         -16.0 LUFS\n"
             "  LRA:       " + str(lra) + " LU\n"
             "True peak:\n    Peak:      -1.5 dBFS\n")
 
@@ -75,7 +75,7 @@ def test_lra_at_11_gives_no_warning():
 
 
 def test_lra_missing_is_none_and_no_warning():
-    text = "  I:         -14.0 LUFS\nTrue peak:\n    Peak:      -1.5 dBFS\n"
+    text = "  I:         -16.0 LUFS\nTrue peak:\n    Peak:      -1.5 dBFS\n"
     assert gd.parse_lra(text) is None
     rep = gd.check_post_aac_loudness(text)
     assert rep["warnings"] == []

@@ -145,3 +145,28 @@ def _s_(t):
 
 def _s(t):
     return rm._s(t)
+
+
+def test_delivery_target_read_from_core():
+    import json
+    core = json.loads((rm.ROOT / "core" / "core.json").read_text(encoding="utf-8"))["delivery"]["audio"]
+    assert (core["lufs"], core["true_peak_db"], core["loudnorm_tp_db"]) == (-16.0, -1.5, -1.5)
+    assert rm.LUFS_TARGET == -16.0 and rm.TP_MAX == -1.5
+
+
+def test_bus_by_subtraction_recovers_bus_level(tmp_path):
+    import soundfile as sf
+    n = 10 * SR
+    t = np.arange(n) / SR
+    voice = 0.2 * np.sin(2 * np.pi * 1000 * t)
+    rng = np.random.default_rng(1)
+    bus = 0.05 * rng.standard_normal(n)
+    sf.write(str(tmp_path / "voice.wav"), voice, SR)
+    sf.write(str(tmp_path / "bus.wav"), bus, SR)
+    sf.write(str(tmp_path / "mix.wav"), voice + bus, SR)
+    res = rm.bus_by_subtraction(tmp_path / "mix.wav", tmp_path / "voice.wav")
+    assert res["ok"] and res["errors"] == []
+    expected = rm.loudness(tmp_path / "bus.wav")["input_i"]
+    assert abs(res["bus_lufs"] - expected) <= 0.5
+    bad = rm.bus_by_subtraction(tmp_path / "mix.wav", tmp_path / "missing.wav")
+    assert not bad["ok"] and bad["errors"]

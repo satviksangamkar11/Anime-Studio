@@ -113,10 +113,13 @@ def _cli(calls, state=None, sessions_line=HW_LINE, after=""):
 
 # ---- GPU and arguments ---------------------------------------------------------------------------
 
-def test_a100_refused(tmp_path, capsys):
-    with pytest.raises(SystemExit) as e:
+def test_a100_accepted_as_gpu_choice(tmp_path, capsys):
+    # owner 2026-11-12: A100 is an allowed GPU (G4 first, A100 when G4 is unavailable); argparse must not refuse it as a bad choice
+    try:
         r.main(["synth", "--results", str(tmp_path), "--gpu", "A100", *_margs(tmp_path, "1")])
-    assert e.value.code == 2
+    except SystemExit as e:
+        assert e.code != 2
+    assert "invalid choice" not in capsys.readouterr().err
 
 
 def test_t4_refused(tmp_path):

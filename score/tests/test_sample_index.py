@@ -74,3 +74,23 @@ def test_measure_tonal_adds_detected_key(tmp_path):
     si.measure_tonal(entries)
     assert entries[0]["detected_key"] == "D min"
     assert "detected_confidence" in entries[0]
+
+
+def test_indian_instrument_tokens_are_the_brief_lists():
+    assert len(si.INDIAN_INSTRUMENT_TOKENS) == 11
+    assert len(si.NON_INDIAN_TOKENS) == 7
+    for tok in ("chant", "hum", "conch", "war horn", "folk", "ghatam", "mridang", "kanjira", "dholak",
+                "bagal bachha"):
+        assert tok not in si.INDIAN_INSTRUMENT_TOKENS
+
+
+def test_is_indian_instrument_whole_words_only():
+    assert si.is_indian_instrument("KSHMR Santoor (D)")
+    assert si.is_indian_instrument("KSHMR Tabla - Open Low")
+    assert si.is_indian_instrument("tabla_loop_01")  # underscores read as spaces
+    assert not si.is_indian_instrument("KSHMR War Horn - Cataclysm (D)")
+    assert not si.is_indian_instrument("KSHMR Choir Loop - Dark Hum")
+    assert not si.is_indian_instrument("KSHMR Vocal Hum - Alive")
+    assert not si.is_indian_instrument("Flutes Pad 01")  # 'flute' must be a whole word
+    assert not si.is_indian_instrument("bansuri hum")    # excluded token wins
+    assert not si.is_indian_instrument("Ghatam Loop")    # not a valid token any more

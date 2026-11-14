@@ -357,6 +357,12 @@ def settings_for(shot, bible=None, to_path=None, require_bible=False):
     if end_of(shot): s["image_end"] = to(end_of(shot))
     if shot["mode"] == "ref2va":   # the handler's own Ref2VA defaults (update_default_settings), set explicitly for headless runs
         s.update({"image_refs": [to(r) for r in refs], "image_refs_relative_size": 100, "remove_background_images_ref": 0})
+    if shot.get("refvideo"):   # one Ref2VA reference video: video_guide + letters "V-U" (H3_REFVIDEO_SETTINGS; checks are in build_h3_batch)
+        rv = shot["refvideo"]
+        if shot["mode"] != "ref2va" or not isinstance(rv, str) or not PATH.fullmatch(rv) or ".." in rv or rv.startswith("/") or not rv.endswith(".mp4"):
+            raise ValueError(f"{sid}: refvideo needs mode ref2va and a relative .mp4 path")
+        s["video_guide"] = to(rv)
+        s["video_prompt_type"] = video_prompt_type + "V-U"   # "I" (image refs) + "V-U" (one reference video) = "IV-U"
     check_combo(s)
     return s
 

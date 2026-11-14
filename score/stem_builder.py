@@ -52,7 +52,7 @@ DIP_HZ, DIP_DB, DIP_Q = 2500.0, -2.5, 0.9  # gentle 1-4 kHz dip on beds
 SIDECHAIN_DEPTH = 0.25    # bass and pads drop up to 25 % in groove peaks
 AUDIBLE_DB = -50.0        # a stem counts as audible in a section above this RMS
 MEASURE_HEADING = ss.MEASURE_HEADING
-AUDITION_NODUCK_LUFS = -14.0  # music-only audition file, not a deliverable (log 11-09 17:23)
+AUDITION_NODUCK_LUFS = -16.0  # music-only audition file, not a deliverable; = core delivery target (owner 11-13)
 
 
 # ---------------------------------------------------------------- pure helpers

@@ -43,8 +43,8 @@ def build_prompt(res):
     parts = ["You are a strict, hostile code reviewer for ONE gap-closure card of a Python animation pipeline. Think carefully, then list REAL "
              "defects only: a card requirement not met, a wrong result, a crash path, bad input that passes silently, a test that cannot "
              "fail or does not cover a test name the card lists. For each: quote the faulty line, say why it is wrong, give the exact fix. "
-             "Do not invent problems, do not praise, ignore style. Note that delivery loudness is -14 LUFS from core/core.json since the "
-             "owner decision of 2026-11-11 (a card text that says -16 is superseded). End with exactly one line: VERDICT: OK or "
+             "Do not invent problems, do not praise, ignore style. Note that delivery loudness is -16 LUFS from core/core.json since the "
+             "owner decision of 2026-11-13 (a card text that says -14 is superseded). End with exactly one line: VERDICT: OK or "
              "VERDICT: FIX-FIRST.\n\nCARD (the problem statement):\n" + card]
     for rel in res.get("files", []):
         parts.append("MODULE " + rel + ":\n" + read(rel, MODULE_CAP))

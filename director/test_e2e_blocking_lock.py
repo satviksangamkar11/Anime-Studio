@@ -670,13 +670,13 @@ def test_accept_of_one_code_does_not_unblock_another(reel, tmp_path):
 
 def test_defect_loudness_off_core_target_is_caught(reel):
     target = load_core()["delivery"]["audio"]["lufs"]
-    assert gd.LOUDNESS["target_lufs"] == target == -14
-    good = ("[Parsed_ebur128_0 @ 0x1] Summary:\n  Integrated loudness:\n    I:         -14.0 LUFS\n"
+    assert gd.LOUDNESS["target_lufs"] == target == -16
+    good = ("[Parsed_ebur128_0 @ 0x1] Summary:\n  Integrated loudness:\n    I:         -16.0 LUFS\n"
             "    LRA:        4.0 LU\n  True peak:\n    Peak:       -1.5 dBFS\n")
     assert gd.check_post_aac_loudness(good)["errors"] == []
-    loud = good.replace("I:         -14.0", "I:         -10.0")
+    loud = good.replace("I:         -16.0", "I:         -10.0")
     assert [e["code"] for e in gd.check_post_aac_loudness(loud)["errors"]] == ["LOUDNESS_OUT_OF_TARGET"]
-    edge = good.replace("I:         -14.0", "I:         -14.6")
+    edge = good.replace("I:         -16.0", "I:         -16.6")
     assert [e["code"] for e in gd.check_post_aac_loudness(edge)["errors"]] == ["LOUDNESS_OUT_OF_TARGET"]
     hot_tp = good.replace("Peak:       -1.5", "Peak:       -0.4")
     assert [e["code"] for e in gd.check_post_aac_loudness(hot_tp)["errors"]] == ["TRUE_PEAK_OVER"]
