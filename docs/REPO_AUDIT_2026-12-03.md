@@ -54,3 +54,14 @@ FIX: run the director tests, then commit.
 
 ## Already done 12-03 (disk full on D:)
 Deleted 59 generated, already-rendered batch folders (621 MB) from `director/colab_batches/` and 3 duplicate clips (106 MB). List: `anime_studio/research/deleted_colab_batches_2026-12-03.txt`.
+
+## Done 2026-12-03
+- Unpushed commit 4cf6248 (1.34 GB media) undone; files kept on disk. New `.gitignore`: media (wav/mp3/zip/mp4) and generated Colab batches (run.py, upload_*.py, settings_*.json, render_manifest.json) ignored; batch builder sources tracked (e.g. `narasimha_v1/build_run_a.py`, `lost_child_v14/build_lost_child.py`); third-party clones `research/ace_studio/docs_full/repos/` and `research/sample_index_reel_libs_r3.json` ignored.
+- 40 dead scripts moved to `archive/dead_scripts/` (kept in place: `research/_run_uifinal_reviews.py`, `research/tools_cents.py`). `reel3_pilot_clips/`, `gemini_pack_reel3/`, `GEMINI_PACK_REEL3_*` moved to `archive/reel3/`.
+- Moved back: `reel3_pack/`, `reel3_results/`, `reel3_masters/`, `gemini_return/` stay at root, because `director/build_reel3_pilot.py` and its tests read them.
+- Old root notes moved to `docs/handoffs/`. Owner email removed from 2 files. README has a folder map.
+- Checker pass: no live code (py/sh/js/html/json) references any archived file; no media or generated batch files tracked; largest tracked file 2.47 MB; no submodules; secret scan clean (only fake test tokens in `ui/test_ui.py`); owner email 0 hits.
+- Found: the stray `x/stories/kaliya_mardan/h3_story.json` was still tracked and was re-created on every ui test run (test_ui.py parametrize called `cases()` with `studio=Path("x")` at collection). Fixed: ids now come from `server.COMMANDS`; `x/` removed from git.
+- Tests: director 2740 passed, 1 xfailed; tools+ui 668 passed, 11 skipped (after the fix: ui 571 passed, 11 skipped).
+- Commits: 039229e (cleanup), then the checker commit on top (folder map, x/ fix, this section).
+- Open: nothing merged into `main` (owner decides); ignored media still only on disk / Drive.

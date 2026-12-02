@@ -27,6 +27,27 @@ The Universal Pipeline v1.2 layer (colour script, retention rules, flash safety,
 
 Stories live in `stories/<name>/`. Keys are never stored in the repository.
 
+## Folder map
+
+- `archive/` - retired code kept for the record: `dead_scripts/` (one-off runners nothing calls), `reel3/` (old Reel 3 Gemini packs and pilot clips list)
+- `assets/` - shared fonts note
+- `blender_kit/` - Blender previs kit (reference video for H3) and its reports
+- `checklists/` - written task checklists (FX* fix lists)
+- `core/` - Universal Pipeline core: style packs, timeline, rules, captions, colour/flash checks
+- `director/` - writer, pack checks, H3 settings/batch builders, Colab runners, post; `colab_batches/` holds tracked batch builders (generated batches are ignored)
+- `docs/` - audits, test reports, guides; `docs/handoffs/` holds old handoff and status notes
+- `flow/` - Google Flow image job tools (`flow/scripts/`)
+- `gemini_return/` - Gemini review returns still read by Reel 3 code
+- `h3/` - MiniMax H3 schema, linter, render controller, reel assembly
+- `reel3_masters/`, `reel3_pack/`, `reel3_results/` - Reel 3 build inputs and frozen results still used by `director/build_reel3_pilot.py`
+- `research/` - research notes, review prompts/returns, music and voice studies
+- `score/` - Ableton score build tools
+- `stories/` - one folder per story (pack, shots, run registry)
+- `styles/` - style packs and fonts
+- `tools/` - converters, linters, LUT and plate tools
+- `ui/` - local pipeline wizard
+- `voice_research/`, `voice_system/` - voice design research and the ElevenLabs voice pipeline
+
 ## Commands
 
 Run from the repository root unless noted.

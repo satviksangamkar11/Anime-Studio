@@ -285,7 +285,8 @@ def cases(cfg):
     }
 
 
-@pytest.mark.parametrize("cmd", sorted(cases(server.Config(studio=Path("x"), flow=Path("y"))).keys()))
+# ids from COMMANDS (test_1_every_command_id_has_a_case keeps cases() equal to it); calling cases() here wrote x/stories/ into the cwd
+@pytest.mark.parametrize("cmd", sorted(server.COMMANDS))
 def test_1_argv_builders_one_per_command_id(world, api, cmd):
     cfg, clk, fakes = world
     args, expected = cases(cfg)[cmd]
