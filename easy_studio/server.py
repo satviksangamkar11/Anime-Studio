@@ -25,13 +25,22 @@ _BUILDER_DIR = str(REPO_ROOT / "director" / "colab_batches" / "narasimha_v1")
 if _BUILDER_DIR not in sys.path:
     sys.path.insert(0, _BUILDER_DIR)
 
-from easy_studio import change, final_reel, ledger as ledger_mod, locks, reel as reel_mod, render_reel
+from easy_studio import (
+    change,
+    final_reel,
+    ledger as ledger_mod,
+    locks,
+    logins,
+    reel as reel_mod,
+    render_reel,
+)
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8790
 DEFAULT_REELS_DIR = Path(__file__).resolve().parent / "reels"
 DEFAULT_STATE_DIR = Path(__file__).resolve().parent / "state"
 DEFAULT_UI_DIR = Path(__file__).resolve().parent / "ui"
+DEFAULT_TEMPLATES_PATH = Path(__file__).resolve().parent / "templates.json"
 DEFAULT_LOG_PATH = Path("D:/aai work/anime_studio/PROJECT_LOG.md")
 ALLOWED_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}
 MAX_BODY_BYTES = 65536
@@ -113,6 +122,8 @@ class StudioContext:
         config_path: Path = ledger_mod.CONFIG_PATH,
         disk_usage_fn: Callable[[str | Path], Any] = shutil.disk_usage,
         change_runner: change.ChangeRunner | None = None,
+        login_run_fn: Callable[[list[str]], tuple[int, str]] | None = None,
+        login_open_fn: Callable[[str], bool] | None = None,
         now_fn: Callable[[], float] = time.time,
     ) -> None:
         self.reels_dir = Path(reels_dir)
@@ -128,6 +139,8 @@ class StudioContext:
         self._outputs_dir_override = Path(outputs_dir) if outputs_dir is not None else None
         self.disk_usage_fn = disk_usage_fn
         self.change_runner = change_runner if change_runner is not None else change.NotReadyRunner()
+        self.login_run_fn = login_run_fn if login_run_fn is not None else logins._default_run
+        self.login_open_fn = login_open_fn if login_open_fn is not None else logins.open_login
         self.now_fn = now_fn
         self.ledger = ledger_mod.Ledger(self.state_dir / "ledger.json")
         self.jobs_path = self.state_dir / "jobs.json"
@@ -222,6 +235,27 @@ class StudioContext:
             jobs.append(job)
             _atomic_write_json(jobs, self.jobs_path)
             return job
+
+    def resume_waiting_login_jobs(self) -> list[str]:
+        """Re-check logins and move any waiting_login jobs whose account is now logged in back to queued."""
+        resumed: list[str] = []
+        with locks.STATE_LOCK:
+            jobs = self.load_jobs()
+            changed = False
+            for job in jobs:
+                if job.get("state") == "waiting_login":
+                    acc = job.get("account")
+                    if acc and logins.check_account(
+                        acc, run_fn=self.login_run_fn, now_fn=self.now_fn, force=True
+                    ):
+                        job["state"] = "queued"
+                        job["message_hi"] = ""
+                        job.pop("account", None)
+                        changed = True
+                        resumed.append(job["id"])
+            if changed:
+                _atomic_write_json(jobs, self.jobs_path)
+        return resumed
 
 
 class EasyStudioServer(ThreadingHTTPServer):
@@ -427,6 +461,28 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
             elif ctype.startswith("text/") or ctype == "application/javascript":
                 ctype = f"{ctype}; charset=utf-8"
             self._send_file(target, ctype)
+            return
+
+        if route == "/api/logins":
+            status = logins.check_all(run_fn=ctx.login_run_fn, now_fn=ctx.now_fn)
+            self._send_json(status, log_result="OK")
+            return
+
+        if route == "/api/templates":
+            data = (
+                json.loads(DEFAULT_TEMPLATES_PATH.read_text(encoding="utf-8"))
+                if DEFAULT_TEMPLATES_PATH.is_file()
+                else {"templates": []}
+            )
+            moods = (
+                json.loads(final_reel.DEFAULT_MUSIC_CATALOG.read_text(encoding="utf-8"))
+                if final_reel.DEFAULT_MUSIC_CATALOG.is_file()
+                else {"moods": []}
+            )
+            self._send_json(
+                {"templates": data.get("templates", []), "moods": moods.get("moods", [])},
+                log_result="OK",
+            )
             return
 
         if route == "/api/reels":
@@ -698,6 +754,33 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
         parsed = urllib.parse.urlsplit(self.path)
         route = parsed.path
         ctx = self.server.ctx
+
+        if route == "/api/login_open":
+            account = str(body.get("account") or "")
+            if account not in logins.ACCOUNTS:
+                self._send_json(
+                    {"ok": False, "reason_hi": "खाता सही नहीं है।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED bad account",
+                )
+                return
+            opened = ctx.login_open_fn(account)
+            self._send_json(
+                {"ok": True, "opened": bool(opened)},
+                status=HTTPStatus.OK,
+                log_result=f"LOGIN_OPEN {account}",
+            )
+            return
+
+        if route == "/api/login_recheck":
+            resumed = ctx.resume_waiting_login_jobs()
+            status = logins.check_all(run_fn=ctx.login_run_fn, now_fn=ctx.now_fn, force=True)
+            self._send_json(
+                {"ok": True, "resumed": resumed, "logins": status},
+                status=HTTPStatus.OK,
+                log_result=f"LOGIN_RECHECK resumed={len(resumed)}",
+            )
+            return
 
         if route == "/api/start":
             if body.get("confirm") is not True:
@@ -1024,6 +1107,8 @@ def make_server(
     config_path: str | Path = ledger_mod.CONFIG_PATH,
     disk_usage_fn: Callable[[str | Path], Any] = shutil.disk_usage,
     change_runner: change.ChangeRunner | None = None,
+    login_run_fn: Callable[[list[str]], tuple[int, str]] | None = None,
+    login_open_fn: Callable[[str], bool] | None = None,
     now_fn: Callable[[], float] = time.time,
 ) -> EasyStudioServer:
     """Create a configured EasyStudioServer bound to 127.0.0.1."""
@@ -1037,6 +1122,8 @@ def make_server(
         config_path=Path(config_path),
         disk_usage_fn=disk_usage_fn,
         change_runner=change_runner,
+        login_run_fn=login_run_fn,
+        login_open_fn=login_open_fn,
         now_fn=now_fn,
     )
     return EasyStudioServer((host, port), ctx)

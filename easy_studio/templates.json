@@ -1,0 +1,24 @@
+{
+  "templates": [
+    {
+      "key": "bhairava_protection",
+      "label_hi": "भैरव बाबा की रक्षा",
+      "seed_text": "Ek chhoti bacchi raat ko jungle mein bhatak jaati hai, aur Batuk Bhairav uski raksha karke usse maa ke paas pahunchate hain."
+    },
+    {
+      "key": "krishna_leela",
+      "label_hi": "बाल कृष्ण लीला",
+      "seed_text": "Bal Krishna aangan mein makhan churate hain aur Yashoda maiya muskura kar unhe pakad leti hain."
+    },
+    {
+      "key": "shiva_devotion",
+      "label_hi": "महादेव की कृपा",
+      "seed_text": "Himalaya ki jheel ke kinare ek bhakt aur Nandi Mahadev ka dhyan karte hain aur divya prakash dikhta hai."
+    },
+    {
+      "key": "hanuman_courage",
+      "label_hi": "हनुमान जी का साहस",
+      "seed_text": "Mushkil samay mein ek bhakt Hanuman Chalisa padhta hai aur usme naya sahas aa jaata hai."
+    }
+  ]
+}

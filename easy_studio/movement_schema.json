@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://easy-studio.local/schemas/movement.schema.json",
+  "title": "Easy Studio Movement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fps", "clips"],
+  "properties": {
+    "fps": {
+      "type": "integer",
+      "const": 24
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "frames", "set", "characters", "camera"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]$"
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 600
+          },
+          "set": {
+            "type": "string",
+            "enum": [
+              "forest_night",
+              "village_edge",
+              "temple_courtyard",
+              "river_bank",
+              "mountain_lake",
+              "home_interior"
+            ]
+          },
+          "characters": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "start", "end", "path", "pose"],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_]{1,32}$"
+                },
+                "start": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "number", "minimum": -10, "maximum": 10 }
+                },
+                "end": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "number", "minimum": -10, "maximum": 10 }
+                },
+                "path": {
+                  "type": "string",
+                  "enum": ["straight", "arc"]
+                },
+                "pose": {
+                  "type": "string",
+                  "enum": ["stand", "walk", "run", "kneel", "sit", "bless", "guard"]
+                }
+              }
+            }
+          },
+          "camera": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["move", "start_frame", "end_frame", "height"],
+            "properties": {
+              "move": {
+                "type": "string",
+                "enum": [
+                  "static",
+                  "push_in",
+                  "pull_out",
+                  "pan_left",
+                  "pan_right",
+                  "orbit_left",
+                  "orbit_right"
+                ]
+              },
+              "start_frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_frame": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "string",
+                "enum": ["low", "eye", "high"]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

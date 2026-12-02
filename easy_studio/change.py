@@ -39,7 +39,7 @@ class ChangeRunner(Protocol):
 
 
 class NotReadyRunner:
-    """Placeholder runner for S5 until S6 wires the real claude -p CLI runner."""
+    """Fallback runner when CLI is unavailable."""
 
     def run_job(self, kind: str, reel_dir: Path, inputs: dict[str, Any]) -> dict[str, Any]:
         return {"needs_owner": True, "reason_hi": "यह सतविक से पूछना होगा"}
@@ -237,6 +237,7 @@ def propose(
             _save_proposals(props, proposals_path)
         return base_entry
 
+    job_kind = "fix_pictures" if CHIPS[chip]["stage"] == "pictures" else "fix_prompt"
     inputs = {
         "reel": reel["name"],
         "artefact": artefact_id,
@@ -247,11 +248,18 @@ def propose(
     }
 
     try:
-        raw_res = runner.run_job("change_propose", rpath.parent, inputs)
+        raw_res = runner.run_job(job_kind, rpath.parent, inputs)
         valid = validate_result(raw_res)
-        base_entry["result"] = valid
-        base_entry["cost_hi"] = format_cost_hi(valid["cost"], cfg)
-        base_entry["state"] = "proposed"
+        # Picture/library changes are owner-supervised in v1: go to needs_owner, count no redo
+        if "picture_keys" in valid["changes"]:
+            base_entry["result"] = valid
+            base_entry["state"] = "needs_owner"
+            base_entry["message_hi"] = "तस्वीर बदलने के लिए सतविक की ज़रूरत है"
+            base_entry["reason_hi"] = "तस्वीर बदलने के लिए सतविक की ज़रूरत है"
+        else:
+            base_entry["result"] = valid
+            base_entry["cost_hi"] = format_cost_hi(valid["cost"], cfg)
+            base_entry["state"] = "proposed"
     except Exception:
         base_entry["result"] = None
         base_entry["state"] = "needs_owner"
@@ -298,15 +306,24 @@ def accept(
         res = prop["result"]
         changes = res["changes"]
 
+        if "picture_keys" in changes:
+            prop["state"] = "needs_owner"
+            prop["message_hi"] = "तस्वीर बदलने के लिए सतविक की ज़रूरत है"
+            prop["reason_hi"] = "तस्वीर बदलने के लिए सतविक की ज़रूरत है"
+            _save_proposals(props, proposals_path)
+            return dict(prop)
+
         if "prompt_text" in changes:
             prompt_aid = f"prompt_{cid}"
             new_ver = reel_mod.bump(reel, prompt_aid)
-            new_prompt_file = reel_path.parent / f"prompt_{cid}_v{new_ver}.md"
+            new_prompt_file = (reel_path.parent / f"prompt_{cid}_v{new_ver}.md").resolve()
             new_prompt_file.write_text(
                 f"```\n{changes['prompt_text'].strip()}\n```\n",
                 encoding="utf-8",
             )
             reel["artefacts"][prompt_aid]["path"] = str(new_prompt_file)
+            clip["prompt_file"] = str(new_prompt_file)
+            clip["prompt_block"] = 0
             clip["versions"]["prompt"] = new_ver
             redo_stage = prop.get("redo_stage", "draft")
             redos = clip.setdefault("redos", {"draft": 0, "finish": 0})
@@ -315,12 +332,6 @@ def accept(
 
         elif "light_aim" in changes:
             clip["light_aim"] = final_reel.clamp_light_aim(changes["light_aim"])
-            reel_mod.save(reel, reel_path)
-
-        elif "picture_keys" in changes:
-            redo_stage = prop.get("redo_stage", "draft")
-            redos = clip.setdefault("redos", {"draft": 0, "finish": 0})
-            redos[redo_stage] = int(redos.get(redo_stage, 0)) + 1
             reel_mod.save(reel, reel_path)
 
         prop["state"] = "accepted"
@@ -535,7 +546,6 @@ def verify_owner_pin_and_grant(
             _atomic_write_json(pin_state, lock_path)
             return 403, {"ok": False, "locked": False, "reason_hi": "PIN गलत है।"}
 
-        # PIN correct: clear failures and grant exactly one extra redo
         pin_state["fails"] = []
         pin_state["locked_until"] = 0.0
         _atomic_write_json(pin_state, lock_path)

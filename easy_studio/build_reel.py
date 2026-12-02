@@ -85,7 +85,9 @@ def rows(
         order = clip["pictures"]
         subj = clip["subject_pictures"]
         previs_rel = clip["previs"]
-        prompt_path = root_path / clip["prompt_file"]
+
+        pf = Path(clip["prompt_file"])
+        prompt_path = pf if pf.is_absolute() else (root_path / pf)
 
         if prompt_path not in prompt_cache:
             text = prompt_path.read_text(encoding="utf-8")

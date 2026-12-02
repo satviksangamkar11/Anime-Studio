@@ -18,5 +18,7 @@
     "finish": 4000
   },
   "frozen_diff_min": 0.6,
-  "owner_pin_sha256": ""
+  "owner_pin_sha256": "",
+  "job_timeout_s": 900,
+  "blender_exe": "D:/tools/blender/blender.exe"
 }

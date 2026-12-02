@@ -1,4 +1,4 @@
-"""Persistent job queue worker (E5): processes jobs.json one job at a time."""
+"""Persistent job queue worker (E5): processes jobs.json one job at a time with login watch."""
 from __future__ import annotations
 
 import datetime
@@ -16,7 +16,16 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from easy_studio import checks, final_reel, ledger as ledger_mod, locks, reel as reel_mod, render_reel
+from easy_studio import (
+    checks,
+    cli_runner,
+    final_reel,
+    ledger as ledger_mod,
+    locks,
+    logins,
+    reel as reel_mod,
+    render_reel,
+)
 
 DEFAULT_REELS_DIR = Path(__file__).resolve().parent / "reels"
 DEFAULT_STATE_DIR = Path(__file__).resolve().parent / "state"
@@ -56,6 +65,8 @@ class JobWorker:
         music_catalog_path: str | Path = final_reel.DEFAULT_MUSIC_CATALOG,
         builder: Callable[..., Any] | None = None,
         check_fn: Callable[..., dict[str, Any]] | None = None,
+        cli_job_runner: Any | None = None,
+        login_check_fn: Callable[[str], list[str]] | None = None,
         disk_usage_fn: Callable[[str | Path], Any] = shutil.disk_usage,
         now: Callable[[], float] = time.time,
         sleep: Callable[[float], None] = time.sleep,
@@ -70,6 +81,8 @@ class JobWorker:
         self.music_catalog_path = Path(music_catalog_path)
         self.builder = builder
         self.check_fn = check_fn
+        self.cli_job_runner = cli_job_runner
+        self.login_check_fn = login_check_fn
         self.disk_usage_fn = disk_usage_fn
         self.now = now
         self.sleep = sleep
@@ -193,7 +206,6 @@ class JobWorker:
                     to_check.append((aid, mp4, clips_by_id[cid]))
                 reel_mod.save(reel, reel_path)
 
-            # Fail-open checks outside the lock, then persist results under STATE_LOCK
             check_results: dict[str, dict[str, Any]] = {}
             for aid, mp4, clip_obj in to_check:
                 chk = self._run_clip_check(mp4, clip_obj, cfg)
@@ -231,6 +243,30 @@ class JobWorker:
             result=res,
         )
 
+    def _run_story_job(self, job: dict[str, Any]) -> dict[str, Any]:
+        reel_name = job["reel"]
+        reel_path = self.reels_dir / reel_name / "reel.json"
+        runner = self.cli_job_runner or cli_runner.ClaudeRunner(config_path=self.config_path)
+        reel = reel_mod.load(reel_path)
+        res = runner.run_job(
+            "story",
+            reel_path.parent,
+            {
+                "reel": reel_name,
+                "template": reel["story"]["template"],
+                "words": reel["story"]["text"],
+                "characters": [c["key"] for c in reel["characters"]],
+            },
+        )
+        if res.get("needs_owner"):
+            return self._update_job(
+                job["id"],
+                state="needs_owner",
+                message_hi=res.get("reason_hi", "यह सतविक से पूछना होगा।"),
+                result=res,
+            )
+        return self._update_job(job["id"], state="done", message_hi="", result=res)
+
     def _run_final_job(self, job: dict[str, Any]) -> dict[str, Any]:
         reel_name = job["reel"]
         reel_path = self.reels_dir / reel_name / "reel.json"
@@ -244,7 +280,7 @@ class JobWorker:
         return self._update_job(job["id"], state="done", message_hi="", result=res)
 
     def run_once(self, backend: render_reel.ColabBackend) -> dict[str, Any] | None:
-        """Pick the next queued job, execute it, and persist state transitions."""
+        """Pick the next queued job, check logins, execute it, and persist transitions."""
         with locks.STATE_LOCK:
             jobs = self._load_jobs()
             queued = next((j for j in jobs if j.get("state") == "queued"), None)
@@ -252,12 +288,27 @@ class JobWorker:
             return None
 
         job_id = queued["id"]
+        kind = queued.get("kind") or ("final" if queued.get("stage") == "final" else "render")
+
+        if self.login_check_fn is not None:
+            missing = self.login_check_fn(kind)
+            if missing:
+                acc = missing[0]
+                label = logins.ACCOUNTS.get(acc, {}).get("label_hi", acc)
+                return self._update_job(
+                    job_id,
+                    state="waiting_login",
+                    account=acc,
+                    message_hi=f"{label} से लॉग आउट हो गया है। नीचे बटन दबाकर लॉग इन करें।",
+                )
+
         job = self._update_job(job_id, state="running", message_hi="")
-        kind = job.get("kind") or ("final" if job.get("stage") == "final" else "render")
 
         try:
             if kind == "final":
                 return self._run_final_job(job)
+            if kind == "story":
+                return self._run_story_job(job)
             return self._run_render_job(job, backend)
         except (ledger_mod.CapError, render_reel.DiskSpaceError) as exc:
             return self._update_job(job_id, state="failed", message_hi=str(exc))
