@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import threading
+import time
 import urllib.parse
 import uuid
 from http import HTTPStatus
@@ -25,7 +25,7 @@ _BUILDER_DIR = str(REPO_ROOT / "director" / "colab_batches" / "narasimha_v1")
 if _BUILDER_DIR not in sys.path:
     sys.path.insert(0, _BUILDER_DIR)
 
-from easy_studio import final_reel, ledger as ledger_mod, reel as reel_mod, render_reel
+from easy_studio import change, final_reel, ledger as ledger_mod, locks, reel as reel_mod, render_reel
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8790
@@ -99,7 +99,7 @@ def all_2k_approved(reel: dict[str, Any]) -> bool:
 
 
 class StudioContext:
-    """Holds injected paths and locks for the HTTP server."""
+    """Holds injected paths and shared STATE_LOCK accessors for the HTTP server."""
 
     def __init__(
         self,
@@ -112,6 +112,8 @@ class StudioContext:
         outputs_dir: Path | None = None,
         config_path: Path = ledger_mod.CONFIG_PATH,
         disk_usage_fn: Callable[[str | Path], Any] = shutil.disk_usage,
+        change_runner: change.ChangeRunner | None = None,
+        now_fn: Callable[[], float] = time.time,
     ) -> None:
         self.reels_dir = Path(reels_dir)
         self.state_dir = Path(state_dir)
@@ -125,9 +127,11 @@ class StudioContext:
         )
         self._outputs_dir_override = Path(outputs_dir) if outputs_dir is not None else None
         self.disk_usage_fn = disk_usage_fn
+        self.change_runner = change_runner if change_runner is not None else change.NotReadyRunner()
+        self.now_fn = now_fn
         self.ledger = ledger_mod.Ledger(self.state_dir / "ledger.json")
         self.jobs_path = self.state_dir / "jobs.json"
-        self._lock = threading.Lock()
+        self.proposals_path = self.state_dir / "proposals.json"
 
     def config(self) -> dict[str, Any]:
         return ledger_mod.load_config(self.config_path)
@@ -140,7 +144,7 @@ class StudioContext:
     def log_cmd(self, path: str, result: str) -> None:
         stamp = datetime.datetime.now().strftime("%m-%d %H:%M")
         line = f"{stamp} | easy-studio | CMD | {path} | {result}\n"
-        with self._lock:
+        with locks.STATE_LOCK:
             try:
                 self.log_path.parent.mkdir(parents=True, exist_ok=True)
                 with self.log_path.open("a", encoding="utf-8") as fh:
@@ -158,26 +162,38 @@ class StudioContext:
         reels: list[dict[str, Any]] = []
         if not self.reels_dir.is_dir():
             return reels
-        for reel_file in sorted(self.reels_dir.glob("*/reel.json")):
-            try:
-                reels.append(reel_mod.load(reel_file))
-            except Exception:
-                continue
+        with locks.STATE_LOCK:
+            for reel_file in sorted(self.reels_dir.glob("*/reel.json")):
+                try:
+                    reels.append(reel_mod.load(reel_file))
+                except Exception:
+                    continue
         return reels
 
     def load_reel_by_name(self, name: str) -> dict[str, Any] | None:
         candidate = self.reel_path_by_name(name)
         if candidate is None:
             return None
-        return reel_mod.load(candidate)
+        with locks.STATE_LOCK:
+            return reel_mod.load(candidate)
 
     def load_jobs(self) -> list[dict[str, Any]]:
-        if not self.jobs_path.is_file():
-            return []
-        try:
-            return json.loads(self.jobs_path.read_text(encoding="utf-8"))
-        except Exception:
-            return []
+        with locks.STATE_LOCK:
+            if not self.jobs_path.is_file():
+                return []
+            try:
+                return json.loads(self.jobs_path.read_text(encoding="utf-8"))
+            except Exception:
+                return []
+
+    def load_proposals(self) -> list[dict[str, Any]]:
+        with locks.STATE_LOCK:
+            if not self.proposals_path.is_file():
+                return []
+            try:
+                return json.loads(self.proposals_path.read_text(encoding="utf-8"))
+            except Exception:
+                return []
 
     def is_busy(self) -> bool:
         if any(r.get("run_state") is not None for r in self.load_all_reels()):
@@ -192,7 +208,7 @@ class StudioContext:
         *,
         kind: str = "render",
     ) -> dict[str, Any]:
-        with self._lock:
+        with locks.STATE_LOCK:
             jobs = self.load_jobs()
             job = {
                 "id": f"job_{uuid.uuid4().hex[:8]}",
@@ -440,12 +456,14 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                             "draft_approved": d_art.get("approved") is not None and not d_art.get("stale", False),
                             "draft_decision": d_art.get("decision"),
                             "draft_note": d_art.get("note") or "",
+                            "draft_checks": d_art.get("checks"),
                             "needs_crop": bool(clip.get("needs_crop", False)),
                             "finish_artefact": f_aid,
                             "finish_ready": bool(f_path and Path(f_path).is_file()),
                             "finish_approved": f_art.get("approved") is not None and not f_art.get("stale", False),
                             "finish_decision": f_art.get("decision"),
                             "finish_note": f_art.get("note") or "",
+                            "finish_checks": f_art.get("checks"),
                         }
                     )
                 phone_mp4 = final_reel.final_phone_path(out_dir, r["name"])
@@ -521,6 +539,48 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                 self._send_not_found("clip file missing")
                 return
             self._send_video_range(clip_path)
+            return
+
+        if route == "/api/crop_preview":
+            reel_name = (qs.get("reel") or [""])[0]
+            clip_id = (qs.get("clip") or [""])[0]
+            idx_raw = (qs.get("i") or [""])[0]
+            r = ctx.load_reel_by_name(reel_name)
+            if r is None:
+                self._send_not_found("unknown reel")
+                return
+            if not re.fullmatch(r"[A-Z]", clip_id) or idx_raw not in ("0", "1", "2"):
+                self._send_json(
+                    {"error": "invalid preview params"},
+                    status=HTTPStatus.FORBIDDEN,
+                    log_result="REFUSED invalid crop_preview params",
+                )
+                return
+            out_dir = ctx.outputs_dir().resolve()
+            preview_root = change.crop_preview_dir(out_dir, r["name"], clip_id).resolve()
+            try:
+                preview_root.relative_to(out_dir)
+                target = (preview_root / f"preview_{idx_raw}.jpg").resolve()
+                target.relative_to(preview_root)
+            except ValueError:
+                self._send_json(
+                    {"error": "invalid preview path"},
+                    status=HTTPStatus.FORBIDDEN,
+                    log_result="REFUSED crop_preview traversal",
+                )
+                return
+            if not target.is_file():
+                self._send_not_found("preview missing")
+                return
+            self._send_file(target, "image/jpeg")
+            return
+
+        if route == "/api/proposals":
+            reel_filter = (qs.get("reel") or [""])[0]
+            props = ctx.load_proposals()
+            if reel_filter:
+                props = [p for p in props if p.get("reel") == reel_filter]
+            self._send_json(props, log_result=f"OK ({len(props)} proposals)")
             return
 
         if route == "/api/jobs":
@@ -704,41 +764,175 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                 )
                 return
 
-            r = reel_mod.load(reel_path)
-            if artefact_id not in r["artefacts"]:
-                self._send_not_found("unknown artefact")
-                return
-
-            art = r["artefacts"][artefact_id]
-            if choice in ("good", "crop_later"):
-                try:
-                    reel_mod.approve(r, artefact_id)
-                except ValueError:
-                    self._send_json(
-                        {"ok": False, "reason_hi": "यह पुराना हो गया है, पहले नया वीडियो बनाएं।"},
-                        status=HTTPStatus.CONFLICT,
-                        log_result=f"REFUSED stale {artefact_id}",
-                    )
+            with locks.STATE_LOCK:
+                r = reel_mod.load(reel_path)
+                if artefact_id not in r["artefacts"]:
+                    self._send_not_found("unknown artefact")
                     return
-                art["decision"] = choice
-                if note:
-                    art["note"] = note
-                if choice == "crop_later" and "_" in artefact_id:
-                    cid = artefact_id.split("_", 1)[1]
-                    for clip in r["clips"]:
-                        if clip["id"] == cid:
-                            clip["needs_crop"] = True
-                            break
-            else:
-                art["approved"] = None
-                art["decision"] = "change"
-                art["note"] = note
 
-            reel_mod.save(r, reel_path)
+                art = r["artefacts"][artefact_id]
+                if choice in ("good", "crop_later"):
+                    try:
+                        reel_mod.approve(r, artefact_id)
+                    except ValueError:
+                        self._send_json(
+                            {"ok": False, "reason_hi": "यह पुराना हो गया है, पहले नया वीडियो बनाएं।"},
+                            status=HTTPStatus.CONFLICT,
+                            log_result=f"REFUSED stale {artefact_id}",
+                        )
+                        return
+                    art["decision"] = choice
+                    if note:
+                        art["note"] = note
+                    if choice == "crop_later" and "_" in artefact_id:
+                        cid = artefact_id.split("_", 1)[1]
+                        for clip in r["clips"]:
+                            if clip["id"] == cid:
+                                clip["needs_crop"] = True
+                                break
+                else:
+                    art["approved"] = None
+                    art["decision"] = "change"
+                    art["note"] = note
+
+                reel_mod.save(r, reel_path)
+
             self._send_json(
                 {"ok": True, "artefact": art, "step": compute_step(r)},
                 status=HTTPStatus.OK,
                 log_result=f"DECISION {artefact_id}={choice}",
+            )
+            return
+
+        if route == "/api/change":
+            reel_name = str(body.get("reel") or "")
+            artefact_id = str(body.get("artefact") or "")
+            chip = str(body.get("chip") or "")
+            words = str(body.get("words") or "")
+
+            reel_path = ctx.reel_path_by_name(reel_name)
+            if reel_path is None or chip not in change.CHIPS:
+                self._send_json(
+                    {"ok": False, "reason_hi": "जानकारी सही नहीं है।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED bad change params",
+                )
+                return
+
+            try:
+                prop = change.propose(
+                    reel_path,
+                    artefact_id,
+                    chip,
+                    words,
+                    ctx.change_runner,
+                    state_dir=ctx.state_dir,
+                    config_path=ctx.config_path,
+                )
+            except KeyError:
+                self._send_not_found("unknown artefact")
+                return
+
+            self._send_json(
+                {"ok": True, "proposal": prop},
+                status=HTTPStatus.OK,
+                log_result=f"CHANGE {prop['id']} state={prop['state']}",
+            )
+            return
+
+        if route == "/api/crop_propose":
+            reel_name = str(body.get("reel") or "")
+            clip_id = str(body.get("clip") or "")
+            reel_path = ctx.reel_path_by_name(reel_name)
+            if reel_path is None or not re.fullmatch(r"[A-Z]", clip_id):
+                self._send_json(
+                    {"ok": False, "reason_hi": "जानकारी सही नहीं है।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED bad crop_propose params",
+                )
+                return
+            try:
+                prop = change.propose_crop(
+                    reel_path,
+                    clip_id,
+                    ctx.change_runner,
+                    outputs_dir=ctx.outputs_dir(),
+                    state_dir=ctx.state_dir,
+                )
+            except KeyError:
+                self._send_not_found("unknown clip")
+                return
+            self._send_json(
+                {"ok": True, "proposal": prop},
+                status=HTTPStatus.OK,
+                log_result=f"CROP_PROPOSE {prop['id']} state={prop['state']}",
+            )
+            return
+
+        if route == "/api/proposal_decision":
+            prop_id = str(body.get("id") or "")
+            choice = str(body.get("choice") or "")
+            if not prop_id or choice not in ("yes", "no"):
+                self._send_json(
+                    {"ok": False, "reason_hi": "जानकारी सही नहीं है।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED bad proposal_decision params",
+                )
+                return
+            try:
+                if choice == "yes":
+                    prop = change.accept(
+                        prop_id,
+                        reels_dir=ctx.reels_dir,
+                        state_dir=ctx.state_dir,
+                    )
+                else:
+                    prop = change.reject(
+                        prop_id,
+                        reels_dir=ctx.reels_dir,
+                        state_dir=ctx.state_dir,
+                    )
+            except KeyError:
+                self._send_not_found("unknown proposal")
+                return
+            except ValueError as exc:
+                self._send_json(
+                    {"ok": False, "reason_hi": str(exc)},
+                    status=HTTPStatus.CONFLICT,
+                    log_result=f"REFUSED proposal_decision {prop_id}",
+                )
+                return
+
+            self._send_json(
+                {"ok": True, "proposal": prop},
+                status=HTTPStatus.OK,
+                log_result=f"PROPOSAL {prop_id}={prop['state']}",
+            )
+            return
+
+        if route == "/api/owner_ok":
+            reel_name = str(body.get("reel") or "")
+            clip_id = str(body.get("clip") or "")
+            stage = str(body.get("stage") or "")
+            pin = str(body.get("pin") or "")
+            reel_path = ctx.reel_path_by_name(reel_name)
+            if reel_path is None:
+                self._send_not_found("unknown reel")
+                return
+
+            status_code, payload = change.verify_owner_pin_and_grant(
+                reel_path,
+                clip_id,
+                stage,
+                pin,
+                state_dir=ctx.state_dir,
+                config_path=ctx.config_path,
+                now_fn=ctx.now_fn,
+            )
+            self._send_json(
+                payload,
+                status=status_code,
+                log_result=f"OWNER_OK status={status_code}",
             )
             return
 
@@ -829,6 +1023,8 @@ def make_server(
     outputs_dir: str | Path | None = None,
     config_path: str | Path = ledger_mod.CONFIG_PATH,
     disk_usage_fn: Callable[[str | Path], Any] = shutil.disk_usage,
+    change_runner: change.ChangeRunner | None = None,
+    now_fn: Callable[[], float] = time.time,
 ) -> EasyStudioServer:
     """Create a configured EasyStudioServer bound to 127.0.0.1."""
     ctx = StudioContext(
@@ -840,6 +1036,8 @@ def make_server(
         outputs_dir=Path(outputs_dir) if outputs_dir is not None else None,
         config_path=Path(config_path),
         disk_usage_fn=disk_usage_fn,
+        change_runner=change_runner,
+        now_fn=now_fn,
     )
     return EasyStudioServer((host, port), ctx)
 

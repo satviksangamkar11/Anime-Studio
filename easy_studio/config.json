@@ -16,5 +16,7 @@
   "expected_s": {
     "draft": 900,
     "finish": 4000
-  }
+  },
+  "frozen_diff_min": 0.6,
+  "owner_pin_sha256": ""
 }

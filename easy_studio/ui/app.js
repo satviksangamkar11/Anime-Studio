@@ -47,6 +47,24 @@ const STRINGS = {
     savedMsg: "आपकी पसंद सहेज ली गई है।",
     folderOpened: "फ़ोल्डर खुल गया।",
     errorMsg: "अभी काम पूरा नहीं हो सका। कृपया सतविक को बताएं।",
+    changeTitle: "क्या बदलना है?",
+    wordsPlaceholder: "अपने शब्दों में लिखें, Hinglish चलेगा",
+    sendChange: "आगे बढ़ें",
+    thinking: "सोच रहे हैं...",
+    needsOwner: "यह सतविक से पूछना होगा",
+    ownerPinLabel: "मालिक का PIN",
+    ownerPinOk: "ठीक",
+    pinGranted: "एक अतिरिक्त मौका मिल गया।",
+    cropTitle: "काटने के बाद ऐसा दिखेगा",
+    cropGood: "अच्छा",
+    cropChange: "बदलना",
+    chips: [
+      { key: "face_wrong", label: "चेहरा अलग है" },
+      { key: "missing", label: "कोई ग़ायब है" },
+      { key: "too_dark", label: "बहुत अंधेरा" },
+      { key: "wrong_place", label: "ग़लत जगह" },
+      { key: "other", label: "कुछ और" },
+    ],
   },
   en: {
     appTitle: "Easy Studio",
@@ -94,6 +112,24 @@ const STRINGS = {
     savedMsg: "Your choice has been saved.",
     folderOpened: "Folder opened.",
     errorMsg: "Could not complete right now. Please tell Satvik.",
+    changeTitle: "What should we change?",
+    wordsPlaceholder: "Write in your own words (Hinglish is fine)",
+    sendChange: "Continue",
+    thinking: "Thinking...",
+    needsOwner: "Please ask Satvik about this",
+    ownerPinLabel: "Owner PIN",
+    ownerPinOk: "OK",
+    pinGranted: "One extra try granted.",
+    cropTitle: "Preview after crop",
+    cropGood: "Good",
+    cropChange: "Change",
+    chips: [
+      { key: "face_wrong", label: "Face looks different" },
+      { key: "missing", label: "Someone is missing" },
+      { key: "too_dark", label: "Too dark" },
+      { key: "wrong_place", label: "Wrong place" },
+      { key: "other", label: "Something else" },
+    ],
   },
 };
 
@@ -122,7 +158,7 @@ function showToast(msg) {
 async function fetchJson(url, opts) {
   const res = await fetch(url, opts);
   const data = await res.json();
-  return { ok: res.ok, data };
+  return { ok: res.ok, status: res.status, data };
 }
 
 async function refreshData() {
@@ -281,6 +317,316 @@ async function sendDecision(reelName, artefactId, choice) {
   }
 }
 
+function closeChangeModal() {
+  document.getElementById("changeModal").classList.add("hidden");
+  document.getElementById("changeCard").innerHTML = "";
+}
+
+function renderNeedsOwnerInModal(reelName, clipId, redoStage) {
+  const dict = t();
+  const card = document.getElementById("changeCard");
+  card.innerHTML = "";
+
+  const line = document.createElement("div");
+  line.className = "owner-line";
+  line.textContent = dict.needsOwner;
+
+  const pinBox = document.createElement("div");
+  pinBox.className = "pin-box hidden";
+
+  const pinInput = document.createElement("input");
+  pinInput.type = "password";
+  pinInput.className = "pin-input";
+  pinInput.placeholder = dict.ownerPinLabel;
+
+  const pinBtn = document.createElement("button");
+  pinBtn.type = "button";
+  pinBtn.className = "btn btn-primary";
+  pinBtn.textContent = dict.ownerPinOk;
+  pinBtn.addEventListener("click", async () => {
+    const res = await fetchJson("/api/owner_ok", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        reel: reelName,
+        clip: clipId,
+        stage: redoStage || "draft",
+        pin: pinInput.value,
+      }),
+    });
+    if (res.ok && res.data.ok) {
+      showToast(dict.pinGranted);
+      closeChangeModal();
+      refreshData();
+    } else {
+      showToast(res.data.reason_hi || dict.errorMsg);
+    }
+  });
+
+  pinBox.appendChild(pinInput);
+  pinBox.appendChild(pinBtn);
+
+  // Reveal PIN box only after a 2-second long-press on the needs_owner line
+  let pressTimer = null;
+  const startPress = () => {
+    pressTimer = setTimeout(() => {
+      pinBox.classList.remove("hidden");
+      pinInput.focus();
+    }, 2000);
+  };
+  const cancelPress = () => {
+    if (pressTimer) {
+      clearTimeout(pressTimer);
+      pressTimer = null;
+    }
+  };
+  line.addEventListener("pointerdown", startPress);
+  line.addEventListener("pointerup", cancelPress);
+  line.addEventListener("pointerleave", cancelPress);
+  line.addEventListener("pointercancel", cancelPress);
+
+  const actions = document.createElement("div");
+  actions.className = "modal-actions";
+
+  const tellBtn = document.createElement("button");
+  tellBtn.type = "button";
+  tellBtn.className = "btn btn-help";
+  tellBtn.textContent = dict.tellSatvik;
+  tellBtn.addEventListener("click", copyHelpReport);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "btn btn-soft";
+  closeBtn.textContent = dict.close;
+  closeBtn.addEventListener("click", closeChangeModal);
+
+  actions.appendChild(tellBtn);
+  actions.appendChild(closeBtn);
+
+  card.appendChild(line);
+  card.appendChild(actions);
+  card.appendChild(pinBox);
+}
+
+function renderThinkingInModal() {
+  const dict = t();
+  const card = document.getElementById("changeCard");
+  card.innerHTML = "";
+  const title = document.createElement("div");
+  title.className = "progress-title";
+  title.textContent = dict.thinking;
+  const track = document.createElement("div");
+  track.className = "progress-track";
+  const bar = document.createElement("div");
+  bar.className = "progress-bar";
+  track.appendChild(bar);
+  card.appendChild(title);
+  card.appendChild(track);
+}
+
+function openChangeSheet(reelName, artefactId, clipId, redoStage) {
+  const dict = t();
+  const modal = document.getElementById("changeModal");
+  const card = document.getElementById("changeCard");
+  card.innerHTML = "";
+
+  const heading = document.createElement("p");
+  heading.className = "modal-text";
+  heading.textContent = dict.changeTitle;
+  card.appendChild(heading);
+
+  let selectedChip = "other";
+  const grid = document.createElement("div");
+  grid.className = "chip-grid";
+  const buttons = [];
+
+  for (const ch of dict.chips) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip-btn";
+    b.textContent = ch.label;
+    b.addEventListener("click", () => {
+      selectedChip = ch.key;
+      buttons.forEach((btn) => btn.classList.remove("selected"));
+      b.classList.add("selected");
+    });
+    buttons.push(b);
+    grid.appendChild(b);
+  }
+  card.appendChild(grid);
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "words-input";
+  input.placeholder = dict.wordsPlaceholder;
+  card.appendChild(input);
+
+  const actions = document.createElement("div");
+  actions.className = "modal-actions";
+
+  const goBtn = document.createElement("button");
+  goBtn.type = "button";
+  goBtn.className = "btn btn-primary";
+  goBtn.textContent = dict.sendChange;
+  goBtn.addEventListener("click", async () => {
+    renderThinkingInModal();
+    const res = await fetchJson("/api/change", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        reel: reelName,
+        artefact: artefactId,
+        chip: selectedChip,
+        words: input.value,
+      }),
+    });
+    if (!res.ok || !res.data.proposal) {
+      renderNeedsOwnerInModal(reelName, clipId, redoStage);
+      return;
+    }
+    const prop = res.data.proposal;
+    if (prop.state === "needs_owner" || !prop.result) {
+      renderNeedsOwnerInModal(reelName, clipId, redoStage);
+      return;
+    }
+
+    card.innerHTML = "";
+    const msg = document.createElement("p");
+    msg.className = "modal-text";
+    msg.textContent = prop.result.sentence_hi;
+
+    const costEl = document.createElement("p");
+    costEl.className = "modal-sub";
+    costEl.textContent = prop.cost_hi || "";
+
+    const propActs = document.createElement("div");
+    propActs.className = "modal-actions";
+
+    const yesBtn = document.createElement("button");
+    yesBtn.type = "button";
+    yesBtn.className = "btn btn-green";
+    yesBtn.textContent = dict.yes;
+    yesBtn.addEventListener("click", async () => {
+      await fetchJson("/api/proposal_decision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: prop.id, choice: "yes" }),
+      });
+      closeChangeModal();
+      showToast(dict.savedMsg);
+      refreshData();
+    });
+
+    const noBtn = document.createElement("button");
+    noBtn.type = "button";
+    noBtn.className = "btn btn-soft";
+    noBtn.textContent = dict.no;
+    noBtn.addEventListener("click", async () => {
+      await fetchJson("/api/proposal_decision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: prop.id, choice: "no" }),
+      });
+      closeChangeModal();
+      refreshData();
+    });
+
+    propActs.appendChild(yesBtn);
+    propActs.appendChild(noBtn);
+    card.appendChild(msg);
+    card.appendChild(costEl);
+    card.appendChild(propActs);
+  });
+
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn btn-soft";
+  cancelBtn.textContent = dict.close;
+  cancelBtn.addEventListener("click", closeChangeModal);
+
+  actions.appendChild(goBtn);
+  actions.appendChild(cancelBtn);
+  card.appendChild(actions);
+  modal.classList.remove("hidden");
+}
+
+async function openCropSheet(reelName, clipId) {
+  const dict = t();
+  const modal = document.getElementById("changeModal");
+  const card = document.getElementById("changeCard");
+  modal.classList.remove("hidden");
+  renderThinkingInModal();
+
+  const res = await fetchJson("/api/crop_propose", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ reel: reelName, clip: clipId }),
+  });
+  if (!res.ok || !res.data.proposal || res.data.proposal.state === "needs_owner") {
+    renderNeedsOwnerInModal(reelName, clipId, "draft");
+    return;
+  }
+
+  const prop = res.data.proposal;
+  card.innerHTML = "";
+
+  const heading = document.createElement("p");
+  heading.className = "modal-text";
+  heading.textContent = dict.cropTitle;
+  card.appendChild(heading);
+
+  const row = document.createElement("div");
+  row.className = "crop-preview-row";
+  for (let i = 0; i < 3; i++) {
+    const img = document.createElement("img");
+    img.className = "crop-preview-img";
+    img.src = `/api/crop_preview?reel=${encodeURIComponent(reelName)}&clip=${encodeURIComponent(clipId)}&i=${i}&t=${Date.now()}`;
+    img.alt = `${clipId} ${i + 1}`;
+    row.appendChild(img);
+  }
+  card.appendChild(row);
+
+  const actions = document.createElement("div");
+  actions.className = "modal-actions";
+
+  const okBtn = document.createElement("button");
+  okBtn.type = "button";
+  okBtn.className = "btn btn-green";
+  okBtn.textContent = dict.cropGood;
+  okBtn.addEventListener("click", async () => {
+    await fetchJson("/api/proposal_decision", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: prop.id, choice: "yes" }),
+    });
+    closeChangeModal();
+    showToast(dict.savedMsg);
+    refreshData();
+  });
+
+  const rejBtn = document.createElement("button");
+  rejBtn.type = "button";
+  rejBtn.className = "btn btn-soft";
+  rejBtn.textContent = dict.cropChange;
+  rejBtn.addEventListener("click", async () => {
+    const dRes = await fetchJson("/api/proposal_decision", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: prop.id, choice: "no" }),
+    });
+    if (dRes.ok && dRes.data.proposal && dRes.data.proposal.state === "needs_owner") {
+      renderNeedsOwnerInModal(reelName, clipId, "draft");
+    } else {
+      closeChangeModal();
+      refreshData();
+    }
+  });
+
+  actions.appendChild(okBtn);
+  actions.appendChild(rejBtn);
+  card.appendChild(actions);
+}
+
 async function startFinalJob(reelName) {
   const dict = t();
   const res = await fetchJson("/api/final", {
@@ -323,6 +669,7 @@ function renderClipReviewList(reel, mode) {
     const artefactId = isDraft ? item.draft_artefact : item.finish_artefact;
     const approved = isDraft ? item.draft_approved : item.finish_approved;
     const decision = isDraft ? item.draft_decision : item.finish_decision;
+    const checksData = isDraft ? item.draft_checks : item.finish_checks;
 
     const box = document.createElement("div");
     box.className = "clip-box";
@@ -354,6 +701,13 @@ function renderClipReviewList(reel, mode) {
     video.src = `/api/clip?reel=${encodeURIComponent(reel.name)}&artefact=${encodeURIComponent(artefactId)}`;
     box.appendChild(video);
 
+    if (checksData && checksData.status === "warn" && Array.isArray(checksData.items) && checksData.items.length > 0) {
+      const warnLine = document.createElement("div");
+      warnLine.className = "check-warn-line";
+      warnLine.textContent = checksData.items.map((x) => x.msg_hi).join(" • ");
+      box.appendChild(warnLine);
+    }
+
     const btns = document.createElement("div");
     btns.className = "clip-buttons";
 
@@ -368,7 +722,9 @@ function renderClipReviewList(reel, mode) {
     changeBtn.type = "button";
     changeBtn.className = "btn btn-soft";
     changeBtn.textContent = dict.btnChange;
-    changeBtn.addEventListener("click", () => sendDecision(reel.name, artefactId, "change"));
+    changeBtn.addEventListener("click", () =>
+      openChangeSheet(reel.name, artefactId, item.id, isDraft ? "draft" : "finish")
+    );
     btns.appendChild(changeBtn);
 
     if (isDraft) {
@@ -376,7 +732,10 @@ function renderClipReviewList(reel, mode) {
       cropBtn.type = "button";
       cropBtn.className = "btn btn-primary";
       cropBtn.textContent = dict.btnCropLater;
-      cropBtn.addEventListener("click", () => sendDecision(reel.name, artefactId, "crop_later"));
+      cropBtn.addEventListener("click", async () => {
+        await sendDecision(reel.name, artefactId, "crop_later");
+        openCropSheet(reel.name, item.id);
+      });
       btns.appendChild(cropBtn);
     }
 
@@ -402,7 +761,6 @@ function renderReelView(main) {
   card.appendChild(heading);
   card.appendChild(desc);
 
-  // Active job progress box
   const activeJob = activeJobForCurrentReel();
   if (activeJob) {
     const pbox = document.createElement("div");
@@ -423,7 +781,6 @@ function renderReelView(main) {
     card.appendChild(pbox);
   }
 
-  // Final phone video screen
   if (reel.final_phone_ready) {
     const video = document.createElement("video");
     video.className = "clip-video";

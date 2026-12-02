@@ -355,7 +355,18 @@ body {
   border-radius: 16px;
   background: #14110f;
   display: block;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
+}
+
+.check-warn-line {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid #f0c96d;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
 }
 
 .clip-buttons {
@@ -392,11 +403,97 @@ body {
   border: 3px solid var(--border);
 }
 
+.modal-wide {
+  max-width: 820px;
+}
+
 .modal-text {
   font-size: 28px;
   font-weight: 600;
-  margin: 0 0 28px;
+  margin: 0 0 24px;
   color: var(--ink);
+}
+
+.modal-sub {
+  font-size: 24px;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.chip-btn {
+  min-height: 68px;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 12px 18px;
+}
+
+.chip-btn.selected {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.words-input {
+  width: 100%;
+  min-height: 70px;
+  font-size: 22px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  margin-bottom: 22px;
+  font-family: inherit;
+}
+
+.crop-preview-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.crop-preview-img {
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: #14110f;
+}
+
+.owner-line {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+.pin-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.pin-input {
+  font-size: 24px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  width: 180px;
 }
 
 .modal-actions {

@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from easy_studio import final_reel, ledger as ledger_mod, reel as reel_mod, render_reel
+from easy_studio import checks, final_reel, ledger as ledger_mod, locks, reel as reel_mod, render_reel
 
 DEFAULT_REELS_DIR = Path(__file__).resolve().parent / "reels"
 DEFAULT_STATE_DIR = Path(__file__).resolve().parent / "state"
@@ -55,6 +55,7 @@ class JobWorker:
         config_path: str | Path = ledger_mod.CONFIG_PATH,
         music_catalog_path: str | Path = final_reel.DEFAULT_MUSIC_CATALOG,
         builder: Callable[..., Any] | None = None,
+        check_fn: Callable[..., dict[str, Any]] | None = None,
         disk_usage_fn: Callable[[str | Path], Any] = shutil.disk_usage,
         now: Callable[[], float] = time.time,
         sleep: Callable[[float], None] = time.sleep,
@@ -68,11 +69,11 @@ class JobWorker:
         self.config_path = Path(config_path)
         self.music_catalog_path = Path(music_catalog_path)
         self.builder = builder
+        self.check_fn = check_fn
         self.disk_usage_fn = disk_usage_fn
         self.now = now
         self.sleep = sleep
         self.ledger = ledger_mod.Ledger(self.state_dir / "ledger.json")
-        self._lock = threading.Lock()
 
     def _config(self) -> dict[str, Any]:
         return ledger_mod.load_config(self.config_path)
@@ -85,12 +86,13 @@ class JobWorker:
     def _log(self, job_id: str, result: str) -> None:
         stamp = datetime.datetime.now().strftime("%m-%d %H:%M")
         line = f"{stamp} | easy-studio | WORKER | {job_id} | {result}\n"
-        try:
-            self.log_path.parent.mkdir(parents=True, exist_ok=True)
-            with self.log_path.open("a", encoding="utf-8") as fh:
-                fh.write(line)
-        except OSError:
-            pass
+        with locks.STATE_LOCK:
+            try:
+                self.log_path.parent.mkdir(parents=True, exist_ok=True)
+                with self.log_path.open("a", encoding="utf-8") as fh:
+                    fh.write(line)
+            except OSError:
+                pass
 
     def _load_jobs(self) -> list[dict[str, Any]]:
         if not self.jobs_path.is_file():
@@ -104,7 +106,7 @@ class JobWorker:
         _atomic_write_json(jobs, self.jobs_path)
 
     def _update_job(self, job_id: str, **updates: Any) -> dict[str, Any]:
-        with self._lock:
+        with locks.STATE_LOCK:
             jobs = self._load_jobs()
             target: dict[str, Any] | None = None
             for job in jobs:
@@ -124,7 +126,7 @@ class JobWorker:
     def recover_running_jobs(self) -> list[dict[str, Any]]:
         """Mark any job left 'running' at startup as failed; never re-run automatically."""
         recovered: list[dict[str, Any]] = []
-        with self._lock:
+        with locks.STATE_LOCK:
             jobs = self._load_jobs()
             changed = False
             for job in jobs:
@@ -139,6 +141,15 @@ class JobWorker:
         for job in recovered:
             self._log(job["id"], "failed recovered_from_running")
         return recovered
+
+    def _run_clip_check(self, mp4: Path, clip: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any] | None:
+        try:
+            if self.check_fn is not None:
+                return self.check_fn(mp4, clip)
+            return checks.check_clip(mp4, clip, config=cfg, log_path=self.log_path)
+        except Exception as exc:
+            self._log(f"check_{clip['id']}", f"ignored_error {type(exc).__name__}: {exc}")
+            return None
 
     def _run_render_job(self, job: dict[str, Any], backend: render_reel.ColabBackend) -> dict[str, Any]:
         reel_name = job["reel"]
@@ -164,19 +175,38 @@ class JobWorker:
         )
 
         if res["status"] in ("done", "skipped"):
-            reel = reel_mod.load(reel_path)
-            clip_order = [c["id"] for c in reel["clips"]]
-            target_clips = clips or clip_order
-            prefix = "draft" if stage == "draft" else "2k"
-            for cid in target_clips:
-                aid = f"{prefix}_{cid}"
-                if aid not in reel["artefacts"]:
-                    continue
-                shot_num = 1 + clip_order.index(cid)
-                mp4 = render_reel.clip_output_path(out_dir, reel["name"], stage, shot_num, reel["seed"])
-                reel_mod.bump(reel, aid)
-                reel["artefacts"][aid]["path"] = str(mp4)
-            reel_mod.save(reel, reel_path)
+            with locks.STATE_LOCK:
+                reel = reel_mod.load(reel_path)
+                clip_order = [c["id"] for c in reel["clips"]]
+                clips_by_id = {c["id"]: c for c in reel["clips"]}
+                target_clips = clips or clip_order
+                prefix = "draft" if stage == "draft" else "2k"
+                to_check: list[tuple[str, Path, dict[str, Any]]] = []
+                for cid in target_clips:
+                    aid = f"{prefix}_{cid}"
+                    if aid not in reel["artefacts"]:
+                        continue
+                    shot_num = 1 + clip_order.index(cid)
+                    mp4 = render_reel.clip_output_path(out_dir, reel["name"], stage, shot_num, reel["seed"])
+                    reel_mod.bump(reel, aid)
+                    reel["artefacts"][aid]["path"] = str(mp4)
+                    to_check.append((aid, mp4, clips_by_id[cid]))
+                reel_mod.save(reel, reel_path)
+
+            # Fail-open checks outside the lock, then persist results under STATE_LOCK
+            check_results: dict[str, dict[str, Any]] = {}
+            for aid, mp4, clip_obj in to_check:
+                chk = self._run_clip_check(mp4, clip_obj, cfg)
+                if chk is not None:
+                    check_results[aid] = chk
+
+            if check_results:
+                with locks.STATE_LOCK:
+                    reel = reel_mod.load(reel_path)
+                    for aid, chk in check_results.items():
+                        if aid in reel["artefacts"]:
+                            reel["artefacts"][aid]["checks"] = chk
+                    reel_mod.save(reel, reel_path)
 
             if res.get("alert"):
                 return self._update_job(
@@ -215,7 +245,7 @@ class JobWorker:
 
     def run_once(self, backend: render_reel.ColabBackend) -> dict[str, Any] | None:
         """Pick the next queued job, execute it, and persist state transitions."""
-        with self._lock:
+        with locks.STATE_LOCK:
             jobs = self._load_jobs()
             queued = next((j for j in jobs if j.get("state") == "queued"), None)
         if queued is None:

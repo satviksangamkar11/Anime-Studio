@@ -23,6 +23,11 @@ SAMPLE_RATE = 48000
 SAMPLES_PER_FRAME = SAMPLE_RATE // FPS
 SCALE = f"scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p,fps={FPS}"
 DEFAULT_MUSIC_CATALOG = Path(__file__).resolve().parent / "music" / "music.json"
+DEFAULT_LIGHT_AIM = 94.0
+
+
+def clamp_light_aim(val: float) -> float:
+    return round(max(88.0, min(110.0, float(val))), 2)
 
 
 def _ff(args: list[str], cwd: Path | None = None) -> None:
@@ -75,18 +80,23 @@ def measure(clip: Path, a: int, b: int, g: float, tmp_dir: Path) -> float:
     return sum(vals) / len(vals)
 
 
-def calibrate(clip: Path, a: int, b: int, tmp_dir: Path) -> tuple[float, float, float]:
-    """Find G in [1.0, 1.6] so mean YAVG lands in 88..100 (aim 94). Returns (G, before, after)."""
+def calibrate(
+    clip: Path, a: int, b: int, tmp_dir: Path, aim: float = DEFAULT_LIGHT_AIM
+) -> tuple[float, float, float]:
+    """Find G in [1.0, 1.6] so mean YAVG lands near aim (clamped 88..110). Returns (G, before, after)."""
+    target = clamp_light_aim(aim)
+    low_band = min(88.0, target - 6.0)
+    high_band = max(100.0, target + 6.0)
     before = measure(clip, a, b, 1.0, tmp_dir)
-    if 88.0 <= before <= 100.0 or before > 100.0:
+    if (low_band <= before <= high_band and abs(before - target) <= 6.0) or before > high_band:
         return 1.0, before, before
     lo, hi = 1.0, 1.6
-    if measure(clip, a, b, hi, tmp_dir) < 88.0:
+    if measure(clip, a, b, hi, tmp_dir) < target - 6.0:
         g = hi
     else:
         for _ in range(7):
             mid = (lo + hi) / 2.0
-            if measure(clip, a, b, mid, tmp_dir) < 94.0:
+            if measure(clip, a, b, mid, tmp_dir) < target:
                 lo = mid
             else:
                 hi = mid
@@ -164,8 +174,22 @@ def _normalize_gammas(
     for clip in reel["clips"]:
         shots = clip.get("light_shots") or []
         if shots:
-            out[clip["id"]] = [next(it) for _ in shots]
+            vals = []
+            for _ in shots:
+                try:
+                    vals.append(next(it))
+                except StopIteration:
+                    break
+            if vals:
+                out[clip["id"]] = vals
     return out
+
+
+def _gamma_from_light_aim(light_aim: float) -> float:
+    aim = clamp_light_aim(light_aim)
+    if aim <= DEFAULT_LIGHT_AIM:
+        return 1.0
+    return round(min(1.6, 1.0 + (aim - DEFAULT_LIGHT_AIM) / 30.0), 2)
 
 
 def build_graph(
@@ -197,8 +221,13 @@ def build_graph(
         crop = clip.get("crop")
         shots = clip.get("light_shots") or []
         shot_gammas = gamma_map.get(cid, [])
+        clip_light_aim = clip.get("light_aim")
+        fallback_gamma = (
+            _gamma_from_light_aim(clip_light_aim)
+            if clip_light_aim is not None and not shot_gammas
+            else None
+        )
 
-        # Collect sub-interval boundaries within [k_start, k_end]
         pts = {k_start, k_end}
         if crop is not None:
             ca = max(k_start, min(k_end, int(crop["a"])))
@@ -222,6 +251,8 @@ def build_graph(
                 if int(sa) <= s0 and s1 <= int(sb) and s_idx < len(shot_gammas):
                     seg_gamma = float(shot_gammas[s_idx])
                     break
+            if seg_gamma is None and fallback_gamma is not None and fallback_gamma > 1.0:
+                seg_gamma = fallback_gamma
             segments.append((s0, s1, is_cropped, seg_gamma))
 
         if len(segments) == 1:
@@ -249,7 +280,6 @@ def build_graph(
                 f.append(split_labels[j] + ",".join(chain) + out_lbl)
                 v_labels.append(out_lbl)
 
-        # Sample-exact audio trim for [k_start, k_end] at 24 fps, 48 kHz
         a_start = k_start * SAMPLES_PER_FRAME
         a_end = k_end * SAMPLES_PER_FRAME
         a_lbl = f"[a{c_low}]"
@@ -311,7 +341,6 @@ def make_final(
 
         root_path = Path(ra.ROOT)
 
-    # Verify every clip's 2k artefact is approved and exists
     clip_paths: list[Path] = []
     expected_frames = 0
     for clip in reel["clips"]:
@@ -332,7 +361,6 @@ def make_final(
         keep = clip.get("keep") or [0, clip["render_frames"]]
         expected_frames += int(keep[1]) - int(keep[0])
 
-    # Resolve music file by mood
     mood = load_music_mood(reel.get("music_mood"), music_catalog_path)
     music_path: Path | None = None
     music_volume = 0.85
@@ -351,18 +379,25 @@ def make_final(
     phone = final_phone_path(out_root, reel["name"])
     sheet = out_dir / f"{reel['name']}_sheet.jpg"
 
-    # Calibrate light_shots per clip
     gammas_by_clip: dict[str, list[float]] = {}
     all_gammas: list[float] = []
     for clip, cpath in zip(reel["clips"], clip_paths):
         shots = clip.get("light_shots") or []
+        aim = float(clip.get("light_aim") or DEFAULT_LIGHT_AIM)
         if shots:
             gs: list[float] = []
             for sa, sb in shots:
-                g, _, _ = calibrate(cpath, int(sa), int(sb), tmp_dir)
+                g, _, _ = calibrate(cpath, int(sa), int(sb), tmp_dir, aim=aim)
                 gs.append(g)
                 all_gammas.append(g)
             gammas_by_clip[clip["id"]] = gs
+        elif clip.get("light_aim") is not None:
+            keep = clip.get("keep") or [0, clip["render_frames"]]
+            g, _, _ = calibrate(cpath, int(keep[0]), int(keep[1]), tmp_dir, aim=aim)
+            clip_copy_shots = [keep]
+            clip["light_shots"] = clip_copy_shots
+            gammas_by_clip[clip["id"]] = [g]
+            all_gammas.append(g)
 
     graph = build_graph(
         reel,

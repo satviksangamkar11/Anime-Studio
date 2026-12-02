@@ -122,6 +122,12 @@
               }
             ]
           },
+          "light_aim": {
+            "oneOf": [
+              { "type": "null" },
+              { "type": "number", "minimum": 88, "maximum": 110 }
+            ]
+          },
           "crop": {
             "oneOf": [
               { "type": "null" },
@@ -150,6 +156,26 @@
           },
           "needs_crop": {
             "type": "boolean"
+          },
+          "crop_rejections": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "redos": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "draft": { "type": "integer", "minimum": 0 },
+              "finish": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "owner_override": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "draft": { "type": "integer", "minimum": 0 },
+              "finish": { "type": "integer", "minimum": 0 }
+            }
           },
           "versions": {
             "type": "object",
@@ -194,6 +220,9 @@
           },
           "note": {
             "type": ["string", "null"]
+          },
+          "checks": {
+            "type": ["object", "null"]
           }
         }
       }
