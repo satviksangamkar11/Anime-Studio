@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is Mahakaal Bhairava, whose appearance comes from <Picture 1> (full body, costume and proportions), <Picture 2> (exact face, beard, forehead markings and skin texture) and <Picture 3> (three-quarter body and costume depth), and whose complete dance, hand and finger gestures and movement timing come from <Video 1>. He has deep espresso-brown skin with uneven matte grey ash, a white three-line tripundra with a vertical third-eye mark in its centre, long black hair with a top-knot tied by rudraksha beads, one silver crescent moon at the left side of the top-knot, gold hoop earrings, one black cobra coiled around his neck with its hood raised beside his right shoulder, rudraksha strings and armbands, a knee-length garland of skulls, a crimson dhoti with a tiger-skin wrap, rudraksha anklets, two bare empty hands and bare feet.
+<Subject 2> is the cosmic setting from <Picture 1> and <Picture 3>: a dark reflective cosmic ocean that is flat and still like a mirror, distant spiral galaxies, indigo and gold nebulae, and one large eclipse ring behind him.
+<Video 1> is the source of the whole-video movement timing and the fixed full-body vertical framing.
+summary:
+[reference generation] One continuous 15-second photorealistic vertical shot in which <Subject 1> performs the exact dance from <Video 1> inside <Subject 2>, keeping his identity, ornaments and costume from <Picture 1>, <Picture 2> and <Picture 3>. The dancer of <Video 1> gives only the movement; his appearance, clothes and surroundings are replaced by <Subject 1> and <Subject 2>.
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - the same face, beard, tripundra, third-eye mark, crescent moon, neck cobra, skull garland, crimson and tiger-skin dhoti and ash texture in every frame, performing every move, hand gesture and finger shape of <Video 1> in the same order and timing.
+<Subject 2> (appears in [Shot 1]): fully_preserved - the same flat reflective cosmic ocean, galaxies, nebulae and eclipse ring in every frame.
+<Video 1> (movement timing and fixed framing): fully_preserved - the timing of every move and the static full-body vertical framing.
+detailed_description:
+[Shot 1] Photorealistic live-action, one continuous 15-second 9:16 shot. <Subject 1> keeps the same face, beard, forehead markings, crescent moon, neck cobra, skull garland and dhoti in every frame. <Subject 1> is the only figure in the video, standing in <Subject 2>. The camera is static (fixed), a wide full-body vertical framing that keeps his raised hands and both feet inside the frame for the whole shot.
+<Subject 1> performs the exact dance of <Video 1>, move for move and in the same timing: chest-level hand gestures, a controlled squat, kneeling transitions, sweeping arm movements, a skyward reach, a standing rise, a pivot turn and a final raised-leg balance. His movement follows <Video 1> through the first 14.7 seconds; in the last 0.3 seconds he holds the final balanced pose still, fully visible.
+He has one head, two arms and two hands with five fingers on each hand; every gesture shows distinct fingers, a correct wrist angle and natural joint motion. Both hands stay empty for the whole shot. He performs only the gestures of <Video 1>, in their order.
+His hair, the crimson and tiger-skin dhoti, the cobra and the skull garland move with restrained, physically coherent secondary motion and stay clear of his face and hands. The cobra stays coiled around his neck with its hood beside his right shoulder, the crescent moon stays at the left side of his top-knot, and the skull garland keeps its length and order on his chest.
+The cosmic ocean is a firm, flat, mirror-like floor under him. Small silver ripples spread on the water surface only from the points where a foot or a knee meets it, and his reflection on the water follows every movement.
+The eclipse ring stays fixed in the sky behind him. Distant galaxies, nebulae and slow cosmic dust add depth far behind him and stay behind his body. Cool silver-gold light from the eclipse falls across the set from behind, and soft even light fills the space in front of him, keeping the whole scene clearly readable from the first frame to the last.
+The setting is the ancient Puranic cosmos only: open sky, water and stars. The shot is one unbroken take from start to end, ending on the held balance pose in full view.
+overall_soundscape:
+A low, steady cosmic hum with soft water lapping under each step. No speech, no voices, no singing.
+non_diegetic_music:
+N/A

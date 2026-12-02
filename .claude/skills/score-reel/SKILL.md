@@ -9,6 +9,45 @@ You are the composer for one reel. The picture, the H3 sound effects and the voi
 You decide music only, you write every decision to a file first, and a checker must pass before anything reaches Ableton.
 Read this whole file before you start. Follow the steps in order. Log every step in PROJECT_LOG.md (blot.md format).
 
+## READ FIRST: lessons of Reel 3 (2026-11-17, owner order: learn from every tutorial, never waste tokens again)
+
+Reel 3 burned 5 full builds (v9 stems, v10 scripted MIDI, v11 Reel 2 loops) before the owner heard anything good. Causes and
+the rules that replace the old habits. These override the steps below where they conflict.
+
+**Process**
+1. Sketch first. Build ONE 15-25 s sketch of the most important moment (end of BUILD + silence + DROP slam + 8 bars) and send it
+   (music only + voice+music) before building the whole reel. Extend section by section only after the owner approves by ear.
+   Claude cannot hear: never build a full reel on measurements alone.
+2. Ask for (or study) a reference first. The owner's references live in `research/ref_ig*_2026-11-17/LESSONS_*.md` (read them all):
+   - Sai Abhyankkar "Make Way For The King" (Raaka): 142 BPM, modal riff on one root (no chord progression), sparse intro stabs,
+     risers from 2 bars out, pickup on the last beat, everything lands on ONE downbeat, two vocal-chop tracks in call-and-response,
+     a new layer every 4 bars.
+   - Anirudh "DC" BGM: strings first as a full section (like an organ), then braams + brass for thump; at the climax the rhythm doubles.
+   - Mix depth tutorial: rows FRONT (voice, kick, snare, hook) / MIDDLE (bass, chops) / BACK (pads, hats, FX); depth = level +
+     top-end roll-off + reverb (pre-delay 20-40 ms keeps a sound in front) + more compression for far sounds.
+   - "Lanterns" anime progression (in D): D | Gm9 | D(add9) | Bbmaj7 | Gm11 | Cmaj9 | F6/9 | Bbmaj7(#11) | Gm(maj9) | D for wonder/awe/outro.
+   - Phonk colour (owner): 808 kick/snare/clap, sliding 808 bass, cowbell riff, vocal chops.
+3. Style follows the picture: Reel 3 changed the animation style, so the music style was redefined from scratch. Never copy the
+   previous reel's sounds; reuse only its catalog and research (`research/sample_index_reel_libs_r3.json`, 27,920 entries with bpm/key).
+4. Every rhythmic part sits on ONE bar grid anchored to the drop frame (e.g. 73.125 s -> beat = s*BPM/60). Never start loops at
+   shot-cut times, never stack drum loops from different productions.
+5. A composed hook is mandatory (riff or chop call-and-response). Block chords + one root note per beat = "basic and shit" (owner).
+
+**Ableton facts (MCP)**
+- Arrangement is built inside Live as editable clips (blot RULE 68). MIDI notes: create_clip (session) -> add_notes_to_clip ->
+  duplicate_clip_to_arrangement(destination_beat). add_notes to an arrangement clip fails ("No clip in slot").
+- One-shots: load_instrument_or_effect(track, "query:Samples#FileId_N") on a MIDI track creates a Simpler (note 60 = sample pitch).
+  Core Library has a full phonk/trap set (808 kick/snare/clap/hats/cowbell, "808 Solid D", vocal chops, risers, impacts).
+- create_arrangement_audio_clip REPLACES an existing clip at the same start on that track: one layer per track.
+- Ctrl+T inserts after the SELECTED track and shifts every index after it: select the last track first, re-read indices, and never
+  insert while an agent works on indexed tracks.
+- Compressor sidechain: the small headphone icon under the fold arrow is S/C Listen. If it is on, the group outputs the key signal
+  and the music disappears (cost renders r1-r4). Always read back "S/C Listen: Off".
+- Live fader 0.62 = about -9 dB (MCP's dB text is wrong). Clip gain 1.0 = about +24 dB.
+- Before every render (blot RULE 69): mute/solo/fader check per track, S/C Listen off, then measure each section; pads must be
+  audible in voice gaps. Deliver MUSIC ONLY + VOICE+MUSIC every time.
+- Voice duck = 0.5 dB only (owner); keep words clear by thinning the arrangement under speech, not by heavy ducking.
+
 ## The owner's specification (non-negotiable)
 
 1. **Music only.** Never write sound effects or Foley. Risers, swells, hits and drops are made from score instruments.

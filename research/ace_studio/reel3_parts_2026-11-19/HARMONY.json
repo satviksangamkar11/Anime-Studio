@@ -1,0 +1,42 @@
+{
+ "P1_s5130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.1746
+ },
+ "P1_s6130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.2683
+ },
+ "P2_s5130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.146
+ },
+ "P2_s6130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.1422
+ },
+ "P3_s5130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.1673
+ },
+ "P3_s6130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.1602
+ },
+ "P4_s5130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.0768
+ },
+ "P4_s6130.wav": {
+  "active_pc": 3.0,
+  "chroma_change": 0.2084
+ },
+ "R3P_full_s5130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.1532
+ },
+ "R3P_full_s6130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.193
+ }
+}

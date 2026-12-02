@@ -417,6 +417,39 @@ def test_name_with_spaces_one_argument(tmp_path, monkeypatch):
     assert sent == [f"{t0.OUT}/SHOT-001/Picture 1 0.mp4"]
 
 
+def test_hyphenated_row_id_is_fetched(tmp_path, monkeypatch):
+    """Round 16: row ids like SHOT-T0-A-S1051 must be captured whole, else the clip is never copied home mid-run."""
+    sid = "SHOT-T0-A-S1051"
+    sent = []
+
+    def fake(args, stdin=None, capture=False, check=True, timeout=None):
+        if args[0] == "download" and args[3].endswith("timeline.txt"):
+            Path(args[4]).write_text(f"END {sid} rc=0 files=[]\n", encoding="utf-8")
+        elif args[0] == "ls":
+            return "Picture 1 0.mp4\n"
+        elif args[0] == "download":
+            sent.append(args[3])
+            Path(args[4]).parent.mkdir(parents=True, exist_ok=True)
+            Path(args[4]).write_bytes(b"x" * 60000)
+        return 0
+    monkeypatch.setattr(r, "run_cli", fake)
+    got = set()
+    assert r.fetch_ready("n", tmp_path, got, {sid: PF}, probe_frames=lambda p: PF) == 1 and got == {sid}
+    assert sent == [f"{t0.OUT}/{sid}/Picture 1 0.mp4"]
+
+
+def test_hyphenated_id_not_in_batch_still_refused(tmp_path, monkeypatch):
+    def fake(args, stdin=None, capture=False, check=True, timeout=None):
+        if args[0] == "download" and args[3].endswith("timeline.txt"):
+            Path(args[4]).write_text("END SHOT-T0-B-S9999 rc=0 files=[]\n", encoding="utf-8")
+        elif args[0] in ("ls", "download"):
+            raise AssertionError("refused id must not be listed or downloaded")
+        return 0
+    monkeypatch.setattr(r, "run_cli", fake)
+    got = set()
+    assert r.fetch_ready("n", tmp_path, got, {"SHOT-T0-A-S1051": PF}, probe_frames=lambda p: PF) == 0 and not got
+
+
 # ---- batch: stop decision, sessions, dead-man ----------------------------------------------------
 
 def _run_batch(tmp_path, monkeypatch, fetch_ready_fn, after="", ids=("SHOT-001",)):
@@ -502,7 +535,7 @@ def test_deadman_uses_frames_and_clip_count(tmp_path, monkeypatch):
     monkeypatch.setattr(r, "fetch", lambda *a, **k: None)
     r.batch("n", "G4", tmp_path / "run.py", tmp_path / "res", expected={"SHOT-001": PF, "SHOT-002": PF},
             popen=lambda *a, **k: FakeProc(0), sleep=lambda s: None, probe_frames=lambda p: PF,
-            hf_token_file=tmp_path / "none.txt")
+            hf_token_file=tmp_path / "none.txt", max_seconds=100000)   # 12-02: the dead-man estimate applies only when a limit flag is given
     assert seen == [(0.75 * PF, 2)]
     # (900 s setup + 2 clips x 0.75 s x 175 frames) x 1.5, rounded up
     assert r.rs.deadman_seconds(0.75 * PF, 2) == math.ceil((900 + 2 * 0.75 * PF) * 1.5) == 1744
@@ -524,7 +557,7 @@ def test_deadman_limit_is_applied(tmp_path, monkeypatch, capsys):
     with pytest.raises(r.RunError, match="run.py exited 124"):
         r.batch("n", "G4", tmp_path / "run.py", tmp_path / "res", expected={"SHOT-001": PF},
                 popen=lambda *a, **k: HangProc(0), sleep=lambda s: None, clock=lambda: next(ticks),
-                probe_frames=lambda p: PF, hf_token_file=tmp_path / "none.txt")
+                probe_frames=lambda p: PF, hf_token_file=tmp_path / "none.txt", max_seconds=100000)
     assert "BATCH DEADLINE 5 s reached" in capsys.readouterr().out
 
 
@@ -574,3 +607,41 @@ def test_dry_run_needs_no_qa_plan(tmp_path, monkeypatch):
     monkeypatch.setattr(r, "HERE", tmp_path)
     monkeypatch.setattr(r, "free_checks", lambda *a, **k: [])
     assert r.main(["synth", "--results", str(tmp_path / "res"), *_margs(tmp_path)]) == 0
+
+
+# ---- split blobs (settings blob moved into upload parts by build_h3_batch.split_blobs) ----------------------
+
+def _split_batch(root, prompt="p", chunk=20000):
+    """Big settings blob (>= 100000 chars) split into upload parts, as a 21-row batch is built. Manifest from the inline script."""
+    folder = root / "colab_batches" / "split"
+    folder.mkdir(parents=True, exist_ok=True)
+    settings = {"SHOT-001": {"prompt": prompt + "x" * 90000, "video_length": PF}}
+    blob = base64.b64encode(json.dumps(settings).encode("utf-8")).decode("ascii")
+    script = 'for sid, settings in json.loads(base64.b64decode("' + blob + '")).items():\n    pass\n'
+    manifest = {"batch": "split", "shots": [{"id": "SHOT-001", "frames": PF}]}
+    bh.add_settings_sha(manifest, script)
+    (folder / "render_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (folder / "run.py").write_text(bh.split_blobs(script, folder, chunk=chunk), encoding="utf-8")
+    assert len(list(folder.glob("upload_*.py"))) > 1 and "b64decode(open(" in (folder / "run.py").read_text(encoding="utf-8")
+    return folder
+
+
+def test_split_blob_batch_passes_settings_check(tmp_path):
+    folder = _split_batch(tmp_path)
+    assert r.settings_failures(folder, folder / "run.py") == []
+
+
+def test_split_blob_changed_setting_in_a_part_is_refused(tmp_path):
+    folder = _split_batch(tmp_path)
+    other = _split_batch(tmp_path / "other", prompt="changed")
+    for f in folder.glob("upload_*.py"):
+        f.unlink()
+    for f in other.glob("upload_*.py"):
+        (folder / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    fails = r.settings_failures(folder, folder / "run.py")
+    assert any("settings_sha256 differs" in f for f in fails)
+
+
+def test_inline_settings_blob_still_passes(tmp_path):
+    folder = _batch(tmp_path)
+    assert r.settings_failures(folder, folder / "run.py") == []

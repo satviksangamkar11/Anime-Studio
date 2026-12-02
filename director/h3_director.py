@@ -15,7 +15,8 @@ Shot list: JSON list of shots, each
   subjects      ref2va only: ["<Subject 1> is Bala Krishna in <Picture 1>", ...]
   sampler       optional, only pika_renoise (the Pika LoRA's sampler; the default); pika6 route only
   route         optional: "pika6" (default, the Pika presets above), "sing4" or "sing8" (Singularity v2 + Pika-Labs Turbo LoRA,
-                4 or 8 steps; Ref2VA only, no sampler field; the route sets the model, LoRA, sampler, steps and CFG)
+                4 or 8 steps; Ref2VA only, no sampler field; the route sets the model, LoRA, sampler, steps and CFG),
+                or "q30ic" (best quality: non-pruned Ref2VA, 30 vanilla steps, Regenerate 2K IC refiner to 1440x2560; Ref2VA only)
   style, world  one line each (describe the look; never name a film or show)
   action        what happens, with time codes ("0-1.5s ...; 1.5-4s ...")
   camera        one camera move
@@ -38,7 +39,7 @@ RES = {"9:16": "480x832", "16:9": "832x480"}   # default per aspect (the size pr
 # optional per-shot "resolution": bigger sizes keep a small face recognisable; landscape is the same list flipped
 RES_OPTIONS = {"9:16": ("480x832", "544x960", "704x1280", "768x1344")}   # H3 sizes are multiples of 32 (vae_block_size)
 RES_OPTIONS["16:9"] = tuple("x".join(r.split("x")[::-1]) for r in RES_OPTIONS["9:16"])
-PRESET = {   # Wan2GP's own "Pika H3 Flex ... Pruned 6 Steps" presets (shared/deepy/settings), commit bd1ff59
+PRESET = {   # Wan2GP's own "Pika H3 Flex ... Pruned 6 Steps" presets (shared/deepy/settings), commit f4cfc12 (pin, 2026-11-17)
     "fl2va": ("minimax_h3_fl2va_pruned", "pika_h3_flex_fl2va_6step_v1_bf16.safetensors", ""),
     "ref2va": ("minimax_h3_ref2va_pruned", "pika_h3_flex_ref2va_6step_v1_bf16.safetensors", "I"),
 }
@@ -46,10 +47,46 @@ PIKA_MODELS = (PRESET["fl2va"][0], PRESET["ref2va"][0])
 LORA_URL = "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/main/loras/"
 # T0 arms B and C (DECISION_best_workflow_2026-11-05.md, RETHINK): Singularity v2 pruned (Wan2GP defaults/minimax_h3_singularity_v2_pruned.json,
 # architecture minimax_h3_ref2va_pruned) with a Pika-Labs Turbo LoRA: ComfyUI-format standard LoRA, euler, simple schedule, CFG 1, shift 12
-ROUTES = ("pika6", "sing4", "sing8")
+ROUTES = ("pika6", "sing4", "sing8", "q30ic", "q30", "ic8", "ic8draft", "q30draft")
+STAGES = ("draft", "finish")
+# route q30 (SSV v4 base takes): non-pruned Ref2VA, ONE phase, 30 vanilla euler steps, no LoRA at all, 704x1280; winners are upscaled after.
+# Single phase leaves pipeline._phase_2_loras None, so Wan2GP f4cfc12 pipeline.py:506-507 adds no auto speed LoRA.
+Q30_SETTINGS = {"guidance_phases": 1, "num_inference_steps": 30, "sample_solver": "euler", "guidance_scale": 1, "flow_shift": 12,
+                "custom_sigmas": "", "skip_steps_cache_type": "", "loras_multipliers": ""}
+AUDIO_MODES = ("none", "AS", "KS", "A", "K")   # the audio_prompt_type letters the Ref2VA audio choices use
 SING_MODEL = "minimax_h3_singularity_v2_pruned"
 TURBO_URL = "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/"
 TURBO = {"sing4": ("pika_h3_flex_turbo_4step_ref2va.safetensors", 4), "sing8": ("pika_h3_flex_turbo_8step_hd_ref2va.safetensors", 8)}
+# route q30ic (best quality, playbook section 11): non-pruned Ref2VA, vanilla 30-step phase 1 (no speed LoRA), phase 2 at full size
+# with the Open-H3 Regenerate 2K IC LoRA + LMS. Wan2GP f4cfc12 handler: REF2VA_ARCHITECTURE (minimax_h3_handler.py:137),
+# IC recognised by its own constant (pipeline.py:883, constants.py:4). Phase-2 only LoRA multipliers: "0;1" (handler.py:1159).
+Q30IC_MODEL = "minimax_h3_ref2va"
+Q30IC_LORAS = (LORA_URL + "open_h3_regenerate_2k_ic_lora_bf16.safetensors", LORA_URL + "minimax_h3_lms_v1.0_r64.safetensors")
+Q30IC_SETTINGS = {"loras_multipliers": "0;1 0;1|",  # "|" marks IC+LMS as the phase-2 accelerators, so Wan2GP f4cfc12 pipeline.py:510-516 skips its auto speed LoRA
+                  "guidance_phases": 2, "num_inference_steps": 30, "num_inference_steps2": 3,
+                  "switch_threshold": 0.834942, "custom_sigmas": "; 0.834942, 0.696852, 0.468753", "sample_solver": "euler",
+                  "guidance_scale": 1, "flow_shift": 12, "skip_steps_cache_type": ""}
+Q30IC_RES = "1440x2560"   # 9:16 only, and only on route q30ic (3.69 MP, inside the 2048x2048 budget)
+Q30IC_RES_169 = "2560x1440"   # 16:9 twin on route q30ic only (same 3.69 MP; Wan2GP f4cfc12 handler: IC refiner "up to 2560x1440")
+# routes ic8 (finish) and ic8draft (draft), build brief D2 (2026-11-27): same non-pruned Ref2VA model and IC refiner as q30ic, but phase 1 is
+# the 8-step HyperFlow speed LoRA. ic8 copies build_refs/preset_IC_HyperFlow_2_Phases.json, ic8draft copies
+# build_refs/profile_HyperFlow_Ref2VA_8_Steps.json (the tests read both files and compare every value).
+HYPERFLOW_LORA = LORA_URL + "minimax_h3_hyperflow_8step_lora_bf16.safetensors"
+IC8_LORAS = (HYPERFLOW_LORA, LORA_URL + "open_h3_regenerate_2k_ic_lora_bf16.safetensors", LORA_URL + "minimax_h3_lms_v1.0_r64.safetensors")
+# merge_loras is in the preset file but deliberately NOT here: WanGP pops it in get_settings_from_file and uses it only to merge a profile's
+# LoRA list with the current selection (build_refs/wgp_f4cfc12.py merge_loras_settings). Our settings carry the final activated_loras list.
+IC8_MIN_FRAMES = 124   # official IC code uses 124 frames; the first legal 107 + 17k count above the 113-frame minimum
+# 12-01: the trailing "|" marks our three LoRAs as the phase-2 accelerators. Without it Wan2GP f4cfc12 (pipeline.py get_loras_transformer) also loads
+# its Lightx2v FL2V turbo LoRA at 1.0 in phase 2 (seen in the run_a and narasimha_d2 queue logs). The shipped preset file has no "|".
+IC8_SETTINGS = {"loras_multipliers": "1;1 0;1 0;1|", "guidance_phases": 2, "num_inference_steps": 8,
+                "num_inference_steps2": 3, "switch_threshold": 0.834942, "custom_sigmas": "; 0.834942, 0.696852, 0.468753",
+                "guidance_scale": 1, "flow_shift": 12, "sample_solver": "euler", "skip_steps_cache_type": ""}
+IC8DRAFT_LORAS = (HYPERFLOW_LORA,)
+IC8DRAFT_SETTINGS = {"loras_multipliers": "1", "guidance_phases": 1, "num_inference_steps": 8, "custom_sigmas": "",
+                     "guidance_scale": 1, "flow_shift": 12, "sample_solver": "euler", "skip_steps_cache_type": ""}
+# draft route of each finish route (stage "draft" picks it): ic8 -> ic8draft, q30ic -> q30draft (= phase 1 of q30ic: no LoRA, 30 steps)
+DRAFT_OF = {"ic8": "ic8draft", "q30ic": "q30draft"}
+H3_TWO_PHASE_SCALE = 2.0   # pipeline_f4cfc12.py:53
 KEEP = "Keep every face, outfit, prop and background exactly as in the pictures; no new people; no style change; no on-screen text."
 DEFAULT_STYLE = "Modern Japanese anime cel look with 2.5D layered depth and painted backgrounds."
 # handler prompt_enhancer.py: FL2VA_DEEPY_PROMPT_INFOS line 30 ("For supplied frame anchors, prepend: `For the target video, at
@@ -65,15 +102,32 @@ RETAIN = ("face, eyes, age proportions, hair, costume, ornaments, line weight an
           "May change: pose, expression, camera framing.")
 SHOT_ID = re.compile(r"SHOT-\d{2,3}[A-Z]?")
 T0_ID = re.compile(r"SHOT-T0-(FL|REF|[ABCD])-S\d+")   # T0 variants of one shot (t0_variants.py): FL/REF, or arms A-D
+DRAFT_ID = re.compile(r"(SHOT-\d{2,3}[A-Z]?)-D(\d+)")   # a draft entry: its base shot id, then -D and the seed digits (stage draft only)
 SUBJECT = re.compile(r"<Subject (\d+)> is .+? in <Picture (\d+)>\.?")   # group 1: the subject number, group 2: its picture
 PATH = re.compile(r"[A-Za-z0-9_./-]+")
 IMAGE_EXTS = (".png", ".jpg", ".jpeg")   # image fields only; no video or audio fields exist yet
 
 
 def check_shot_id(sid):
-    if not isinstance(sid, str) or not (SHOT_ID.fullmatch(sid) or T0_ID.fullmatch(sid)):
-        raise ValueError(f"shot id {sid!r} must match SHOT-NN, SHOT-NNN, SHOT-NNA or SHOT-T0-(FL|REF|A|B|C|D)-S<seed>")
+    if not isinstance(sid, str) or not (SHOT_ID.fullmatch(sid) or T0_ID.fullmatch(sid) or DRAFT_ID.fullmatch(sid)):
+        raise ValueError(f"shot id {sid!r} must match SHOT-NN, SHOT-NNN, SHOT-NNA, SHOT-T0-(FL|REF|A|B|C|D)-S<seed> "
+                         "or a draft id SHOT-NN[A]-D<seed>")
     return sid
+
+
+def draft_id(sid, seed):
+    """The id of the draft of shot sid at this seed: SHOT-912 + seed 9121 -> SHOT-912-D9121. sid must be a plain SHOT id."""
+    if not isinstance(sid, str) or not SHOT_ID.fullmatch(sid):
+        raise ValueError(f"draft_id needs a plain shot id (SHOT-NN, SHOT-NNN or SHOT-NNA), got {sid!r}")
+    if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
+        raise ValueError(f"seed must be a non-negative integer, got {seed!r}")
+    return f"{sid}-D{seed}"
+
+
+def base_id(sid):
+    """The shot id without the draft suffix: SHOT-912-D9121 -> SHOT-912; a plain id is returned unchanged."""
+    m = DRAFT_ID.fullmatch(sid) if isinstance(sid, str) else None
+    return m.group(1) if m else sid
 
 
 def check_unique_ids(shots):
@@ -260,10 +314,73 @@ def check_turbo(s, turbo):
                          "empty custom sigmas and no skipping")
 
 
+def check_q30ic(s):
+    """Route q30ic: the non-pruned Ref2VA model, exactly the Regenerate 2K IC LoRA and LMS (both at phase 2 only), and the exact
+    Q30IC_SETTINGS. Any speed LoRA (HyperFlow, Turbo, Pika), any extra LoRA and any step cache (skip_steps_cache_type) is refused."""
+    if s["model_type"] != Q30IC_MODEL or list(s["activated_loras"]) != list(Q30IC_LORAS):
+        raise ValueError("route q30ic runs the non-pruned Ref2VA model with exactly the Regenerate 2K IC and LMS LoRAs: "
+                         "no speed LoRA (HyperFlow, Turbo, Pika) and no other adapter")
+    bad = {k: s.get(k) for k in Q30IC_SETTINGS if s.get(k) != Q30IC_SETTINGS[k]}
+    if bad:
+        raise ValueError(f"route q30ic requires its exact settings {Q30IC_SETTINGS}; got {bad} (no step cache either)")
+
+
+def phase1_size(width, height):
+    """(width, height) of phase 1 of a two-phase H3 job, as WanGP f4cfc12 draws it (pipeline_f4cfc12.py:1025-1026): each side divided
+    by H3_TWO_PHASE_SCALE (2.0, line 53), rounded with Python round() to a multiple of 32, at least 32. 1440x2560 -> 704x1280."""
+    return (max(32, round(width / H3_TWO_PHASE_SCALE / 32) * 32), max(32, round(height / H3_TWO_PHASE_SCALE / 32) * 32))
+
+
+def phase1_resolution(res):
+    """The WxH string of phase 1 for a WxH finish size."""
+    return "x".join(str(v) for v in phase1_size(*(int(v) for v in res.split("x"))))
+
+
+def draft_route_for(finish_route):
+    """The draft route of a finish route: ic8 -> ic8draft, q30ic -> q30draft. Other routes have no draft."""
+    if finish_route not in DRAFT_OF:
+        raise ValueError(f"route {finish_route} has no draft route (drafts exist for {', '.join(DRAFT_OF)})")
+    return DRAFT_OF[finish_route]
+
+
+def check_ic8(s):
+    """Route ic8: the non-pruned Ref2VA model, exactly the HyperFlow, Regenerate 2K IC and LMS LoRAs in that order, and exactly
+    IC8_SETTINGS (the official preset). Any other adapter or step cache is refused."""
+    if s["model_type"] != Q30IC_MODEL or list(s["activated_loras"]) != list(IC8_LORAS):
+        raise ValueError("route ic8 runs the non-pruned Ref2VA model with exactly the HyperFlow, Regenerate 2K IC and LMS LoRAs")
+    bad = {k: s.get(k) for k in IC8_SETTINGS if s.get(k) != IC8_SETTINGS[k]}
+    if bad:
+        raise ValueError(f"route ic8 requires its exact settings {IC8_SETTINGS}; got {bad}")
+
+
+def check_ic8draft(s):
+    """Route ic8draft: the non-pruned Ref2VA model with only the HyperFlow LoRA, exactly IC8DRAFT_SETTINGS (the official profile),
+    and the phase-1 size of a 1440x2560 or 2560x1440 finish job."""
+    if s["model_type"] != Q30IC_MODEL or list(s["activated_loras"]) != list(IC8DRAFT_LORAS):
+        raise ValueError("route ic8draft runs the non-pruned Ref2VA model with only the HyperFlow LoRA")
+    bad = {k: s.get(k) for k in IC8DRAFT_SETTINGS if s.get(k) != IC8DRAFT_SETTINGS[k]}
+    if bad:
+        raise ValueError(f"route ic8draft requires its exact settings {IC8DRAFT_SETTINGS}; got {bad}")
+    allowed = {phase1_resolution(r) for r in (Q30IC_RES, Q30IC_RES_169)}
+    if s["resolution"] not in allowed:
+        raise ValueError(f"route ic8draft draws at the phase-1 size of its finish job: one of {sorted(allowed)}")
+
+
 def check_combo(s):
     """The handler's Pika rule (minimax_h3_handler.py lines 1007-1014): the pika_renoise sampler and the Pika adapter come together,
     on an FL2VA or Ref2VA model with that family's own adapter, 6 steps, flow shift 12, one phase, empty custom sigmas, no skipping.
     Singularity v2 (routes sing4, sing8) runs only with its Pika Turbo LoRA: check_turbo."""
+    if s["model_type"] == Q30IC_MODEL and not s["activated_loras"]:   # route q30: no adapter, exact single-phase settings
+        bad = {k: s.get(k) for k in Q30_SETTINGS if s.get(k) != Q30_SETTINGS[k]}
+        if bad:
+            raise ValueError(f"route q30 requires {Q30_SETTINGS}; got {bad}")
+        return
+    if s["model_type"] == Q30IC_MODEL and list(s["activated_loras"]) == list(IC8_LORAS):   # before check_q30ic (IC8 holds its IC LoRA)
+        return check_ic8(s)
+    if s["model_type"] == Q30IC_MODEL and list(s["activated_loras"]) == list(IC8DRAFT_LORAS):
+        return check_ic8draft(s)
+    if s["model_type"] == Q30IC_MODEL or Q30IC_LORAS[0] in s["activated_loras"]:
+        return check_q30ic(s)
     known = {LORA_URL + lora for _, lora, _ in PRESET.values()} | {TURBO_URL + lora for lora, _ in TURBO.values()}
     if any(lora not in known for lora in s["activated_loras"]):
         raise ValueError("activated_loras must hold only the adapters this director builds (the Pika preset per mode, or a Turbo LoRA)")
@@ -293,17 +410,34 @@ def route_preset(shot, route):
     if route == "pika6":
         model, lora, video_prompt_type = PRESET[shot["mode"]]
         return model, [LORA_URL + lora], shot.get("sampler", "pika_renoise"), 6, video_prompt_type
+    if route == "q30ic":
+        return Q30IC_MODEL, list(Q30IC_LORAS), "euler", Q30IC_SETTINGS["num_inference_steps"], PRESET["ref2va"][2]
+    if route == "q30":
+        return Q30IC_MODEL, [], "euler", Q30_SETTINGS["num_inference_steps"], PRESET["ref2va"][2]
+    if route == "q30draft":   # phase 1 of q30ic: the same model, no LoRA, 30 steps, one phase
+        return Q30IC_MODEL, [], "euler", Q30_SETTINGS["num_inference_steps"], PRESET["ref2va"][2]
+    if route == "ic8":
+        return Q30IC_MODEL, list(IC8_LORAS), "euler", IC8_SETTINGS["num_inference_steps"], PRESET["ref2va"][2]
+    if route == "ic8draft":
+        return Q30IC_MODEL, list(IC8DRAFT_LORAS), "euler", IC8DRAFT_SETTINGS["num_inference_steps"], PRESET["ref2va"][2]
     lora, steps = TURBO[route]
     return SING_MODEL, [TURBO_URL + lora], "euler", steps, PRESET["ref2va"][2]
 
 
-def resolution_of(shot):
+def resolution_of(shot, route="pika6"):
     aspect = shot.get("aspect", "9:16")
     if aspect not in RES:
         raise ValueError(f"{shot.get('id')}: aspect must be 9:16 or 16:9")
-    res = shot.get("resolution", RES[aspect])
-    if res not in RES_OPTIONS[aspect]:
-        raise ValueError(f"{shot.get('id')}: resolution {res} is not one of {', '.join(RES_OPTIONS[aspect])} for {aspect}")
+    if route in ("ic8draft", "q30draft"):   # a draft is drawn at the phase-1 size of its finish job (the shot's resolution is the finish size)
+        finish = {"ic8draft": "ic8", "q30draft": "q30ic"}[route]
+        return phase1_resolution(resolution_of(shot, finish))
+    options, default = RES_OPTIONS[aspect], RES[aspect]
+    if route in ("q30ic", "ic8"):
+        big = Q30IC_RES if aspect == "9:16" else Q30IC_RES_169
+        options, default = options + (big,), big
+    res = shot.get("resolution", default)
+    if res not in options:
+        raise ValueError(f"{shot.get('id')}: resolution {res} is not one of {', '.join(options)} for {aspect} on route {route}")
     return res
 
 
@@ -323,6 +457,16 @@ def settings_for(shot, bible=None, to_path=None, require_bible=False):
     route = shot.get("route", "pika6")
     if route not in ROUTES:
         raise ValueError(f"{sid}: route must be one of {', '.join(ROUTES)}")
+    stage = shot.get("stage", "finish")   # draft = the cheap phase-1 preview of the finish route; the same shot gives both
+    if stage not in STAGES:
+        raise ValueError(f"{sid}: stage must be one of {', '.join(STAGES)}")
+    if stage == "draft":
+        route = draft_route_for(route)
+    m = DRAFT_ID.fullmatch(sid)
+    if m and stage != "draft":
+        raise ValueError(f"{sid}: a draft id (SHOT-NN-D<seed>) is only valid with stage draft")
+    if m and shot.get("seed", 42) != int(m.group(2)):   # the id names the seed it was drawn with: it must match the shot's seed
+        raise ValueError(f"{sid}: the -D digits must equal the shot seed ({shot.get('seed', 42)})")
     if route != "pika6":
         if shot["mode"] != "ref2va":
             raise ValueError(f"{sid}: route {route} is Singularity v2 on Ref2VA: use mode ref2va")
@@ -341,6 +485,8 @@ def settings_for(shot, bible=None, to_path=None, require_bible=False):
     for p in images:
         safe_path(p)
     frames = frames_for_shot(shot)
+    if route in ("ic8", "ic8draft", "q30draft") and frames < IC8_MIN_FRAMES:
+        raise ValueError(f"{sid}: route {route} needs at least {IC8_MIN_FRAMES} frames (got {frames}); the 107 + 17k grid is kept")
     model, loras, solver, steps, video_prompt_type = route_preset(shot, route)
     to = to_path or (lambda p: p)
     image_prompt_type = ("S" if start_of(shot) else "") + ("E" if end_of(shot) else "")
@@ -351,8 +497,18 @@ def settings_for(shot, bible=None, to_path=None, require_bible=False):
          "sample_solver": solver, "num_inference_steps": steps, "guidance_phases": 1, "guidance_scale": 1,
          "flow_shift": 12, "custom_sigmas": "", "skip_steps_cache_type": "", "custom_settings": {"audio_refinement": "none"},
          "prompt": shot.get("prompt_override") or prompt_for(shot, frames, bible), "image_mode": 0, "video_length": frames, "sliding_window_size": FRAMES_MAX,
-         "resolution": resolution_of(shot), "image_prompt_type": image_prompt_type, "video_prompt_type": video_prompt_type,
+         "resolution": resolution_of(shot, route), "image_prompt_type": image_prompt_type, "video_prompt_type": video_prompt_type,
          "audio_prompt_type": "", "seed": shot.get("seed", 42)}
+    if route == "q30ic":
+        s.update(Q30IC_SETTINGS)
+    if route == "q30":
+        s.update(Q30_SETTINGS)
+    if route == "q30draft":
+        s.update(Q30_SETTINGS)
+    if route == "ic8":
+        s.update(IC8_SETTINGS)
+    if route == "ic8draft":
+        s.update(IC8DRAFT_SETTINGS)
     if start_of(shot): s["image_start"] = to(start_of(shot))
     if end_of(shot): s["image_end"] = to(end_of(shot))
     if shot["mode"] == "ref2va":   # the handler's own Ref2VA defaults (update_default_settings), set explicitly for headless runs
@@ -363,6 +519,21 @@ def settings_for(shot, bible=None, to_path=None, require_bible=False):
             raise ValueError(f"{sid}: refvideo needs mode ref2va and a relative .mp4 path")
         s["video_guide"] = to(rv)
         s["video_prompt_type"] = video_prompt_type + "V-U"   # "I" (image refs) + "V-U" (one reference video) = "IV-U"
+    audio_mode = shot.get("audio_mode", "none")   # official modes: research/blender_h3/H3_AUDIO_MODES_OFFICIAL_2026-11-15.md
+    guide = shot.get("audio_guide")
+    if audio_mode not in AUDIO_MODES:
+        raise ValueError(f"{sid}: audio_mode must be one of {', '.join(AUDIO_MODES)}")
+    if audio_mode != "none" and shot["mode"] != "ref2va":
+        raise ValueError(f"{sid}: audio_mode {audio_mode} is a Ref2VA choice: use mode ref2va")
+    if audio_mode in ("AS", "A"):   # a kept soundtrack (AS) or a voice reference (A): one wav file, padded to the clip length
+        if not (isinstance(guide, str) and PATH.fullmatch(guide) and ".." not in guide and not guide.startswith("/") and guide.endswith(".wav")):
+            raise ValueError(f"{sid}: audio_mode {audio_mode} needs audio_guide: a relative .wav path")
+        s["audio_guide"] = to(guide)
+    elif guide:
+        raise ValueError(f"{sid}: audio_guide needs audio_mode AS or A (never with KS or K, which keep the clip's own audio)")
+    if audio_mode in ("KS", "K") and not shot.get("refvideo"):   # the kept audio is the reference video's own track
+        raise ValueError(f"{sid}: audio_mode {audio_mode} needs a refvideo with an audio track")
+    s["audio_prompt_type"] = "" if audio_mode == "none" else audio_mode
     check_combo(s)
     return s
 

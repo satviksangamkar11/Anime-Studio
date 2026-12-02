@@ -1,0 +1,53 @@
+[     0.0s] $ git clone https://github.com/deepbeepmeep/Wan2GP.git /content/Wan2GP && git -C /content/Wan2GP checkout bd1ff5903cbc18b46c3cce3b75bd140870b536a2
+[     9.0s]   exit 0 in 9.0s
+[     9.0s] $ cd /content/Wan2GP && ( [ ! -f /content/wheels/chumpy-0.71-py3-none-any.whl ] || sed -i 's#^chumpy.*#chumpy @ file:///content/wheels/chumpy-0.71-py3-none-any.whl#' requirements.txt ) && pip install -r requirements.txt
+[   192.8s]   exit 0 in 183.8s
+[   192.9s] START SHOT-015A
+[   192.9s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-015A.json --output-dir /content/out/SHOT-015A --profile 5 --verbose 2
+[  1299.4s]   exit 0 in 1106.5s
+[  1299.4s] END SHOT-015A rc=0 files=['2026-11-16-14h16m58s_seed1171_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4']
+[  1299.4s] START SHOT-011
+[  1299.4s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-011.json --output-dir /content/out/SHOT-011 --profile 5 --verbose 2
+[  1977.3s]   exit 0 in 677.9s
+[  1977.3s] END SHOT-011 rc=0 files=['2026-11-16-14h28m21s_seed1121_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4']
+[  1977.3s] START SHOT-010
+[  1977.3s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-010.json --output-dir /content/out/SHOT-010 --profile 5 --verbose 2
+[  2773.1s]   exit 0 in 795.8s
+[  2773.1s] END SHOT-010 rc=0 files=['2026-11-16-14h41m37s_seed1111_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4']
+[  2773.1s] START SHOT-002S
+[  2773.1s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-002S.json --output-dir /content/out/SHOT-002S --profile 5 --verbose 2
+[  3392.1s]   exit 0 in 618.9s
+[  3392.1s] END SHOT-002S rc=0 files=['2026-11-16-14h51m58s_seed1012_subject_definitions Subject 1 is Lord Shiva from Picture 1 (a character look reference sheet; i.mp4']
+[  3392.1s] START SHOT-006S
+[  3392.1s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-006S.json --output-dir /content/out/SHOT-006S --profile 5 --verbose 2
+[  3932.8s]   exit 0 in 540.7s
+[  3932.8s] END SHOT-006S rc=0 files=['2026-11-16-15h00m58s_seed1062_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Praj.mp4']
+[  3932.8s] START SHOT-005S
+[  3932.8s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-005S.json --output-dir /content/out/SHOT-005S --profile 5 --verbose 2
+[  5016.7s]   exit 0 in 1083.9s
+[  5016.7s] END SHOT-005S rc=0 files=['2026-11-16-15h19m00s_seed1043_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4']
+[  5016.7s] START SHOT-012A
+[  5016.7s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-012A.json --output-dir /content/out/SHOT-012A --profile 5 --verbose 2
+[  5934.5s]   exit 0 in 917.9s
+[  5934.5s] END SHOT-012A rc=0 files=['2026-11-16-15h34m19s_seed1131_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is the.mp4']
+[  5934.5s] START SHOT-012B
+[  5934.6s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-012B.json --output-dir /content/out/SHOT-012B --profile 5 --verbose 2
+[  6673.8s]   exit 0 in 739.3s
+[  6673.8s] END SHOT-012B rc=0 files=['2026-11-16-15h46m39s_seed1141_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 (a chara.mp4']
+[  6673.8s] START SHOT-014
+[  6673.8s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-014.json --output-dir /content/out/SHOT-014 --profile 5 --verbose 2
+[  7412.8s]   exit 0 in 739.0s
+[  7412.8s] END SHOT-014 rc=0 files=['2026-11-16-15h58m58s_seed1161_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 (a chara.mp4']
+[  7412.8s] START SHOT-015B
+[  7412.8s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-015B.json --output-dir /content/out/SHOT-015B --profile 5 --verbose 2
+[  7910.5s]   exit 0 in 497.7s
+[  7910.5s] END SHOT-015B rc=0 files=['2026-11-16-16h07m16s_seed1181_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 (a chara.mp4']
+[  7910.5s] START SHOT-016A
+[  7910.5s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-016A.json --output-dir /content/out/SHOT-016A --profile 5 --verbose 2
+[  8529.3s]   exit 0 in 618.8s
+[  8529.3s] END SHOT-016A rc=0 files=['2026-11-16-16h17m34s_seed1191_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 (a chara.mp4']
+[  8529.3s] START SHOT-016B
+[  8529.3s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-016B.json --output-dir /content/out/SHOT-016B --profile 5 --verbose 2
+[  9030.5s]   exit 0 in 501.3s
+[  9030.5s] END SHOT-016B rc=0 files=['2026-11-16-16h25m57s_seed1201_subject_definitions Subject 1 is Lord Shiva from Picture 1 (a character look reference sheet; i.mp4']
+[  9030.5s] ALL DONE

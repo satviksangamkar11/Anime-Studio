@@ -733,7 +733,7 @@ def test_soft_end_route_is_refused_before_any_render_batch(reel):
     routes = {"routes": _routes(reel, base)}
     assert routes["routes"]["SHOT-002"]["route"] == "SOFT_SE"
     story = _story(reel)["story"]
-    with pytest.raises(ValueError, match="Wan2GP bd1ff59"):
+    with pytest.raises(ValueError, match="Wan2GP f4cfc12"):
         bhb.legacy_rows(story, story["episodes"][0]["episode_id"], routes=routes, lock=reel.lock)
 
 

@@ -1,0 +1,71 @@
+{
+ "id": "013B",
+ "render_frames": 141,
+ "kept_frames": 141,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -6.5,
+  0.45
+ ],
+ "cam_end": [
+  0.0,
+  -8.0,
+  0.9
+ ],
+ "target_start": [
+  0.0,
+  -0.3,
+  1.4
+ ],
+ "target_end": [
+  0.0,
+  -0.3,
+  3.5
+ ],
+ "lens": 24,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Yoganidra",
+   "colour": "#FF00FF",
+   "shape": "GODDESS_LION_GRAND",
+   "x": 0.0,
+   "y": -0.3,
+   "height": 2.35,
+   "scale_start": 1.0,
+   "scale_end": 3.5,
+   "scale_done_frame": 100,
+   "base_z": 0.025
+  },
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "BOW",
+   "x": -1.6,
+   "y": -1.0,
+   "height": 1.7,
+   "base_z": 0.025
+  }
+ ],
+ "dais": null,
+ "prompt_note": "The finished picture shows only the characters of the reference pictures in their environment; Video 1 gives camera path, layout, staging and timing.",
+ "newly_staged": true,
+ "head_px_est": 161.0,
+ "face_risk": true,
+ "label": "013B",
+ "reel_start_s": 83.226,
+ "kept_s": 5.875,
+ "speaking": false,
+ "narrator_window_s": {
+  "en": [],
+  "hi": []
+ },
+ "lens_override_note": "owner split 2026-11-16: 013B worm's-eye reveal at 24 mm; round 21: Yoganidra grows 1.0 -> 3.5 (ease, about the feet), roar frames 70-95",
+ "split_from": "013",
+ "voiceover": false
+}

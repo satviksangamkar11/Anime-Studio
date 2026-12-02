@@ -1,0 +1,209 @@
+[
+ {
+  "adhyay": 2,
+  "shot_id": "SHOT-001",
+  "scene": "SHOT-001",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "SHOT-001__v01_A",
+  "characters": [
+   "CHAR-KAMADEVA",
+   "CHAR-BRAHMA"
+  ],
+  "people_count": 2,
+  "props": [],
+  "chips": [
+   "CHAR-KAMADEVA",
+   "CHAR-BRAHMA",
+   "ENV_BRAHMA_SABHA__v01",
+   "STYLE_CHIP_SHEET__v01",
+   "SHOT-010B__v01"
+  ],
+  "unaccepted_sheets": [],
+  "prompt": "2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. Exactly 2 people: Kamadeva (attached CHAR-KAMADEVA): a handsome youth with a golden body, a faint blush on palms and cheeks, dark charcoal dhoti, gold ornaments, flower garland; exactly as in the attached character sheet; Brahma (attached CHAR-BRAHMA): the four-faced creator, three faces visible from the front, lotus-filament gold skin, white beards, gold crown band, white dhoti, four arms; exactly as in the attached character sheet. Setting: the lotus assembly in the clouds: concentric golden petal steps, the raised lotus throne at the centre, four Charcoal Iron pillars at the corners, morning cloud all around. Close-up at eye level: Kamadeva kneels on both knees on the petal step at screen right, near, filling about half the frame height, facing screen left, palms pressed together at his chest, looking up at Brahma with wet, glistening eyes, brows drawn up in a silent plea, lips closed. His flower bow lies on the step at his knee with one petal resting on it. Brahma stands small and far away at screen centre, high in the frame, before the lotus throne, face unreadable. Show only these people and no others. Light: a cloud shadow lies over the court; Surya White morning key from upper right; a thin Kavach Glow rim keeps Kamadeva the lightest figure in the frame. Faces stay in the upper two thirds. Portrait 9:16 frame, vertical picture. Full-frame picture, edge to edge, no border, no inset. Mouths closed. No text, no letters, no logo, no modern objects, no halo.",
+  "prompt_sha256": "30f88986fa953f42b8956961b33ce6220884478fc028663c9b295fd1f52bb941",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "sheets": [],
+  "attempt_cap": 8,
+  "neighbour_chips": [
+   "SHOT-010B__v01"
+  ],
+  "neighbour_sentence": "Match the attached neighbouring shot for the house, road, props and positions.",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "9:16 portrait 768x1376 (keyframe)",
+   "download": "2K Upscaled",
+   "_note": "Nano Banana 2.1 only, no fallback, always x2 (studio rule, IMAGE_SYSTEM_FULL.md section 1)."
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 2,
+  "shot_id": "SHOT-002",
+  "scene": "SHOT-002",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "SHOT-002__v01_A",
+  "characters": [
+   "CHAR-BRAHMA",
+   "CHAR-KAMADEVA"
+  ],
+  "people_count": 2,
+  "props": [],
+  "chips": [
+   "CHAR-BRAHMA",
+   "CHAR-KAMADEVA",
+   "ENV_BRAHMA_SABHA__v01",
+   "STYLE_CHIP_SHEET__v01"
+  ],
+  "unaccepted_sheets": [],
+  "prompt": "2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. Exactly 2 people: Brahma (attached CHAR-BRAHMA): the four-faced creator, three faces visible from the front, lotus-filament gold skin, white beards, gold crown band, white dhoti, four arms; exactly as in the attached character sheet; Kamadeva (attached CHAR-KAMADEVA): a handsome youth with a golden body, a faint blush on palms and cheeks, dark charcoal dhoti, gold ornaments, flower garland; exactly as in the attached character sheet. Setting: the lotus assembly in the clouds: concentric golden petal steps, the raised lotus throne at the centre, four Charcoal Iron pillars at the corners, morning cloud all around. Medium shot at eye level: Brahma stands at screen centre, far, before the lotus throne, high in the frame, facing screen right toward Kamadeva; one right arm is still half raised in the cursing point, his other three arms lowered; his front face is hard and stern, mouth closed. Kamadeva kneels at screen right, near and low in the frame, about half the frame height, facing screen left, palms pressed together, eyes locked on Brahma, lips closed. Show only these people and no others. Light: low-key, a cloud shadow over the court and the throne steps; Surya White key from upper right; Molten Gold cloud bounce; Kavach Glow edge on the petal steps; Brahma reads lightest. Faces stay in the upper two thirds. Portrait 9:16 frame, vertical picture. Full-frame picture, edge to edge, no border, no inset. Mouths closed. No text, no letters, no logo, no modern objects, no halo.",
+  "prompt_sha256": "168d71fa0e9c486a49be20cabbfbd432ba87e3b0dbc1e35af1d49b4f97116d54",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "sheets": [],
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "Match the attached neighbouring shot for the house, road, props and positions.",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "9:16 portrait 768x1376 (keyframe)",
+   "download": "2K Upscaled",
+   "_note": "Nano Banana 2.1 only, no fallback, always x2 (studio rule, IMAGE_SYSTEM_FULL.md section 1)."
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 2,
+  "shot_id": "SHOT-003",
+  "scene": "SHOT-003",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "SHOT-003__v01_A",
+  "characters": [
+   "CHAR-BRAHMA",
+   "CHAR-KAMADEVA"
+  ],
+  "people_count": 2,
+  "props": [],
+  "chips": [
+   "CHAR-BRAHMA",
+   "CHAR-KAMADEVA",
+   "ENV_BRAHMA_SABHA__v01",
+   "STYLE_CHIP_SHEET__v01"
+  ],
+  "unaccepted_sheets": [],
+  "prompt": "2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. Exactly 2 people: Brahma (attached CHAR-BRAHMA): the four-faced creator, three faces visible from the front, lotus-filament gold skin, white beards, gold crown band, white dhoti, four arms; exactly as in the attached character sheet; Kamadeva (attached CHAR-KAMADEVA): a handsome youth with a golden body, a faint blush on palms and cheeks, dark charcoal dhoti, gold ornaments, flower garland; exactly as in the attached character sheet. Setting: the lotus assembly in the clouds: concentric golden petal steps, the raised lotus throne at the centre, four Charcoal Iron pillars at the corners, morning cloud all around. Medium shot from a low angle, gentle wide-angle perspective: Brahma stands at screen centre, far, before the lotus throne, high in the frame, facing screen right; all four arms are lowered and his right palm is empty at his side; his front face is grave and full of pity, mouth closed. Kamadeva kneels at screen right, near and low in the frame, about half the frame height, facing screen left, looking up at Brahma in fear, lips closed. Show only these people and no others. Light: low-key, the cloud shadow beginning to thin; Surya White key from upper right; Molten Gold cloud bounce; Brahma reads lightest. Faces stay in the upper two thirds. Portrait 9:16 frame, vertical picture. Full-frame picture, edge to edge, no border, no inset. Mouths closed. No text, no letters, no logo, no modern objects, no halo.",
+  "prompt_sha256": "b37cf448f3eb2418a9e8955116973ee46a647f9b7598d6d4ddc67a8392e25c03",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "sheets": [],
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "Match the attached neighbouring shot for the house, road, props and positions.",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "9:16 portrait 768x1376 (keyframe)",
+   "download": "2K Upscaled",
+   "_note": "Nano Banana 2.1 only, no fallback, always x2 (studio rule, IMAGE_SYSTEM_FULL.md section 1)."
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 2,
+  "shot_id": "SHOT-004",
+  "scene": "SHOT-004",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "SHOT-004__v01_A",
+  "characters": [
+   "CHAR-DAKSHA",
+   "CHAR-RATI",
+   "CHAR-KAMADEVA"
+  ],
+  "people_count": 3,
+  "props": [],
+  "chips": [
+   "CHAR-DAKSHA",
+   "CHAR-RATI",
+   "CHAR-KAMADEVA",
+   "ENV_BRAHMA_SABHA__v01",
+   "STYLE_CHIP_SHEET__v01"
+  ],
+  "unaccepted_sheets": [],
+  "prompt": "2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. Exactly 3 people: Daksha (attached CHAR-DAKSHA): an upright, broad-shouldered Prajapati with a trimmed grey-streaked beard, a tall gold crown band, bronze silk dhoti, white uttariya and sacred thread, palace look; exactly as in the attached character sheet; Rati (attached CHAR-RATI): a graceful young woman with golden-lotus eyes and a hair knot dark as a rain cloud, in a fully draped bronze sari with a gold border and fine gold ornaments; exactly as in the attached character sheet; Kamadeva (attached CHAR-KAMADEVA): a handsome youth with a golden body, a faint blush on palms and cheeks, dark charcoal dhoti, gold ornaments, flower garland; exactly as in the attached character sheet. Setting: the lotus assembly in the clouds: concentric golden petal steps, the raised lotus throne at the centre, four Charcoal Iron pillars at the corners, morning cloud all around. Medium shot at eye level: Daksha stands at the left third, mid depth, at the edge of the petal steps, facing screen right, one open palm beginning to extend toward Rati, proud, mouth closed. Rati stands just right of Daksha, left of centre, mid depth, facing screen right, the edge of her sari veil lifted, eyes lowered, hands at her pallu, modest and dignified, lips closed. Kamadeva kneels at the right third, near and low in the frame, facing screen left, his flower bow in his left hand, looking toward Rati with fear in his eyes, lips closed. Show only these people and no others. Light: the warm key is returning from upper right and falls first on Rati, so she reads lightest; Molten Gold cloud bounce; a last cloud shadow still over the right of the court. Rati fully draped, no body close-up. Faces stay in the upper two thirds. Portrait 9:16 frame, vertical picture. Full-frame picture, edge to edge, no border, no inset. Mouths closed. No text, no letters, no logo, no modern objects, no halo.",
+  "prompt_sha256": "1dfbba61daf17b9d018e4bebbb455d2c5a5deb9cc0c9be4b72c80ed43ce01ce8",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "sheets": [],
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "Match the attached neighbouring shot for the house, road, props and positions.",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "9:16 portrait 768x1376 (keyframe)",
+   "download": "2K Upscaled",
+   "_note": "Nano Banana 2.1 only, no fallback, always x2 (studio rule, IMAGE_SYSTEM_FULL.md section 1)."
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 2,
+  "shot_id": "SHOT-005",
+  "scene": "SHOT-005",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "SHOT-005__v01_A",
+  "characters": [
+   "CHAR-KAMADEVA",
+   "CHAR-RATI",
+   "CHAR-DAKSHA"
+  ],
+  "people_count": 3,
+  "props": [],
+  "chips": [
+   "CHAR-KAMADEVA",
+   "CHAR-RATI",
+   "CHAR-DAKSHA",
+   "ENV_BRAHMA_SABHA__v01",
+   "STYLE_CHIP_SHEET__v01"
+  ],
+  "unaccepted_sheets": [],
+  "prompt": "2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. Exactly 3 people, all seen from behind: Kamadeva (attached CHAR-KAMADEVA): a youth with a golden body, dark charcoal dhoti, gold ornaments, flower garland; exactly as in the attached character sheet; Rati (attached CHAR-RATI): a graceful young woman with a hair knot dark as a rain cloud, in a fully draped bronze sari with a gold border; exactly as in the attached character sheet; Daksha (attached CHAR-DAKSHA): an upright Prajapati with a tall gold crown band, bronze silk dhoti and white uttariya, palace look; exactly as in the attached character sheet. Setting: the lotus assembly in the clouds: concentric golden petal steps, the raised lotus throne at the centre, four Charcoal Iron pillars at the corners, morning cloud all around. Wide shot at eye level, gentle wide-angle perspective, camera behind them: Kamadeva and Rati stand hand in hand at the outer edge of the petal steps, backs to the camera, about half the frame height. Kamadeva is on the right; he holds his flower bow in his OUTER RIGHT hand, not the left hand shown on his character sheet, and his inner left hand holds Rati's right hand. Rati is on the left, her pallu resting on her shoulder. Daksha stands smaller and further back at the left edge of the frame, mid depth, palms joined in blessing, also facing away. Ahead of them a vast sea of cloud fills the lower and middle frame; a snow peak far away is still hidden behind the clouds. Show only these people and no others. Light: quiet, reverent; warm key from upper right; a clean Kavach Glow rim on the couple's shoulders and hair; Molten Gold cloud bounce. Rati fully draped. Portrait 9:16 frame, vertical picture. Full-frame picture, edge to edge, no border, no inset. No text, no letters, no logo, no modern objects, no halo.",
+  "prompt_sha256": "210c3ac77fa0ce6a437c51c8f69ae57fad17100d08bf8b044bcb6bcb9f29d51d",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "sheets": [],
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "Match the attached neighbouring shot for the house, road, props and positions.",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "9:16 portrait 768x1376 (keyframe)",
+   "download": "2K Upscaled",
+   "_note": "Nano Banana 2.1 only, no fallback, always x2 (studio rule, IMAGE_SYSTEM_FULL.md section 1)."
+  },
+  "status": "TODO"
+ }
+]

@@ -1,0 +1,101 @@
+[00:01] AI video has a control problem, so I
+[00:03] stopped pumping the camera and started
+[00:05] directing it. GPT-6 Astra built this 3D
+[00:08] previs in Blender. Mini Max H3 turned it
+[00:11] into this. Different image, same camera
+[00:13] blueprint. I tested this three ways.
+[00:15] One, build a camera that doesn't exist.
+[00:18] Two, a shot that got worse with more
+[00:20] references. Three, no Blender at all.
+[00:23] I described the shot to Astra. Through
+[00:25] MCP, it builds a rough 3D previs in
+[00:27] Blender, camera included. That render
+[00:30] becomes H3's reference video. The video
+[00:32] controls movement. The images control
+[00:33] the look.
+[00:36] Every shot in this video was upscaled to
+[00:38] 4K and 60 FPS.
+[00:40] I'm using GPT-6, Astra, and Codex,
+[00:43] already connected to Blender through
+[00:45] MCP. I'm skipping the install so we can
+[00:47] focus on the workflow.
+[00:49] For the car, I asked Astra for an
+[00:51] 8-second previs. One continuous camera
+[00:53] move with real speed ramps, wide shot,
+[00:55] orbit, dive at the wheel, sweep past the
+[00:57] interior, [music] finish on a hero
+[00:58] angle. I'm directing the camera, not the
+[01:01] final look.
+[01:04] And apparently, that's how previs is
+[01:06] born. Astra builds the scene through
+[01:08] MCP. The geometry is simple on purpose.
+[01:11] What matters is a real editable 3D scene
+[01:13] with a real animated camera carrying the
+[01:15] framing, timing, and movement.
+[01:18] Now I give H3 its jobs. The car sheet
+[01:20] defines identity. The environment image
+[01:22] defines the world. The Blender render
+[01:24] defines movement, framing, and timing. I
+[01:27] write those roles into the prompt. I
+[01:29] also tell it what not to copy, the proxy
+[01:31] car, the temporary materials, the
+[01:32] Blender lighting. I want the motion,
+[01:34] [music] not the blockout. I'm running
+[01:36] the AI briefs workflow, which uses a
+[01:38] community version of H3 with a second
+[01:40] sampling pass, link below.
+[01:44] Watch the camera.
+[01:52] Not frame-for-frame identical, but the
+[01:54] big camera beats came from the previs.
+[01:55] [music]
+[01:58] So naturally, I figured more references
+[02:00] meant more control.
+[02:02] The perfume shot is harder. Astra built
+[02:04] this previous, too, but now the camera
+[02:06] travels between two completely different
+[02:08] worlds.
+[02:09] So, I made a reference sheet for each
+[02:10] bottle and a reference for each
+[02:12] environment. Four references, worse
+[02:14] result. [music]
+[02:15] H3 couldn't tell which bottle belongs to
+[02:17] which world or when each should appear.
+[02:20] So, I put the relationships into the
+[02:22] images.
+[02:23] Each bottle now sits inside its own
+[02:25] world.
+[02:26] >> [music]
+[02:26] >> Four references became two complete
+[02:28] scenes. Each image has one job. This is
+[02:31] what this world looks like.
+[02:32] I also asked Astra to slow the camera
+[02:34] down. The car can take aggressive speed
+[02:37] ramps, but this shot asked the model to
+[02:39] understand a whole world change. If it
+[02:41] can't read the motion, the camera
+[02:43] doesn't matter.
+[02:46] With two clearer [music] references and
+[02:48] a readable camera move, it worked.
+[02:51] Then I removed the 3D part entirely.
+[02:54] For this shot, the movement already
+[02:56] existed in a movie scene. I'm not
+[02:58] showing that footage, but I used it
+[02:59] directly as the reference video. The
+[03:01] images redefine the characters in the
+[03:03] office. The source video supplies the
+[03:05] camera, the performance, and the timing.
+[03:09] I didn't need Blender here because the
+[03:11] movement already existed. So, here's the
+[03:13] rule. If the movement already exists,
+[03:16] reference it. If it doesn't, build it.
+[03:19] Astra and Blender let me manufacture a
+[03:21] camera I don't have. And when the motion
+[03:23] exists somewhere else, H3 can use that
+[03:25] instead. The prompts, reference images,
+[03:28] and rendered previous videos are [music]
+[03:30] in the download below. No Blender
+[03:32] project files and no movie clip, just
+[03:34] the actual inputs I used. One question I
+[03:36] skipped is letting GPT-6 Astra control
+[03:39] [music] Blender actually worth the extra
+[03:41] usage? I tested that. Watch it next.

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "audio": [
+          {
+            "audio_url": {},
+            "type": "audio_url"
+          }
+        ],
+        "audio_codes": "<|audio_code_22776|><|audio_code_6843|><|audio_code_53033|><|audio_code_4289|><|audio_code_42217|><|audio_code_52976|><|audio_code_3835|><|audio_code_41776|><|audio_code_2299|><|audio_code_3906|><|audio_code_769|><|audio_code_13112|><|audio_code_25832|><|audio_code_3832|><|audio_code_39192|><|audio_code_4346|><|audio_code_13752|><|audio_code_3842|><|audio_code_26409|><|audio_code_10764|><|audio_code_16573|><|audio_code_42146|><|audio_code_19259|><|audio_code_3251|><|audio_code_33084|><|audio_code_22333|><|audio_code_57776|><|audio_code_24829|><|audio_code_57531|><|audio_code_54013|><|audio_code_8380|><|audio_code_31354|><|audio_code_764|><|audio_code_13870|><|audio_code_2237|><|audio_code_1771|><|audio_code_53556|><|audio_code_27907|><|audio_code_9984|><|audio_code_40617|><|audio_code_19256|><|audio_code_24385|><|audio_code_63272|><|audio_code_25449|><|audio_code_6912|><|audio_code_25305|><|audio_code_43776|><|audio_code_25400|><|audio_code_24880|><|audio_code_1793|><|audio_code_12689|><|audio_code_3776|><|audio_code_1274|><|audio_code_5048|><|audio_code_2363|><|audio_code_864|><|audio_code_7402|><|audio_code_12125|><|audio_code_13501|><|audio_code_8170|><|audio_code_38092|><|audio_code_16572|><|audio_code_50910|><|audio_code_47809|><|audio_code_39333|><|audio_code_25340|><|audio_code_692|><|audio_code_47804|><|audio_code_34003|><|audio_code_37629|><|audio_code_26355|><|audio_code_35533|><|audio_code_10882|><|audio_code_2355|><|audio_code_14570|><|audio_code_62253|><|audio_code_28584|><|audio_code_2123|><|audio_code_20127|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_25351|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|>",
+        "content": "Music generated successfully.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795098344,
+  "id": "chatcmpl-172c3de0fc5c3592",
+  "model": "acemusic/acestep-v1.5-turbo",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 69,
+    "total_tokens": 169
+  }
+}

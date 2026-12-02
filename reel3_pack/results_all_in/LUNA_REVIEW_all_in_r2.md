@@ -1,0 +1,15 @@
+1. **[BLOCKER]** `director/run_colab_batch.py:41,143-147,216-223` — The 10,800-second cap can stop this 12-row run before completion. The prior A100 run was still on step 5 of 6 after 1,974 seconds on its first shot; the default dead-man limit for these 12 rows is about 3,254 seconds, and even `--deadline-seconds 10800` cannot exceed three hours. **Fix:** Treat this as NO-GO unless the complete batch, including row 12’s second base-model download, is known to finish within the cap. At the deadline, already completed clips are copied home if their `END ... rc=0` entries are visible; the runner then makes a final file-list fetch and stops the VM. The in-progress render is not guaranteed complete. If the VM is lost, only clips already copied home are safe.
+
+2. **[HIGH]** `director/colab_batches/reel3_all_in/run.py:10-15,50-58` — Each setup or render command has a 2,700-second limit. A command that exceeds it is killed and marked failed; row 12’s additional model download shares its render command. **Fix:** Confirm setup and every individual row fit within 45 minutes, including that download, or adjust the per-command limit before the paid run. The script continues to later rows after a row fails, but that does not recover the failed render.
+
+3. **[LOW]** `director/t0_pack/run_t0_colab.py:LIST_CODE` — Round-one finding 1, missing `FILES.txt`, is **FALSE ALARM**. The runner executes `t0.LIST_CODE` after rendering; that code writes `/content/out/FILES.txt`, then the fetcher downloads it and its listed files.
+
+4. **[LOW]** `director/run_colab_batch.py:119-124`; `director/test_run_colab_batch_w11.py:420-450` — Round-one finding 2, hyphenated IDs not copied home, is **FIXED**. The parser now captures hyphens, checks the full ID against `expected`, and tests cover both a valid hyphenated ID and an ID outside the batch. The `END SHOT-… rc=0` pattern matches the current timeline format.
+
+5. **[LOW]** `gemini_return/fixed/prompts/013_audio.txt:1` — Round-one finding 3 is **FIXED**. Its speaking beat is now 3.00–5.15 seconds against the English speech window 3.01–5.14 seconds; the 10 ms edge differences are below one video frame at 24 fps.
+
+6. **[LOW]** `gemini_return/fixed/prompts/016A_audio.txt:1`, `014_audio.txt:1`, `013_audio.txt:1` — Round-one finding 4 is **FIXED**: kept-soundtrack prompts use “Soft natural ambience only.” Row 7’s “The supplied soundtrack.” is the stated soundscape A/B.
+
+The 12-row cross-check found no other render-wasting mismatch: KS/AS settings share seeds and prompts, with the mode and corresponding soundtrack source differing; row 7’s prompt differs from row 6 only in the soundscape; row 11 changes the two crop references and omits the sheet clause; row 12 uses the Ref2VA model, matching six-step Pika adapter, solver, and schedule. The prompt reference roles and audio modes align with the pinned handler rules. The round-one decoded settings and `ROW_MAP.md` are consistent. I inspected the runner tests but did not execute them.
+
+Verdict: NO-GO — the three-hour batch ceiling is below the demonstrated A100 render time; the per-command limit also puts long rows and row 12’s model download at risk.

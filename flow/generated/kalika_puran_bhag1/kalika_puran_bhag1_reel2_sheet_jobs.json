@@ -1,0 +1,200 @@
+[
+ {
+  "adhyay": 1,
+  "shot_id": "CHAR-DAKSHA",
+  "scene": "REF",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "CHAR-DAKSHA__v01",
+  "characters": [
+   "CHAR-DAKSHA"
+  ],
+  "people_count": 1,
+  "props": [],
+  "sheets": [],
+  "chips": [],
+  "unaccepted_sheets": [],
+  "prompt": "2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. 16:9 labeled character sheet on a plain neutral grey backdrop: Daksha palace look: face close-up, full body front, full body rear; grey-streaked trimmed beard, tall gold crown band, bronze silk dhoti, white uttariya, sacred thread, kusha ring; expression row: devoted, joyful father, proud disdain, alarm, humbled; locked colours Bronze Oxide #9C6B30, Molten Gold #FFB627, Surya White #FFF6DF, Dusk Clay #8A5A44; costume callouts for dhoti and uttariya.",
+  "prompt_sha256": "30b78c5d4879385113beab62d475d752dd74ec69ef7a3f1c6674607692e62f47",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "",
+  "aspect": "16:9",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "16:9"
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 1,
+  "shot_id": "CHAR-RATI",
+  "scene": "REF",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "CHAR-RATI__v01",
+  "characters": [
+   "CHAR-RATI"
+  ],
+  "people_count": 1,
+  "props": [],
+  "sheets": [],
+  "chips": [],
+  "unaccepted_sheets": [],
+  "prompt": "2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. 16:9 labeled character sheet on a plain neutral grey backdrop: Rati face close-up, full body front, full body rear; golden-lotus eyes, hair knot dark as a rain cloud, modest fully draped bronze sari with gold border, fine gold ornaments, dignified pose; expression row: gentle joy, devotion, grief, pleading; locked colours Bronze Oxide #9C6B30, Molten Gold #FFB627, Charcoal Iron #1C1C24, Kavach Glow #FFD966.",
+  "prompt_sha256": "b20708a361a5826f71db5b58266ce8ce1ebcc92954f029006490ee877e58c48b",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "",
+  "aspect": "16:9",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "16:9"
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 1,
+  "shot_id": "CHAR-DAKSHA",
+  "scene": "REF",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "CHAR-DAKSHA__turnaround__v01",
+  "characters": [
+   "CHAR-DAKSHA"
+  ],
+  "people_count": 1,
+  "props": [],
+  "sheets": [],
+  "chips": [],
+  "unaccepted_sheets": [],
+  "prompt": "Same character, four views in one row: front, three-quarter, side, back, same scale, same lighting. 2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. 16:9 labeled character sheet on a plain neutral grey backdrop: Daksha palace look: face close-up, full body front, full body rear; grey-streaked trimmed beard, tall gold crown band, bronze silk dhoti, white uttariya, sacred thread, kusha ring; expression row: devoted, joyful father, proud disdain, alarm, humbled; locked colours Bronze Oxide #9C6B30, Molten Gold #FFB627, Surya White #FFF6DF, Dusk Clay #8A5A44; costume callouts for dhoti and uttariya.",
+  "prompt_sha256": "3d0b6f0f3e25514222a4f94730a7e45f4ebf687eaec0e12c8e863cdfb58e48a1",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "",
+  "aspect": "16:9",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "16:9"
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 1,
+  "shot_id": "CHAR-DAKSHA",
+  "scene": "REF",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "CHAR-DAKSHA__expressions__v01",
+  "characters": [
+   "CHAR-DAKSHA"
+  ],
+  "people_count": 1,
+  "props": [],
+  "sheets": [],
+  "chips": [],
+  "unaccepted_sheets": [],
+  "prompt": "Same character, six heads in one row: calm, resolve, awe, grief, anger, joy. 2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. 16:9 labeled character sheet on a plain neutral grey backdrop: Daksha palace look: face close-up, full body front, full body rear; grey-streaked trimmed beard, tall gold crown band, bronze silk dhoti, white uttariya, sacred thread, kusha ring; expression row: devoted, joyful father, proud disdain, alarm, humbled; locked colours Bronze Oxide #9C6B30, Molten Gold #FFB627, Surya White #FFF6DF, Dusk Clay #8A5A44; costume callouts for dhoti and uttariya.",
+  "prompt_sha256": "21912c663000b0a315e5771991164ad46322d16832bc029b8e42326e509530f6",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "",
+  "aspect": "16:9",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "16:9"
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 1,
+  "shot_id": "CHAR-RATI",
+  "scene": "REF",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "CHAR-RATI__turnaround__v01",
+  "characters": [
+   "CHAR-RATI"
+  ],
+  "people_count": 1,
+  "props": [],
+  "sheets": [],
+  "chips": [],
+  "unaccepted_sheets": [],
+  "prompt": "Same character, four views in one row: front, three-quarter, side, back, same scale, same lighting. 2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. 16:9 labeled character sheet on a plain neutral grey backdrop: Rati face close-up, full body front, full body rear; golden-lotus eyes, hair knot dark as a rain cloud, modest fully draped bronze sari with gold border, fine gold ornaments, dignified pose; expression row: gentle joy, devotion, grief, pleading; locked colours Bronze Oxide #9C6B30, Molten Gold #FFB627, Charcoal Iron #1C1C24, Kavach Glow #FFD966.",
+  "prompt_sha256": "2fc26bc91d9e963dd2e4f04dd4ad03ba61e5027c0767c262ba3212e8c1313ea3",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "",
+  "aspect": "16:9",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "16:9"
+  },
+  "status": "TODO"
+ },
+ {
+  "adhyay": 1,
+  "shot_id": "CHAR-RATI",
+  "scene": "REF",
+  "method": "generate",
+  "file_version": "v01",
+  "flow_title": "CHAR-RATI__expressions__v01",
+  "characters": [
+   "CHAR-RATI"
+  ],
+  "people_count": 1,
+  "props": [],
+  "sheets": [],
+  "chips": [],
+  "unaccepted_sheets": [],
+  "prompt": "Same character, six heads in one row: calm, resolve, awe, grief, anger, joy. 2D hand-drawn cel-shaded anime, organic hand-drawn line weight with a frame-by-frame cel redraw feel, hard cel shadow planes, painted multi-plane depth, Indian classical Puranic proportions, deva_neon palette colours. 16:9 labeled character sheet on a plain neutral grey backdrop: Rati face close-up, full body front, full body rear; golden-lotus eyes, hair knot dark as a rain cloud, modest fully draped bronze sari with gold border, fine gold ornaments, dignified pose; expression row: gentle joy, devotion, grief, pleading; locked colours Bronze Oxide #9C6B30, Molten Gold #FFB627, Charcoal Iron #1C1C24, Kavach Glow #FFD966.",
+  "prompt_sha256": "d9c6a33ebf8fdffa661ab0a487f46dcbeb2ba1cf4213c8b9588547e81d7905c6",
+  "base_edit_id": null,
+  "edit_instruction": null,
+  "previous_shot": null,
+  "next_shot": null,
+  "attempt_cap": 8,
+  "neighbour_chips": [],
+  "neighbour_sentence": "",
+  "aspect": "16:9",
+  "model": {
+   "name": "Nano Banana 2.1",
+   "fallback": null,
+   "count": "x2",
+   "aspect": "16:9"
+  },
+  "status": "TODO"
+ }
+]

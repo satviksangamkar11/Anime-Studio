@@ -1,0 +1,136 @@
+[00:02] Eight camera moves.
+[00:03] With a grey 3D guide, an AI model followed five.
+[00:07] With words alone, four.
+[00:14] Every move started as grey boxes in Blender.
+[00:17] Hi, I'm Mae.
+[00:19] Today: how much of a camera move an AI model obeys.
+[00:24] Same still, same seed, same model, same words.
+[00:28] One take gets only the words.
+[00:30] The other also gets my grey camera path.
+[00:33] Some moves it followed closely.
+[00:36] Some it half ignored.
+[00:38] One I had to build another way.
+[00:40] One habit of this model made me redraw two moves before the real takes.
+[00:45] A previs is a rough 3D version of a shot: grey boxes, one camera, a path for it.
+[00:52] I render it grey and give it to MiniMax H3, next to the still.
+[00:57] The still sets the look.
+[00:59] The grey video sets the camera.
+[01:01] One take per move, one seed.
+[01:04] Read these as what happened to me, not a ranking.
+[01:08] One: push-in.
+[01:10] The camera moves toward something and tells you to look closer.
+[01:14] The Godfather pushes in on Michael the moment he decides to kill.
+[01:19] A samurai kneels in night rain, one lantern behind him.
+[01:24] The previs slides slowly towards his hat.
+[01:27] Follow: one means it repeated my path,
+[01:30] zero ignored it, below zero went the other way.
+[01:34] Amplitude: one means as far as I asked, two means twice as far.
+[01:40] H3 followed: 0.92.
+[01:43] The push came out as drawn, 1.1 times.
+[01:47] The drift around it was extra.
+[01:49] Words only, same seed: it followed too, 0.77, but looser.
+[01:57] Two: tilt.
+[01:59] The camera stays put and looks up.
+[02:02] It's how films show you something's huge: feet first, then up.
+[02:07] A tiny explorer stands at the foot of stone steps,
+[02:11] a giant stone face above the frame.
+[02:13] The previs does nothing but tilt.
+[02:16] The tilt came through: follow 0.86.
+[02:20] The explorer slides out the bottom of the frame, just as a tilt up should.
+[02:30] Three: orbit.
+[02:32] The camera circles its subject and shows it from every side.
+[02:36] The previs is a short arc along a neon alley.
+[02:40] It kept the car and the direction: follow 0.85.
+[02:45] It went twice as far as I drew.
+[02:47] The neon rings slid out of the frame with the orbit.
+[02:51] Words only: 0.56.
+[02:54] Right direction, but 2.6 times as wide.
+[02:59] Four: dolly zoom.
+[03:01] The camera travels one way, the lens zooms the other.
+[03:05] She stays the same size and the world behind her stretches.
+[03:09] It's called the Vertigo effect, after Hitchcock's film.
+[03:13] Jaws used it on the beach.
+[03:14] A climber on a narrow ledge.
+[03:17] H3 failed my rule: her helmet grew 16 percent, and it redrew the mountains.
+[03:23] The final shot is a layered cut-out from the still, finished with Wan.
+[03:28] It's the only shot in this video without an H3 pass.
+[03:37] Five: pedestal.
+[03:39] The camera rises straight up, like an elevator.
+[03:42] People confuse it with a tilt.
+[03:45] A rocket on its pad at night.
+[03:48] The camera climbs past the gantry, floor by floor, to the nose.
+[03:52] Take one failed my rule.
+[03:54] My previs had the rocket about twice too big.
+[03:57] Its tall masts came back as extra towers.
+[04:01] I refit the previs and ran it again.
+[04:04] The move barely changed: pull back, then rise.
+[04:08] The score flipped to a pass, mostly because my new path only rises.
+[04:13] Retries don't count.
+[04:14] In the edit, I start after the pull-back.
+[04:18] Six: pull-out.
+[04:20] The opposite of a push-in.
+[04:23] A Clockwork Orange opens on Alex's stare and backs away through the bar.
+[04:28] A log cabin in a blizzard, one window lit.
+[04:32] The previs pulls back and up until the cabin is a speck.
+[04:36] It worked: follow 0.89.
+[04:39] It pulled back three-quarters as far as I drew, and about a second late.
+[04:44] Words only: 0.73.
+[04:47] Same direction, but later still.
+[04:50] Seven: truck.
+[04:52] The camera slides sideways, level with the subject.
+[04:56] Wes Anderson built a style on it.
+[04:59] A steam train crosses a stone viaduct, the camera running alongside.
+[05:04] Pine trunks pass in front.
+[05:06] Those trunks sell the move.
+[05:08] The sideways slide matched my path almost exactly.
+[05:12] But it also zoomed the wrong way, so it fails my rule.
+[05:16] To my eye it still reads as a truck.
+[05:19] I didn't retry it.
+[05:20] My previs was right; a retry would just be fishing for a number.
+[05:30] Eight: crane up.
+[05:32] The camera rises and shows how big the situation is.
+[05:36] Gone with the Wind does it over a rail yard full of wounded soldiers.
+[05:41] Behind a dune crest, rising to a caravan of six camels.
+[05:46] The previs is only the rise.
+[05:48] Follow 0.92.
+[05:51] It rose three times as far as I drew, and early.
+[05:54] The caravan is there in the last frame.
+[06:01] Push-in and crane came out closest to my path, 0.92 each.
+[06:07] The truck came out furthest, minus 0.28.
+[06:11] Three didn't follow on the first take: truck, pedestal, dolly zoom.
+[06:17] Previs against the same prompt without it, all eight moves.
+[06:21] The previs won on three: push-in, orbit and pull-out.
+[06:26] Orbit had the biggest gap: 0.85 with the previs, 0.56 without.
+[06:33] On tilt and crane it made no difference.
+[06:36] The words alone were enough.
+[06:38] Its habit: it overshoots.
+[06:41] Six of eight moved further than I drew.
+[06:43] The median, 1.4 times.
+[06:46] I'd already halved the crane after a test.
+[06:49] It still rose three times as far.
+[06:52] You don't need my setup for the grey part.
+[06:55] You can make a basic previs yourself, today, with an AI assistant.
+[07:00] I asked Claude for a grey floor, a capsule and a camera pushing in.
+[07:04] Six metres to two, five seconds, rendered in Blender.
+[07:09] Then one more message: a variable at the top picks the move.
+[07:13] Yours won't match mine word for word. Mine's in the repo.
+[07:17] It wrote one script.
+[07:18] I pasted it into Blender and pressed run.
+[07:21] Its first version deleted everything in the open scene, so I took that out.
+[07:26] It's simpler than mine: no set, no landmarks.
+[07:30] But it gives you a camera path as a video.
+[07:33] Tell the model the grey video is camera only.
+[07:36] And still name the move in words.
+[07:38] My prompts did both.
+[07:40] If you'd rather the assistant drive Blender itself, there's an MCP for that.
+[07:44] Blender Lab has an official one for Blender 5.1 and up.
+[07:48] Both run any code the assistant writes, so use a scratch file.
+[07:53] The prompt and the script are in the episode repo. Take them.
+[07:57] The previs helped on three moves.
+[08:00] On two, words did the same job.
+[08:03] On three, neither worked.
+[08:05] Here are the eight again.
+[08:07] Seven came from grey boxes; the dolly zoom is cut-out layers.
+[08:13] Which move should I test next with a person in frame? That's the hard one.
+[08:19] Tell me below. I'm Mae.
+[08:21] Now go move a camera.

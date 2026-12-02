@@ -1,0 +1,67 @@
+{
+ "id": "014",
+ "render_frames": 141,
+ "kept_frames": 132,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.04,
+  -3.25,
+  1.655
+ ],
+ "cam_end": [
+  0.04,
+  -3.09,
+  1.655
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.725
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.725
+ ],
+ "lens": 85.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Yoganidra",
+   "colour": "#FF00FF",
+   "shape": "GODDESS_LION",
+   "x": 0.0,
+   "y": 0.0,
+   "height": 2.35,
+   "base_z": 0.0
+  }
+ ],
+ "dais": null,
+ "prompt_note": "The finished picture shows only the characters of the reference pictures in their environment; Video 1 gives camera path, layout, staging and timing.",
+ "newly_staged": false,
+ "head_px_est": 275.3,
+ "face_risk": false,
+ "label": "014",
+ "reel_start_s": 83.203,
+ "kept_s": 5.5,
+ "speaking": true,
+ "audio_window_s": {
+  "en": [
+   [
+    0.3999,
+    4.6259
+   ]
+  ],
+  "hi": [
+   [
+    0.3995,
+    3.6968
+   ]
+  ]
+ },
+ "floor_shift_applied_m": 0.175
+}

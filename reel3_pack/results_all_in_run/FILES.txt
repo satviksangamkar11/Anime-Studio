@@ -1,0 +1,27 @@
+SHOT-T0-A-S1001/2026-11-15-17h44m25s_seed1001_subject_definitions Subject 1 is Kamadeva from Picture 1 (a character look reference sheet; its.mp4
+SHOT-T0-A-S1051/2026-11-15-15h59m34s_seed1051_subject_definitions Subject 1 is Lord Brahma from Picture 1 (a character look reference sheet;.mp4
+SHOT-T0-A-S1191/2026-11-15-16h09m54s_seed1191_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 the tal.mp4
+SHOT-T0-B-S1141/2026-11-15-16h42m35s_seed1141_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 framed.mp4
+SHOT-T0-B-S1151/2026-11-15-17h19m33s_seed1151_subject_definitions Subject 1 is Lord Brahma from Picture 1 (a character look reference sheet;.mp4
+SHOT-T0-B-S1191/2026-11-15-16h20m13s_seed1191_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 the tal.mp4
+SHOT-T0-C-S1141/2026-11-15-16h54m45s_seed1141_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 framed.mp4
+SHOT-T0-C-S1151/2026-11-15-17h32m10s_seed1151_subject_definitions Subject 1 is Lord Brahma from Picture 1 (a character look reference sheet;.mp4
+SHOT-T0-C-S1191/2026-11-15-16h30m24s_seed1191_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 the tal.mp4
+SHOT-T0-D-S1001/2026-11-15-18h04m14s_seed1001_subject_definitions Subject 1 is Kamadeva from Picture 1 (a character look reference sheet; its.mp4
+SHOT-T0-FL-S1141/2026-11-15-17h06m55s_seed1141_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 framed.mp4
+SHOT-T0-REF-S1051/2026-11-15-17h52m58s_seed1051_subject_definitions Subject 1 is Lord Brahma from Picture 1 the four-headed golden-skinned Cre.mp4
+RESULT.json
+gpu.csv
+timeline.txt
+wgp_SHOT-T0-A-S1001.log
+wgp_SHOT-T0-A-S1051.log
+wgp_SHOT-T0-A-S1191.log
+wgp_SHOT-T0-B-S1141.log
+wgp_SHOT-T0-B-S1151.log
+wgp_SHOT-T0-B-S1191.log
+wgp_SHOT-T0-C-S1141.log
+wgp_SHOT-T0-C-S1151.log
+wgp_SHOT-T0-C-S1191.log
+wgp_SHOT-T0-D-S1001.log
+wgp_SHOT-T0-FL-S1141.log
+wgp_SHOT-T0-REF-S1051.log

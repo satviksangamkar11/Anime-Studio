@@ -1,0 +1,411 @@
+[00:00] You've probably seen videos like this
+[00:01] online. People dropping in their 3D
+[00:03] layout scenes into an AI model and
+[00:04] getting back [music] a finished shot.
+[00:06] And most of the time that is C dance.
+[00:08] It's very good at this, but it runs in
+[00:09] the cloud, can cost more than a dollar
+[00:11] per clip, and it's also not available
+[00:13] everywhere. But thanks to a new open
+[00:15] model, you can now get similar results
+[00:16] on your own computer locally for free.
+[00:19] All you need is a play blast straight
+[00:20] out of your 3D viewport, and the model
+[00:22] [music] turns it into a finished
+[00:24] rendering from a simple prompt. You can
+[00:26] also add reference images for all the
+[00:28] elements in your scene like characters,
+[00:30] backgrounds, objects, [music]
+[00:31] and the model will keep them consistent
+[00:33] across the whole shot. And as a free
+[00:35] bonus, it will also generate sound
+[00:36] design for your scene.
+[00:40] But you can also import your own audio
+[00:42] clips [music] like voice-overs, for
+[00:43] example, and the model will apply them
+[00:45] and make your character talk.
+[00:47] >> Hey, you absolutely [music] need to
+[00:49] subscribe to McMillan Pazdan.
+[00:50] >> To show you how to use it and to find
+[00:52] best settings and limitations, I ran it
+[00:54] through dozens of handcrafted 3D scenes,
+[00:56] [music] which I will also show you at
+[00:57] the end of this video. So, make sure to
+[00:59] subscribe and stick around till the end.
+[01:02] This video and the free workflows are
+[01:04] sponsored by you, my lovely Patreon
+[01:06] supporters. If you want to get your
+[01:07] hands on the advanced workflows, the
+[01:08] example files, and render passes for all
+[01:10] of these shots, as well as our amazing
+[01:12] Discord community, consider supporting.
+[01:14] We've been building AI rendering
+[01:15] workflows on this channel for over 3
+[01:17] years now, and often they can get quite
+[01:19] complicated. For example, in the past
+[01:21] you have to extract control net data for
+[01:23] your scene first. Like you needed to
+[01:24] export the edge outlines, depth
+[01:26] information, or open post data for your
+[01:29] character to keep everything consistent.
+[01:31] But as these models get better and
+[01:32] better, they also get easier to use. The
+[01:34] model we are using today is Minimax H3,
+[01:37] and here all you need is a simple clay
+[01:39] pass, or like a play blast. We are going
+[01:41] to use this model in ComfyUI, and I
+[01:43] prepared this easy-to-use workflow for
+[01:45] you that also features some cutting-edge
+[01:47] tricks found and developed by the
+[01:48] open-source community that make it run a
+[01:50] lot faster and even on older machines.
+[01:52] If you don't have ComfyUI yet, we have a
+[01:54] free guide on how to install it. Once
+[01:55] you have ComfyUI open, you can just drag
+[01:57] and drop the workflow file into the
+[01:59] ComfyUI interface. Now, you need to
+[02:01] install a few missing custom nodes. For
+[02:03] this, you can click on this message
+[02:04] here, so click install all. Once that's
+[02:07] done, you need to restart ComfyUI by
+[02:09] clicking right here. We're going to work
+[02:11] from left to right, so let's zoom in on
+[02:13] the left here and get the models we
+[02:15] need. You can find all the models you
+[02:16] need in the corresponding node next to
+[02:19] the model loader node. The node also
+[02:20] tells you where you need to put this
+[02:22] model in your ComfyUI folder structure.
+[02:24] So, for this one, for example, right
+[02:25] click, save link as, go into your
+[02:28] ComfyUI folder,
+[02:29] ComfyUI, models, diffusion models, and
+[02:33] click save. Now, the main model is kind
+[02:35] of big, so if you have an older GPU, it
+[02:37] might make sense for you to download
+[02:39] this model instead. This is a pruned
+[02:41] version of the main model, and it's only
+[02:43] like around 12 GB. You need this one
+[02:45] right here. The next group to the right
+[02:47] is a speed up group. This one is
+[02:49] optional, you can completely bypass it,
+[02:51] but it allows you to run the workflow a
+[02:53] lot faster. This is thanks to this Laura
+[02:56] right here, which you can find the
+[02:58] download link up here. This would allow
+[02:59] you to run the workflow at four steps,
+[03:01] but usually that degrades quality too
+[03:03] much. So, when I use this Laura, I will
+[03:05] still use eight steps. It also uses easy
+[03:07] cache, which will also like steal a bit
+[03:10] of quality, but also make it faster. So,
+[03:12] if you want maximum quality and you have
+[03:13] a bit more time, you can just deactivate
+[03:16] all of this, click control B, that will
+[03:18] bypass it, and then come to the settings
+[03:21] right here, and set them to 20. But, for
+[03:24] this demo, I want to run the fast
+[03:26] version, so let me un-bypass this. And
+[03:28] now, it's already time to input our
+[03:30] references. Let's start with the I
+[03:32] called it clay video. It's just like the
+[03:34] play blasts that you would export. Now,
+[03:36] in Maya, I think you could just right
+[03:37] click play blast. In Blender, I think
+[03:39] the easiest way to export this is just
+[03:41] go to ren- render engine workbench,
+[03:44] select matcap, and then select this one,
+[03:46] for example. You can also activate
+[03:48] cavity or uh outlines, if you want. Now,
+[03:51] you can come to outputs, select the
+[03:53] output path, and I like to save it
+[03:55] directly as a video. Now, for some
+[03:56] scenes, it would also make sense to
+[03:58] export like an outline pass, and the
+[04:00] easiest way to export one is just to
+[04:02] switch matcap to flat,
+[04:04] select the color black, activate the
+[04:07] outlines, and make them white. Like
+[04:09] this. Once you have your playblast, you
+[04:11] can just drag and drop it onto this node
+[04:13] or click choose to upload, and in the
+[04:15] background, this workflow will reformat
+[04:17] your video to a size that H3 can work
+[04:20] with. It will also change the length of
+[04:22] your clip because H3
+[04:24] um needs certain lengths to work with,
+[04:26] and you can see a selection right here.
+[04:28] So, if you plan out your shot, you
+[04:30] should maybe choose one of these uh
+[04:32] already while animating. Also, it needs
+[04:34] to be 24 FPS because the model is
+[04:37] trained uh at 24 FPS. In theory, you
+[04:39] only need this one reference. The video
+[04:41] will then only be transformed with your
+[04:43] prompt, and you can find the prompt in
+[04:45] this green box right here. Now, this is
+[04:47] a longer format, and what I usually do
+[04:50] is I copy this over to a large language
+[04:52] model, describe what I what I want to
+[04:54] change, and have the large language
+[04:56] model write this for me. But, it's also
+[04:58] not super long, so it might make sense
+[05:00] uh to adjust things manually here. It's
+[05:03] really important that you name the
+[05:04] reference you loaded and what they are
+[05:06] doing. So, the playblast is described as
+[05:08] an untextured gray clay render from
+[05:10] Blender. It defines layout, staging, and
+[05:12] animation. And if you want, you can also
+[05:14] add a timeline. This is optional, but
+[05:16] sometimes things can change during your
+[05:19] animation, and you can really precisely
+[05:20] prompt and you can also put in an audio
+[05:23] prompt. So, you can generate music, you
+[05:25] can generate uh foley. This is really
+[05:27] cool. But, this is all you need to do if
+[05:29] you only want to use a prompt and the
+[05:31] reference image, so you can now click
+[05:33] run. I recommend you activate preview,
+[05:35] so you can see the preview during
+[05:37] sampling, and you can already see if
+[05:38] your video is developing in the right
+[05:40] way. But, it will also make things a bit
+[05:42] slower. And it's done, and here's our
+[05:43] final video. To the right here, I also
+[05:46] included this comparison, so you can see
+[05:48] if it really understood the movement.
+[05:50] And yeah, this one looks great. Let's
+[05:51] try something else though. I took this
+[05:53] format, copied it to Claude and said
+[05:55] change it to um superheroes. That looks
+[05:57] really good. Look at this cloth movement
+[05:59] and like the reflections, the the
+[06:01] specular on the characters.
+[06:03] Really cool. But now let's add some more
+[06:05] references. For example, you can upload
+[06:07] image references. For this I select this
+[06:09] one and click control B to activate it.
+[06:11] And we could upload this character
+[06:13] reference that we used in the last
+[06:15] video. Let's upload a second character
+[06:17] and maybe let's go for a completely
+[06:19] different style. Finally, we can
+[06:20] activate this node right here and also
+[06:23] upload an environment. Now we need to
+[06:26] create the prompt. I will copy this
+[06:28] prompt. So what I will do is I will use
+[06:30] a prompt like this. Use this prompt from
+[06:33] it and adjust it and then I copy over
+[06:35] the prompt. I then also upload the
+[06:38] character and environment reference. I
+[06:40] copy this prompt over from Claude and
+[06:42] this is what it looks like. It kept the
+[06:45] concept with the video, but now it also
+[06:47] adds the reference images. So now we can
+[06:50] click run and this worked pretty well.
+[06:52] It's the characters in the location, but
+[06:53] you can see there's some sliding going
+[06:55] on here and that's because my reference
+[06:57] honestly is not that good for this kind
+[06:59] of camera move. Like with a white
+[07:01] backdrop, there's not a lot of
+[07:02] information for the model to understand
+[07:04] how the camera is moving. Um so instead
+[07:06] I would maybe put like a grid on the
+[07:08] floor or just give it some extra detail.
+[07:10] And that's the cool thing about this
+[07:11] reference workflow is you decide how
+[07:13] much context you give the model. So for
+[07:15] shots like this, the model is more free
+[07:17] to change the scene, but you could also
+[07:19] more precisely define your environment
+[07:22] by blocking out the staircase for
+[07:23] example or adding the buildings in the
+[07:25] background. At this point we're loading
+[07:27] in four different references and that
+[07:29] can make things a bit slower. So what
+[07:32] you could do instead is create one
+[07:34] reference image with all the information
+[07:36] the model needs. And what I mean by that
+[07:38] is you could for example download my
+[07:39] free Flex Client 9B workflow. And then
+[07:42] let me just copy over this um video
+[07:45] reference and set the frame load cap to
+[07:48] one and connect this frame to the first
+[07:51] image input right here. Flux client 9B
+[07:53] is an image added model, so we now have
+[07:56] this frame and we can add references or
+[07:59] change the image with a prompt. Now, for
+[08:01] example, I could bring over the same
+[08:04] references we used here and connect them
+[08:07] and create a prompt like this where we
+[08:09] tell the model where the different
+[08:11] people are in the image and what kind of
+[08:13] environment we want, what kind of style
+[08:15] we want. And now we have an image like
+[08:17] this, which is not perfect, but for this
+[08:20] use case it's good enough. And now we
+[08:21] only have the video reference and one
+[08:24] image reference, which should save us a
+[08:26] bit of time. And this worked well, too,
+[08:28] but you can see we have the same camera
+[08:30] and sliding problem, but that is due to
+[08:32] the white background in the reference
+[08:35] here.
+[08:35] Now is a good time to mention that if
+[08:37] you support us on Patreon, you can also
+[08:38] get access to the advanced version of
+[08:41] the workflow, which features a few more
+[08:42] reference inputs and an upscaling setup
+[08:45] using SeedVR 2, so you can easily take
+[08:47] your renderings to 2K or even 4K
+[08:50] resolutions. I will also give you all
+[08:52] these example scenes with workflow
+[08:54] files, inputs, and references, so you
+[08:56] can test out everything on your own
+[08:58] machine and create your own versions of
+[09:00] these shots. And now let's take a look
+[09:02] at some of these example scenes and the
+[09:04] renderings I created with this workflow.
+[09:06] This is one of my favorite shots because
+[09:07] it is super complex. It has a lot of
+[09:10] complex camera moves and it also shows
+[09:12] the benefits of this workflow because
+[09:14] using this workflow you basically get a
+[09:16] free water simulation. Like usually you
+[09:19] would have to build like the water
+[09:20] surface in Houdini or something and
+[09:22] simulate it, but here you can generate
+[09:25] all these interactions. As you can see
+[09:27] in the in the reference, there is no
+[09:29] ocean there. Everything is generated,
+[09:31] all the waves, the splashing, all that
+[09:33] is generated based on what the model
+[09:35] thinks it should look like based on the
+[09:37] movement in the scene. And this is what
+[09:39] it probably looks like underwater here
+[09:41] in this like ethereal weird scene where
+[09:44] there's also splashing water underwater,
+[09:46] which is a bit weird. For this scene, I
+[09:47] also wanted to try out this very complex
+[09:50] movement, and I also wanted to try out
+[09:52] different styles. So, you can see all of
+[09:55] this is entirely prompt based. Here, I
+[09:57] didn't use any reference images at all,
+[10:00] and I think that's really cool. Imagine
+[10:01] this for like look dev. You can very
+[10:04] quickly try out different variations,
+[10:05] like you could change the color of the
+[10:07] creature, for example. You could change
+[10:09] the background very easily and flexible.
+[10:12] Similar idea with this one, I created
+[10:13] this very fast-moving camera, and I
+[10:15] wanted to see how well it would track
+[10:17] the movement, and as you can see, it's
+[10:19] pretty much flawless here. Again, no
+[10:22] reference images were used. This is all
+[10:24] prompt based. For this one, I used
+[10:26] reference images, and you can see just
+[10:27] how flexible you are. Check out the
+[10:30] background here. If you add a reference
+[10:32] image that mirrors your Playblast scene
+[10:35] right here, so you have the same
+[10:36] buildings, the model will actually track
+[10:39] them. But, if you don't do that, if you
+[10:41] create a new scene, the model can also
+[10:43] work with that, and you can see the
+[10:45] structure of the building or the space
+[10:46] station here is completely different,
+[10:48] but it still works, and it still learns
+[10:50] to follow the same camera move. Still
+[10:52] amazed by this one, I really wanted to
+[10:54] check out if it could track the camera
+[10:56] movement from these Playblast characters
+[10:58] well, and it worked perfectly well.
+[11:01] Like, this is so cool. And here, it also
+[11:03] managed to get the floor
+[11:06] right. Like, there's some tiny bit of
+[11:07] sliding there because there is no floor
+[11:09] reference, but I would say it looks
+[11:11] pretty cool. And here, I also tried
+[11:13] doing the same thing, but with reference
+[11:15] images for every character and the
+[11:17] background. Next, we have this lizard
+[11:19] character, and here, I tried out giving
+[11:21] him just different outfits and putting
+[11:23] him in different locations. Now, this is
+[11:25] one of these shots where I used the
+[11:26] outline pass instead, and the reason for
+[11:29] that is I used these very like low-poly
+[11:31] spheres to indicate when the explosion
+[11:33] is going to happen. And it the reference
+[11:36] kind of took this look for the
+[11:38] explosion. And sometimes giving it like
+[11:40] the outline pass like this just gives
+[11:42] the model a bit more freedom to fill out
+[11:44] the stuff in between. Also worked really
+[11:47] well for this snow setting right here.
+[11:50] Okay, so now this is really cool. You
+[11:51] can also give the model an audio file
+[11:53] like for example lip sync and it will
+[11:55] then make the character talk. So here
+[11:58] you can see I imported this blender
+[12:00] scene and she's not moving her mouth
+[12:02] there. And then I also
+[12:04] imported this audio file down here.
+[12:07] >> Hey, um just wanted to say this also
+[12:10] works well with realistic characters.
+[12:12] >> Make sure that is the same length as
+[12:14] your clip and then I also added this
+[12:17] reference image right here. And this is
+[12:20] the prompt saying that she is talking.
+[12:23] >> Hey, um just wanted to say this also
+[12:26] works well with realistic characters.
+[12:28] >> And this also works with stylized
+[12:30] characters as well. Here we tested it
+[12:32] out with one of the shots from our
+[12:33] previous film bare minimum for the last
+[12:35] video where we used LTX to lip sync 3D
+[12:38] animation and this one works just as
+[12:42] well.
+[12:43] So here we really wanted to push the
+[12:45] model and see how well it can follow the
+[12:47] camera movement. And you can see for
+[12:49] this extreme stuff it will still break
+[12:51] apart. Because for right now the model
+[12:54] is only understanding reference images.
+[12:57] But I think in the future probably we
+[12:59] could train a lot to follow more
+[13:01] precisely or maybe there will also be
+[13:03] like something like control nets be
+[13:05] released for this model. And I'm pretty
+[13:07] confident that we will get perfect
+[13:09] precision in the future with this model.
+[13:11] Now when I compare this model to the
+[13:13] last version of our workflow I'm
+[13:15] honestly surprised how far we were able
+[13:17] to push that old model because the
+[13:19] difference is not huge I must say. But
+[13:22] the old model still had a lot of
+[13:23] limitations like for example that it
+[13:25] could only render 81 frames and we had
+[13:28] to build this elaborate fix
+[13:30] workflow to make it run in iterations
+[13:32] and stitch all together and it was just
+[13:35] a bit of a pain to work with. But with
+[13:37] this new model, that is brand new by the
+[13:39] way, we are already starting out at this
+[13:41] kind of quality. So imagine what like
+[13:44] two years of community improvement would
+[13:46] do to this model. And speaking of
+[13:48] community optimizations, like a lot of
+[13:50] these, like for example, the Laura's
+[13:51] that I used today are still in the very
+[13:53] early stages. So in a few weeks I will
+[13:55] update this workflow and it will
+[13:57] probably be already so much better. For
+[13:59] now, that's it for this one. Have fun
+[14:01] with it and thanks again to my lovely
+[14:03] patrons supporters for making this video
+[14:04] possible. See you all next time.

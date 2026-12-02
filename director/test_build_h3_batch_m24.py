@@ -49,7 +49,7 @@ def test_pin_change_makes_new_render_version():
 
 
 def test_default_pin_is_the_wan2gp_commit():
-    assert b.WAN2GP_PIN == "bd1ff5903cbc18b46c3cce3b75bd140870b536a2"
+    assert b.WAN2GP_PIN == "f4cfc1259215577be9a2ee280c41efbedfb4459a"
     assert _version(_settings())[0] == _version(_settings(), pin=b.WAN2GP_PIN)[0]
 
 

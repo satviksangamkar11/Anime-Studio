@@ -1,0 +1,16 @@
+[
+ {
+  "id": "SHOT-913",
+  "label": "SSV4-N3",
+  "prompt": "N3_BOW.txt",
+  "frames": 226,
+  "seed": 9131
+ },
+ {
+  "id": "SHOT-911",
+  "label": "SSV4-N1",
+  "prompt": "N1_SUMMON.txt",
+  "frames": 260,
+  "seed": 9111
+ }
+]

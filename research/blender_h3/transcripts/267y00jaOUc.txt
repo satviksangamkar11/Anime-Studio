@@ -1,0 +1,892 @@
+[00:01] [music]
+[00:01] >> Welcome to another video tutorial. Today
+[00:05] I will show you how to use the new
+[00:07] Minimax H3 video model, so you can
+[00:10] create awesome videos.
+[00:13] >> Welcome to my comfy UI setup, where
+[00:14] every cable has a purpose.
+[00:17] Probably.
+[00:19] Perfect. I have now connected everything
+[00:21] exactly the way I was not supposed to.
+[00:25] So,
+[00:26] I guess we are buying more VRAM.
+[00:28] >> What is your name?
+[00:29] >> I am Pixel Bunny.
+[00:32] >> Where are you coming from?
+[00:41] You always look at me like you
+[00:43] understand everything. Are you my little
+[00:45] best friend?
+[00:46] >> Of course I am, but a best friend also
+[00:48] deserves treats.
+[00:49] >> So, that is what this is about. You are
+[00:51] adorable and very clever.
+[00:53] >> Clever, cute, and hungry. That is my
+[00:55] full talent set.
+[00:57] >> Milo, be honest. Do you think I am
+[00:59] overthinking everything again?
+[01:01] >> Yes, but in a very talented way.
+[01:04] >> That is not exactly comforting, but
+[01:06] somehow it helps.
+[01:22] >> As you know, I use the comfy UI easy
+[01:24] install, like in episode 1, because it
+[01:26] has a lot of useful scripts that make
+[01:28] things easier. So, before I run Minimax,
+[01:31] I have to do some updates. I will update
+[01:33] easy install, because that will also
+[01:35] update my Pixel Roma nodes. If you have
+[01:37] another comfy UI version, just update
+[01:40] Pixel Roma nodes manually with get pull,
+[01:42] or from the manager if it works.
+[01:44] I asked for it to be added to the
+[01:46] manager again, since it was removed for
+[01:48] a while because of the problem I had
+[01:49] with GitHub in the past. Press enter to
+[01:52] exit when it shows the message.
+[01:54] Then, you need to update comfy UI.
+[01:57] You should have a similar bat file
+[01:59] somewhere, either in the update folder
+[02:01] or in the ComfyUI folder, that lets you
+[02:04] update ComfyUI.
+[02:06] This is necessary because the MiniMax
+[02:08] nodes are new, and you do not have them
+[02:10] in older ComfyUI versions.
+[02:12] Then, to speed things up, it helps to
+[02:15] have Sage Attention. If you do not have
+[02:17] it, with easy install, it is quite easy
+[02:19] to install. From the add-ons folder, run
+[02:22] this bat file, and if all these things
+[02:25] are green, it should work correctly. If
+[02:27] you get messages in red, then maybe your
+[02:29] video card is not supported. This is for
+[02:31] Windows and Nvidia cards. I had some
+[02:33] problems with 20 series video cards, but
+[02:36] on the 30 series, 40 series, and 50
+[02:39] series, it should work correctly.
+[02:41] So, after you run that, you will have
+[02:44] this extra ComfyUI startup bat file with
+[02:47] Sage Attention. If we take a quick look
+[02:49] inside, we can see it has these
+[02:51] arguments, so it knows to start with
+[02:53] Sage Attention.
+[02:55] This means we do not need to add extra
+[02:57] Sage Attention nodes to our workflow.
+[03:00] In fact, if you have Sage Attention
+[03:02] nodes in your workflow, it is better to
+[03:04] start ComfyUI normally and let the nodes
+[03:07] do the job. But, I prefer this method
+[03:09] because it gives me smaller workflows,
+[03:11] and it works the same.
+[03:13] So, now, in the launcher, I can start
+[03:16] either the desktop or browser version of
+[03:18] ComfyUI with Sage Attention. You can see
+[03:21] that when it starts, it says it is using
+[03:24] Sage Attention.
+[03:25] I added a version check Pixel Roma node
+[03:28] here, so you can see which ComfyUI
+[03:30] version and which version of Pixel Roma
+[03:33] nodes I have at the moment of recording.
+[03:36] Make sure you have this version or a
+[03:37] newer one, not an older version.
+[03:40] Then, you can download the free
+[03:41] workflows. In the ComfyUI folder, look
+[03:45] for the user folder, then default, and
+[03:47] finally workflows. You can place the
+[03:50] downloaded folder with the workflows
+[03:52] there.
+[03:53] I removed the resources and left only
+[03:55] the actual workflows in that folder.
+[03:57] So now in ComfyUI, you should see the
+[04:00] new workflows. If not, use this refresh
+[04:03] button. You have them organized in the
+[04:05] same order that I present them in this
+[04:07] tutorial.
+[04:08] Some of you may have noticed some new
+[04:10] buttons here, like a W letter and a
+[04:12] question mark.
+[04:14] This new button or the Alt + W shortcut
+[04:17] opens the workflow manager that I built
+[04:19] for you. This is a long video, so I will
+[04:22] keep this part short. Basically, you can
+[04:25] move and arrange workflows, rename them,
+[04:28] and do pretty much anything you want
+[04:30] with them, so you can stay organized.
+[04:32] But the best way to get started is to
+[04:34] click this help button and read about
+[04:36] everything it can do. It has a large
+[04:38] help section, so it should include the
+[04:40] basics you need to figure it out. You
+[04:42] can click W again to close it. You also
+[04:45] have this help file for all Pix2Pix
+[04:47] nodes, so you can easily find out how to
+[04:49] use them and what they do.
+[04:51] I hope the ComfyUI team creates
+[04:53] something similar for their nodes as
+[04:54] well to make things easier.
+[04:57] So click around, search, and look at
+[04:59] what each node does. You can also find a
+[05:01] lot of other useful information there.
+[05:04] If you do not want to see those buttons,
+[05:06] you can go to settings, then look for
+[05:08] Pix2Pix and scroll down until you find
+[05:10] these settings.
+[05:12] From here, you can hide all the buttons
+[05:15] or only the ones you want. You can use
+[05:17] the shortcut for workflows and the help
+[05:20] section can also be opened from each
+[05:21] Pix2Pix node. For a line, you need to
+[05:24] have it enabled for it to work.
+[05:26] So let me move on to the MiniMax H3
+[05:28] model.
+[05:29] First, I will open the folder with the
+[05:31] workflows for this model.
+[05:33] By the way, you can add workflows to
+[05:35] favorites, and you can also right-click
+[05:37] them to see more options, including one
+[05:40] that lets you add a preview cover for
+[05:41] that workflow.
+[05:43] If you select a workflow, like this
+[05:45] text-to-video workflow, it will show you
+[05:47] a preview and useful information on the
+[05:49] right.
+[05:50] Scroll down and you can see which model
+[05:53] it uses and a lot of other information.
+[05:55] You can also add a note to the workflow,
+[05:58] so you can search for it by that note
+[05:59] later. Double-click a workflow to open
+[06:02] it or use the open button.
+[06:04] I tried to make the workflows simple and
+[06:06] easy to use and to reduce the number of
+[06:08] nodes where possible. All the things you
+[06:10] need for these workflows are in this
+[06:12] note. The most important one is the
+[06:14] MiniMax H3 model, which is quite big and
+[06:17] you can click this button to see more
+[06:19] versions. So, here is a list of them.
+[06:22] There are actually two models with
+[06:24] different quantizations. One is first
+[06:26] last frame to video and one is reference
+[06:28] to video.
+[06:30] No matter what video card you have, even
+[06:32] if it is powerful,
+[06:34] I still recommend that everyone uses
+[06:36] this model, the pruned INT8 version.
+[06:39] The rest are slower with not much
+[06:41] improvement in quality. For the
+[06:43] reference model, use this version as
+[06:44] well, but I already have the correct
+[06:46] model selected in the downloaded
+[06:48] workflow, so you do not have to worry
+[06:49] about it. Then, there is one thing that
+[06:52] many people do not seem to talk about,
+[06:54] the license.
+[06:55] If we read the license, we can see that
+[06:57] some territories are excluded from it.
+[07:00] The European Union, United Kingdom,
+[07:02] Korea, and United States of America are
+[07:05] not covered by this license.
+[07:07] I assume this is happening because of
+[07:09] legislation in those countries and
+[07:11] instead of having problems, they added
+[07:13] this condition to the license.
+[07:15] But, does that mean no one from those
+[07:17] countries can use it? I added another
+[07:19] link here where you can read more about
+[07:21] the license and they explain it in more
+[07:23] detail.
+[07:24] They explain that they had to choose
+[07:26] between not releasing the model until it
+[07:28] complied with the legislation in those
+[07:30] countries or releasing it while
+[07:32] excluding those countries or something
+[07:35] similar.
+[07:36] I am from Europe, so how can I use it if
+[07:39] Europe is excluded?
+[07:40] There is a link here to an application
+[07:42] form. It asks for an organization.
+[07:45] I am not sure if this also applies to
+[07:47] people without an organization, but you
+[07:49] probably do not need this license anyway
+[07:51] if you only use it for fun and personal
+[07:53] use.
+[07:54] So, I click this application form and
+[07:56] completed my details. I have the
+[07:58] Pixerama company, which is a one-person
+[08:00] company where I do everything myself.
+[08:03] Then it asks about annual revenue, and
+[08:05] obviously I do not make that amount of
+[08:07] money. After that, you have to check a
+[08:10] lot of terms confirming that you agree
+[08:12] to comply with the license.
+[08:14] I am not a lawyer, but I think this
+[08:16] means they give the responsibility to
+[08:18] you, so they cannot be held accountable
+[08:20] for any problems caused by how you use
+[08:22] the model. This keeps them safe, and I
+[08:25] am happy that I can use the model. So,
+[08:27] everyone is happy.
+[08:29] That is how I did it so I could use the
+[08:30] models on my channel. I received an
+[08:33] email confirming that I was approved,
+[08:35] and that was all.
+[08:36] So, let me show you how to get the
+[08:37] models.
+[08:38] Use this button to download the model.
+[08:41] It will take a while because of its
+[08:42] size.
+[08:43] After downloading it, navigate to your
+[08:45] ComfyUI folder, go to models, then
+[08:48] diffusion models, and create an H3
+[08:51] folder to keep things organized.
+[08:53] Place the model for this workflow inside
+[08:55] that folder. I have two models because I
+[08:58] also downloaded the reference model for
+[09:00] the other workflows.
+[09:01] Now you have the Mini Max model. Next,
+[09:04] we need a text encoder. Download this
+[09:06] Qwen model, which is also big but very
+[09:09] smart with 32 billion parameters. Until
+[09:12] now, we used models with 4 and 8 billion
+[09:15] parameters. Place it in the text
+[09:17] encoders folder.
+[09:19] For the VAE, we have two models because
+[09:21] this model also supports audio. Download
+[09:24] both of them into the VAE folder, and
+[09:26] then you can load them into these nodes.
+[09:29] As for the custom nodes, you know me, I
+[09:31] try to keep things simple. Only Pixerama
+[09:34] nodes are used. I also included a custom
+[09:36] ChatGPT link I made for prompting, but I
+[09:39] will talk more about that later.
+[09:41] After all the models have finished
+[09:43] downloading, you can press R to refresh
+[09:45] the node definitions, and everything
+[09:47] should work if the files have the same
+[09:49] names and are placed in the correct
+[09:51] folders. If not, you will need to select
+[09:54] them manually inside the nodes. Like I
+[09:56] said, I like simple workflows. So,
+[09:59] compared with what you find on the
+[10:00] internet, this should be much easier to
+[10:03] use. I added some steps in blue for you
+[10:05] to follow, and this workflow only needs
+[10:07] three steps from you. Let me start with
+[10:10] the first one, where you can choose the
+[10:11] orientation and size. I added some of my
+[10:14] favorite sizes here, which I recommend
+[10:16] depending on your video card. The more
+[10:18] VRAM you have, the larger the size you
+[10:21] can generate. People have tested this
+[10:23] even on a video card with 8 GB of VRAM,
+[10:26] and it worked if they had enough system
+[10:27] RAM and dynamic VRAM was enabled.
+[10:30] Remember to switch between portrait and
+[10:32] landscape, since that decides the ratio.
+[10:35] Because we are making videos, I did not
+[10:37] include a square ratio, but you can add
+[10:39] one as well. If you go to settings, you
+[10:42] can add the sizes you want here, change
+[10:44] their order, remove sizes, or add more.
+[10:47] I included all the sizes the model can
+[10:49] generate, and I added a star next to the
+[10:51] ones that I think work well. For the
+[10:54] optimal size, I think this one is the
+[10:56] best, but I did many of my tests using
+[10:59] this size. MiniMax also prefers sizes
+[11:02] that are multiples of 32, so I enabled
+[11:05] that option.
+[11:06] No matter what size you enter, it will
+[11:08] round it to a compatible value. So, that
+[11:11] is the Pix Aroma sizes node. I only
+[11:13] changed the title to make it easier to
+[11:15] use. For this video recording, I will
+[11:17] select portrait and this size.
+[11:20] Then, I created another node for the
+[11:22] duration. If we go to settings, you can
+[11:25] add your custom durations here in
+[11:26] seconds. I also added a few ready-made
+[11:29] formulas directly into the node. By
+[11:31] default, it uses this Min Max H3
+[11:35] formula, but you can use others for
+[11:37] different workflows or create your own
+[11:38] formula. The cool part is that you can
+[11:41] turn it into a slider if you want and
+[11:43] adjust the values, or you can just type
+[11:45] them if you prefer that. I like this
+[11:47] button version because I can add only
+[11:49] the values I need. So, I will use a
+[11:52] 3-second video for this test.
+[11:54] Then comes the long detailed prompt. The
+[11:57] more details you add, the better it can
+[11:59] understand what you are asking for. You
+[12:01] can write all of that by hand, but I
+[12:03] cannot write prompts that are so
+[12:05] detailed and structured in a way that AI
+[12:07] understands perfectly. So, why not use
+[12:10] AI to create prompts for AI, right? Even
+[12:13] if a short prompt might work well, you
+[12:16] give the model too much freedom to
+[12:17] invent things.
+[12:18] That is why I built this custom Chat
+[12:20] GPT.
+[12:21] You can click on it and use it. It
+[12:24] should also work with a free
+[12:25] subscription, but you can use another
+[12:27] LLM if you want. I will also provide
+[12:29] some prompt formulas inside the workflow
+[12:31] archive. Since I created this GPT, I can
+[12:34] also edit it, so you can see how I set
+[12:37] it up.
+[12:38] In the configure tab, I added
+[12:40] instructions telling it to use the
+[12:41] attached knowledge. Here, I uploaded
+[12:44] this text file with the long formula
+[12:46] that explains how to write the prompts.
+[12:49] The formulas are also inside this folder
+[12:51] that you downloaded with the workflows.
+[12:53] There is one for the reference model and
+[12:55] one for text to video and first last
+[12:57] frame to video.
+[12:58] You can look at them, change them, and
+[13:01] adapt them however you want. So, back to
+[13:03] the custom GPT. You need to tell it what
+[13:06] type of prompt you want. Is it for text
+[13:08] to video? Is it for first frame to
+[13:10] video? Or is it for first frame last
+[13:12] frame to video? This helps it choose the
+[13:14] correct prompt structure.
+[13:16] In this case, I want a text to video
+[13:18] prompt. Then I describe in my own words
+[13:21] what I want, and I hope it understands
+[13:23] me. And I got a long detailed prompt for
+[13:26] that. Some parts look like instructions,
+[13:28] but that is fine because it helps the
+[13:30] model understand what I want it to do.
+[13:33] You can see how it describes everything
+[13:34] and also how it uses English.
+[13:37] I tried it with other languages and it
+[13:39] works. It says it supports 11 languages,
+[13:42] but I also tried Romanian and it worked.
+[13:45] Sometimes it mixed up one word, but
+[13:47] overall it worked well.
+[13:49] I added a run timer here so I can see
+[13:51] how long it takes, but more recently I
+[13:53] prefer using a run log because I can see
+[13:56] the history for each run.
+[13:58] Let me run it and see how it works. It
+[14:00] loads all the models and then the prompt
+[14:02] and settings go into this new Mini Max
+[14:05] node created by the Comfy UI team. After
+[14:08] that, it goes into the K sampler where I
+[14:10] use 20 steps and set CFG to one because
+[14:13] we do not have a negative prompt. For
+[14:15] the sampler, I used res multi step and
+[14:18] for the scheduler, I used simple. Some
+[14:21] people also recommend beta, so you can
+[14:23] try that one as well.
+[14:25] Then I ran into a problem and got an
+[14:26] error. What could it be, I wonder? I
+[14:29] recorded this because some of you might
+[14:31] get the same error and I will show you
+[14:33] what fixed it for me.
+[14:35] What I did was close Comfy UI.
+[14:38] Then, inside the bat file I used to
+[14:41] start Comfy UI, I had this argument that
+[14:44] disabled dynamic V RAM.
+[14:46] You could remove it manually and save
+[14:48] the file, but to make sure all the bat
+[14:50] files are set correctly and have that
+[14:51] argument removed, I will do something
+[14:53] else.
+[14:54] If you use a GGUF model, you might want
+[14:56] dynamic V RAM disabled, but in this
+[14:58] case, I want it enabled. So, I go to
+[15:01] add-ons, then tools, and toggle it
+[15:04] easily using this bat file.
+[15:06] Now, it removed that argument. If I go
+[15:09] back and check, you can see that the
+[15:11] argument is no longer there, so
+[15:12] everything should work now. But, let me
+[15:15] test it. I open Comfy UI again and run
+[15:18] the workflow. And now I got the video I
+[15:20] described.
+[15:23] >> Do you like my cat?
+[15:28] Do you like my cat?
+[15:30] >> I will run it again, and then I can add
+[15:32] a label for each recorded run time. By
+[15:35] the way, you can now right-click the
+[15:37] node, go to node settings, and enable
+[15:40] this option. Then you can close the
+[15:42] settings, and look, now it shows my
+[15:45] video card along with the VRAM and RAM I
+[15:47] have. Pretty cool, right? And the second
+[15:51] video looks like this.
+[15:53] >> Do you like my cat?
+[15:58] Do you like my cat?
+[16:00] >> I also did some tests while I was not
+[16:02] recording, so the recording would not
+[16:04] affect the generation times.
+[16:06] And here is what I got.
+[16:08] All the tests are for a 5-second
+[16:10] text-to-video workflow.
+[16:12] I did 10 runs, and for each run, I
+[16:15] increased the resolution to see how it
+[16:17] affected the total running time. The
+[16:19] higher the resolution, the more time it
+[16:21] takes, but the increase is not linear.
+[16:24] For example, for this resolution, it
+[16:26] took around 3 minutes, but for full HD,
+[16:28] it took 10 minutes.
+[16:30] So, I prefer to create a 15-second video
+[16:32] at a lower resolution instead.
+[16:37] >> [music]
+[16:48] [music]
+[16:52] [music]
+[16:57] [music]
+[17:03] [music]
+[17:09] [music]
+[17:14] [music]
+[17:25] [music]
+[17:26] >> So, you saw that the higher the
+[17:27] resolution, the better it looks, but it
+[17:30] also takes more time to generate. Let me
+[17:33] move now to the first frame to video
+[17:34] workflow, since we also want to control
+[17:37] the first frame, so we can animate
+[17:38] exactly the image we want. This workflow
+[17:41] uses the same models and nodes. There is
+[17:44] one extra thing here, an image, and that
+[17:47] image is connected to the first frame
+[17:49] input in the minimax node. After the
+[17:51] image is loaded, step two is to choose
+[17:54] the duration. The longer the video, the
+[17:56] more time it takes, but at least the
+[17:58] increase is more linear.
+[18:00] So, if you know the generation time for
+[18:02] 3 seconds, it will take around twice as
+[18:04] long for 6 seconds, three times as long
+[18:06] for 9 seconds, and so on. To make things
+[18:09] easier, instead of constantly changing
+[18:12] the video size, checking the image
+[18:14] ratio, and adjusting everything
+[18:16] manually, we can do all of that with a
+[18:18] single click. So, I built another node
+[18:21] called longest side.
+[18:22] It takes the image from the load image
+[18:24] node, makes the dimensions multiples of
+[18:26] 32, and sets the longest side of the
+[18:29] video to the value you choose here,
+[18:31] while keeping the original ratio. Then,
+[18:33] step four is the prompt. For longest
+[18:36] side, we have some settings here. You
+[18:38] can see that for this workflow, I used
+[18:41] 32. You can change that from here by
+[18:43] clicking the button multiple times.
+[18:46] You can choose the longest side of the
+[18:48] video from here. I added the recommended
+[18:50] values, but you can add more.
+[18:53] You can even use a different ratio if
+[18:55] you want to crop the image.
+[18:56] For example, if I want a square video, I
+[18:59] can select that.
+[19:01] Then, from the settings, I can choose
+[19:04] whether the crop should be centered or
+[19:05] positioned differently.
+[19:07] In this case, because the woman is near
+[19:09] the top, a centered crop would remove
+[19:11] her face, so a top crop would work
+[19:13] better. But I do not plan to crop the
+[19:16] image. So, most of the time I prefer to
+[19:18] keep a ratio that is as close as
+[19:20] possible to the original image. For the
+[19:22] size tabs, you can also add your own
+[19:24] values here. So, I can change them
+[19:27] however I want, and then the buttons are
+[19:29] updated here. The next time I click that
+[19:31] button, it will use the new size.
+[19:34] I will put it back to the default
+[19:35] settings for this workflow. Then, for
+[19:37] the prompt, I usually take a screenshot
+[19:40] of the load image node. After that, I go
+[19:43] to chat GPT and open the custom chat
+[19:46] GPT. I ask for a first frame to video
+[19:49] prompt, paste the screenshot, and then
+[19:51] describe what I want to happen. Chat GPT
+[19:54] is quite good at this.
+[19:55] Now, I have a long prompt that I can
+[19:57] copy and paste here. I will use 5
+[20:00] seconds and then run the workflow. I
+[20:02] just noticed that I forgot to remove the
+[20:04] square crop. So, I will cancel the
+[20:06] generation, set it to keep the original
+[20:09] ratio because I do not want to crop, and
+[20:11] run it again. It took around a minute
+[20:13] and a half. Let me check the result.
+[20:18] >> Well, hello there, little sweetheart.
+[20:23] Well, hello there, little sweetheart.
+[20:25] >> If I check the prompt, you can see that
+[20:27] it used the English tag there, along
+[20:29] with the words in English. But like I
+[20:32] said, you can use other languages, too.
+[20:34] Here is an example in Romanian.
+[20:49] >> [laughter]
+[20:52] >> I did tests with 5, 10, and 15-second
+[20:55] videos, and the time is around double
+[20:57] for each extra 5 seconds. But the
+[21:00] maximum for Minimax is 15 seconds,
+[21:02] anyway. I tried to increase the
+[21:04] resolution to this one, and now for 15
+[21:06] seconds, I got 13 minutes. So, it is
+[21:09] almost like 1 minute of running time per
+[21:11] second of video at this resolution. Here
+[21:14] are a few more tests for image to video,
+[21:16] and it is almost the same as text to
+[21:18] video, just with a few extra seconds,
+[21:21] maybe around five extra seconds at HD
+[21:23] resolution.
+[21:25] I now have some volunteers on Discord
+[21:27] who test my workflows, called bug
+[21:29] hunters. And here is an example of tests
+[21:32] on 16 GB V RAM. They tried it with Sage
+[21:35] attention and also with some extra
+[21:37] nodes.
+[21:38] With easy cache, it reduced the time,
+[21:41] but the results were worse. So, I prefer
+[21:43] the quality.
+[21:45] The generation times with Sage attention
+[21:47] as arguments and with nodes are similar.
+[21:50] So, I prefer using the arguments until
+[21:52] someone releases better nodes.
+[21:54] It is time to move to the next workflows
+[21:56] that use, besides the first frame, also
+[21:59] a last frame. So, you have control over
+[22:01] where it ends as well.
+[22:03] For this example, I tried two different
+[22:05] bunny images to see if it can do a
+[22:07] transition. So, I started with this
+[22:09] bunny sitting as the first frame, then
+[22:11] this ballerina bunny as the second
+[22:13] frame.
+[22:14] I set it to 4 seconds. I let it keep the
+[22:17] ratio and this longest side, and that is
+[22:20] taken from the first frame, since that
+[22:22] usually decides the ratio of the image.
+[22:25] So, that first frame is connected here,
+[22:27] and then it goes into the Min Max node
+[22:29] into the first frame input. The second
+[22:32] image is connected to the last frame
+[22:33] input. I will run this workflow.
+[22:36] And just to give you an idea of how I
+[22:38] prompted it, I took a screenshot of both
+[22:40] nodes, and in Chat GPT, I asked for a
+[22:43] prompt for first frame, last frame to
+[22:45] video. Then you add how you want the
+[22:47] transformation to happen.
+[22:49] I wanted a 5-second video, and it gave
+[22:51] me a long prompt.
+[22:53] And the result for this workflow looks
+[22:55] like this.
+[22:57] >> [music]
+[23:02] [music]
+[23:04] >> For the next workflow, you can use it to
+[23:06] get the last frame of a video. So, you
+[23:08] decide how the video should end. So, for
+[23:10] example, I have this ballerina bunny.
+[23:13] I set the duration to 4 seconds, and I
+[23:15] kept the ratio and generated the video
+[23:18] at this longest side. With a long
+[23:20] prompt, the image should be connected
+[23:22] only to the last frame input, and you
+[23:24] leave the first frame input empty, so
+[23:26] the model can invent that part.
+[23:28] So, if I run this workflow, I get this
+[23:30] result.
+[23:33] >> [music]
+[23:39] >> So, it is very easy to make the video
+[23:41] end on a certain image, and you do not
+[23:44] have to generate two images all the
+[23:45] time. So, all these four workflows use
+[23:48] the first model, the first last frame to
+[23:50] video model.
+[23:51] Now, I am moving to one that uses
+[23:53] reference instead. I have one workflow
+[23:55] here for two images and one for three
+[23:57] images. Let me start with the two image
+[24:00] one first. Make sure you downloaded this
+[24:02] reference video model, because it will
+[24:04] not work correctly with the first one.
+[24:06] Then, for ChatGPT, I made a different
+[24:09] one, because reference works a little
+[24:10] differently. It does not start with a
+[24:12] certain frame or end with it. It looks
+[24:15] at the references and generates
+[24:16] something new from them.
+[24:18] So, for the prompt, I will just take a
+[24:20] screenshot of these two images, and then
+[24:22] in ChatGPT, I paste it and ask for a
+[24:25] reference to video prompt for these two
+[24:27] images. Then, you describe how you want
+[24:29] it. I already did that for this long
+[24:31] prompt, and the result is this.
+[24:36] >> Are you ready to escape this summer?
+[24:41] Are you ready to escape this summer?
+[24:43] >> That is just a simple example, but you
+[24:45] can do more complex things. Let me show
+[24:48] you another example with three images.
+[24:50] It can do more than three, you just
+[24:52] connect more images there in the Min Max
+[24:54] node. It can do a maximum of nine
+[24:56] images, three short clips of around 5 to
+[24:59] 15 seconds, but for me that took forever
+[25:02] to generate. I am not sure if that is a
+[25:04] bug, but I could not get it working
+[25:06] properly.
+[25:07] It can also use three audio files with a
+[25:10] maximum of 12 files combined. I will
+[25:12] show audio examples in a few minutes.
+[25:15] Since this uses images as references,
+[25:18] the ratio of the images does not matter
+[25:20] that much. So, I can use custom ratios
+[25:23] here.
+[25:24] So, decide on the maximum resolution you
+[25:26] want to use and do not forget to choose
+[25:28] portrait or landscape. I tell you this
+[25:31] because I forgot many times to switch
+[25:33] it. I could make it follow the ratio of
+[25:35] the first image like in the other
+[25:37] workflows, but then I have to keep in
+[25:39] mind that the first image must have the
+[25:41] correct ratio.
+[25:42] This way, I know I can use images with
+[25:45] any ratio and I choose the video ratio
+[25:47] myself.
+[25:48] So, I want this bunny wearing that
+[25:50] orange outfit in an exotic location like
+[25:53] the last image. I used ChatGPT for the
+[25:56] prompt and the result is this one.
+[25:58] >> Hello from paradise.
+[26:03] Hello from paradise.
+[26:08] >> Add more load image nodes there, connect
+[26:10] them, and save your own workflows based
+[26:12] on these.
+[26:13] Now, let me move to the next group,
+[26:15] which can also use an audio reference
+[26:17] combined with an image. It does not do
+[26:20] audio to audio. So, I have one workflow
+[26:22] here for speaking and one for singing.
+[26:25] Let me start with the singing workflow
+[26:27] first.
+[26:28] Like I said, it uses the same reference
+[26:30] video model. You set the duration of the
+[26:32] video and I made it so that it also
+[26:34] affects the uploaded audio, which helps
+[26:37] you get better results.
+[26:38] From this load audio Pix Aroma node, you
+[26:41] can upload an audio file or select one
+[26:43] from the input folder. You can see that
+[26:46] when I select a different duration here,
+[26:48] it also adjusts this orange selection.
+[26:51] To make that work, the seconds output is
+[26:53] connected here. So, the selected audio
+[26:55] section always matches the chosen
+[26:57] duration.
+[26:59] >> [music]
+[27:03] >> I can move this 3-second selection to
+[27:05] the right to start at a different point.
+[27:10] So, everything is controlled. If I
+[27:12] disconnect the seconds input, now I have
+[27:14] more control and can adjust it manually
+[27:16] however I want. I am showing you this
+[27:19] because it can be useful for other
+[27:20] workflows, but for this one, it is
+[27:23] easier to leave the seconds input
+[27:25] connected. Also, check the settings and
+[27:27] help sections for more information. If
+[27:30] you set a duration longer than the
+[27:31] actual audio, you can either add silence
+[27:34] or loop the audio. So, I will reconnect
+[27:37] the seconds input. Let me pick 5 seconds
+[27:39] and play it to see which part will be
+[27:41] used for singing by looking at that
+[27:43] white line.
+[27:45] >> [music]
+[27:54] [music]
+[27:58] >> Maybe I will make it shorter and use 3
+[28:00] seconds.
+[28:03] >> [music]
+[28:04] >> Okay, that part seems good for the
+[28:06] input. I have a universal prompt here
+[28:08] that works with almost anything. You can
+[28:10] adjust it if needed, but it should work
+[28:12] most of the time as it is. Now, I will
+[28:14] run it.
+[28:16] I forgot to mention that you set the
+[28:17] size of the final video from here using
+[28:20] the longest side. This workflow also has
+[28:22] this new H3 audio sync node that I made.
+[28:26] If you click more, you can see that it
+[28:28] helps keep the audio consistent. It is
+[28:30] too complex for me to fully understand
+[28:32] what it does, but Claude figured it out
+[28:34] and I got good results.
+[28:36] And the final result is this one.
+[28:40] >> [music]
+[28:40] [singing]
+[28:45] >> You can adjust the prompt if you want
+[28:47] some extra movement there. For example,
+[28:50] I can add that the bunny puts his hands
+[28:51] in the air while dancing or something
+[28:53] similar. Then I run it again and I got
+[28:56] this.
+[28:57] >> [music]
+[29:01] [singing]
+[29:03] >> For some seeds, I got barely visible
+[29:05] lines in the generated video. I am not
+[29:08] sure if it is because I used a low
+[29:10] resolution, if the model sometimes does
+[29:13] that, or if there is a wrong setting
+[29:15] somewhere. It is just something that
+[29:17] appears sometimes, usually around the
+[29:19] middle of the screen. Moving now to the
+[29:21] second workflow, which is similar to the
+[29:23] first one, but has a different prompt.
+[29:26] So, I add the voice here.
+[29:29] I can talk now since we have the Minimax
+[29:31] H3 model. Maybe I will make it shorter
+[29:34] and use only 3 seconds. I can talk now
+[29:37] since we have the Minimax H3 model.
+[29:40] I set the size for the longest side, so
+[29:42] it generates faster, and now I will run
+[29:44] it. You can see how I set up the prompt,
+[29:47] but feel free to adjust it. Maybe you
+[29:49] can find a better one, but this worked
+[29:51] well for me. You also have more settings
+[29:53] in the audio sync node. I made it so the
+[29:56] audio does not go beyond 15 seconds,
+[29:59] since Minimax can only generate a
+[30:00] maximum 15-second video anyway.
+[30:03] If the audio clip is longer, I set it to
+[30:06] warn me, but you can also make it stop
+[30:08] the run if you want. You also have the
+[30:10] same options to add silence or loop the
+[30:13] audio if the clip is too short. And the
+[30:15] result is this one. I can talk now since
+[30:18] we have the Minimax H3 model. I can talk
+[30:20] now since we have the Minimax H3 model.
+[30:24] Even if it is a video model, Minimax can
+[30:26] generate images or edit images, but it
+[30:29] is a little slow, so I still prefer the
+[30:31] CreaT model for that. But if you already
+[30:34] have the model, at least you know it is
+[30:36] an option.
+[30:37] So, for this portrait landscape node, I
+[30:40] added a setting so it is constrained to
+[30:42] multiples of 32. And you put your sizes
+[30:44] there and just flip it to get the right
+[30:46] ratio. You add a long prompt and you can
+[30:49] run it. So, it took 45 seconds for a
+[30:51] full HD image, and the result is not bad
+[30:54] if you do full HD.
+[30:57] If you reduce the size, you get faster
+[30:59] generation, like only 17 seconds. But,
+[31:02] the result is not great, more like a
+[31:05] frame from a low-quality video, which in
+[31:07] fact it is. It generates like a batch of
+[31:10] five frames and picks the first one,
+[31:12] index zero, from that. I could not set
+[31:15] the length to one because the node gave
+[31:17] an error. I think MiniMax likes five
+[31:19] frames at once.
+[31:20] And now, let me try the edit workflow.
+[31:23] It is similar to that one, but this time
+[31:25] we load an image, and I added here what
+[31:28] to change.
+[31:29] But, longer prompts that give details
+[31:31] about what should change and what should
+[31:33] stay the same could work better. I tried
+[31:35] with a smaller size this time for edit,
+[31:38] using this one. It has the same get
+[31:40] image from batch like before.
+[31:42] And the loaded image is connected to the
+[31:44] first frame. And this time it took
+[31:46] around a minute. So, it changed the hair
+[31:48] like I asked, but it is losing a bit of
+[31:51] quality. You can get away with small
+[31:53] details, but sometimes it can change
+[31:55] more things. For example, sometimes it
+[31:58] changed the text to pink also, not only
+[32:00] the hair, but it depends on the seed. In
+[32:03] this case, it worked even with a short
+[32:05] prompt. So, do not forget to check the
+[32:08] help for each Pix a Roma node, so you
+[32:10] can learn more about the node. That help
+[32:12] is updated when I update the node and
+[32:14] change something in it. Search for the
+[32:16] things you need, and I hope all these
+[32:18] nodes are useful for you. I will leave
+[32:20] you with a few more examples of videos
+[32:22] generated with MiniMax.
+[32:24] >> Meet the Pix a time machine, because
+[32:26] waiting for the weekend is basically
+[32:29] unbearable.
+[32:30] >> Destination selected, medieval era.
+[32:33] >> Okay, definitely older than my
+[32:35] apartment.
+[32:37] Pick the time machine. Travel smarter.
+[32:40] Everyone has a smartphone. I wanted
+[32:42] something fresher.
+[32:44] Hey Apple phone, what's on my schedule?
+[32:45] First, a call. Then, a snack. Hopefully
+[32:49] not in that order.
+[32:51] Finally,
+[32:52] a phone with appeal. I was going to say
+[32:54] [music] that.
+[32:55] Hey guys, welcome with me into this
+[32:56] amazing jungle. It's so beautiful here.
+[32:59] Look at this flower. The color is
+[33:00] incredible. It's even more beautiful in
+[33:02] real life. Oh my god, look a little
+[33:04] monkey.
+[33:05] He's so cute. This is definitely the
+[33:07] best part of the trip. Say bye, little
+[33:09] guy. Welcome back to the vlog. Today, we
+[33:11] are exploring the jungle where
+[33:12] everything is beautiful, wet, and
+[33:14] probably trying to eat something. Look
+[33:15] at these flowers. They are gorgeous,
+[33:17] peaceful, and suspiciously perfect.
+[33:19] Okay, that flower has teeth and it just
+[33:21] caught a dragonfly. I officially take
+[33:22] back the word peaceful. Let's leave
+[33:23] before it discovers food delivery.
+[33:28] >> [music]
+[33:33] [music]
+[33:40] >> I I knew it. The cheese thief always
+[33:42] returns to the scene of the crime.
+[33:44] >> Thief is such a harsh word. I prefer
+[33:45] tiny cheese consultant.
+[33:47] >> And what exactly does a cheese
+[33:48] consultant do?
+[33:49] >> Quality control. Very brave work.
+[33:50] Extremely delicious work.
+[33:52] >> Fine, but I am supervising the
+[33:54] investigation.
+[33:57] >> [music]
+[34:04] [music]
+[34:08] [music]
+[34:12] [snorts]
+[34:18] [music]
+[34:27] [music]
+[34:31] >> Frontline tested. Planet approved. This
+[34:34] is the Vorax [music] 9. Dense alloy
+[34:36] frame, stabilized plasma chamber,
+[34:39] beautiful recoil management. In the
+[34:41] right hands, it ends arguments before
+[34:43] they begin. And yes, it comes in matte
+[34:45] black.
+[35:01] >> [music]
+[35:11] [music]
+[35:16] >> That is all for today. Leave a like and
+[35:18] a comment if you found this useful.
+[35:20] Thank you legends and everyone who
+[35:22] supports this channel. You are amazing.
+[35:25] Have a great day.

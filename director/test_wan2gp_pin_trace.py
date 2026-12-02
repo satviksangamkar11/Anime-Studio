@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 
 SRC = Path("D:/aai work/kaggle_h3_test/wan2gp_src")
-PIN = "bd1ff5903cbc18b46c3cce3b75bd140870b536a2"
+PIN = "f4cfc1259215577be9a2ee280c41efbedfb4459a"
 needs_src = pytest.mark.skipif(not SRC.is_dir(), reason=f"pinned Wan2GP source folder missing: {SRC}")
 
 FL = {"id": "SHOT-04", "mode": "fl2va", "seconds": 5, "start": "a.png", "end": "b.png", "style": "Flat 2D cel anime.",
@@ -143,24 +143,24 @@ def test_cli_chain_order_in_validate_task():
     for c in ast.walk(vt):
         if isinstance(c, ast.Call) and isinstance(c.func, ast.Name):
             calls.setdefault(c.func.id, c.lineno)
-    assert calls["clean_settings"] == 9734
+    assert calls["clean_settings"] == 9969
     assert calls["validate_settings"] > calls["clean_settings"]
     assert "_parse_settings_json" in {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
-    assert any(isinstance(n, ast.FunctionDef) and n.name == "_parse_settings_json" and n.lineno == 2248 for n in tree.body)
-    assert _line("wgp.py", 9744).strip().startswith("override_inputs, _, _, _, validation_error = validate_settings(")
-    assert _line("wgp.py", 9747).strip() == "inputs.update(override_inputs)"
+    assert any(isinstance(n, ast.FunctionDef) and n.name == "_parse_settings_json" and n.lineno == 2289 for n in tree.body)
+    assert _line("wgp.py", 9979).strip().startswith("override_inputs, _, _, _, validation_error = validate_settings(")
+    assert _line("wgp.py", 9982).strip() == "inputs.update(override_inputs)"
 
 
 @needs_src
 def test_clean_settings_reaches_handler_fix_settings():
     tree = _tree("wgp.py")
     cs = _func(tree, "clean_settings")
-    assert any(isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == "fix_settings" and c.lineno == 1993
+    assert any(isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == "fix_settings" and c.lineno == 2034
                for c in ast.walk(cs))
     fs = _func(tree, "fix_settings")
     handler_calls = [c.lineno for c in ast.walk(fs) if isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute)
                      and c.func.attr == "fix_settings"]
-    assert handler_calls == [3500]
+    assert handler_calls == [3550]
 
 
 @needs_src
@@ -170,9 +170,9 @@ def test_handler_fix_settings_pops_strength():
     methods = {n.name: n for n in fam.body if isinstance(n, ast.FunctionDef)}
     assert _pop_strings(methods["fix_settings"]) == 1
     assert _pop_strings(methods["update_default_settings"]) == 1
-    assert methods["fix_settings"].lineno == 1359
-    assert _line("models/minimax_h3/minimax_h3_handler.py", 1360).strip() == 'ui_defaults.pop("input_video_strength", None)'
-    assert _line("models/minimax_h3/minimax_h3_handler.py", 1416).strip() == 'ui_defaults.pop("input_video_strength", None)'
+    assert methods["fix_settings"].lineno == 1653
+    assert _line("models/minimax_h3/minimax_h3_handler.py", 1654).strip() == 'ui_defaults.pop("input_video_strength", None)'
+    assert _line("models/minimax_h3/minimax_h3_handler.py", 1713).strip() == 'ui_defaults.pop("input_video_strength", None)'
 
 
 @needs_src
@@ -188,17 +188,17 @@ def test_h3_model_def_has_no_strength_key():
 def test_wgp_forces_strength_1():
     tree = _tree("wgp.py")
     vs = _func(tree, "validate_settings")
-    assert vs.lineno <= 1510 <= vs.end_lineno
-    assert _line("wgp.py", 1510).strip() == "if not input_video_strength_visible(model_def, image_prompt_type, video_prompt_type):"
-    assert _line("wgp.py", 1511).strip() == "input_video_strength = 1.0"
+    assert vs.lineno <= 1536 <= vs.end_lineno
+    assert _line("wgp.py", 1536).strip() == "if not input_video_strength_visible(model_def, image_prompt_type, video_prompt_type):"
+    assert _line("wgp.py", 1537).strip() == "input_video_strength = 1.0"
 
 
 @needs_src
 def test_strength_visible_needs_a_label():
     tree = _tree("wgp.py")
     fn = _func(tree, "input_video_strength_visible")
-    assert fn.lineno == 940 and fn.end_lineno <= 946
-    text = "\n".join(_lines("wgp.py")[939:946])
+    assert fn.lineno == 956 and fn.end_lineno <= 962
+    text = "\n".join(_lines("wgp.py")[955:962])
     assert 'input_video_strength.get("label", "").strip()' in text
     assert 'any_letters(image_prompt_type or "", "SVLE")' in text
     assert "len(input_video_strength_label) > 0" in text
@@ -206,22 +206,22 @@ def test_strength_visible_needs_a_label():
 
 @needs_src
 def test_validate_settings_reads_strength_from_inputs_with_default_1():
-    assert _line("wgp.py", 1297).strip() == 'input_video_strength = inputs.get("input_video_strength", 1.0)'
+    assert _line("wgp.py", 1323).strip() == 'input_video_strength = inputs.get("input_video_strength", 1.0)'
 
 
 @needs_src
 def test_generate_media_passes_strength_on():
     tree = _tree("wgp.py")
-    assert _func(tree, "generate_media").lineno == 7380
-    assert _line("wgp.py", 8788).strip() == "input_video_strength = input_video_strength,"
+    assert _func(tree, "generate_media").lineno == 7528
+    assert _line("wgp.py", 8996).strip() == "input_video_strength = input_video_strength,"
 
 
 @needs_src
 def test_settings_pop_is_settings_target_only():
     """wgp.py 10516-10517 pops the key only for target == "settings" (saving the UI state), not in the generation path."""
-    assert _line("wgp.py", 10515).strip() == 'if target == "settings":'
-    assert _line("wgp.py", 10516).strip() == 'if model_def.get("input_video_strength") is None:'
-    assert _line("wgp.py", 10517).strip() == 'inputs.pop("input_video_strength", None)'
+    assert _line("wgp.py", 10771).strip() == 'if target == "settings":'
+    assert _line("wgp.py", 10772).strip() == 'if model_def.get("input_video_strength") is None:'
+    assert _line("wgp.py", 10773).strip() == 'inputs.pop("input_video_strength", None)'
 
 
 @needs_src
@@ -233,9 +233,9 @@ def test_end_position_not_read_from_inputs():
 
 @needs_src
 def test_end_position_is_computed_from_length_and_trim():
-    assert _line("wgp.py", 8262).strip() == "tail_trim_frames = discard_last_frames + automatic_trim_last_frames"
-    assert _line("wgp.py", 8317).strip().startswith("end_image_before_discard = model_def.get(\"end_image_before_discarded_frames\", False) and window_no < total_windows")
-    l8318 = _line("wgp.py", 8318)
+    assert _line("wgp.py", 8458).strip() == "tail_trim_frames = discard_last_frames + automatic_trim_last_frames"
+    assert _line("wgp.py", 8527).strip().startswith("end_image_before_discard = model_def.get(\"end_image_before_discarded_frames\", False) and window_no < total_windows")
+    l8318 = _line("wgp.py", 8528)
     assert l8318.strip().startswith(
         "image_end_frame_position = current_video_length - (automatic_trim_last_frames if end_image_before_discard else tail_trim_frames) - 1")
     assert '.get("image_end_frame_position", False) else None' in l8318
@@ -243,14 +243,14 @@ def test_end_position_is_computed_from_length_and_trim():
 
 @needs_src
 def test_h3_handler_enables_end_position_and_early_end_image():
-    assert _line("models/minimax_h3/minimax_h3_handler.py", 765).strip() == '"end_image_before_discarded_frames": True,  # discarded last frames follow the end image of non-final windows'
-    assert _line("models/minimax_h3/minimax_h3_handler.py", 767).strip() == '"image_end_frame_position": True,'
+    assert _line("models/minimax_h3/minimax_h3_handler.py", 954).strip() == '"end_image_before_discarded_frames": True,  # discarded last frames follow the end image of non-final windows'
+    assert _line("models/minimax_h3/minimax_h3_handler.py", 956).strip() == '"image_end_frame_position": True,'
 
 
 @needs_src
 def test_pipeline_can_soften_the_end_but_defaults_to_hard():
     lines = _lines("models/minimax_h3/pipeline.py")
-    assert "input_video_strength=1.0" in lines[786]   # generate() signature, line 787 (default 1.0 = hard end)
-    assert lines[966].strip() == "soft_anchor_timestep = float(input_video_strength) if float(input_video_strength) < VISUAL_COND_TIMESTEP else None"
-    for n in (1010, 1012, 1014, 1016):
+    assert "input_video_strength=1.0" in lines[852]   # generate() signature, line 853 (default 1.0 = hard end)
+    assert lines[1068].strip() == "soft_anchor_timestep = float(input_video_strength) if float(input_video_strength) < VISUAL_COND_TIMESTEP else None"
+    for n in (1112, 1114, 1116, 1118):
         assert "timestep=soft_anchor_timestep" in lines[n - 1], n

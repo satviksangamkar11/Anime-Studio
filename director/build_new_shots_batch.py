@@ -110,18 +110,22 @@ def write_sums(folder):
     (Path(folder) / "SHA256SUMS").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
 
-def build(pack=PACK, folder=None, batch=BATCH, specs=SPECS):
-    """Writes run.py, upload_NN.py, upload_wheel.py, render_manifest.json and SHA256SUMS. Returns the batch folder."""
+def build(pack=PACK, folder=None, batch=BATCH, specs=SPECS, mode=run_kaggle.DEFAULT_MODE):
+    """Writes run.py, upload_NN.py, upload_wheel.py, render_manifest.json and SHA256SUMS. Returns the batch folder. mode: batch, sequential or per-shot."""
     folder = Path(folder) if folder else HERE / "colab_batches" / batch
     rows = build_rows(pack, specs)
     manifest = {}
     w, h = (int(v) for v in RESOLUTION.split("x"))
+    saved = run_kaggle.png_b64, run_kaggle.embedder   # restored below: other callers of run_kaggle must see the originals
     run_kaggle.png_b64 = lambda path: bh.jpeg_b64(path, (w, h))
     run_kaggle.embedder = bh.jpg_embedder
-    script, _ = run_kaggle.build(rows, pack, batch, None, None, False, "colab", 5, manifest)
+    try:
+        script, _ = run_kaggle.build(rows, pack, batch, None, None, False, "colab", 5, manifest, mode=mode)
+    finally:
+        run_kaggle.png_b64, run_kaggle.embedder = saved
     bh.add_settings_sha(manifest, script, rows=rows, pack=pack)
     folder.mkdir(parents=True, exist_ok=True)
-    script = bh.split_blobs(bh.harden(script), folder)
+    script = bh.split_blobs(bh.harden(script, mode=mode), folder)
     (folder / "run.py").write_text(script, encoding="utf-8")
     bh.write_wheel_upload(folder)
     (folder / "render_manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")

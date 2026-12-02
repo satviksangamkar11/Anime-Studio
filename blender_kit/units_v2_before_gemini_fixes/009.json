@@ -1,0 +1,53 @@
+{
+ "id": "009",
+ "render_frames": 124,
+ "kept_frames": 113,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -4.2,
+  0.9
+ ],
+ "cam_end": [
+  0.0,
+  -4.05,
+  1.05
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.35
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.45
+ ],
+ "lens": 24.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "STAND",
+   "x": 0.0,
+   "y": 0.0,
+   "height": 2.0,
+   "base_z": 0.0
+  }
+ ],
+ "dais": null,
+ "prompt_note": "Video 1 defines camera, layout and staging only; coloured capsules, boxes, grid and floor lines must never appear; the characters' own movement is described in the text.",
+ "newly_staged": false,
+ "head_px_est": 51.2,
+ "face_risk": true,
+ "label": "009",
+ "reel_start_s": 51.306,
+ "kept_s": 4.7083,
+ "speaking": false,
+ "audio_window_s": null
+}

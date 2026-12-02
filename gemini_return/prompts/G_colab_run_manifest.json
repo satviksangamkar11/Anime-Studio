@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "model": "Singularity V2 pruned ref2va int8",
+  "route": "sing8",
+  "settings": {
+    "steps": 8,
+    "sampler": "euler",
+    "flow_shift": 12,
+    "audio_shift": 5,
+    "guidance": 1,
+    "fps": 24,
+    "resolution": "768x1344"
+  },
+  "takes_per_unit": 2,
+  "seed_policy": "seed = 1000 + unit_index*10 + take",
+  "pilot_order": [
+    "016A",
+    "014",
+    "015AB",
+    "011"
+  ],
+  "pilot_arms_detail": [
+    {
+      "step": "P1",
+      "unit_id": "016A",
+      "audio_mode": "none",
+      "prompt_file": "prompts/016A.txt",
+      "goal": "Test wide 4-arm + lion identity, proxy leakage, and 6% push-in camera on clay video only."
+    },
+    {
+      "step": "P2",
+      "unit_id": "014",
+      "audio_mode": "S",
+      "prompt_file": "prompts/014_audio.txt",
+      "goal": "Test close-up Yoganidra lip-sync in Mode S/KS (soundtrack kept & conditioned)."
+    },
+    {
+      "step": "P3",
+      "unit_id": "014",
+      "audio_mode": "K",
+      "prompt_file": "prompts/014_audio.txt",
+      "goal": "Test close-up Yoganidra lip-sync in Mode K (ref-video audio as voice reference)."
+    },
+    {
+      "step": "P4",
+      "unit_id": "015A",
+      "block_label": "015AB",
+      "audio_mode": "S",
+      "prompt_file": "prompts/015A_audio.txt",
+      "goal": "Test 4-headed Brahma close-up speaking with winner audio mode from P2/P3."
+    }
+  ],
+  "poc_order": [
+    "011",
+    "005",
+    "006A",
+    "012A",
+    "001"
+  ],
+  "units": [
+    {
+      "unit_id": "001",
+      "unit_index": 0,
+      "location_id": "E0_GARDEN",
+      "render_frames": 141,
+      "kept_frames": 136,
+      "reference_video": "clips_v2/001.mp4",
+      "images": [
+        "KAMADEVA_FROZEN_owner_sheet_2026-11-14.jpg",
+        "ENV_E0_GARDEN_9x16_2K__final.png",
+        "SHEET_RATI_BODY_native__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_001__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/001.txt",
+      "prompt_closed_file": "prompts/001.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1001,
+        1002
+      ],
+      "expected_clip": "out/001_t1.mp4",
+      "expected_clip_t2": "out/001_t2.mp4"
+    },
+    {
+      "unit_id": "002",
+      "unit_index": 1,
+      "location_id": "E1_KAILASH",
+      "render_frames": 124,
+      "kept_frames": 111,
+      "reference_video": "clips_v2/002.mp4",
+      "images": [
+        "SHEET_SHIVA_BODY_2K__final.png",
+        "ENV_E1_KAILASH_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_002__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/002.txt",
+      "prompt_closed_file": "prompts/002.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1011,
+        1012
+      ],
+      "expected_clip": "out/002_t1.mp4",
+      "expected_clip_t2": "out/002_t2.mp4"
+    },
+    {
+      "unit_id": "003",
+      "unit_index": 2,
+      "location_id": "E2_BRAHMALOKA",
+      "render_frames": 141,
+      "kept_frames": 132,
+      "reference_video": "clips_v2/003.mp4",
+      "images": [
+        "SHEET_BRAHMA_HEAD_EXPR_native__final.png",
+        "ENV_E2_BRAHMALOKA_9x16_2K__final.png",
+        "SHEET_SHIVA_FACE_PROPS_native__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_003__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/003.txt",
+      "prompt_closed_file": "prompts/003.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1021,
+        1022
+      ],
+      "expected_clip": "out/003_t1.mp4",
+      "expected_clip_t2": "out/003_t2.mp4"
+    },
+    {
+      "unit_id": "004",
+      "unit_index": 3,
+      "location_id": "E2_CLOSE_SEAT",
+      "render_frames": 192,
+      "kept_frames": 188,
+      "reference_video": "clips_v2/004.mp4",
+      "images": [
+        "SHEET_BRAHMA_BODY_native__final.png",
+        "ENV_E2_BRAHMALOKA_CLOSE_SEAT_9x16_2K__final.png",
+        "SHEET_BRAHMA_HEAD_EXPR_native__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_004__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/004.txt",
+      "prompt_closed_file": "prompts/004.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1031,
+        1032
+      ],
+      "expected_clip": "out/004_t1.mp4",
+      "expected_clip_t2": "out/004_t2.mp4"
+    },
+    {
+      "unit_id": "005",
+      "unit_index": 4,
+      "location_id": "E2_LOOK_UP",
+      "render_frames": 175,
+      "kept_frames": 159,
+      "reference_video": "clips_v2/005.mp4",
+      "images": [
+        "SHEET_BRAHMA_BODY_native__final.png",
+        "ENV_E2_BRAHMALOKA_LOOKUP_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_005__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/005.txt",
+      "prompt_closed_file": "prompts/005.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1041,
+        1042
+      ],
+      "expected_clip": "out/005_t1.mp4",
+      "expected_clip_t2": "out/005_t2.mp4"
+    },
+    {
+      "unit_id": "006A",
+      "unit_index": 5,
+      "location_id": "E2_BRAHMALOKA",
+      "render_frames": 107,
+      "kept_frames": 101,
+      "reference_video": "clips_v2/006A.mp4",
+      "images": [
+        "SHEET_BRAHMA_BODY_native__final.png",
+        "ENV_E2_BRAHMALOKA_9x16_2K__final.png",
+        "SHEET_DAKSHA_BODY_native__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_006A__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/006A.txt",
+      "prompt_closed_file": "prompts/006A.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1051,
+        1052
+      ],
+      "expected_clip": "out/006A_t1.mp4",
+      "expected_clip_t2": "out/006A_t2.mp4"
+    },
+    {
+      "unit_id": "006B",
+      "unit_index": 6,
+      "location_id": "E2_CLOSE_SEAT",
+      "render_frames": 107,
+      "kept_frames": 96,
+      "reference_video": "clips_v2/006B.mp4",
+      "images": [
+        "SHEET_DAKSHA_FACE_PROPS_native__final.png",
+        "ENV_E2_BRAHMALOKA_CLOSE_SEAT_9x16_2K__final.png",
+        "SHEET_BRAHMA_BODY_native__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_006B__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/006B.txt",
+      "prompt_closed_file": "prompts/006B.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1061,
+        1062
+      ],
+      "expected_clip": "out/006B_t1.mp4",
+      "expected_clip_t2": "out/006B_t2.mp4"
+    },
+    {
+      "unit_id": "007",
+      "unit_index": 7,
+      "location_id": "E3_SAGE_GROVE",
+      "render_frames": 107,
+      "kept_frames": 101,
+      "reference_video": "clips_v2/007.mp4",
+      "images": [
+        "SHEET_DAKSHA_BODY_native__final.png",
+        "ENV_E3_GROVE_9x16_2K__final.png",
+        "SHEET_SAGES_GROUP_native__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_007__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/007.txt",
+      "prompt_closed_file": "prompts/007.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1071,
+        1072
+      ],
+      "expected_clip": "out/007_t1.mp4",
+      "expected_clip_t2": "out/007_t2.mp4"
+    },
+    {
+      "unit_id": "008A",
+      "unit_index": 8,
+      "location_id": "E4_OCEAN_DAWN",
+      "render_frames": 107,
+      "kept_frames": 101,
+      "reference_video": "clips_v2/008A.mp4",
+      "images": [
+        "SHEET_DAKSHA_BODY_native__final.png",
+        "ENV_E4_OCEAN_DAWN_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_008A__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/008A.txt",
+      "prompt_closed_file": "prompts/008A.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1081,
+        1082
+      ],
+      "expected_clip": "out/008A_t1.mp4",
+      "expected_clip_t2": "out/008A_t2.mp4"
+    },
+    {
+      "unit_id": "008B",
+      "unit_index": 9,
+      "location_id": "E4_OCEAN_DAWN",
+      "render_frames": 124,
+      "kept_frames": 109,
+      "reference_video": "clips_v2/008B.mp4",
+      "images": [
+        "SHEET_DAKSHA_FACE_PROPS_native__final.png",
+        "ENV_E4_OCEAN_DAWN_9x16_2K__final.png",
+        "ENV_E4_OCEAN_OF_MILK_NIGHT_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_008B__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/008B.txt",
+      "prompt_closed_file": "prompts/008B.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1091,
+        1092
+      ],
+      "expected_clip": "out/008B_t1.mp4",
+      "expected_clip_t2": "out/008B_t2.mp4"
+    },
+    {
+      "unit_id": "009",
+      "unit_index": 10,
+      "location_id": "E5_MANDARA",
+      "render_frames": 124,
+      "kept_frames": 113,
+      "reference_video": "clips_v2/009.mp4",
+      "images": [
+        "SHEET_BRAHMA_BODY_native__final.png",
+        "ENV_E5_MANDARA_MASTER_FLATTOP_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_009__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/009.txt",
+      "prompt_closed_file": "prompts/009.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1101,
+        1102
+      ],
+      "expected_clip": "out/009_t1.mp4",
+      "expected_clip_t2": "out/009_t2.mp4"
+    },
+    {
+      "unit_id": "010",
+      "unit_index": 11,
+      "location_id": "E5_LOW_LEDGE",
+      "render_frames": 141,
+      "kept_frames": 132,
+      "reference_video": "clips_v2/010.mp4",
+      "images": [
+        "SHEET_BRAHMA_BODY_native__final.png",
+        "ENV_E5_MANDARA_LOW_LEDGE_9x16_2K__final.png",
+        "ENV_E5_MANDARA_GOLDEN_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_010__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/010.txt",
+      "prompt_closed_file": "prompts/010.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1111,
+        1112
+      ],
+      "expected_clip": "out/010_t1.mp4",
+      "expected_clip_t2": "out/010_t2.mp4"
+    },
+    {
+      "unit_id": "011",
+      "unit_index": 12,
+      "location_id": "E5_GOLDEN_LIGHT",
+      "render_frames": 124,
+      "kept_frames": 108,
+      "reference_video": "clips_v2/011.mp4",
+      "images": [
+        "SHEET_BRAHMA_HEAD_PROPS_native__final.png",
+        "ENV_E5_MANDARA_GOLDEN_9x16_2K__final.png",
+        "SHEET_BRAHMA_HEAD_EXPR_native__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_011__final.png",
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/011.wav",
+      "audio_file_hi": "unit_audio/hi/011.wav",
+      "prompt_file": "prompts/011_audio.txt",
+      "prompt_closed_file": "prompts/011.txt",
+      "prompt_audio_file": "prompts/011_audio.txt",
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "S",
+      "seeds": [
+        1121,
+        1122
+      ],
+      "expected_clip": "out/011_t1.mp4",
+      "expected_clip_t2": "out/011_t2.mp4"
+    },
+    {
+      "unit_id": "012A",
+      "unit_index": 13,
+      "location_id": "E6_STAGE",
+      "render_frames": 158,
+      "kept_frames": 154,
+      "reference_video": "clips_v2/012A.mp4",
+      "images": [
+        "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+        "ENV_E6_STAGE_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_012A__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/012A.txt",
+      "prompt_closed_file": "prompts/012A.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1131,
+        1132
+      ],
+      "expected_clip": "out/012A_t1.mp4",
+      "expected_clip_t2": "out/012A_t2.mp4"
+    },
+    {
+      "unit_id": "012B",
+      "unit_index": 14,
+      "location_id": "E6_STAGE_HOLD",
+      "render_frames": 141,
+      "kept_frames": 126,
+      "reference_video": "clips_v2/012B.mp4",
+      "images": [
+        "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+        "ENV_E6_STAGE_HOLD_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_012B__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/012B.txt",
+      "prompt_closed_file": "prompts/012B.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1141,
+        1142
+      ],
+      "expected_clip": "out/012B_t1.mp4",
+      "expected_clip_t2": "out/012B_t2.mp4"
+    },
+    {
+      "unit_id": "013",
+      "unit_index": 15,
+      "location_id": "E6_STAGE_SIDE",
+      "render_frames": 141,
+      "kept_frames": 135,
+      "reference_video": "clips_v2/013.mp4",
+      "images": [
+        "SHEET_BRAHMA_BODY_native__final.png",
+        "ENV_E6_STAGE_SIDE_9x16_2K__final.png",
+        "YOGANIDRA_MASTER_FROZEN_v2__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_013__final.png",
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/013.wav",
+      "audio_file_hi": "unit_audio/hi/013.wav",
+      "prompt_file": "prompts/013_audio.txt",
+      "prompt_closed_file": "prompts/013.txt",
+      "prompt_audio_file": "prompts/013_audio.txt",
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "S",
+      "seeds": [
+        1151,
+        1152
+      ],
+      "expected_clip": "out/013_t1.mp4",
+      "expected_clip_t2": "out/013_t2.mp4"
+    },
+    {
+      "unit_id": "014",
+      "unit_index": 16,
+      "location_id": "E6_STAGE_CLOSE",
+      "render_frames": 141,
+      "kept_frames": 132,
+      "reference_video": "clips_v2/014.mp4",
+      "images": [
+        "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+        "ENV_E6_STAGE_CLOSE_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_014__final.png",
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/014.wav",
+      "audio_file_hi": "unit_audio/hi/014.wav",
+      "prompt_file": "prompts/014_audio.txt",
+      "prompt_closed_file": "prompts/014.txt",
+      "prompt_audio_file": "prompts/014_audio.txt",
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "S",
+      "seeds": [
+        1161,
+        1162
+      ],
+      "expected_clip": "out/014_t1.mp4",
+      "expected_clip_t2": "out/014_t2.mp4"
+    },
+    {
+      "unit_id": "015A",
+      "unit_index": 17,
+      "location_id": "E6_STAGE_SIDE",
+      "render_frames": 107,
+      "kept_frames": 84,
+      "reference_video": "clips_v2/015A.mp4",
+      "images": [
+        "SHEET_BRAHMA_HEAD_PROPS_native__final.png",
+        "ENV_E6_STAGE_SIDE_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_015A__final.png",
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/015A.wav",
+      "audio_file_hi": "unit_audio/hi/015A.wav",
+      "prompt_file": "prompts/015A_audio.txt",
+      "prompt_closed_file": "prompts/015A.txt",
+      "prompt_audio_file": "prompts/015A_audio.txt",
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "S",
+      "seeds": [
+        1171,
+        1172
+      ],
+      "expected_clip": "out/015A_t1.mp4",
+      "expected_clip_t2": "out/015A_t2.mp4"
+    },
+    {
+      "unit_id": "015B",
+      "unit_index": 18,
+      "location_id": "E6_STAGE_CLOSE",
+      "render_frames": 107,
+      "kept_frames": 72,
+      "reference_video": "clips_v2/015B.mp4",
+      "images": [
+        "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+        "ENV_E6_STAGE_CLOSE_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_015B__final.png",
+      "audio_mode": "none",
+      "audio_file": "unit_audio/en/015AB.wav",
+      "audio_file_hi": "unit_audio/hi/015AB.wav",
+      "prompt_file": "prompts/015B.txt",
+      "prompt_closed_file": "prompts/015B.txt",
+      "prompt_audio_file": "prompts/015B_audio.txt",
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1181,
+        1182
+      ],
+      "expected_clip": "out/015B_t1.mp4",
+      "expected_clip_t2": "out/015B_t2.mp4"
+    },
+    {
+      "unit_id": "016A",
+      "unit_index": 19,
+      "location_id": "E6_STAGE_HOLD",
+      "render_frames": 124,
+      "kept_frames": 120,
+      "reference_video": "clips_v2/016A.mp4",
+      "images": [
+        "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+        "ENV_E6_STAGE_HOLD_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_016A__final.png",
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/016A.wav",
+      "audio_file_hi": "unit_audio/hi/016A.wav",
+      "prompt_file": "prompts/016A_audio.txt",
+      "prompt_closed_file": "prompts/016A.txt",
+      "prompt_audio_file": "prompts/016A_audio.txt",
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "S",
+      "seeds": [
+        1191,
+        1192
+      ],
+      "expected_clip": "out/016A_t1.mp4",
+      "expected_clip_t2": "out/016A_t2.mp4"
+    },
+    {
+      "unit_id": "016B",
+      "unit_index": 20,
+      "location_id": "E1_LOW_HOLD",
+      "render_frames": 107,
+      "kept_frames": 84,
+      "reference_video": "clips_v2/016B.mp4",
+      "images": [
+        "SHEET_SHIVA_FACE_PROPS_native__final.png",
+        "ENV_E1_KAILASH_LOW_HOLD_9x16_2K__final.png"
+      ],
+      "look_plate_optional": "look_plates/LOOK_PLATE_016B__final.png",
+      "audio_mode": "none",
+      "audio_file": null,
+      "audio_file_hi": null,
+      "prompt_file": "prompts/016B.txt",
+      "prompt_closed_file": "prompts/016B.txt",
+      "prompt_audio_file": null,
+      "video_prompt_type": "IV-U",
+      "audio_prompt_type": "",
+      "seeds": [
+        1201,
+        1202
+      ],
+      "expected_clip": "out/016B_t1.mp4",
+      "expected_clip_t2": "out/016B_t2.mp4"
+    }
+  ]
+}

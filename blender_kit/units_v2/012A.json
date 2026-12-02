@@ -1,0 +1,55 @@
+{
+ "id": "012A",
+ "render_frames": 158,
+ "kept_frames": 154,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -4.3,
+  1.025
+ ],
+ "cam_end": [
+  0.0,
+  -4.08,
+  1.125
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.425
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.475
+ ],
+ "lens": 35.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Yoganidra",
+   "colour": "#FF00FF",
+   "shape": "GODDESS_LION",
+   "x": 0.0,
+   "y": 0.0,
+   "height": 2.35,
+   "base_z": 0.0
+  }
+ ],
+ "dais": null,
+ "prompt_note": "The finished picture shows only the characters of the reference pictures in their environment; Video 1 gives camera path, layout, staging and timing.",
+ "newly_staged": false,
+ "head_px_est": 85.7,
+ "face_risk": true,
+ "label": "012A",
+ "reel_start_s": 65.986,
+ "kept_s": 6.4167,
+ "speaking": false,
+ "audio_window_s": null,
+ "floor_shift_applied_m": 0.175,
+ "lens_override_note": "owner approved 2026-11-15: 24 mm -> 35 mm"
+}

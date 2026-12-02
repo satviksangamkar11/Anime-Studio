@@ -48,7 +48,7 @@ def test_prompt_has_no_blank_line(monkeypatch):
 
 def test_pip_install_is_retried_after_a_transient_failure():
     """Render attempt S009-1: one GitHub 504 on a pip wheel killed the whole run in 5 s. The hardened script retries the install."""
-    s = b.harden(b.run_kaggle.RUNNER)
+    s = b.harden(b.run_kaggle.RUNNER, mode="per-shot")
     assert "sh_retry(f\"cd {APP} && " in s and "&& pip install -r requirements.txt\", \"setup.log\")" in s
     start = s.index("def sh_retry")
     ns = {"calls": [], "waits": []}
@@ -64,7 +64,7 @@ def test_pip_install_is_retried_after_a_transient_failure():
 
 
 def test_script_reads_the_hf_token_when_present():
-    s = b.harden(b.run_kaggle.RUNNER)
+    s = b.harden(b.run_kaggle.RUNNER, mode="per-shot")
     assert s.count('os.environ["HF_TOKEN"] = open("/content/.hf_token").read().strip()') == 1 and s.index('HF_HOME') < s.index('HF_TOKEN')
     assert "hf_" not in s.replace("HF_", "").replace("/content/.hf_token", "").replace("hf_home", "")    # the token itself is never in the script
 
@@ -74,7 +74,7 @@ def test_vendored_wheel_is_shipped_and_the_install_points_at_it(tmp_path):
     b.write_wheel_upload(tmp_path)
     up = (tmp_path / "upload_wheel.py").read_text(encoding="utf-8")
     assert "/content/wheels" in up and "chumpy-0.71-py3-none-any.whl" in up and "b64decode(" in up
-    s = b.harden(b.run_kaggle.RUNNER)
+    s = b.harden(b.run_kaggle.RUNNER, mode="per-shot")
     assert "sed -i 's#^chumpy.*#chumpy @ file:///content/wheels/chumpy-0.71-py3-none-any.whl#' requirements.txt" in s and "sh_retry(" in s
 
 
@@ -118,3 +118,28 @@ def test_crlf_blank_line_collapsed(monkeypatch):
     # a lone CR line end and a blank line made of spaces and tabs collapse too (the regex is the real guard, see W-07)
     monkeypatch.setattr(b, "compile_fl2va_prompt", lambda sh, reg: {"compiled_prompt": "a\r \t\r\n\rb"})
     assert b.legacy_rows(story, "EP1", routes=routes, lock=lock)[0][0]["prompt_override"] == "a\nb"
+
+
+def test_per_command_limit_defaults_to_none_and_is_a_parameter():
+    """2026-12-02 owner order: no time limit by default (limit=None); an explicit cmd_limit still works."""
+    s = b.harden(b.run_kaggle.RUNNER, mode="per-shot")
+    assert "def run_limited(cmd, f, limit=None):" in s and "rc = run_limited(cmd, f)" in s
+    s5 = b.harden(b.run_kaggle.RUNNER, cmd_limit=5400, mode="per-shot")
+    assert "def run_limited(cmd, f, limit=5400):" in s5 and "limit=2700" not in s5
+
+
+def test_main_refuses_a_mixed_route_batch_before_anything_is_built(tmp_path, monkeypatch):
+    """H6: build_h3_batch.main runs h3_preflight (F1 family rule) on the rows; a sing8-style mix of ic8 and q30ic (no fallback) is refused
+    and run_kaggle.build is never called, so no folder or run.py is written."""
+    story, routes, lock = tmp_path / "story.json", tmp_path / "routes.json", tmp_path / "lock.json"
+    story.write_text("{}", encoding="utf-8")
+    routes.write_text('{"lock_sha256": "x", "routes": {}}', encoding="utf-8")
+    monkeypatch.setattr(b, "load_lock", lambda p: {"input_sha256": "x", "shots": []})
+    rows = [{"id": "SHOT-01", "route": "ic8", "resolution": "1440x2560", "render_frames": 158, "refs": []},
+            {"id": "SHOT-02", "route": "q30ic", "resolution": "1440x2560", "render_frames": 158, "refs": []}]
+    monkeypatch.setattr(b, "legacy_rows", lambda *a, **k: (rows, []))
+    monkeypatch.setattr(b.run_kaggle, "build", lambda *a, **k: (_ for _ in ()).throw(AssertionError("built")))
+    batch = "h6_refused_mixed_route_probe"
+    with pytest.raises(ValueError, match="preflight"):
+        b.main([str(story), str(tmp_path), batch, "--routes", str(routes), "--lock", str(lock)])
+    assert not (b.HERE / "colab_batches" / batch).exists()

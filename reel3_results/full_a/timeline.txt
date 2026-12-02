@@ -1,0 +1,22 @@
+[     0.0s] $ git clone https://github.com/deepbeepmeep/Wan2GP.git /content/Wan2GP && git -C /content/Wan2GP checkout bd1ff5903cbc18b46c3cce3b75bd140870b536a2
+[     6.0s]   exit 0 in 6.0s
+[     6.0s] $ cd /content/Wan2GP && ( [ ! -f /content/wheels/chumpy-0.71-py3-none-any.whl ] || sed -i 's#^chumpy.*#chumpy @ file:///content/wheels/chumpy-0.71-py3-none-any.whl#' requirements.txt ) && pip install -r requirements.txt
+[   153.6s]   exit 0 in 147.6s
+[   153.8s] START SHOT-013
+[   153.8s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-013.json --output-dir /content/out/SHOT-013 --profile 5 --verbose 2
+[  1522.1s]   exit 0 in 1368.4s
+[  1522.2s] END SHOT-013 rc=0 files=['2026-11-16-06h28m11s_seed1151_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4']
+[  1522.2s] START SHOT-006A
+[  1522.2s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-006A.json --output-dir /content/out/SHOT-006A --profile 5 --verbose 2
+[  2093.8s]   exit 0 in 571.6s
+[  2093.8s] END SHOT-006A rc=0 files=['2026-11-16-06h37m45s_seed1051_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4']
+[  2093.8s] START SHOT-016C
+[  2093.8s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-016C.json --output-dir /content/out/SHOT-016C --profile 5 --verbose 2
+[  2919.1s]   exit 0 in 825.4s
+[  2919.1s] END SHOT-016C rc=0 files=['2026-11-16-06h51m32s_seed1231_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 the tal.mp4']
+[  2919.1s] START SHOT-001
+[  2919.1s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-001.json --output-dir /content/out/SHOT-001 --profile 5 --verbose 2
+[  3660.2s]   exit 0 in 741.1s
+[  3660.2s] END SHOT-001 rc=0 files=['2026-11-16-07h03m53s_seed1001_subject_definitions Subject 1 is Kamadeva from Picture 1 (a character look reference sheet; its.mp4']
+[  3660.2s] START SHOT-002
+[  3660.2s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-002.json --output-dir /content/out/SHOT-002 --profile 5 --verbose 2

@@ -1,0 +1,31 @@
+# Task for the Opus reviewer (internet ON, read-only on code): final crack review and the way to start Reel 2
+You may read any file under D:\aai work\anime_studio_merge and D:\aai work\anime_studio (read-only) and use WebSearch/WebFetch. You may write exactly ONE file: research/OPUS_FINAL_REVIEW_2026-11-12.md. Do NOT edit code, do not run Colab/ElevenLabs/Flow, do not commit. Be dense and exact; tables over prose; every internet claim gets a URL and the access date, marked VERIFIED / INFERRED / UNKNOWN. Never invent numbers.
+
+## Situation
+Anime Studio: vertical 9:16, 24 fps, Indian-mythology reels, en/hi/mr. Chain: story -> script -> voice (ElevenLabs) -> timeline lock (17n+5 frames) -> blocking sheets -> keyframes (Flow/Nano Banana 2.1) -> MiniMax H3 through Wan2GP (pin bd1ff59) on Colab G4 -> clip QA -> ffmpeg assembly + Ableton music -> exports. Reel 1 (Kalika Puran, 72.8 s) is finished. Reel 2 is next. On 2026-11-12 we implemented the changes from your earlier review (cards M-01..M-33; see research/IMPLEMENTATION_CHECKLIST_2026-11-12.md, outcomes at its end, and research/card_results/M-*.md and RV-*.review.json, M-31.md). Suite status after M-31: 4230 pass, 0 fail.
+
+## Read first (in this order)
+1. research/OPUS_CALIBRATION_REVIEW_2026-11-12.md (your earlier review) and research/CHANGE_PLAN_FROM_OPUS_2026-11-12.md.
+2. research/IMPLEMENTATION_CHECKLIST_2026-11-12.md (what was built, held items HOLD-1..7, decisions, owner answers).
+3. research/er_tasks/luna_internet_answer.md (another reviewer's internet answers) and research/UPSTREAM_CHANGES_2026-11-12.md.
+4. research/GAP_REGISTER_2026-11-11.md, HANDOFF_2026-11-10.md sections 9-14, MISTAKES_AND_LESSONS.md, blot.md.
+5. The code you need to verify claims: h3/ (compile_h3_sing8.py, v4_to_h3.py, schema_and_linter.py, shot_mode.py, gate_d_audio.py), director/ (blocking*.py, keyframe_jobs.py, shot_router.py, timeline_lock*.py, write_timeline_lock.py, clip_qa.py, post_fetch_qa.py, qa_plan.py, run_colab_batch.py, build_h3_batch.py, build_final_reel.py, story_shape.py, script_pacing.py, script_hook.py, post.py for SRT), score/cue_sheet.py, core/core.json.
+
+## The owner's answers (treat as decisions; challenge one only with evidence)
+- Single-frame generation (route S, start picture only) is the working route: cheaper (no B picture, fewer rejects) and no end-anchor morph. SE stays as a per-shot override. The first real S clip is checked by the owner before any batch.
+- "At second N," time points inside a shot are OFF by default (MiniMax docs use timestamps only for later shot cuts; natural sequencing words instead).
+- Captions: leave the caption position as it is (rule 51: centre y=0.672). The owner generates the Instagram version with burned captions and uploads an SRT file for YouTube. Do not spend effort on caption bands; only check that the SRT export per language exists, is correct (Devanagari, timing from the lock/voice manifest) and where it lives.
+- Silence check: the owner says a scene may have no dialogue yet is never silent, because there is the background score, the animation and the model's sound effects; the Ableton mixing/mastering workflow was good and stays. Current rule (h3/gate_d_audio.py check_no_silence): fail if any span > 0.3 s is below -50 dBFS on the final audio. Luna suggests a warning with an exemption. DESIGN the correct rule: what exactly should be measured (final master vs stems vs model clip audio), what is a dropout/digital silence versus intentional quiet, thresholds, exemptions (voice_rest windows, tagged pauses), fail vs warn, with internet evidence (loudness/silence-detection practice, broadcast "dead air" definitions, short-form platform behaviour).
+- Short trims: MO-03 stays; 80-frame minimum when a shot has an impact; follow whatever is best.
+- Hook window 2.0 s; first voiced word 0.3-1.0 s; delivery -14 LUFS / -1 dBTP / LRA warn 11.
+
+## What I need from you (all in the one output file, in this order)
+A. CRACK REGISTER: every crack, problem and solution from YOUR earlier review and the change plan, each with status now (DONE as built / PARTIAL / NOT BUILT / HELD) verified AGAINST THE CODE (cite file:symbol), plus whether the solution as built actually solves the crack. Table: id | crack | solution given | built where | verdict.
+B. NEW CRACKS: anything still wrong or missing end-to-end, from story.json to the final per-language exports (including SRT, the ElevenLabs step, Ableton cue sheet handoff, Colab batch runner, error paths, state/ledger, naming, resume after failure). Rank by severity; for each give the exact fix (file, symbol, value/rule, test name).
+C. OPEN QUESTIONS answered: collect every open question and every "owner decision pending" from the checklist, HANDOFF, GAP_REGISTER, Luna answer and card outcomes; answer each with a recommendation plus evidence; where the owner's answers above settle it, say so.
+D. EXACT INSTRUCTIONS from the internet to run the pipeline properly (verify, cite): MiniMax H3 prompt guide (docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md on Hugging Face and the platform.minimax.io guide), Wan2GP H3 recommended settings (steps, guidance, resolution, fps, frame counts, seed behaviour, I2V start-only usage), Nano Banana 2.1 / Flow image prompting and consistency practice, ElevenLabs settings for Hindi/Marathi/English narration (model, stability/similarity/style, text normalisation, pronunciation of Sanskrit names). Say which of our current defaults differ and what to change.
+E. THE SILENCE RULE: final design as above (rule text, constants, where it runs, tests to add).
+F. START OF REEL 2: the exact ordered plan to begin Reel 2 with the least spend: which story/chapter, the writer step (v2.4 brief), what the owner must approve, the first-shot-only S render plan (what to check in that clip: list of pass/fail checks with numbers), the audio/voice order, what to do if the first clip fails. Mark every step that needs the owner's explicit go (Colab, ElevenLabs, Flow).
+G. A prioritised checklist (max 25 items) of what to implement next with the owner's coder agents (Sonnet medium), each with files and acceptance tests.
+
+Format: Markdown, short sentences, tables. End with a JSON array of the G items {id, title, files, acceptance}.

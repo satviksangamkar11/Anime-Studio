@@ -1,0 +1,39 @@
+﻿unit,speaker,lang,line,window_s
+001,Narrator,EN,"Kamadeva, the god of love, is back with Rati! But who can make Shiva want a wife?",6.8
+001,Narrator,HI,प्रेम-देव कामदेव रति के पास लौट आए हैं! पर शिव को विवाह के लिए कौन मनाएगा?,6.8
+002S,Narrator,EN,Shiva sat in meditation. He did not want a wife.,4.1
+002S,Narrator,HI,शिव ध्यान में बैठे थे। उन्हें पत्नी नहीं चाहिए थी।,4.1
+003,Narrator,EN,"Brahma remembered: once, Shiva scolded him for wanting to marry.",4.8
+003,Narrator,HI,"ब्रह्मा को याद आया, कभी पत्नी चाहने पर शिव ने डाँटा था।",4.8
+004,Narrator,EN,"Even Kamadeva might fail! If Shiva never marries, how will the world go on?",8.8
+004,Narrator,HI,"कामदेव भी हार सकते हैं! अगर शिव विवाह न करें, तो दुनिया कैसे चलेगी?",8.8
+005,Narrator,EN,"Then Brahma remembered Yoganidra, the Goddess whose beauty can charm even Shiva.",5.8
+005,Narrator,HI,"तब ब्रह्मा को देवी योगनिद्रा याद आईं, जिनका रूप शिव को भी मोह ले।",5.8
+006R,Narrator,EN,Brahma spoke to Daksha as the sages watched.,3.4
+006R,Narrator,HI,ब्रह्मा ने ऋषियों के सामने दक्ष से कहा।,3.4
+006S,Brahma,EN,"Daksha, worship the Goddess.",3.4
+006S,Brahma,HI,"दक्ष, देवी की पूजा करो।",3.4
+008A,Narrator,EN,Daksha agreed and sat to pray by the Milky Ocean.,4.8
+008A,Narrator,HI,दक्ष मान गए और क्षीरसागर के किनारे पूजा करने बैठे।,4.8
+008B,Narrator,EN,"For three thousand divine years, his heart held the Goddess.",4.1
+008B,Narrator,HI,तीन हज़ार दिव्य वर्षों तक उनके हृदय में देवी रहीं।,4.1
+009,Narrator,EN,"Meanwhile, Brahma went to the holy mountain, Mandara.",4.1
+009,Narrator,HI,इसी बीच ब्रह्मा पवित्र मंदार पर्वत पर गए।,4.1
+010,Narrator,EN,"Brahma prayed to Yoganidra with all his heart, for a hundred years.",4.8
+010,Narrator,HI,ब्रह्मा ने पूरे मन से सौ वर्षों तक योगनिद्रा की पूजा की।,4.8
+011,Brahma,EN,"Mother of the world, be kind to us!",4.0
+011,Brahma,HI,"जगत की माँ, हम पर कृपा करो!",4.0
+012A,Narrator,EN,"Shining bright, Yoganidra appeared on her lion, with a sword and blue lotus.",5.5
+012A,Narrator,HI,"तेजस्वी योगनिद्रा अपने शेर पर प्रकट हुईं, तलवार और नीला कमल लिए।",5.5
+013B,Brahma,EN,"I bow to you, Goddess, for the good of the world!",4.7
+013B,Brahma,HI,"देवी, जगत की भलाई के लिए मैं आपको प्रणाम करता हूँ!",4.7
+014,Yoganidra,EN,"Brahma, why do you praise me? Tell me your wish.",4.7
+014,Yoganidra,HI,"ब्रह्मा, तुम मेरी स्तुति क्यों करते हो? अपनी इच्छा बताओ।",4.7
+015A,Brahma,EN,Shiva wants no wife. Please charm him!,3.3
+015A,Brahma,HI,शिव विवाह नहीं चाहते। कृपया उन्हें मोहित करो!,3.3
+016A,Yoganidra,EN,I'll be Daksha's daughter and charm Shiva into marriage!,4.0
+016A,Yoganidra,HI,"मैं दक्ष की बेटी बनूँगी, ताकि शिव मुझसे विवाह चाहें!",4.0
+016B,Narrator,EN,Will the universe's fate be sealed?,3.4
+016B,Narrator,HI,क्या ब्रह्मांड का भाग्य तय होगा?,3.4
+END,Narrator,EN,In the next part: the Goddess is born as Daksha's daughter.,4.8
+END,Narrator,HI,अगले भाग में: देवी दक्ष की बेटी बनकर जन्म लेंगी।,4.8

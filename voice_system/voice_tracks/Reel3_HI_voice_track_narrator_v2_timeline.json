@@ -1,0 +1,280 @@
+{
+  "lang": "hi",
+  "narrator_from": "v2",
+  "length_s": 90.0,
+  "mp3": "voice_tracks\\Reel3_HI_voice_track_narrator_v2.mp3",
+  "mp3_duration_s": 90.0,
+  "lines": [
+    {
+      "unit": "001",
+      "speaker": "Narrator",
+      "start_s": 0.4,
+      "length_s": 3.768,
+      "window_s": 4.0,
+      "window_end_s": 4.4,
+      "over_s": -0.232,
+      "take": 1,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\001_s1.0_t1.mp3",
+      "notes": []
+    },
+    {
+      "unit": "002",
+      "speaker": "Narrator",
+      "start_s": 5.3,
+      "length_s": 2.657,
+      "window_s": 3.2,
+      "window_end_s": 8.5,
+      "over_s": -0.543,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\002_s1.0_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "003",
+      "speaker": "Narrator",
+      "start_s": 9.4,
+      "length_s": 4.305,
+      "window_s": 4.5,
+      "window_end_s": 13.9,
+      "over_s": -0.195,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\003_s1.0_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "004",
+      "speaker": "Narrator",
+      "start_s": 14.9,
+      "length_s": 4.294,
+      "window_s": 4.6,
+      "window_end_s": 19.5,
+      "over_s": -0.306,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\004_s1.0_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "005",
+      "speaker": "Narrator",
+      "start_s": 20.4,
+      "length_s": 6.284,
+      "window_s": 4.6,
+      "window_end_s": 25.0,
+      "over_s": 1.684,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\005_s1.0_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "006A",
+      "speaker": "Narrator",
+      "start_s": 25.7,
+      "length_s": 2.881,
+      "window_s": 2.5,
+      "window_end_s": 28.2,
+      "over_s": 0.381,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\006A_s1.0_t2.mp3",
+      "notes": [
+        "overlap with 005: 0.984 s"
+      ]
+    },
+    {
+      "unit": "006B",
+      "speaker": "Brahma",
+      "start_s": 28.7,
+      "length_s": 1.904,
+      "window_s": 3.5,
+      "window_end_s": 32.2,
+      "over_s": -1.596,
+      "take": 1,
+      "file": "reel3_voice\\hi\\006B_t1.mp3",
+      "notes": []
+    },
+    {
+      "unit": "007",
+      "speaker": "Narrator",
+      "start_s": 32.8,
+      "length_s": 2.964,
+      "window_s": 2.9,
+      "window_end_s": 35.7,
+      "over_s": 0.064,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\007_s1.0_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "008A",
+      "speaker": "Narrator",
+      "start_s": 36.2,
+      "length_s": 3.266,
+      "window_s": 2.8,
+      "window_end_s": 39.0,
+      "over_s": 0.466,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\008A_s1.0_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "008B",
+      "speaker": "Narrator",
+      "start_s": 39.25,
+      "length_s": 3.894,
+      "window_s": 3.0,
+      "window_end_s": 42.25,
+      "over_s": 0.895,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\008B_s1.0_t2.mp3",
+      "notes": [
+        "overlap with 008A: 0.216 s"
+      ]
+    },
+    {
+      "unit": "009",
+      "speaker": "Narrator",
+      "start_s": 42.8,
+      "length_s": 3.105,
+      "window_s": 2.9,
+      "window_end_s": 45.7,
+      "over_s": 0.205,
+      "take": 1,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\009_s1.0_t1.mp3",
+      "notes": [
+        "overlap with 008B: 0.345 s"
+      ]
+    },
+    {
+      "unit": "010",
+      "speaker": "Narrator",
+      "start_s": 46.3,
+      "length_s": 3.635,
+      "window_s": 3.8,
+      "window_end_s": 50.1,
+      "over_s": -0.165,
+      "take": 1,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\010_s1.0_t1.mp3",
+      "notes": []
+    },
+    {
+      "unit": "011",
+      "speaker": "Brahma",
+      "start_s": 51.7,
+      "length_s": 1.904,
+      "window_s": 3.3,
+      "window_end_s": 55.0,
+      "over_s": -1.396,
+      "take": 1,
+      "file": "reel3_voice\\hi\\011_t1.mp3",
+      "notes": []
+    },
+    {
+      "unit": "012A",
+      "speaker": "Narrator",
+      "start_s": 56.3,
+      "length_s": 5.099,
+      "window_s": 3.4,
+      "window_end_s": 59.7,
+      "over_s": 1.699,
+      "take": 1,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\012A_s1.0_t1.mp3",
+      "notes": []
+    },
+    {
+      "unit": "012B",
+      "speaker": "Narrator",
+      "start_s": 60.2,
+      "length_s": 3.747,
+      "window_s": 3.5,
+      "window_end_s": 63.7,
+      "over_s": 0.247,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\012B_s1.0_t2.mp3",
+      "notes": [
+        "overlap with 012A: 1.199 s"
+      ]
+    },
+    {
+      "unit": "013N",
+      "speaker": "Narrator",
+      "start_s": 64.2,
+      "length_s": 1.771,
+      "window_s": 2.0,
+      "window_end_s": 66.2,
+      "over_s": -0.229,
+      "take": 2,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\013N_s1.0_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "013B",
+      "speaker": "Brahma",
+      "start_s": 66.2,
+      "length_s": 2.322,
+      "window_s": 2.8,
+      "window_end_s": 69.0,
+      "over_s": -0.478,
+      "take": 2,
+      "file": "reel3_voice\\hi\\013B_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "014",
+      "speaker": "Yoganidra",
+      "start_s": 69.9,
+      "length_s": 3.297,
+      "window_s": 4.6,
+      "window_end_s": 74.5,
+      "over_s": -1.303,
+      "take": 2,
+      "file": "reel3_voice\\hi\\014_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "015AB",
+      "speaker": "Brahma",
+      "start_s": 75.2,
+      "length_s": 5.248,
+      "window_s": 5.6,
+      "window_end_s": 80.8,
+      "over_s": -0.352,
+      "take": 2,
+      "file": "reel3_voice\\hi\\015AB_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "016A",
+      "speaker": "Yoganidra",
+      "start_s": 81.8,
+      "length_s": 3.019,
+      "window_s": 4.3,
+      "window_end_s": 86.1,
+      "over_s": -1.281,
+      "take": 2,
+      "file": "reel3_voice\\hi\\016A_t2.mp3",
+      "notes": []
+    },
+    {
+      "unit": "016B",
+      "speaker": "Narrator",
+      "start_s": 86.8,
+      "length_s": 1.295,
+      "window_s": 1.7,
+      "window_end_s": 88.5,
+      "over_s": -0.405,
+      "take": 1,
+      "file": "audio_tests_eleven_multilingual_v2\\narrator\\hi\\016B_s1.0_t1.mp3",
+      "notes": []
+    }
+  ],
+  "overrun_totals_s": {
+    "Narrator": 5.641,
+    "Brahma": 0.0,
+    "Yoganidra": 0.0
+  },
+  "warnings": [
+    "006A: overlap with 005: 0.984 s",
+    "008B: overlap with 008A: 0.216 s",
+    "009: overlap with 008B: 0.345 s",
+    "012B: overlap with 012A: 1.199 s"
+  ]
+}

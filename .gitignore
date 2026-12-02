@@ -16,7 +16,24 @@ results/
 
 # large/private artefacts: never commit (public repo)
 flow/lama_weights/
-director/colab_batches/
+director/colab_batches/**
+!director/colab_batches/*/
+!director/colab_batches/*/build_*.py
+!director/colab_batches/*/loop_*.sh
+!director/colab_batches/*/drive_copy*.sh
+!director/colab_batches/*/launch_ssv.py
+!director/colab_batches/*/add_one_take.py
+!director/colab_batches/*/clean_watermarks.py
+!director/colab_batches/*/browser_cell.py
+!director/colab_batches/*/*.md
+!director/colab_batches/*/PROMPT_*.txt
+!director/colab_batches/*/requirements_*.txt
+!director/colab_batches/*/shots_finish.json
+!director/colab_batches/*/shot_specs.json
+!director/colab_batches/*/readme_facts.json
+director/colab_batches/**/*_backup.py
+director/colab_batches/*/old_3clip_DO_NOT_RUN/
+director/colab_batches/*/drafts/
 director/t0_pack/results/
 director/t0_pack/results_early/
 director/t0_pack/keyframes/
@@ -57,3 +74,18 @@ ledgers/
 .edit_runner_backup/
 .edit_runner_backup*/
 research/sample_index_reel_libs.json
+
+# media and run leftovers: never commit (heavy files live on Drive)
+*.wav
+*.mp3
+*.zip
+*.mp4
+*.out
+*.started
+*.bak
+*.pyc
+
+research/sample_index_reel_libs_r3.json
+
+# third-party repos cloned for reading (not ours)
+research/ace_studio/docs_full/repos/

@@ -1,0 +1,1178 @@
+{
+  "lang": "en",
+  "narrator_from": "v4",
+  "mp3": "voice_tracks\\Reel3_EN_voice_track_RELOCK_narrator_v4.mp3",
+  "mp3_duration_s": 102.612,
+  "new_reel_length_s": 102.612,
+  "total_extension_s": 12.612,
+  "longer_units": [
+    "001",
+    "002",
+    "004",
+    "005",
+    "008B",
+    "009",
+    "011",
+    "012A",
+    "012B",
+    "015AB"
+  ],
+  "relock_overlaps": [],
+  "conservative_length_s": 97.768,
+  "conservative_overlaps": [
+    {
+      "unit": "004",
+      "next": "005",
+      "overlap_s": 0.82
+    },
+    {
+      "unit": "012A",
+      "next": "012B",
+      "overlap_s": 1.135
+    }
+  ],
+  "relock": [
+    {
+      "label": "001",
+      "pack_unit": "001",
+      "pack_start": 0.0,
+      "pack_length": 5.0,
+      "new_start": 0.0,
+      "new_length": 5.362,
+      "extension_s": 0.362,
+      "needed_s": 5.362,
+      "takes": [
+        "001 t2"
+      ],
+      "new_frames": 129,
+      "render_frames": 141,
+      "gen_frames": 124,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "001",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\001_t2.mp3",
+          "clip_start": 0.4,
+          "clip_end": 5.101708333333334,
+          "speech_start": 0.4,
+          "speech_end": 5.061655
+        }
+      ]
+    },
+    {
+      "label": "002",
+      "pack_unit": "002",
+      "pack_start": 5.0,
+      "pack_length": 4.0,
+      "new_start": 5.362,
+      "new_length": 4.6,
+      "extension_s": 0.6,
+      "needed_s": 4.6,
+      "takes": [
+        "002 t1"
+      ],
+      "new_frames": 111,
+      "render_frames": 124,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "002",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\002_t1.mp3",
+          "clip_start": 5.661655,
+          "clip_end": 9.661655,
+          "speech_start": 5.661655,
+          "speech_end": 9.661655
+        }
+      ]
+    },
+    {
+      "label": "003",
+      "pack_unit": "003",
+      "pack_start": 9.0,
+      "pack_length": 5.5,
+      "new_start": 9.962,
+      "new_length": 5.5,
+      "extension_s": 0.0,
+      "needed_s": 5.5,
+      "takes": [
+        "003 t1"
+      ],
+      "new_frames": 132,
+      "render_frames": 141,
+      "gen_frames": 141,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "003",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\003_t1.mp3",
+          "clip_start": 10.361655,
+          "clip_end": 15.161655,
+          "speech_start": 10.361655,
+          "speech_end": 15.161655
+        }
+      ]
+    },
+    {
+      "label": "004",
+      "pack_unit": "004",
+      "pack_start": 14.5,
+      "pack_length": 5.5,
+      "new_start": 15.462,
+      "new_length": 7.82,
+      "extension_s": 2.32,
+      "needed_s": 7.82,
+      "takes": [
+        "004 t2"
+      ],
+      "new_frames": 188,
+      "render_frames": 192,
+      "gen_frames": 141,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "004",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\004_t2.mp3",
+          "clip_start": 15.861655,
+          "clip_end": 22.981655,
+          "speech_start": 15.861655,
+          "speech_end": 22.981655
+        }
+      ]
+    },
+    {
+      "label": "005",
+      "pack_unit": "005",
+      "pack_start": 20.0,
+      "pack_length": 5.5,
+      "new_start": 23.282,
+      "new_length": 6.006,
+      "extension_s": 0.506,
+      "needed_s": 6.006,
+      "takes": [
+        "005 t2"
+      ],
+      "new_frames": 145,
+      "render_frames": 158,
+      "gen_frames": 141,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "005",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\005_t2.mp3",
+          "clip_start": 23.681655,
+          "clip_end": 29.027238333333333,
+          "speech_start": 23.681655,
+          "speech_end": 28.987233
+        }
+      ]
+    },
+    {
+      "label": "006A",
+      "pack_unit": "006A",
+      "pack_start": 25.5,
+      "pack_length": 3.0,
+      "new_start": 29.287,
+      "new_length": 4.1,
+      "extension_s": 1.1,
+      "needed_s": 4.1,
+      "takes": [
+        "006A t2"
+      ],
+      "new_frames": 99,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "006A",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\006A_t2.mp3",
+          "clip_start": 29.487233,
+          "clip_end": 33.087233,
+          "speech_start": 29.487233,
+          "speech_end": 33.087233
+        }
+      ]
+    },
+    {
+      "label": "006B",
+      "pack_unit": "006B",
+      "pack_start": 28.5,
+      "pack_length": 4.0,
+      "new_start": 33.387,
+      "new_length": 4.0,
+      "extension_s": 0.0,
+      "needed_s": 1.8,
+      "takes": [
+        "006B t1"
+      ],
+      "new_frames": 96,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "006B",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\006B_t1.mp3",
+          "clip_start": 33.587233000000005,
+          "clip_end": 34.88752466666667,
+          "speech_start": 33.587233000000005,
+          "speech_end": 34.887550000000005
+        }
+      ]
+    },
+    {
+      "label": "007",
+      "pack_unit": "007",
+      "pack_start": 32.5,
+      "pack_length": 3.5,
+      "new_start": 37.387,
+      "new_length": 4.2,
+      "extension_s": 0.7,
+      "needed_s": 4.2,
+      "takes": [
+        "007 t1"
+      ],
+      "new_frames": 101,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "007",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\007_t1.mp3",
+          "clip_start": 37.687233,
+          "clip_end": 41.287233,
+          "speech_start": 37.687233,
+          "speech_end": 41.287233
+        }
+      ]
+    },
+    {
+      "label": "008A",
+      "pack_unit": "008A",
+      "pack_start": 36.0,
+      "pack_length": 3.25,
+      "new_start": 41.587,
+      "new_length": 4.189,
+      "extension_s": 0.939,
+      "needed_s": 4.189,
+      "takes": [
+        "008A t2"
+      ],
+      "new_frames": 101,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "008A",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\008A_t2.mp3",
+          "clip_start": 41.78723300000001,
+          "clip_end": 45.51664966666667,
+          "speech_start": 41.78723300000001,
+          "speech_end": 45.47662100000001
+        }
+      ]
+    },
+    {
+      "label": "008B",
+      "pack_unit": "008B",
+      "pack_start": 39.25,
+      "pack_length": 3.25,
+      "new_start": 45.777,
+      "new_length": 4.54,
+      "extension_s": 1.29,
+      "needed_s": 4.54,
+      "takes": [
+        "008B t2"
+      ],
+      "new_frames": 109,
+      "render_frames": 124,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "008B",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\008B_t2.mp3",
+          "clip_start": 45.776621000000006,
+          "clip_end": 50.01662100000001,
+          "speech_start": 45.776621000000006,
+          "speech_end": 50.01662100000001
+        }
+      ]
+    },
+    {
+      "label": "009",
+      "pack_unit": "009",
+      "pack_start": 42.5,
+      "pack_length": 3.5,
+      "new_start": 50.317,
+      "new_length": 4.68,
+      "extension_s": 1.18,
+      "needed_s": 4.68,
+      "takes": [
+        "009 t1"
+      ],
+      "new_frames": 113,
+      "render_frames": 124,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "009",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\009_t1.mp3",
+          "clip_start": 50.616621,
+          "clip_end": 54.696621,
+          "speech_start": 50.616621,
+          "speech_end": 54.696621
+        }
+      ]
+    },
+    {
+      "label": "010",
+      "pack_unit": "010",
+      "pack_start": 46.0,
+      "pack_length": 5.5,
+      "new_start": 54.997,
+      "new_length": 5.5,
+      "extension_s": 0.0,
+      "needed_s": 5.4,
+      "takes": [
+        "010 t1"
+      ],
+      "new_frames": 132,
+      "render_frames": 141,
+      "gen_frames": 141,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "010",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\010_t1.mp3",
+          "clip_start": 55.296621,
+          "clip_end": 60.096621,
+          "speech_start": 55.296621,
+          "speech_end": 60.096621
+        }
+      ]
+    },
+    {
+      "label": "011",
+      "pack_unit": "011",
+      "pack_start": 51.5,
+      "pack_length": 4.5,
+      "new_start": 60.497,
+      "new_length": 4.5,
+      "extension_s": 0.0,
+      "needed_s": 2.868,
+      "takes": [
+        "011 t1"
+      ],
+      "new_frames": 108,
+      "render_frames": 124,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "011",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\011_t1.mp3",
+          "clip_start": 60.69662100000001,
+          "clip_end": 63.065037666666676,
+          "speech_start": 60.69662100000001,
+          "speech_end": 63.065056000000006
+        }
+      ]
+    },
+    {
+      "label": "012A",
+      "pack_unit": "012A",
+      "pack_start": 56.0,
+      "pack_length": 4.0,
+      "new_start": 64.997,
+      "new_length": 6.395,
+      "extension_s": 2.395,
+      "needed_s": 6.395,
+      "takes": [
+        "012A t2"
+      ],
+      "new_frames": 154,
+      "render_frames": 158,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "012A",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\012A_t2.mp3",
+          "clip_start": 65.296621,
+          "clip_end": 71.13191266666666,
+          "speech_start": 65.296621,
+          "speech_end": 71.091904
+        }
+      ]
+    },
+    {
+      "label": "012B",
+      "pack_unit": "012B",
+      "pack_start": 60.0,
+      "pack_length": 4.0,
+      "new_start": 71.392,
+      "new_length": 5.22,
+      "extension_s": 1.22,
+      "needed_s": 5.22,
+      "takes": [
+        "012B t1"
+      ],
+      "new_frames": 126,
+      "render_frames": 141,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "012B",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\012B_t1.mp3",
+          "clip_start": 71.59190400000001,
+          "clip_end": 76.31190400000001,
+          "speech_start": 71.59190400000001,
+          "speech_end": 76.31190400000001
+        }
+      ]
+    },
+    {
+      "label": "013",
+      "pack_unit": "013",
+      "pack_start": 64.0,
+      "pack_length": 5.5,
+      "new_start": 76.612,
+      "new_length": 5.5,
+      "extension_s": 0.0,
+      "needed_s": 5.445,
+      "takes": [
+        "013N t1",
+        "013B t1"
+      ],
+      "new_frames": 132,
+      "render_frames": 141,
+      "gen_frames": 141,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "013N",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\013N_t1.mp3",
+          "clip_start": 76.81190400000001,
+          "clip_end": 79.36048733333334,
+          "speech_start": 76.81190400000001,
+          "speech_end": 79.32052100000001
+        },
+        {
+          "unit": "013B",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\013B_t1.mp3",
+          "clip_start": 79.62052100000001,
+          "clip_end": 81.75672933333334,
+          "speech_start": 79.62052100000001,
+          "speech_end": 81.75675700000001
+        }
+      ]
+    },
+    {
+      "label": "014",
+      "pack_unit": "014",
+      "pack_start": 69.5,
+      "pack_length": 5.5,
+      "new_start": 82.112,
+      "new_length": 5.5,
+      "extension_s": 0.0,
+      "needed_s": 4.926,
+      "takes": [
+        "014 t1"
+      ],
+      "new_frames": 132,
+      "render_frames": 141,
+      "gen_frames": 141,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "014",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\014_t1.mp3",
+          "clip_start": 82.51190400000002,
+          "clip_end": 86.73790400000001,
+          "speech_start": 82.51190400000002,
+          "speech_end": 86.73793600000002
+        }
+      ]
+    },
+    {
+      "label": "015AB",
+      "pack_unit": "015A",
+      "pack_start": 75.0,
+      "pack_length": 6.5,
+      "new_start": 87.612,
+      "new_length": 6.5,
+      "extension_s": 0.0,
+      "needed_s": 6.073,
+      "takes": [
+        "015AB t2"
+      ],
+      "new_frames": 156,
+      "render_frames": 158,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "015AB",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\015AB_t2.mp3",
+          "clip_start": 87.81190400000001,
+          "clip_end": 93.38469566666667,
+          "speech_start": 87.81190400000001,
+          "speech_end": 93.38469300000001
+        }
+      ]
+    },
+    {
+      "label": "016A",
+      "pack_unit": "016A",
+      "pack_start": 81.5,
+      "pack_length": 5.0,
+      "new_start": 94.112,
+      "new_length": 5.0,
+      "extension_s": 0.0,
+      "needed_s": 4.176,
+      "takes": [
+        "016A t2"
+      ],
+      "new_frames": 120,
+      "render_frames": 124,
+      "gen_frames": 124,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "016A",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\016A_t2.mp3",
+          "clip_start": 94.411904,
+          "clip_end": 97.987779,
+          "speech_start": 94.411904,
+          "speech_end": 97.98777700000001
+        }
+      ]
+    },
+    {
+      "label": "016B",
+      "pack_unit": "016B",
+      "pack_start": 86.5,
+      "pack_length": 3.5,
+      "new_start": 99.112,
+      "new_length": 3.5,
+      "extension_s": 0.0,
+      "needed_s": 2.2,
+      "takes": [
+        "016B t2"
+      ],
+      "new_frames": 84,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "016B",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\016B_t2.mp3",
+          "clip_start": 99.411904,
+          "clip_end": 101.011904,
+          "speech_start": 99.411904,
+          "speech_end": 101.011904
+        }
+      ]
+    }
+  ],
+  "conservative": [
+    {
+      "label": "001",
+      "pack_unit": "001",
+      "pack_start": 0.0,
+      "pack_length": 5.0,
+      "new_start": 0.0,
+      "new_length": 5.362,
+      "extension_s": 0.362,
+      "needed_s": 5.362,
+      "takes": [
+        "001 t2"
+      ],
+      "new_frames": 129,
+      "render_frames": 141,
+      "gen_frames": 124,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "001",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\001_t2.mp3",
+          "clip_start": 0.4,
+          "clip_end": 5.101708333333334,
+          "speech_start": 0.4,
+          "speech_end": 5.061655
+        }
+      ]
+    },
+    {
+      "label": "002",
+      "pack_unit": "002",
+      "pack_start": 5.0,
+      "pack_length": 4.0,
+      "new_start": 5.362,
+      "new_length": 4.6,
+      "extension_s": 0.6,
+      "needed_s": 4.6,
+      "takes": [
+        "002 t1"
+      ],
+      "new_frames": 111,
+      "render_frames": 124,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "002",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\002_t1.mp3",
+          "clip_start": 5.661655,
+          "clip_end": 9.661655,
+          "speech_start": 5.661655,
+          "speech_end": 9.661655
+        }
+      ]
+    },
+    {
+      "label": "003",
+      "pack_unit": "003",
+      "pack_start": 9.0,
+      "pack_length": 5.5,
+      "new_start": 9.962,
+      "new_length": 5.5,
+      "extension_s": 0.0,
+      "needed_s": 5.5,
+      "takes": [
+        "003 t1"
+      ],
+      "new_frames": 132,
+      "render_frames": 141,
+      "gen_frames": 141,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "003",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\003_t1.mp3",
+          "clip_start": 10.361655,
+          "clip_end": 15.161655,
+          "speech_start": 10.361655,
+          "speech_end": 15.161655
+        }
+      ]
+    },
+    {
+      "label": "004",
+      "pack_unit": "004",
+      "pack_start": 14.5,
+      "pack_length": 5.5,
+      "new_start": 15.462,
+      "new_length": 6.3,
+      "extension_s": 0.8,
+      "needed_s": 7.82,
+      "takes": [
+        "004 t2"
+      ],
+      "new_frames": 152,
+      "render_frames": 158,
+      "gen_frames": 141,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "004",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\004_t2.mp3",
+          "clip_start": 15.861655,
+          "clip_end": 22.981655,
+          "speech_start": 15.861655,
+          "speech_end": 22.981655
+        }
+      ]
+    },
+    {
+      "label": "005",
+      "pack_unit": "005",
+      "pack_start": 20.0,
+      "pack_length": 5.5,
+      "new_start": 21.762,
+      "new_length": 6.006,
+      "extension_s": 0.506,
+      "needed_s": 6.006,
+      "takes": [
+        "005 t2"
+      ],
+      "new_frames": 145,
+      "render_frames": 158,
+      "gen_frames": 141,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "005",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\005_t2.mp3",
+          "clip_start": 22.161655,
+          "clip_end": 27.507238333333333,
+          "speech_start": 22.161655,
+          "speech_end": 27.467233
+        }
+      ]
+    },
+    {
+      "label": "006A",
+      "pack_unit": "006A",
+      "pack_start": 25.5,
+      "pack_length": 3.0,
+      "new_start": 27.767,
+      "new_length": 3.8,
+      "extension_s": 0.8,
+      "needed_s": 4.1,
+      "takes": [
+        "006A t2"
+      ],
+      "new_frames": 92,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "006A",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\006A_t2.mp3",
+          "clip_start": 27.967233,
+          "clip_end": 31.567233,
+          "speech_start": 27.967233,
+          "speech_end": 31.567233
+        }
+      ]
+    },
+    {
+      "label": "006B",
+      "pack_unit": "006B",
+      "pack_start": 28.5,
+      "pack_length": 4.0,
+      "new_start": 31.567,
+      "new_length": 4.0,
+      "extension_s": 0.0,
+      "needed_s": 1.8,
+      "takes": [
+        "006B t1"
+      ],
+      "new_frames": 96,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "006B",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\006B_t1.mp3",
+          "clip_start": 31.767233,
+          "clip_end": 33.06752466666667,
+          "speech_start": 31.767233,
+          "speech_end": 33.067550000000004
+        }
+      ]
+    },
+    {
+      "label": "007",
+      "pack_unit": "007",
+      "pack_start": 32.5,
+      "pack_length": 3.5,
+      "new_start": 35.567,
+      "new_length": 4.2,
+      "extension_s": 0.7,
+      "needed_s": 4.2,
+      "takes": [
+        "007 t1"
+      ],
+      "new_frames": 101,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "007",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\007_t1.mp3",
+          "clip_start": 35.867233,
+          "clip_end": 39.467233,
+          "speech_start": 35.867233,
+          "speech_end": 39.467233
+        }
+      ]
+    },
+    {
+      "label": "008A",
+      "pack_unit": "008A",
+      "pack_start": 36.0,
+      "pack_length": 3.25,
+      "new_start": 39.767,
+      "new_length": 4.05,
+      "extension_s": 0.8,
+      "needed_s": 4.189,
+      "takes": [
+        "008A t2"
+      ],
+      "new_frames": 98,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "008A",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\008A_t2.mp3",
+          "clip_start": 39.96723300000001,
+          "clip_end": 43.69664966666667,
+          "speech_start": 39.96723300000001,
+          "speech_end": 43.65662100000001
+        }
+      ]
+    },
+    {
+      "label": "008B",
+      "pack_unit": "008B",
+      "pack_start": 39.25,
+      "pack_length": 3.25,
+      "new_start": 43.817,
+      "new_length": 4.05,
+      "extension_s": 0.8,
+      "needed_s": 4.54,
+      "takes": [
+        "008B t2"
+      ],
+      "new_frames": 98,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "008B",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\008B_t2.mp3",
+          "clip_start": 43.817233,
+          "clip_end": 48.057233000000004,
+          "speech_start": 43.817233,
+          "speech_end": 48.057233000000004
+        }
+      ]
+    },
+    {
+      "label": "009",
+      "pack_unit": "009",
+      "pack_start": 42.5,
+      "pack_length": 3.5,
+      "new_start": 47.867,
+      "new_length": 4.3,
+      "extension_s": 0.8,
+      "needed_s": 4.68,
+      "takes": [
+        "009 t1"
+      ],
+      "new_frames": 104,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "009",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\009_t1.mp3",
+          "clip_start": 48.167232999999996,
+          "clip_end": 52.247232999999994,
+          "speech_start": 48.167232999999996,
+          "speech_end": 52.247232999999994
+        }
+      ]
+    },
+    {
+      "label": "010",
+      "pack_unit": "010",
+      "pack_start": 46.0,
+      "pack_length": 5.5,
+      "new_start": 52.167,
+      "new_length": 5.5,
+      "extension_s": 0.0,
+      "needed_s": 5.4,
+      "takes": [
+        "010 t1"
+      ],
+      "new_frames": 132,
+      "render_frames": 141,
+      "gen_frames": 141,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "010",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\010_t1.mp3",
+          "clip_start": 52.46723299999999,
+          "clip_end": 57.26723299999999,
+          "speech_start": 52.46723299999999,
+          "speech_end": 57.26723299999999
+        }
+      ]
+    },
+    {
+      "label": "011",
+      "pack_unit": "011",
+      "pack_start": 51.5,
+      "pack_length": 4.5,
+      "new_start": 57.667,
+      "new_length": 4.5,
+      "extension_s": 0.0,
+      "needed_s": 2.868,
+      "takes": [
+        "011 t1"
+      ],
+      "new_frames": 108,
+      "render_frames": 124,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "011",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\011_t1.mp3",
+          "clip_start": 57.867233,
+          "clip_end": 60.23564966666667,
+          "speech_start": 57.867233,
+          "speech_end": 60.235668
+        }
+      ]
+    },
+    {
+      "label": "012A",
+      "pack_unit": "012A",
+      "pack_start": 56.0,
+      "pack_length": 4.0,
+      "new_start": 62.167,
+      "new_length": 4.8,
+      "extension_s": 0.8,
+      "needed_s": 6.395,
+      "takes": [
+        "012A t2"
+      ],
+      "new_frames": 116,
+      "render_frames": 124,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "012A",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\012A_t2.mp3",
+          "clip_start": 62.46723299999999,
+          "clip_end": 68.30252466666666,
+          "speech_start": 62.46723299999999,
+          "speech_end": 68.26251599999999
+        }
+      ]
+    },
+    {
+      "label": "012B",
+      "pack_unit": "012B",
+      "pack_start": 60.0,
+      "pack_length": 4.0,
+      "new_start": 66.967,
+      "new_length": 4.8,
+      "extension_s": 0.8,
+      "needed_s": 5.22,
+      "takes": [
+        "012B t1"
+      ],
+      "new_frames": 116,
+      "render_frames": 124,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "012B",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\012B_t1.mp3",
+          "clip_start": 67.167233,
+          "clip_end": 71.887233,
+          "speech_start": 67.167233,
+          "speech_end": 71.887233
+        }
+      ]
+    },
+    {
+      "label": "013",
+      "pack_unit": "013",
+      "pack_start": 64.0,
+      "pack_length": 5.5,
+      "new_start": 71.767,
+      "new_length": 5.5,
+      "extension_s": 0.0,
+      "needed_s": 5.445,
+      "takes": [
+        "013N t1",
+        "013B t1"
+      ],
+      "new_frames": 132,
+      "render_frames": 141,
+      "gen_frames": 141,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "013N",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\013N_t1.mp3",
+          "clip_start": 71.967233,
+          "clip_end": 74.51581633333333,
+          "speech_start": 71.967233,
+          "speech_end": 74.47585
+        },
+        {
+          "unit": "013B",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\013B_t1.mp3",
+          "clip_start": 74.77584999999999,
+          "clip_end": 76.91205833333332,
+          "speech_start": 74.77584999999999,
+          "speech_end": 76.91208599999999
+        }
+      ]
+    },
+    {
+      "label": "014",
+      "pack_unit": "014",
+      "pack_start": 69.5,
+      "pack_length": 5.5,
+      "new_start": 77.267,
+      "new_length": 5.5,
+      "extension_s": 0.0,
+      "needed_s": 4.926,
+      "takes": [
+        "014 t1"
+      ],
+      "new_frames": 132,
+      "render_frames": 141,
+      "gen_frames": 141,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "014",
+          "take": 1,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\014_t1.mp3",
+          "clip_start": 77.667233,
+          "clip_end": 81.893233,
+          "speech_start": 77.667233,
+          "speech_end": 81.893265
+        }
+      ]
+    },
+    {
+      "label": "015AB",
+      "pack_unit": "015A",
+      "pack_start": 75.0,
+      "pack_length": 6.5,
+      "new_start": 82.767,
+      "new_length": 6.5,
+      "extension_s": 0.0,
+      "needed_s": 6.073,
+      "takes": [
+        "015AB t2"
+      ],
+      "new_frames": 156,
+      "render_frames": 158,
+      "gen_frames": 107,
+      "needs_longer_render": true,
+      "placed": [
+        {
+          "unit": "015AB",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\015AB_t2.mp3",
+          "clip_start": 82.967233,
+          "clip_end": 88.54002466666665,
+          "speech_start": 82.967233,
+          "speech_end": 88.540022
+        }
+      ]
+    },
+    {
+      "label": "016A",
+      "pack_unit": "016A",
+      "pack_start": 81.5,
+      "pack_length": 5.0,
+      "new_start": 89.267,
+      "new_length": 5.0,
+      "extension_s": 0.0,
+      "needed_s": 4.176,
+      "takes": [
+        "016A t2"
+      ],
+      "new_frames": 120,
+      "render_frames": 124,
+      "gen_frames": 124,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "016A",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\016A_t2.mp3",
+          "clip_start": 89.56723299999999,
+          "clip_end": 93.14310799999998,
+          "speech_start": 89.56723299999999,
+          "speech_end": 93.14310599999999
+        }
+      ]
+    },
+    {
+      "label": "016B",
+      "pack_unit": "016B",
+      "pack_start": 86.5,
+      "pack_length": 3.5,
+      "new_start": 94.267,
+      "new_length": 3.5,
+      "extension_s": 0.0,
+      "needed_s": 2.2,
+      "takes": [
+        "016B t2"
+      ],
+      "new_frames": 84,
+      "render_frames": 107,
+      "gen_frames": 107,
+      "needs_longer_render": false,
+      "placed": [
+        {
+          "unit": "016B",
+          "take": 2,
+          "file": "D:\\aai work\\anime_studio_merge\\voice_system\\reel3_voice\\en\\016B_t2.mp3",
+          "clip_start": 94.56723299999999,
+          "clip_end": 96.16723299999998,
+          "speech_start": 94.56723299999999,
+          "speech_end": 96.16723299999998
+        }
+      ]
+    }
+  ]
+}

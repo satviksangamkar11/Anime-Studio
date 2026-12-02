@@ -1,0 +1,238 @@
+[00:01] We fight to the last breath. We do not
+[00:04] yield.
+[00:06] [screaming]
+[00:08] Verome for
+[00:10] >> the clip you just watched was generated
+[00:12] entirely in a [music] single run using
+[00:15] Miniax H3. Fully open source omnimodel
+[00:18] and able to generate highquality [music]
+[00:21] 15-second video with native stereo
+[00:23] audio. I don't think I've ever said
+[00:26] these two [music] words on the channel
+[00:27] before, but I'm saying them now. H3 is a
+[00:30] genuine gamecher. You can feed it
+[00:32] multiple images, video [music] clips,
+[00:34] and audio all at once, just like Cance,
+[00:37] except this one runs on your computer
+[00:40] for free. I've spent an entire week
+[00:42] testing it, and in this video, I'm going
+[00:44] to show you exactly how to get this
+[00:46] running [music] inside Comfy UI and what
+[00:48] kind of things you can actually use it
+[00:49] for.
+[00:51] Before we start, if you're new to the
+[00:53] channel, I make a lot of
+[00:55] beginnerfriendly AI and post-production
+[00:57] tutorials. So, if that's your thing,
+[00:59] consider subscribing so you don't miss
+[01:00] the next video.
+[01:03] Now, first thing you will need is Comfy
+[01:05] UI. If you don't already have it, head
+[01:07] over to comfy.org and download it. I'll
+[01:10] drop the link below along with a
+[01:12] separate tutorial if you need help
+[01:13] getting started with Comfy UI from
+[01:15] scratch. Once it's installed, open the
+[01:18] menu from here. Go to browse templates
+[01:21] and search Miniax H3. You will notice a
+[01:24] few of these workflows are labeled API.
+[01:27] Right now, that's the only way to
+[01:28] generate a 2K resolution using H3, and
+[01:32] it's not free. So, we're going to focus
+[01:34] on the local workflows instead. They are
+[01:36] completely free. The resolution is more
+[01:38] limited, but honestly, still really
+[01:40] impressive, as you're about to see. Each
+[01:43] workflow does something different. We'll
+[01:44] get to all three, but first, you will
+[01:46] need the actual model files, which you
+[01:49] can get from this hugging face page.
+[01:51] Grab the link from the description box
+[01:53] and make sure you [music] download every
+[01:54] single file in these two folders. Now,
+[01:57] some of the diffusion models, however,
+[01:59] are pretty massive, but the good news is
+[02:02] you don't need to download them all. The
+[02:04] FL toVA models are what you need for
+[02:06] text to video and image to video. The
+[02:09] REF toVA models are for reference to
+[02:11] video. And within each group, you've got
+[02:14] a few sizes to pick from depending on
+[02:16] your hardware. At the top there is BF16
+[02:19] around 66 GB uncompressed maximum
+[02:22] quality. This is built for serious
+[02:25] hardware. So unless you're running a big
+[02:27] studio setup, just skip it. One step
+[02:29] down is BF16 pruned. Basically, next
+[02:33] best quality without having to deal with
+[02:35] the full 66 gigs. You will probably want
+[02:38] more than 32 GB of VRAM and a decent
+[02:41] amount of system RAM to run it
+[02:43] comfortably. Then there's INT8 comot
+[02:46] which I would call the middle ground.
+[02:48] This is what I'm personally using on a
+[02:50] 32GB card and I would expect it to run
+[02:53] fine on anything above 24 GB. If that's
+[02:56] still too much, drop to the pruned INT8
+[02:59] version, smaller footprint, runs on
+[03:02] something like an RTX 3060 with 12 GB
+[03:05] using offloading. If your card is in
+[03:07] that range, this is the one to grab. And
+[03:10] then there is FP8. Pretty much the same
+[03:12] story, just tuned to run faster,
+[03:15] specifically on RTX 40 and 50 series
+[03:18] cards. Once you download the models,
+[03:20] make sure you place them in the right
+[03:21] folders, exactly as shown in this page.
+[03:24] Let's start with the texttovideo
+[03:26] workflow since it's the simplest place
+[03:28] to begin. First, choose an aspect ratio
+[03:30] for your output. Then, pick a megapixel
+[03:32] value. You can check the size settings
+[03:34] reference node to see exactly which
+[03:37] resolution that maps to. Just keep in
+[03:39] mind the higher you go, the more time
+[03:41] and resources you will need. Now, for
+[03:43] the prompt itself, I've noticed H3
+[03:46] handles both short and extremely long
+[03:48] prompts really well. It really comes
+[03:50] down to how complex the shot is. If
+[03:52] you're doing something simple, keep it
+[03:54] short. But if you're building a
+[03:56] multi-shot sequence with dialogue and
+[03:58] audio cues, get as detailed and specific
+[04:01] as you can. You can use timestamps like
+[04:04] this. 0 to 2 second, shot one, 2 to 4
+[04:08] second, shot two, and describe what
+[04:10] happens in each range. As for duration,
+[04:13] you can go up to 15 seconds. And it's
+[04:15] worth noting H3 generates at 24 frames
+[04:19] per second. Under unit name, you will
+[04:21] pick your diffusion model based on what
+[04:23] we learned a minute ago. And that's it.
+[04:26] You can then hit run to start
+[04:28] generating. And for your reference, I
+[04:30] will put how long it took me to generate
+[04:31] up on the screen. Oh, and by the way, if
+[04:33] those numbers feel too slow or if you're
+[04:36] running into any issues locally, don't
+[04:39] stress. You can run H3 or almost any
+[04:42] other model fully online using Run
+[04:45] Comfy, which gets you access to high-end
+[04:47] GPUs and way faster generation. Link is
+[04:50] below for anyone who wants to try it.
+[04:52] Also, you can try generating your video
+[04:54] at a low resolution locally and upscale
+[04:57] to a higher resolution afterward. I will
+[04:59] link a couple of good options for that
+[05:01] in the description, too. I've also set
+[05:03] up a dedicated H3 channel on our
+[05:06] Discord. We're closing in on 10K members
+[05:09] there. So, if you've got any questions
+[05:11] or just want to trade notes with other
+[05:13] people testing this, come join us. Now,
+[05:15] personally, I'm not a huge fan of text
+[05:18] to video with any model. It's useful for
+[05:20] a quick sanity check when something new
+[05:22] drops, but beyond that, I rarely spend
+[05:25] much time here. You just don't get that
+[05:27] much control. But that changes once we
+[05:30] have an image input, which brings us to
+[05:32] image to video. It's basically the same
+[05:34] setup as text to video, except now
+[05:36] you're uploading an image to base the
+[05:38] generation on. In the prompt box, you
+[05:40] can either describe one continuous shot
+[05:43] that starts from that image or introduce
+[05:45] new cuts using timestamps, same as
+[05:48] before. What I like about H3 is you can
+[05:50] upload an image and have something
+[05:52] happened before it. Here's an example. I
+[05:55] used the poster design as the input
+[05:57] image, but prompted the video to start
+[05:59] completely blank, then animate the
+[06:01] different elements of the poster into
+[06:03] place, one by one until it fully comes
+[06:06] together. I also use the same trick to
+[06:08] animate this web UI page. You can also
+[06:11] use a single image to generate a longer
+[06:14] multi-shot video, which is where I think
+[06:16] H3 is going to get used a lot for things
+[06:18] like budget product ads, especially
+[06:20] since you also get sound effects and
+[06:23] music in the video. Actually, that
+[06:24] opening clip from earlier in this
+[06:26] tutorial, same thing. A single frame
+[06:29] input with a bit of guidance in the
+[06:31] prompt. H3 reimagined the scene from
+[06:34] different angles with dialogue and real
+[06:36] rhythm to it. And this says a lot about
+[06:38] the future of AI film making. And yes, I
+[06:41] had to run the mandatory test, but this
+[06:43] time [music] an extended version.
+[06:52] I really think someone needs to come up
+[06:53] with a harder benchmark at this point.
+[06:55] Though it's not flawless. In one test, I
+[06:58] gave it an image of a tigerlike creature
+[07:01] and asked it to preserve that exact
+[07:03] look. But not even two seconds in, it
+[07:06] had drifted into looking like a regular
+[07:08] tiger. So no, H3 is not a perfect model,
+[07:12] but at least it kept the wings. But if I
+[07:14] had to give the trophy to H3 for best
+[07:17] open-source video model, it's because of
+[07:20] reference to video. Here you can connect
+[07:22] multiple types of media straight into
+[07:24] the reference to video node. By default,
+[07:27] you will see two image nodes connected,
+[07:29] but you can easily add more. Just double
+[07:31] click anywhere, search for load image,
+[07:34] load video or load audio. Connect the
+[07:37] new node and a new socket will open up
+[07:39] automatically so you can connect more
+[07:41] nodes. Keep in mind you can't connect
+[07:44] more than 12 media inputs in total, at
+[07:46] least not yet. Now, when you're
+[07:48] prompting here, make sure you reference
+[07:50] your inputs in the same order you
+[07:52] connected them. So, the first image
+[07:54] becomes picture one in your text, the
+[07:57] second becomes picture two, and so on.
+[08:00] And same logic applies to video and
+[08:02] audio. And honestly, the possibilities
+[08:04] here are close to endless. Take this one
+[08:06] for example. I used multiple frames from
+[08:09] a comic collage and prompted H3 to
+[08:12] animated like the opening sequence of a
+[08:14] thriller using timestamps to control the
+[08:17] motion of each element in order, and it
+[08:19] pulled it off beautifully. Here's
+[08:21] another. I used H3 to swap the green
+[08:24] screen in this clip for an environment
+[08:26] based on a reference image. In the same
+[08:29] run, I also swapped the character's
+[08:31] costume using a reference image. And to
+[08:33] me, it looks like the days of manual
+[08:35] rotoscoping will soon come to an end.
+[08:37] Don't you think? One of my favorite use
+[08:39] cases is object replacement. Here, I
+[08:42] swapped out the soda can and
+[08:44] deliberately used a see-through can as
+[08:47] the reference to see how it would affect
+[08:49] the liquid physics. I will let you be
+[08:51] the judge of how that turned out. And it
+[08:54] doesn't stop there. There's plenty more
+[08:55] that I didn't cover here as more
+[08:58] workflows show up. Expect H3 to get used
+[09:01] [music] for talking avatars, character
+[09:03] replacements, even visual effects. And
+[09:05] once GGUF models, and further
+[09:07] optimization land, it will only get
+[09:10] faster. And let me know down in the
+[09:12] comments if you want to see a deeper
+[09:14] dive video on H3, more settings,
+[09:16] specific use cases, whatever you're
+[09:18] curious about. Until then, if you got
+[09:21] something out of this video, drop a
+[09:22] like, stay creative, and I'll see you in
+[09:25] the next one. Peace. [music]

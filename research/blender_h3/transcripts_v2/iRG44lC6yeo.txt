@@ -1,0 +1,243 @@
+[00:00] Once a video has already been shot
+[00:02] redesigning its camera movement is usually very difficult
+[00:05] But what if we could extract the character’s motion from that video and turn it into a real three-dimensional model that we can view from anywhere in three-dimensional space?
+[00:14] Once the motion exists as a three-dimensional model
+[00:17] everything changes
+[00:18] We can reposition the camera in Blender
+[00:21] move it closer to the character
+[00:23] circle around behind her
+[00:24] and then pull away from the other side
+[00:26] We haven’t recreated the character animation at all
+[00:30] We’ve simply changed the way we observe that motion
+[00:32] Finally
+[00:33] we give this untextured animation and a character reference image to MiniMax H3’s reference-generation workflow
+[00:40] The original traditional Chinese dance becomes a fashion video set among flowers and snowy mountains
+[00:47] while our newly designed camera movement is preserved
+[00:50] And that’s only a single-character scene
+[00:53] In the second example
+[00:54] three characters are sitting together and talking
+[00:57] We extract each character’s motion as a separate three-dimensional animation
+[01:01] and then design a much more aggressive camera path in Blender
+[01:05] Instead of circling around the outside
+[01:08] the camera moves directly into the space between the three characters
+[01:12] It passes between their shoulders
+[01:14] arms
+[01:14] and the tabletop before exiting from the other side
+[01:18] The result is a video with a strong sense of moving through physical space
+[01:22] First
+[01:23] let me give you a complete technical roadmap
+[01:25] In step one
+[01:26] we use a technology called SAM 3D Body
+[01:29] It can recover a character’s three-dimensional body and frame-by-frame motion from an ordinary video
+[01:36] In step two
+[01:37] we import that animated model into Blender
+[01:40] We don’t need to recreate the character or rig a skeleton
+[01:43] We only need to design a camera path around the existing animation
+[01:48] In step three
+[01:49] we use the untextured video rendered from Blender as our motion and camera reference
+[01:54] We then provide a character reference image and a corresponding prompt to generate a completely new video
+[02:00] The key to this method isn’t asking one model to solve every problem
+[02:05] It’s connecting the capabilities that these three tools handle best
+[02:09] SAM 3D Body handles motion recovery
+[02:11] Blender gives us camera control
+[02:13] and MiniMax H3 handles video generation
+[02:16] ComfyUI now supports SAM 3D Body nodes natively
+[02:20] so make sure you update ComfyUI to the latest version
+[02:23] This setup requires several model files
+[02:26] and we’ll go through them together in the next section
+[02:29] Also
+[02:30] this workflow doesn’t require advanced character-modeling skills
+[02:34] You only need to understand a few basic Blender operations
+[02:38] To make the demonstration easier
+[02:39] I’ve also built the workflows on RunningHub
+[02:42] In the ComfyUI ecosystem
+[02:44] RunningHub is an excellent online workspace because it quickly adds support whenever new models and extensions are released
+[02:52] It also provides an online community for ComfyUI creators
+[02:56] where you can find plenty of creative inspiration and example workflows
+[03:01] I’ve prepared two SAM 3D Body workflows
+[03:04] The first is a simplified version
+[03:06] and the second is a complete version
+[03:08] The simplified version is designed for videos with one person
+[03:12] while the complete version is designed for videos with multiple people
+[03:16] Let’s start with the simplified workflow
+[03:18] There are two truly essential models here
+[03:20] The first is the SAM 3D Body base model
+[03:23] We’re using the version repackaged for ComfyUI
+[03:26] Download it and place it inside the detection folder under your models directory
+[03:31] The second model is called RT-DETR
+[03:34] This is a real-time object-detection model
+[03:36] and it goes inside the diffusion_models folder under models
+[03:40] When our reference video enters the workflow
+[03:42] it first passes through the real-time detection model
+[03:46] This model finds the person in every frame and outputs a boundary box
+[03:50] or BBox
+[03:51] That boundary box may look simple
+[03:53] but it plays an extremely important role
+[03:56] It tells SAM 3D Body exactly where the person it needs to analyze is located in each frame
+[04:02] This reduces interference from the background during body reconstruction
+[04:07] The reference video and its BBox information are then passed into the SAM3DBody Predict node
+[04:13] After that node finishes processing
+[04:15] it outputs a set of pose data
+[04:17] which contains the motion information
+[04:20] We then pass that data through the SAM3DBody Smooth node
+[04:23] As its name suggests
+[04:25] this node smooths the motion and makes the animation much more coherent
+[04:29] The smoothed result becomes our final motion data
+[04:32] and we can use it in two ways
+[04:34] First
+[04:34] we can generate a corresponding preview video
+[04:37] Second
+[04:38] we can directly generate a three-dimensional model
+[04:41] You can download this model in several different formats
+[04:44] I normally choose FBX because that’s the format we’ll usually import into Blender
+[04:50] Now let’s look at what the complete workflow adds
+[04:53] First
+[04:53] it adds SAM three point one
+[04:55] which generates masks
+[04:57] We use the real-time detection model to find the people first
+[05:00] and then SAM three point one uses mask tracking to separate the different characters
+[05:05] The second additional model is called MoGe
+[05:08] It estimates scene geometry from monocular footage and helps the workflow obtain a more accurate field of view
+[05:14] or FOV
+[05:16] for the camera
+[05:16] The complete workflow also contains some processing information for facial expressions
+[05:21] My recommendation is straightforward:
+[05:23] use the simplified workflow for a single person and the complete workflow for multiple people
+[05:28] Now let’s walk through the full process for a single-person video
+[05:31] The input video shows a woman in traditional Chinese clothing performing a dance
+[05:36] After processing it with SAM 3D Body
+[05:38] we get two results:
+[05:40] a preview and a model
+[05:41] One helps us preview the animation
+[05:43] while the other is the result we actually need
+[05:45] We export the model as an FBX file and bring it into Blender
+[05:49] Inside Blender, go to File
+[05:51] choose Import
+[05:52] and import the FBX file
+[05:54] Because we want to create a camera animation
+[05:56] we need to draw a spline like this
+[05:59] Then add a Follow Path constraint to the camera so it moves along that spline
+[06:03] This gives us a smooth and visually appealing camera animation
+[06:07] Throughout this entire process
+[06:09] the character is still using the motion extracted from the original video
+[06:13] The only thing we’ve added is the camera animation
+[06:17] Next
+[06:17] we move into the video-generation workflow
+[06:20] I’ve explained this workflow several times before
+[06:23] It uses a two-stage process consisting of base video generation followed by upscaling
+[06:29] The base model is still 10Eros Max
+[06:32] Since this model already includes Turbo acceleration
+[06:36] we don’t need to connect an additional acceleration LoRA
+[06:39] The reference video we use here is the one we just exported from Blender
+[06:43] We also need to provide a character reference image and configure the prompt in great detail
+[06:48] I still recommend asking an AI assistant to help you write this prompt
+[06:53] Now let’s look at the generated video
+[06:55] There’s nothing technically wrong with this result
+[06:57] We have a woman dancing among flowers on a snowy mountain
+[07:01] and her overall movement is basically the same as the animation we just designed
+[07:06] However
+[07:06] there’s a fundamental difference between this result and the reference video we created in Blender
+[07:12] In the generated video
+[07:14] the change in viewpoint is produced by the character’s movement
+[07:17] In our Blender reference
+[07:18] the change in viewpoint comes from the camera animation
+[07:21] Those are two completely different forms of motion
+[07:24] When the AI reads the animation or our motion-reference video
+[07:28] it can’t automatically tell whether the apparent movement was caused by the camera or by the character
+[07:33] So how do we solve this?
+[07:35] Let’s look at the second workflow
+[07:36] Everything else remains the same
+[07:38] The only change is that I explicitly state in the prompt that the movement is being produced by the camera
+[07:44] Now look at the final video
+[07:46] This is the result we originally wanted
+[07:49] Next
+[07:50] let’s examine the workflow for a video with multiple people
+[07:53] The original video shows one photorealistic character and two anime characters drinking coffee together
+[07:59] Since the scene contains multiple characters
+[08:02] we use the complete workflow
+[08:04] It includes real-time detection
+[08:06] SAM three point one
+[08:07] MoGe, and SAM 3D Body
+[08:09] After processing
+[08:10] we successfully get all three characters
+[08:12] and when we play the result
+[08:14] their motions also look correct
+[08:16] However
+[08:17] exporting the models requires a small trick
+[08:20] We use a node called Create 3D Animation File
+[08:23] This node has an output setting called track index
+[08:26] which specifies the character we’re currently tracking
+[08:29] Its default value is minus one
+[08:31] That works perfectly for a single-person video
+[08:34] but it causes problems when multiple characters are present
+[08:38] Let me play the result so you can see what happens
+[08:40] All three character models are stacked directly on top of one another
+[08:44] That’s why you shouldn’t try to export every model at once
+[08:48] It simply isn’t practical
+[08:49] Instead
+[08:50] change the track index from minus one
+[08:52] Since we have three characters
+[08:54] their indices run from zero to two
+[08:57] Start by entering zero and export the result
+[08:59] As you can see
+[09:00] this gives us the first character
+[09:02] and we can roughly identify the character from the motion
+[09:05] Export that model
+[09:06] change the value to one
+[09:08] and run the workflow again
+[09:10] Now we get the second character
+[09:12] Finally
+[09:12] change the value to two and run it once more
+[09:15] This gives us the third character
+[09:17] You need to export all three characters separately
+[09:19] Now switch back to Blender and import all three files
+[09:23] It’s best to reposition the characters manually so they line up correctly
+[09:27] After that
+[09:28] the remaining steps are basically the same
+[09:30] We create another spline and configure the camera to move along it
+[09:34] This time
+[09:35] the path goes directly through the space occupied by the three characters
+[09:39] which makes the camera movement much more impactful
+[09:42] Switch to the camera view and take a look
+[09:44] This is the final animation we created
+[09:47] and even at this stage
+[09:48] you can tell that the camera movement is fairly complex
+[09:52] We export the animation again and render it as a video
+[09:56] Next
+[09:56] we send this untextured video and the three character reference images into the MiniMax H3 reference-generation workflow
+[10:04] The first generated result is already very high quality
+[10:08] The identities and clothing of all three characters remain basically stable
+[10:12] However
+[10:13] the camera doesn’t actually pass through the space between them
+[10:16] Instead
+[10:17] it stays outside the group
+[10:18] pushing forward while rotating around the characters
+[10:21] The problem is the same as before:
+[10:23] our prompt didn’t explicitly emphasize that the camera needed to pass between them
+[10:28] So we process it a second time with a more precise description of the camera movement
+[10:32] Once that movement is clearly defined
+[10:35] the difference is obvious
+[10:36] The camera first enters through the gap between one character’s shoulder and another character
+[10:41] It then moves past the outer edge of the seating area and enters the shared conversational space between all three characters
+[10:48] The cups and flowers on the table
+[10:50] along with the characters’ shoulders
+[10:52] move rapidly through the foreground and create clear parallax
+[10:56] The camera approaches the character on the left and forms a close-up
+[11:00] But instead of rotating in place
+[11:02] it continues moving forward
+[11:04] exits through another gap between the characters
+[11:07] and finally pulls away
+[11:08] To sum everything up
+[11:09] SAM 3D Body alone isn’t enough to achieve this complete effect
+[11:13] We need to combine SAM 3D Body
+[11:15] Blender
+[11:15] and MiniMax H3 to produce the final result
+[11:18] And after all these tests
+[11:20] one thing becomes very clear:
+[11:21] no matter what kind of source video you’re using
+[11:24] you need a precise prompt that matches it
+[11:27] That’s how you get the best possible result
+[11:29] So what are you waiting for?
+[11:31] Try it yourself
+[11:32] Follow me
+[11:33] and let’s become people who truly understand AI

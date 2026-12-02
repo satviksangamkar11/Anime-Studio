@@ -1,0 +1,53 @@
+{
+ "id": "004",
+ "render_frames": 192,
+ "kept_frames": 188,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -3.8,
+  1.75
+ ],
+ "cam_end": [
+  0.0,
+  -3.61,
+  1.65
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.15
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.15
+ ],
+ "lens": 35.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "STAND",
+   "x": 0.0,
+   "y": 0.0,
+   "height": 2.0,
+   "base_z": 0.0
+  }
+ ],
+ "dais": null,
+ "prompt_note": "The finished picture shows only the characters of the reference pictures in their environment; Video 1 gives camera path, layout, staging and timing.",
+ "newly_staged": false,
+ "head_px_est": 82.5,
+ "face_risk": true,
+ "label": "004",
+ "reel_start_s": 15.76,
+ "kept_s": 7.8333,
+ "speaking": false,
+ "audio_window_s": null
+}

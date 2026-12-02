@@ -1,0 +1,56 @@
+[     0.0s] $ git clone https://github.com/deepbeepmeep/Wan2GP.git /content/Wan2GP && git -C /content/Wan2GP checkout bd1ff5903cbc18b46c3cce3b75bd140870b536a2
+[     7.0s]   exit 0 in 7.0s
+[     7.0s] $ cd /content/Wan2GP && ( [ ! -f /content/wheels/chumpy-0.71-py3-none-any.whl ] || sed -i 's#^chumpy.*#chumpy @ file:///content/wheels/chumpy-0.71-py3-none-any.whl#' requirements.txt ) && pip install -r requirements.txt
+[   167.9s]   exit 0 in 160.9s
+[   168.0s] START SHOT-T0-A-S1051
+[   168.0s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-A-S1051.json --output-dir /content/out/SHOT-T0-A-S1051 --profile 5 --verbose 2
+[   327.3s]   exit 1 in 159.3s
+[   327.3s] HF 429 on SHOT-T0-A-S1051, attempt 1: waiting 60s
+[   387.3s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-A-S1051.json --output-dir /content/out/SHOT-T0-A-S1051 --profile 5 --verbose 2
+[  1353.4s]   exit 0 in 966.2s
+[  1353.4s] END SHOT-T0-A-S1051 rc=0 files=['2026-11-15-15h59m34s_seed1051_subject_definitions Subject 1 is Lord Brahma from Picture 1 (a character look reference sheet;.mp4']
+[  1353.4s] START SHOT-T0-A-S1191
+[  1353.4s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-A-S1191.json --output-dir /content/out/SHOT-T0-A-S1191 --profile 5 --verbose 2
+[  1970.6s]   exit 0 in 617.2s
+[  1970.6s] END SHOT-T0-A-S1191 rc=0 files=['2026-11-15-16h09m54s_seed1191_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 the tal.mp4']
+[  1970.6s] START SHOT-T0-B-S1191
+[  1970.6s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-B-S1191.json --output-dir /content/out/SHOT-T0-B-S1191 --profile 5 --verbose 2
+[  2587.6s]   exit 0 in 617.0s
+[  2587.6s] END SHOT-T0-B-S1191 rc=0 files=['2026-11-15-16h20m13s_seed1191_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 the tal.mp4']
+[  2587.6s] START SHOT-T0-C-S1191
+[  2587.6s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-C-S1191.json --output-dir /content/out/SHOT-T0-C-S1191 --profile 5 --verbose 2
+[  3198.6s]   exit 0 in 610.9s
+[  3198.6s] END SHOT-T0-C-S1191 rc=0 files=['2026-11-15-16h30m24s_seed1191_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 the tal.mp4']
+[  3198.6s] START SHOT-T0-B-S1141
+[  3198.6s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-B-S1141.json --output-dir /content/out/SHOT-T0-B-S1141 --profile 5 --verbose 2
+[  3929.4s]   exit 0 in 730.8s
+[  3929.4s] END SHOT-T0-B-S1141 rc=0 files=['2026-11-15-16h42m35s_seed1141_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 framed.mp4']
+[  3929.4s] START SHOT-T0-C-S1141
+[  3929.4s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-C-S1141.json --output-dir /content/out/SHOT-T0-C-S1141 --profile 5 --verbose 2
+[  4659.4s]   exit 0 in 730.0s
+[  4659.4s] END SHOT-T0-C-S1141 rc=0 files=['2026-11-15-16h54m45s_seed1141_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 framed.mp4']
+[  4659.4s] START SHOT-T0-FL-S1141
+[  4659.4s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-FL-S1141.json --output-dir /content/out/SHOT-T0-FL-S1141 --profile 5 --verbose 2
+[  5389.6s]   exit 0 in 730.2s
+[  5389.6s] END SHOT-T0-FL-S1141 rc=0 files=['2026-11-15-17h06m55s_seed1141_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 framed.mp4']
+[  5389.6s] START SHOT-T0-B-S1151
+[  5389.6s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-B-S1151.json --output-dir /content/out/SHOT-T0-B-S1151 --profile 5 --verbose 2
+[  6147.6s]   exit 0 in 758.0s
+[  6147.6s] END SHOT-T0-B-S1151 rc=0 files=['2026-11-15-17h19m33s_seed1151_subject_definitions Subject 1 is Lord Brahma from Picture 1 (a character look reference sheet;.mp4']
+[  6147.6s] START SHOT-T0-C-S1151
+[  6147.6s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-C-S1151.json --output-dir /content/out/SHOT-T0-C-S1151 --profile 5 --verbose 2
+[  6904.8s]   exit 0 in 757.2s
+[  6904.8s] END SHOT-T0-C-S1151 rc=0 files=['2026-11-15-17h32m10s_seed1151_subject_definitions Subject 1 is Lord Brahma from Picture 1 (a character look reference sheet;.mp4']
+[  6904.8s] START SHOT-T0-A-S1001
+[  6904.8s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-A-S1001.json --output-dir /content/out/SHOT-T0-A-S1001 --profile 5 --verbose 2
+[  7640.1s]   exit 0 in 735.3s
+[  7640.1s] END SHOT-T0-A-S1001 rc=0 files=['2026-11-15-17h44m25s_seed1001_subject_definitions Subject 1 is Kamadeva from Picture 1 (a character look reference sheet; its.mp4']
+[  7640.1s] START SHOT-T0-REF-S1051
+[  7640.1s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-REF-S1051.json --output-dir /content/out/SHOT-T0-REF-S1051 --profile 5 --verbose 2
+[  8152.4s]   exit 0 in 512.3s
+[  8152.4s] END SHOT-T0-REF-S1051 rc=0 files=['2026-11-15-17h52m58s_seed1051_subject_definitions Subject 1 is Lord Brahma from Picture 1 the four-headed golden-skinned Cre.mp4']
+[  8152.4s] START SHOT-T0-D-S1001
+[  8152.4s] $ cd /content/Wan2GP && python wgp.py --process /content/Wan2GP/settings_SHOT-T0-D-S1001.json --output-dir /content/out/SHOT-T0-D-S1001 --profile 5 --verbose 2
+[  8831.4s]   exit 0 in 678.9s
+[  8831.4s] END SHOT-T0-D-S1001 rc=0 files=['2026-11-15-18h04m14s_seed1001_subject_definitions Subject 1 is Kamadeva from Picture 1 (a character look reference sheet; its.mp4']
+[  8831.4s] ALL DONE

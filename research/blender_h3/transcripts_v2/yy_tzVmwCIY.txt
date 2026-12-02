@@ -1,0 +1,262 @@
+[00:00] Hello everyone, welcome back to the
+[00:01] channel. We have a new update of the
+[00:03] Minimax A3 Singularity a community
+[00:05] fine-tuned version model that was
+[00:07] trained on more action scenes and more
+[00:09] complex movement. This version has so
+[00:11] many advantages like handling fast
+[00:13] actions, distant faces with enhanced
+[00:15] visual style thanks to its strong prompt
+[00:18] adherence. The model has also better
+[00:20] audio reference fixed compared to the
+[00:22] older version which can deliver stunning
+[00:23] AI generated video. However, the version
+[00:26] of this model has 32 GB of size which
+[00:29] will require a lot of resources to make
+[00:31] it work. So in this tutorial, I'm going
+[00:33] to show you how you can make this model
+[00:35] work thanks to a custom workflow that I
+[00:36] built which has low VRAM models and
+[00:39] optimization notes. I tested this
+[00:41] version with different prompts that have
+[00:43] a faster movement, distant and close-up
+[00:45] faces to see if it can really get a good
+[00:47] result. So without further ado, let's
+[00:49] get started. So before testing the
+[00:50] workflow, let us take a look at their
+[00:52] hugging face page where we can see the
+[00:55] model overview, the examples, the key
+[00:58] improvement and also what is new in this
+[01:01] second version of the Singularity A3
+[01:04] model. So here we have a so expanded
+[01:07] action coverage, another optimization of
+[01:09] scene with fast movement. We have now a
+[01:11] stronger prompt adherence. This version
+[01:14] two follow prompt instruction more
+[01:15] closely with your control over subject
+[01:18] actions, environment and visual styles.
+[01:20] We also have the audio reference fixed
+[01:23] and the enhanced visual style so we can
+[01:25] now render
+[01:27] some style with strong results like the
+[01:30] photorealistic, East Asian realism, the
+[01:32] 3D CG and cinematic CG too for better
+[01:35] results. They also claimed that you need
+[01:38] to include the style of your video in
+[01:41] the keywords like the examples here. So
+[01:43] for photorealistic, we have some
+[01:45] keywords here, the East Asian realism
+[01:47] too and etc. Another important tips here
+[01:50] is you need to keep the prompt links
+[01:52] approximately close to 5,000 character.
+[01:55] So
+[01:56] make sure to follow this rule in order
+[01:58] to get the best result as possible. And
+[02:01] here we have the model overview. So, the
+[02:03] Singularity is a fine-tuned version of
+[02:06] this Minimax H3 original version as a
+[02:09] versatile multi-video generation. This
+[02:12] So, this one can handle texture video,
+[02:14] image to video, reference to video, and
+[02:16] also video to video in ComfyUI. They
+[02:18] spent three full days on precise model
+[02:21] pruning weight optimization, which give
+[02:23] us the INT version of this model that
+[02:26] can work on low VRAM PC users.
+[02:30] The key improvement here are the HDR
+[02:33] image quality and blur reduction, which
+[02:35] was really a problem, especially for the
+[02:38] distant face like we saw on my last
+[02:40] tutorial. And they also claim that the
+[02:42] model has distant face restoration,
+[02:44] which also a problem that we bordered on
+[02:47] my last tutorial. So, we have here this
+[02:50] problem fixed without any usage of
+[02:53] additional sampling steps, which take us
+[02:55] here to my workflow. As you can see, I
+[02:58] added a lot of workflow here in order to
+[03:01] test out this model. And each one has
+[03:04] different example. As for the workflow,
+[03:06] it is very optimized for low VRAM users.
+[03:09] As you can see here, using a CFG of one,
+[03:12] steps of eight, and a 0.4 megapixel, it
+[03:16] took around 11 minutes in order to
+[03:18] create a video, which is really fast.
+[03:21] After that, I tried to increase the
+[03:23] megapixel to get more
+[03:26] quality, and it took around 25 minutes
+[03:29] with sole attention. Then, while using
+[03:32] the Vedo's sparse attention, it took
+[03:33] around 21 minutes, which is practically
+[03:36] the same time. As for a result of 0.8
+[03:39] megapixel combined with the Vedo's
+[03:41] sparse attention, it took around 45
+[03:44] minutes to 60 according to the prompt
+[03:46] length. To make these results happen,
+[03:48] I'm using here this Singularity ref to
+[03:50] video a prompt INT version combined with
+[03:53] the Comfy UI GG UI version clip and INT8
+[03:57] video
+[03:58] VA. As for the other parameters, you can
+[04:00] see that I have CFG of one and the
+[04:03] duration of my video is five seconds and
+[04:06] the megapixel here is set to 0.8. As for
+[04:09] the step, the model seems to work at 25
+[04:12] or 20 steps. However, using a turbo
+[04:15] Laura, I managed to get a really good
+[04:17] result at only eight steps. So, you will
+[04:20] have to need to download the eight-step
+[04:22] Laura and the we have a different
+[04:25] version. In my test, I am using the
+[04:28] Laura made three steps Laura which will
+[04:30] give you a really good result at eight
+[04:32] steps. It is an important tips that you
+[04:35] need to put in your mind that using a
+[04:37] lower step Laura with eight step Laura
+[04:40] can give you a really good result and
+[04:42] fix so many artifacts. As for the
+[04:44] optimization step, you can see that I am
+[04:47] using the video sparse attention and I
+[04:49] also have the sole attention combined
+[04:51] with the SLA attention. However, you can
+[04:54] bypass this one
+[04:56] because the video sparse attention give
+[04:58] me a better results with better quality.
+[05:00] So, make sure to use it in your video
+[05:03] generation. As for the workflow, it is
+[05:05] practically the same workflow that we
+[05:07] saw on my last tutorials.
+[05:10] We have resolution selector, the image
+[05:12] to video notes here other in case of you
+[05:16] want to enclose an image on your prompt.
+[05:18] The zero conditioning out is for the
+[05:20] negative and here we have the positive
+[05:23] created from the minimax image to video.
+[05:26] As for the sampler, I am using a
+[05:28] self-lift progressive sampler which will
+[05:30] need the model the positive and negative
+[05:32] conditioning the VAE the latent created
+[05:35] here by the image to video and we have
+[05:39] the sigma and the samplers. On the sigma
+[05:41] part, we can choose the scheduler and
+[05:44] steps value in order to create our
+[05:47] video. Of course, you will have to need
+[05:49] the latent upscaler 3D because self-lift
+[05:52] will create a low resolution version of
+[05:55] your video then upscale it using the
+[05:58] latent upscaler here. And with this way
+[06:01] of generating with the model, you can uh
+[06:04] more faster compared to the classic
+[06:06] sampler. So, I strongly suggest you to
+[06:09] use the self-lift progressive sampler on
+[06:11] your video. Once the video is finished,
+[06:13] it's going to be saved here as a
+[06:14] low-resolution results, and we have the
+[06:17] air arch DLSS for enhanced in order to
+[06:20] upscale our results to get more
+[06:22] resolution and more pixels. And to do
+[06:25] that, we can see here the upscaling mode
+[06:27] is set to 2K. We have different version,
+[06:30] and of course, the more you have for a
+[06:33] video with a higher resolution, like for
+[06:35] example, 0.8, the more you can get a
+[06:38] more upscaled version, like 4K, which
+[06:41] will make your results even more
+[06:43] impressive. So, before using the
+[06:45] workflow, make sure So, before using the
+[06:48] workflow, make sure to install those two
+[06:50] notes, starting with the DLSS 5 notes,
+[06:53] then the self-lift sampler notes. All
+[06:55] you have to do is copying the code, go
+[06:58] to your ComfyUI root folder, enter the
+[07:00] custom notes subfolder, and here type in
+[07:02] CMD, git clone, paste your code here,
+[07:06] click enter, then do the same for the
+[07:08] DLSS 5 notes. Then, after that, restart
+[07:11] ComfyUI, and you are good to use the
+[07:13] workflow more easily.
+[07:17] >> Tell me you wouldn't stay here all day,
+[07:18] too.
+[07:21] Imagine disappearing for a weekend and
+[07:23] ending up somewhere like this.
+[07:26] Forget takeout. This is your sign to
+[07:28] make something amazing tonight.
+[07:41] >> Okay, for my first test, I did this
+[07:43] animation combat here of the two
+[07:46] characters fighting each other. The
+[07:47] results is quite good. However, you can
+[07:50] see at some point that the hand of this
+[07:53] second character here that grabs the
+[07:55] other character with weird animation.
+[07:58] Next, after that, I wanted to generate a
+[08:01] lady on a horse riding in order to see
+[08:03] if the face is well generated. As you
+[08:06] can see, the movement of the horse, the
+[08:08] all over animation is quite good. But,
+[08:12] the face is still an issue here. So, we
+[08:15] still have this distant face problem
+[08:18] with the Minimax. However, compared to
+[08:20] the fused version or the first model
+[08:23] that was released, this singularity is
+[08:25] more improved the facial generation.
+[08:29] After that, I wanted to do some
+[08:31] mid-range face close-up. As you can see
+[08:33] here, the results is quite good. The
+[08:36] lady seems to be walking on the Tokyo
+[08:39] street on the rainy weather. And, it is
+[08:44] very well animated. One more example of
+[08:46] a close-up face. As you can see here,
+[08:48] this one is also pretty good. However, I
+[08:51] did not like the coloration of the
+[08:53] video. It seems like really darker, even
+[08:56] if I use an anti-burn Laura, the results
+[09:00] was still darker in some prompts.
+[09:03] Another example of a woman interacting
+[09:06] with the food here. As you can see, the
+[09:08] movement are quite good, and we don't
+[09:10] have any artifact during this animation.
+[09:13] After that, I tested this fight
+[09:15] animation where we have multiple
+[09:17] character fighting each other, and you
+[09:19] can see that here we still have some
+[09:22] issue with the third character. And,
+[09:24] even when this one is thrown into the
+[09:27] rain floor, we have some weird
+[09:30] animation. Next, after I did a video
+[09:32] generation with the dancer. As you can
+[09:34] see here, the movement are really weird,
+[09:37] and it is not really good results. So, I
+[09:40] tried to fix that with the movement
+[09:42] Laura. However, it is
+[09:45] slightly improved compared to the bad
+[09:47] results, but it is not what I expected
+[09:50] for this dancer here. So, the
+[09:52] singularity Laura really improves the
+[09:54] quality of the generation. Face looks
+[09:58] slightly better compared to the original
+[10:00] version. For the fight scene, the
+[10:02] choreography is also well improved.
+[10:04] However, we need to use some Laura in
+[10:07] order to make it work more easily like
+[10:09] the fast motion Laura and we also have
+[10:11] some fighting Laura that can smooth the
+[10:14] animation, but I want to test the raw
+[10:18] model and see what it got since the last
+[10:21] update. So, I recommend you to use this
+[10:23] model for close-up videos and talking
+[10:26] video. However, for video with fast
+[10:28] movement, it is not completely ready
+[10:31] because sometimes it create good results
+[10:33] and sometimes it give you really weird
+[10:36] artifact. Okay, that's it for today's
+[10:38] tutorial. If you like this video, please
+[10:40] push the like button for me, subscribe
+[10:41] to my channel, leave me some comments
+[10:43] down below, and don't forget to become a
+[10:45] Patreon member of my Patreon page where
+[10:47] you can get early access to my workflow.
+[10:49] You can also go ahead and become a
+[10:51] YouTube premium subscriber if you can't
+[10:53] get access to Patreon, where you will
+[10:55] get early access to my workflow too. So,
+[10:57] see you next time. Thank

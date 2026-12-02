@@ -1,0 +1,62 @@
+{
+ "id": "001",
+ "render_frames": 141,
+ "kept_frames": 136,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -4.0,
+  1.15
+ ],
+ "cam_end": [
+  0.0,
+  -3.8,
+  1.17
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.1
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.12
+ ],
+ "lens": 50.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Kamadeva",
+   "colour": "#0040FF",
+   "shape": "STAND",
+   "x": 0.45,
+   "y": 0.0,
+   "height": 1.95,
+   "base_z": 0.025
+  },
+  {
+   "name": "Rati",
+   "colour": "#FF80C0",
+   "shape": "STAND",
+   "x": -0.45,
+   "y": 0.0,
+   "height": 1.85,
+   "base_z": 0.075
+  }
+ ],
+ "dais": null,
+ "prompt_note": "The finished picture shows only the characters of the reference pictures in their environment; Video 1 gives camera path, layout, staging and timing.",
+ "newly_staged": true,
+ "head_px_est": 109.2,
+ "face_risk": true,
+ "label": "001",
+ "reel_start_s": 0.0,
+ "kept_s": 5.6667,
+ "speaking": false,
+ "audio_window_s": null
+}

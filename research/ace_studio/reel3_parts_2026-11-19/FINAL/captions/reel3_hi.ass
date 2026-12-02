@@ -1,0 +1,196 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,CapBaloo2 XB,104,&H00FFFFFF&,&H000000FF&,&H00000000&,&H66000000&,0,0,0,0,100,100,0,0,1,9,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.05,0:00:00.90,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}प्रेम-देव{\1c&H00FFFFFF&\fscx100\fscy100} कामदेव
+Dialogue: 0,0:00:00.90,0:00:01.47,Cap,,0,0,0,,{\an5\pos(510,1290)}प्रेम-देव {\1c&H004EFF3C&\fscx108\fscy108}कामदेव{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.47,0:00:01.82,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}रति{\1c&H00FFFFFF&\fscx100\fscy100} के
+Dialogue: 0,0:00:01.82,0:00:02.06,Cap,,0,0,0,,{\an5\pos(510,1290)}रति {\1c&H004EFF3C&\fscx108\fscy108}के{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.06,0:00:02.40,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}पास{\1c&H00FFFFFF&\fscx100\fscy100} लौट
+Dialogue: 0,0:00:02.40,0:00:02.73,Cap,,0,0,0,,{\an5\pos(510,1290)}पास {\1c&H004EFF3C&\fscx108\fscy108}लौट{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.73,0:00:02.97,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}आए{\1c&H00FFFFFF&\fscx100\fscy100} हैं!
+Dialogue: 0,0:00:02.97,0:00:03.40,Cap,,0,0,0,,{\an5\pos(510,1290)}आए {\1c&H004EFF3C&\fscx108\fscy108}हैं!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.41,0:00:03.68,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}पर{\1c&H00FFFFFF&\fscx100\fscy100} शिव को
+Dialogue: 0,0:00:03.68,0:00:04.07,Cap,,0,0,0,,{\an5\pos(510,1290)}पर {\1c&H004EFF3C&\fscx108\fscy108}शिव{\1c&H00FFFFFF&\fscx100\fscy100} को
+Dialogue: 0,0:00:04.07,0:00:04.34,Cap,,0,0,0,,{\an5\pos(510,1290)}पर शिव {\1c&H004EFF3C&\fscx108\fscy108}को{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.34,0:00:04.92,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}विवाह{\1c&H00FFFFFF&\fscx100\fscy100} के लिए
+Dialogue: 0,0:00:04.92,0:00:05.18,Cap,,0,0,0,,{\an5\pos(510,1290)}विवाह {\1c&H004EFF3C&\fscx108\fscy108}के{\1c&H00FFFFFF&\fscx100\fscy100} लिए
+Dialogue: 0,0:00:05.18,0:00:05.55,Cap,,0,0,0,,{\an5\pos(510,1290)}विवाह के {\1c&H004EFF3C&\fscx108\fscy108}लिए{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.55,0:00:05.91,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}कौन{\1c&H00FFFFFF&\fscx100\fscy100} मनाएगा?
+Dialogue: 0,0:00:05.91,0:00:06.67,Cap,,0,0,0,,{\an5\pos(510,1290)}कौन {\1c&H004EFF3C&\fscx108\fscy108}मनाएगा?{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:08.46,0:00:09.15,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}ब्रह्मा{\1c&H00FFFFFF&\fscx100\fscy100} को याद
+Dialogue: 0,0:00:09.15,0:00:09.39,Cap,,0,0,0,,{\an5\pos(510,1290)}ब्रह्मा {\1c&H004EFF3C&\fscx108\fscy108}को{\1c&H00FFFFFF&\fscx100\fscy100} याद
+Dialogue: 0,0:00:09.39,0:00:09.71,Cap,,0,0,0,,{\an5\pos(510,1290)}ब्रह्मा को {\1c&H004EFF3C&\fscx108\fscy108}याद{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:09.71,0:00:10.12,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}आया,{\1c&H00FFFFFF&\fscx100\fscy100} कभी पत्नी
+Dialogue: 0,0:00:10.12,0:00:10.45,Cap,,0,0,0,,{\an5\pos(510,1290)}आया, {\1c&H004EFF3C&\fscx108\fscy108}कभी{\1c&H00FFFFFF&\fscx100\fscy100} पत्नी
+Dialogue: 0,0:00:10.45,0:00:10.96,Cap,,0,0,0,,{\an5\pos(510,1290)}आया, कभी {\1c&H004EFF3C&\fscx108\fscy108}पत्नी{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:10.96,0:00:11.47,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}चाहने{\1c&H00FFFFFF&\fscx100\fscy100} पर शिव
+Dialogue: 0,0:00:11.47,0:00:11.71,Cap,,0,0,0,,{\an5\pos(510,1290)}चाहने {\1c&H004EFF3C&\fscx108\fscy108}पर{\1c&H00FFFFFF&\fscx100\fscy100} शिव
+Dialogue: 0,0:00:11.71,0:00:12.04,Cap,,0,0,0,,{\an5\pos(510,1290)}चाहने पर {\1c&H004EFF3C&\fscx108\fscy108}शिव{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.04,0:00:12.27,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}ने{\1c&H00FFFFFF&\fscx100\fscy100} डाँटा था।
+Dialogue: 0,0:00:12.27,0:00:12.79,Cap,,0,0,0,,{\an5\pos(510,1290)}ने {\1c&H004EFF3C&\fscx108\fscy108}डाँटा{\1c&H00FFFFFF&\fscx100\fscy100} था।
+Dialogue: 0,0:00:12.79,0:00:13.12,Cap,,0,0,0,,{\an5\pos(510,1290)}ने डाँटा {\1c&H004EFF3C&\fscx108\fscy108}था।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:14.18,0:00:14.72,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}कामदेव{\1c&H00FFFFFF&\fscx100\fscy100} भी हार
+Dialogue: 0,0:00:14.72,0:00:14.92,Cap,,0,0,0,,{\an5\pos(510,1290)}कामदेव {\1c&H004EFF3C&\fscx108\fscy108}भी{\1c&H00FFFFFF&\fscx100\fscy100} हार
+Dialogue: 0,0:00:14.92,0:00:15.21,Cap,,0,0,0,,{\an5\pos(510,1290)}कामदेव भी {\1c&H004EFF3C&\fscx108\fscy108}हार{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:15.21,0:00:15.58,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}सकते{\1c&H00FFFFFF&\fscx100\fscy100} हैं!
+Dialogue: 0,0:00:15.58,0:00:15.95,Cap,,0,0,0,,{\an5\pos(510,1290)}सकते {\1c&H004EFF3C&\fscx108\fscy108}हैं!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:16.00,0:00:16.35,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}अगर{\1c&H00FFFFFF&\fscx100\fscy100} शिव विवाह
+Dialogue: 0,0:00:16.35,0:00:16.69,Cap,,0,0,0,,{\an5\pos(510,1290)}अगर {\1c&H004EFF3C&\fscx108\fscy108}शिव{\1c&H00FFFFFF&\fscx100\fscy100} विवाह
+Dialogue: 0,0:00:16.69,0:00:17.24,Cap,,0,0,0,,{\an5\pos(510,1290)}अगर शिव {\1c&H004EFF3C&\fscx108\fscy108}विवाह{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:17.24,0:00:17.39,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}न{\1c&H00FFFFFF&\fscx100\fscy100} करें, तो
+Dialogue: 0,0:00:17.39,0:00:17.95,Cap,,0,0,0,,{\an5\pos(510,1290)}न {\1c&H004EFF3C&\fscx108\fscy108}करें,{\1c&H00FFFFFF&\fscx100\fscy100} तो
+Dialogue: 0,0:00:17.95,0:00:18.20,Cap,,0,0,0,,{\an5\pos(510,1290)}न करें, {\1c&H004EFF3C&\fscx108\fscy108}तो{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:18.20,0:00:18.83,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}दुनिया{\1c&H00FFFFFF&\fscx100\fscy100} कैसे चलेगी?
+Dialogue: 0,0:00:18.83,0:00:19.26,Cap,,0,0,0,,{\an5\pos(510,1290)}दुनिया {\1c&H004EFF3C&\fscx108\fscy108}कैसे{\1c&H00FFFFFF&\fscx100\fscy100} चलेगी?
+Dialogue: 0,0:00:19.26,0:00:19.88,Cap,,0,0,0,,{\an5\pos(510,1290)}दुनिया कैसे {\1c&H004EFF3C&\fscx108\fscy108}चलेगी?{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.20,0:00:24.43,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}तब{\1c&H00FFFFFF&\fscx100\fscy100} ब्रह्मा को
+Dialogue: 0,0:00:24.43,0:00:25.13,Cap,,0,0,0,,{\an5\pos(510,1290)}तब {\1c&H004EFF3C&\fscx108\fscy108}ब्रह्मा{\1c&H00FFFFFF&\fscx100\fscy100} को
+Dialogue: 0,0:00:25.13,0:00:25.36,Cap,,0,0,0,,{\an5\pos(510,1290)}तब ब्रह्मा {\1c&H004EFF3C&\fscx108\fscy108}को{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:25.36,0:00:25.76,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}देवी{\1c&H00FFFFFF&\fscx100\fscy100} योगनिद्रा याद
+Dialogue: 0,0:00:25.76,0:00:26.61,Cap,,0,0,0,,{\an5\pos(510,1290)}देवी {\1c&H004EFF3C&\fscx108\fscy108}योगनिद्रा{\1c&H00FFFFFF&\fscx100\fscy100} याद
+Dialogue: 0,0:00:26.61,0:00:26.93,Cap,,0,0,0,,{\an5\pos(510,1290)}देवी योगनिद्रा {\1c&H004EFF3C&\fscx108\fscy108}याद{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:26.93,0:00:27.34,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}आईं,{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.34,0:00:28.06,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}जिनका{\1c&H00FFFFFF&\fscx100\fscy100} रूप शिव
+Dialogue: 0,0:00:28.06,0:00:28.51,Cap,,0,0,0,,{\an5\pos(510,1290)}जिनका {\1c&H004EFF3C&\fscx108\fscy108}रूप{\1c&H00FFFFFF&\fscx100\fscy100} शिव
+Dialogue: 0,0:00:28.51,0:00:28.97,Cap,,0,0,0,,{\an5\pos(510,1290)}जिनका रूप {\1c&H004EFF3C&\fscx108\fscy108}शिव{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:28.97,0:00:29.31,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}को{\1c&H00FFFFFF&\fscx100\fscy100} भी मोह
+Dialogue: 0,0:00:29.31,0:00:29.66,Cap,,0,0,0,,{\an5\pos(510,1290)}को {\1c&H004EFF3C&\fscx108\fscy108}भी{\1c&H00FFFFFF&\fscx100\fscy100} मोह
+Dialogue: 0,0:00:29.66,0:00:30.13,Cap,,0,0,0,,{\an5\pos(510,1290)}को भी {\1c&H004EFF3C&\fscx108\fscy108}मोह{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:30.13,0:00:30.60,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}ले।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.36,0:00:32.23,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}ब्रह्मा{\1c&H00FFFFFF&\fscx100\fscy100} ने ऋषियों
+Dialogue: 0,0:00:32.23,0:00:32.52,Cap,,0,0,0,,{\an5\pos(510,1290)}ब्रह्मा {\1c&H004EFF3C&\fscx108\fscy108}ने{\1c&H00FFFFFF&\fscx100\fscy100} ऋषियों
+Dialogue: 0,0:00:32.52,0:00:33.27,Cap,,0,0,0,,{\an5\pos(510,1290)}ब्रह्मा ने {\1c&H004EFF3C&\fscx108\fscy108}ऋषियों{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:33.27,0:00:33.57,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}के{\1c&H00FFFFFF&\fscx100\fscy100} सामने दक्ष
+Dialogue: 0,0:00:33.57,0:00:34.22,Cap,,0,0,0,,{\an5\pos(510,1290)}के {\1c&H004EFF3C&\fscx108\fscy108}सामने{\1c&H00FFFFFF&\fscx100\fscy100} दक्ष
+Dialogue: 0,0:00:34.22,0:00:34.75,Cap,,0,0,0,,{\an5\pos(510,1290)}के सामने {\1c&H004EFF3C&\fscx108\fscy108}दक्ष{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:34.75,0:00:35.06,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}से{\1c&H00FFFFFF&\fscx100\fscy100} कहा।
+Dialogue: 0,0:00:35.06,0:00:35.60,Cap,,0,0,0,,{\an5\pos(510,1290)}से {\1c&H004EFF3C&\fscx108\fscy108}कहा।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:35.80,0:00:36.52,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}दक्ष,{\1c&H00FFFFFF&\fscx100\fscy100} देवी की
+Dialogue: 0,0:00:36.52,0:00:37.12,Cap,,0,0,0,,{\an5\pos(510,1290)}दक्ष, {\1c&H004EFF3C&\fscx108\fscy108}देवी{\1c&H00FFFFFF&\fscx100\fscy100} की
+Dialogue: 0,0:00:37.12,0:00:37.45,Cap,,0,0,0,,{\an5\pos(510,1290)}दक्ष, देवी {\1c&H004EFF3C&\fscx108\fscy108}की{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:37.45,0:00:38.03,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}पूजा{\1c&H00FFFFFF&\fscx100\fscy100} करो।
+Dialogue: 0,0:00:38.03,0:00:38.62,Cap,,0,0,0,,{\an5\pos(510,1290)}पूजा {\1c&H004EFF3C&\fscx108\fscy108}करो।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:40.58,0:00:41.04,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}दक्ष{\1c&H00FFFFFF&\fscx100\fscy100} मान गए
+Dialogue: 0,0:00:41.04,0:00:41.40,Cap,,0,0,0,,{\an5\pos(510,1290)}दक्ष {\1c&H004EFF3C&\fscx108\fscy108}मान{\1c&H00FFFFFF&\fscx100\fscy100} गए
+Dialogue: 0,0:00:41.40,0:00:41.65,Cap,,0,0,0,,{\an5\pos(510,1290)}दक्ष मान {\1c&H004EFF3C&\fscx108\fscy108}गए{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:41.65,0:00:41.90,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}और{\1c&H00FFFFFF&\fscx100\fscy100} क्षीरसागर के
+Dialogue: 0,0:00:41.90,0:00:42.84,Cap,,0,0,0,,{\an5\pos(510,1290)}और {\1c&H004EFF3C&\fscx108\fscy108}क्षीरसागर{\1c&H00FFFFFF&\fscx100\fscy100} के
+Dialogue: 0,0:00:42.84,0:00:43.08,Cap,,0,0,0,,{\an5\pos(510,1290)}और क्षीरसागर {\1c&H004EFF3C&\fscx108\fscy108}के{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:43.08,0:00:43.72,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}किनारे{\1c&H00FFFFFF&\fscx100\fscy100} पूजा करने
+Dialogue: 0,0:00:43.72,0:00:44.16,Cap,,0,0,0,,{\an5\pos(510,1290)}किनारे {\1c&H004EFF3C&\fscx108\fscy108}पूजा{\1c&H00FFFFFF&\fscx100\fscy100} करने
+Dialogue: 0,0:00:44.16,0:00:44.60,Cap,,0,0,0,,{\an5\pos(510,1290)}किनारे पूजा {\1c&H004EFF3C&\fscx108\fscy108}करने{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:44.60,0:00:45.14,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}बैठे।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:45.80,0:00:46.16,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}तीन{\1c&H00FFFFFF&\fscx100\fscy100} हज़ार दिव्य
+Dialogue: 0,0:00:46.16,0:00:46.74,Cap,,0,0,0,,{\an5\pos(510,1290)}तीन {\1c&H004EFF3C&\fscx108\fscy108}हज़ार{\1c&H00FFFFFF&\fscx100\fscy100} दिव्य
+Dialogue: 0,0:00:46.74,0:00:47.31,Cap,,0,0,0,,{\an5\pos(510,1290)}तीन हज़ार {\1c&H004EFF3C&\fscx108\fscy108}दिव्य{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:47.31,0:00:47.99,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}वर्षों{\1c&H00FFFFFF&\fscx100\fscy100} तक उनके
+Dialogue: 0,0:00:47.99,0:00:48.25,Cap,,0,0,0,,{\an5\pos(510,1290)}वर्षों {\1c&H004EFF3C&\fscx108\fscy108}तक{\1c&H00FFFFFF&\fscx100\fscy100} उनके
+Dialogue: 0,0:00:48.25,0:00:48.72,Cap,,0,0,0,,{\an5\pos(510,1290)}वर्षों तक {\1c&H004EFF3C&\fscx108\fscy108}उनके{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:48.72,0:00:49.19,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}हृदय{\1c&H00FFFFFF&\fscx100\fscy100} में देवी
+Dialogue: 0,0:00:49.19,0:00:49.56,Cap,,0,0,0,,{\an5\pos(510,1290)}हृदय {\1c&H004EFF3C&\fscx108\fscy108}में{\1c&H00FFFFFF&\fscx100\fscy100} देवी
+Dialogue: 0,0:00:49.56,0:00:50.04,Cap,,0,0,0,,{\an5\pos(510,1290)}हृदय में {\1c&H004EFF3C&\fscx108\fscy108}देवी{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:50.04,0:00:50.60,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}रहीं।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:51.54,0:00:51.88,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}इसी{\1c&H00FFFFFF&\fscx100\fscy100} बीच ब्रह्मा
+Dialogue: 0,0:00:51.88,0:00:52.22,Cap,,0,0,0,,{\an5\pos(510,1290)}इसी {\1c&H004EFF3C&\fscx108\fscy108}बीच{\1c&H00FFFFFF&\fscx100\fscy100} ब्रह्मा
+Dialogue: 0,0:00:52.22,0:00:52.95,Cap,,0,0,0,,{\an5\pos(510,1290)}इसी बीच {\1c&H004EFF3C&\fscx108\fscy108}ब्रह्मा{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:52.95,0:00:53.57,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}पवित्र{\1c&H00FFFFFF&\fscx100\fscy100} मंदार पर्वत
+Dialogue: 0,0:00:53.57,0:00:54.10,Cap,,0,0,0,,{\an5\pos(510,1290)}पवित्र {\1c&H004EFF3C&\fscx108\fscy108}मंदार{\1c&H00FFFFFF&\fscx100\fscy100} पर्वत
+Dialogue: 0,0:00:54.10,0:00:54.62,Cap,,0,0,0,,{\an5\pos(510,1290)}पवित्र मंदार {\1c&H004EFF3C&\fscx108\fscy108}पर्वत{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:54.62,0:00:54.88,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}पर{\1c&H00FFFFFF&\fscx100\fscy100} गए।
+Dialogue: 0,0:00:54.88,0:00:55.24,Cap,,0,0,0,,{\an5\pos(510,1290)}पर {\1c&H004EFF3C&\fscx108\fscy108}गए।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:56.68,0:00:57.47,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}ब्रह्मा{\1c&H00FFFFFF&\fscx100\fscy100} ने
+Dialogue: 0,0:00:57.47,0:00:57.73,Cap,,0,0,0,,{\an5\pos(510,1290)}ब्रह्मा {\1c&H004EFF3C&\fscx108\fscy108}ने{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:57.73,0:00:58.22,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}पूरे{\1c&H00FFFFFF&\fscx100\fscy100} मन
+Dialogue: 0,0:00:58.22,0:00:58.49,Cap,,0,0,0,,{\an5\pos(510,1290)}पूरे {\1c&H004EFF3C&\fscx108\fscy108}मन{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:58.49,0:00:58.78,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}से{\1c&H00FFFFFF&\fscx100\fscy100} सौ
+Dialogue: 0,0:00:58.78,0:00:59.07,Cap,,0,0,0,,{\an5\pos(510,1290)}से {\1c&H004EFF3C&\fscx108\fscy108}सौ{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:59.07,0:00:59.76,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}वर्षों{\1c&H00FFFFFF&\fscx100\fscy100} तक
+Dialogue: 0,0:00:59.76,0:01:00.02,Cap,,0,0,0,,{\an5\pos(510,1290)}वर्षों {\1c&H004EFF3C&\fscx108\fscy108}तक{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:00.02,0:01:01.00,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}योगनिद्रा{\1c&H00FFFFFF&\fscx100\fscy100} की
+Dialogue: 0,0:01:01.00,0:01:01.26,Cap,,0,0,0,,{\an5\pos(510,1290)}योगनिद्रा {\1c&H004EFF3C&\fscx108\fscy108}की{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:01.26,0:01:01.74,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}पूजा{\1c&H00FFFFFF&\fscx100\fscy100} की।
+Dialogue: 0,0:01:01.74,0:01:02.12,Cap,,0,0,0,,{\an5\pos(510,1290)}पूजा {\1c&H004EFF3C&\fscx108\fscy108}की।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:03.06,0:01:03.44,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}जगत{\1c&H00FFFFFF&\fscx100\fscy100} की माँ,
+Dialogue: 0,0:01:03.44,0:01:03.71,Cap,,0,0,0,,{\an5\pos(510,1290)}जगत {\1c&H004EFF3C&\fscx108\fscy108}की{\1c&H00FFFFFF&\fscx100\fscy100} माँ,
+Dialogue: 0,0:01:03.71,0:01:04.19,Cap,,0,0,0,,{\an5\pos(510,1290)}जगत की {\1c&H004EFF3C&\fscx108\fscy108}माँ,{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:04.19,0:01:04.46,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}हम{\1c&H00FFFFFF&\fscx100\fscy100} पर कृपा
+Dialogue: 0,0:01:04.46,0:01:04.74,Cap,,0,0,0,,{\an5\pos(510,1290)}हम {\1c&H004EFF3C&\fscx108\fscy108}पर{\1c&H00FFFFFF&\fscx100\fscy100} कृपा
+Dialogue: 0,0:01:04.74,0:01:05.23,Cap,,0,0,0,,{\an5\pos(510,1290)}हम पर {\1c&H004EFF3C&\fscx108\fscy108}कृपा{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:05.23,0:01:05.70,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}करो!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:08.32,0:01:08.99,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}तेजस्वी{\1c&H00FFFFFF&\fscx100\fscy100} योगनिद्रा
+Dialogue: 0,0:01:08.99,0:01:09.85,Cap,,0,0,0,,{\an5\pos(510,1290)}तेजस्वी {\1c&H004EFF3C&\fscx108\fscy108}योगनिद्रा{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:09.85,0:01:10.28,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}अपने{\1c&H00FFFFFF&\fscx100\fscy100} शेर
+Dialogue: 0,0:01:10.28,0:01:10.61,Cap,,0,0,0,,{\an5\pos(510,1290)}अपने {\1c&H004EFF3C&\fscx108\fscy108}शेर{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:10.61,0:01:10.85,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}पर{\1c&H00FFFFFF&\fscx100\fscy100} प्रकट
+Dialogue: 0,0:01:10.85,0:01:11.38,Cap,,0,0,0,,{\an5\pos(510,1290)}पर {\1c&H004EFF3C&\fscx108\fscy108}प्रकट{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:11.38,0:01:11.89,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}हुईं,{\1c&H00FFFFFF&\fscx100\fscy100} तलवार
+Dialogue: 0,0:01:11.89,0:01:12.40,Cap,,0,0,0,,{\an5\pos(510,1290)}हुईं, {\1c&H004EFF3C&\fscx108\fscy108}तलवार{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:12.40,0:01:12.64,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}और{\1c&H00FFFFFF&\fscx100\fscy100} नीला
+Dialogue: 0,0:01:12.64,0:01:13.08,Cap,,0,0,0,,{\an5\pos(510,1290)}और {\1c&H004EFF3C&\fscx108\fscy108}नीला{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:13.08,0:01:13.41,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}कमल{\1c&H00FFFFFF&\fscx100\fscy100} लिए।
+Dialogue: 0,0:01:13.41,0:01:13.84,Cap,,0,0,0,,{\an5\pos(510,1290)}कमल {\1c&H004EFF3C&\fscx108\fscy108}लिए।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:15.82,0:01:16.43,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}देवी,{\1c&H00FFFFFF&\fscx100\fscy100} जगत की
+Dialogue: 0,0:01:16.43,0:01:16.81,Cap,,0,0,0,,{\an5\pos(510,1290)}देवी, {\1c&H004EFF3C&\fscx108\fscy108}जगत{\1c&H00FFFFFF&\fscx100\fscy100} की
+Dialogue: 0,0:01:16.81,0:01:17.09,Cap,,0,0,0,,{\an5\pos(510,1290)}देवी, जगत {\1c&H004EFF3C&\fscx108\fscy108}की{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:17.09,0:01:17.59,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}भलाई{\1c&H00FFFFFF&\fscx100\fscy100} के लिए
+Dialogue: 0,0:01:17.59,0:01:17.87,Cap,,0,0,0,,{\an5\pos(510,1290)}भलाई {\1c&H004EFF3C&\fscx108\fscy108}के{\1c&H00FFFFFF&\fscx100\fscy100} लिए
+Dialogue: 0,0:01:17.87,0:01:18.26,Cap,,0,0,0,,{\an5\pos(510,1290)}भलाई के {\1c&H004EFF3C&\fscx108\fscy108}लिए{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:18.26,0:01:18.64,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}मैं{\1c&H00FFFFFF&\fscx100\fscy100} आपको प्रणाम
+Dialogue: 0,0:01:18.64,0:01:19.12,Cap,,0,0,0,,{\an5\pos(510,1290)}मैं {\1c&H004EFF3C&\fscx108\fscy108}आपको{\1c&H00FFFFFF&\fscx100\fscy100} प्रणाम
+Dialogue: 0,0:01:19.12,0:01:19.82,Cap,,0,0,0,,{\an5\pos(510,1290)}मैं आपको {\1c&H004EFF3C&\fscx108\fscy108}प्रणाम{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:19.82,0:01:20.31,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}करता{\1c&H00FFFFFF&\fscx100\fscy100} हूँ!
+Dialogue: 0,0:01:20.31,0:01:20.80,Cap,,0,0,0,,{\an5\pos(510,1290)}करता {\1c&H004EFF3C&\fscx108\fscy108}हूँ!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:20.96,0:01:21.50,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}ब्रह्मा,{\1c&H00FFFFFF&\fscx100\fscy100} तुम मेरी
+Dialogue: 0,0:01:21.50,0:01:21.73,Cap,,0,0,0,,{\an5\pos(510,1290)}ब्रह्मा, {\1c&H004EFF3C&\fscx108\fscy108}तुम{\1c&H00FFFFFF&\fscx100\fscy100} मेरी
+Dialogue: 0,0:01:21.73,0:01:22.02,Cap,,0,0,0,,{\an5\pos(510,1290)}ब्रह्मा, तुम {\1c&H004EFF3C&\fscx108\fscy108}मेरी{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:22.02,0:01:22.43,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}स्तुति{\1c&H00FFFFFF&\fscx100\fscy100} क्यों करते
+Dialogue: 0,0:01:22.43,0:01:22.78,Cap,,0,0,0,,{\an5\pos(510,1290)}स्तुति {\1c&H004EFF3C&\fscx108\fscy108}क्यों{\1c&H00FFFFFF&\fscx100\fscy100} करते
+Dialogue: 0,0:01:22.78,0:01:23.07,Cap,,0,0,0,,{\an5\pos(510,1290)}स्तुति क्यों {\1c&H004EFF3C&\fscx108\fscy108}करते{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:23.07,0:01:23.30,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}हो?{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:23.30,0:01:23.59,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}अपनी{\1c&H00FFFFFF&\fscx100\fscy100} इच्छा बताओ।
+Dialogue: 0,0:01:23.59,0:01:23.95,Cap,,0,0,0,,{\an5\pos(510,1290)}अपनी {\1c&H004EFF3C&\fscx108\fscy108}इच्छा{\1c&H00FFFFFF&\fscx100\fscy100} बताओ।
+Dialogue: 0,0:01:23.95,0:01:24.30,Cap,,0,0,0,,{\an5\pos(510,1290)}अपनी इच्छा {\1c&H004EFF3C&\fscx108\fscy108}बताओ।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:26.47,0:01:26.87,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}शिव{\1c&H00FFFFFF&\fscx100\fscy100} विवाह
+Dialogue: 0,0:01:26.87,0:01:27.50,Cap,,0,0,0,,{\an5\pos(510,1290)}शिव {\1c&H004EFF3C&\fscx108\fscy108}विवाह{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:27.50,0:01:28.00,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}नहीं{\1c&H00FFFFFF&\fscx100\fscy100} चाहते।
+Dialogue: 0,0:01:28.00,0:01:28.73,Cap,,0,0,0,,{\an5\pos(510,1290)}नहीं {\1c&H004EFF3C&\fscx108\fscy108}चाहते।{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:28.73,0:01:29.35,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}कृपया{\1c&H00FFFFFF&\fscx100\fscy100} उन्हें
+Dialogue: 0,0:01:29.35,0:01:30.07,Cap,,0,0,0,,{\an5\pos(510,1290)}कृपया {\1c&H004EFF3C&\fscx108\fscy108}उन्हें{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:30.07,0:01:30.69,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}मोहित{\1c&H00FFFFFF&\fscx100\fscy100} करो!
+Dialogue: 0,0:01:30.69,0:01:31.20,Cap,,0,0,0,,{\an5\pos(510,1290)}मोहित {\1c&H004EFF3C&\fscx108\fscy108}करो!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:31.35,0:01:31.62,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}मैं{\1c&H00FFFFFF&\fscx100\fscy100} दक्ष की
+Dialogue: 0,0:01:31.62,0:01:31.97,Cap,,0,0,0,,{\an5\pos(510,1290)}मैं {\1c&H004EFF3C&\fscx108\fscy108}दक्ष{\1c&H00FFFFFF&\fscx100\fscy100} की
+Dialogue: 0,0:01:31.97,0:01:32.17,Cap,,0,0,0,,{\an5\pos(510,1290)}मैं दक्ष {\1c&H004EFF3C&\fscx108\fscy108}की{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:32.17,0:01:32.50,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}बेटी{\1c&H00FFFFFF&\fscx100\fscy100} बनूँगी, ताकि
+Dialogue: 0,0:01:32.50,0:01:33.05,Cap,,0,0,0,,{\an5\pos(510,1290)}बेटी {\1c&H004EFF3C&\fscx108\fscy108}बनूँगी,{\1c&H00FFFFFF&\fscx100\fscy100} ताकि
+Dialogue: 0,0:01:33.05,0:01:33.39,Cap,,0,0,0,,{\an5\pos(510,1290)}बेटी बनूँगी, {\1c&H004EFF3C&\fscx108\fscy108}ताकि{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:33.39,0:01:33.65,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}शिव{\1c&H00FFFFFF&\fscx100\fscy100} मुझसे विवाह
+Dialogue: 0,0:01:33.65,0:01:34.06,Cap,,0,0,0,,{\an5\pos(510,1290)}शिव {\1c&H004EFF3C&\fscx108\fscy108}मुझसे{\1c&H00FFFFFF&\fscx100\fscy100} विवाह
+Dialogue: 0,0:01:34.06,0:01:34.48,Cap,,0,0,0,,{\an5\pos(510,1290)}शिव मुझसे {\1c&H004EFF3C&\fscx108\fscy108}विवाह{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:34.48,0:01:34.95,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}चाहें!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:43.98,0:01:44.37,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}क्या{\1c&H00FFFFFF&\fscx100\fscy100} ब्रह्मांड का
+Dialogue: 0,0:01:44.37,0:01:45.19,Cap,,0,0,0,,{\an5\pos(510,1290)}क्या {\1c&H004EFF3C&\fscx108\fscy108}ब्रह्मांड{\1c&H00FFFFFF&\fscx100\fscy100} का
+Dialogue: 0,0:01:45.19,0:01:45.41,Cap,,0,0,0,,{\an5\pos(510,1290)}क्या ब्रह्मांड {\1c&H004EFF3C&\fscx108\fscy108}का{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:45.41,0:01:45.89,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}भाग्य{\1c&H00FFFFFF&\fscx100\fscy100} तय होगा?
+Dialogue: 0,0:01:45.89,0:01:46.12,Cap,,0,0,0,,{\an5\pos(510,1290)}भाग्य {\1c&H004EFF3C&\fscx108\fscy108}तय{\1c&H00FFFFFF&\fscx100\fscy100} होगा?
+Dialogue: 0,0:01:46.12,0:01:46.60,Cap,,0,0,0,,{\an5\pos(510,1290)}भाग्य तय {\1c&H004EFF3C&\fscx108\fscy108}होगा?{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:49.40,0:01:49.83,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}अगले{\1c&H00FFFFFF&\fscx100\fscy100} भाग में:
+Dialogue: 0,0:01:49.83,0:01:50.17,Cap,,0,0,0,,{\an5\pos(510,1290)}अगले {\1c&H004EFF3C&\fscx108\fscy108}भाग{\1c&H00FFFFFF&\fscx100\fscy100} में:
+Dialogue: 0,0:01:50.17,0:01:50.60,Cap,,0,0,0,,{\an5\pos(510,1290)}अगले भाग {\1c&H004EFF3C&\fscx108\fscy108}में:{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:50.60,0:01:51.04,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}देवी{\1c&H00FFFFFF&\fscx100\fscy100} दक्ष की
+Dialogue: 0,0:01:51.04,0:01:51.47,Cap,,0,0,0,,{\an5\pos(510,1290)}देवी {\1c&H004EFF3C&\fscx108\fscy108}दक्ष{\1c&H00FFFFFF&\fscx100\fscy100} की
+Dialogue: 0,0:01:51.47,0:01:51.71,Cap,,0,0,0,,{\an5\pos(510,1290)}देवी दक्ष {\1c&H004EFF3C&\fscx108\fscy108}की{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:51.71,0:01:52.14,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}बेटी{\1c&H00FFFFFF&\fscx100\fscy100} बनकर जन्म
+Dialogue: 0,0:01:52.14,0:01:52.57,Cap,,0,0,0,,{\an5\pos(510,1290)}बेटी {\1c&H004EFF3C&\fscx108\fscy108}बनकर{\1c&H00FFFFFF&\fscx100\fscy100} जन्म
+Dialogue: 0,0:01:52.57,0:01:53.00,Cap,,0,0,0,,{\an5\pos(510,1290)}बेटी बनकर {\1c&H004EFF3C&\fscx108\fscy108}जन्म{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:53.00,0:01:53.60,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}लेंगी।{\1c&H00FFFFFF&\fscx100\fscy100}

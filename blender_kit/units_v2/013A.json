@@ -1,0 +1,106 @@
+{
+ "id": "013A",
+ "render_frames": 141,
+ "kept_frames": 135,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -4.0,
+  1.3
+ ],
+ "cam_end": [
+  0.0,
+  -3.84,
+  1.25
+ ],
+ "target_start": [
+  0.35,
+  -0.6,
+  1.55
+ ],
+ "target_end": [
+  0.35,
+  -0.6,
+  1.5
+ ],
+ "lens": 50,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "BOW",
+   "x": 0.35,
+   "y": -0.6,
+   "height": 1.95,
+   "base_z": 0.025,
+   "tilt_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     31,
+     -30
+    ],
+    [
+     62,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Yoganidra",
+   "colour": "#FF00FF",
+   "shape": "GODDESS_LION",
+   "x": -0.6,
+   "y": 11.6,
+   "height": 2.6,
+   "base_z": 0.025
+  }
+ ],
+ "dais": null,
+ "prompt_note": "The finished picture shows only the characters of the reference pictures in their environment; Video 1 gives camera path, layout, staging and timing.",
+ "newly_staged": true,
+ "head_px_est": 92.0,
+ "face_risk": true,
+ "label": "013A",
+ "reel_start_s": 77.601,
+ "kept_s": 5.625,
+ "speaking": true,
+ "audio_window_s": {
+  "en": [
+   [
+    3.0085,
+    5.1448
+   ]
+  ],
+  "hi": [
+   [
+    2.9795,
+    5.3015
+   ]
+  ]
+ },
+ "narrator_window_s": {
+  "en": [
+   [
+    0.1999,
+    2.7085
+   ]
+  ],
+  "hi": [
+   [
+    0.1995,
+    2.6795
+   ]
+  ]
+ },
+ "split_from": "013",
+ "voiceover": false,
+ "lens_override_note": "owner split 2026-11-16 (round 20): Yoganidra far and left (x -2.0, y 5.0) as a faint presence"
+}

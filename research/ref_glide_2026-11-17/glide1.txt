@@ -1,0 +1,21 @@
+Here's a simple way to glide smoothly between chords, like this.
+So for this, you will need Ableton Live 12 Suite.
+What we're going to do is just take this chord midi pattern that we've got here, which sounds like this.
+And you'll also need an MPE compatible instrument, something like wavetable in Ableton Live.
+So back in our midi clip with our chords, all we need to do is just select all of the chords that we want.
+Then come over to the midi transform section.
+If the clip overview looks like this, it's this little button right here.
+Otherwise, if the clip overview is a little bit smaller, it's down in this transform section here.
+Then what we're going to do is come down to the drop down menu and make sure we select glissando or glissando from the drop down.
+Then with all of our notes selected, all we need to do is just start adjusting some parameters in here, like this curve.
+And if we're in the MPE tab up the top, you won't see this in the notes.
+You have to be an MPE tab.
+You can see that we now get these glides, these smooth glides happening between each of the different notes.
+And we can adjust the position of these glides by clicking and dragging in this XY pad right here.
+And we can also adjust the curve, the little curve control as well.
+And you can see as I'm adjusting this, all of these are updating as I'm moving it.
+And if you want to take this a bit of a step further, you can pull back the start position quite a lot, select all of the notes,
+then press command or control on E on your keyboard to split these notes.
+And now if we just shorten a bunch of these, that glissando, that glide is still there.
+So you can get now like a rhythmic chord or stab with that glide.
+Like and follow more Rebels and Live Tips, and stay awesome.

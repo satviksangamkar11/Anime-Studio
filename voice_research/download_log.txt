@@ -1,0 +1,30 @@
+OK hi_naruto_1 QbDIluul9JA
+OK hi_naruto_2 ytxyeTjHEVw
+OK hi_sasuke_1 xvRevo4heqw
+OK hi_kakashi_1 8CbsS851s6o
+OK hi_kakashi_2 WFlQVsFZXjI
+OK hi_jiraiya_1 lgcfTdILxQ4
+OK hi_hiruzen_1 736ZXqgHITE
+OK hi_hagoromo_1 kAMAjLfEYk0
+OK hi_kurama_1 Q0WiG72RzOc
+OK hi_pain_1 VfmIcv9RZHI
+OK hi_pain_2 E5GyPCFdJIo
+OK hi_madara_1 -tgdRVfH0BY
+OK hi_madara_2 zFAoFEHB2Gw
+OK hi_tsunade_1 omi2cMj67Nc
+FAIL hi_kushina_1
+OK hi_konan_1 shWoB9dGE5c
+OK hi_itachi_1 fQZUWR8ehQU
+OK hi_narrator_1 PHE0FGJEvKw
+OK hi_narrator_2 FPaMxgh66oA
+OK en_naruto_1 HafASrKaCYA
+OK en_jiraiya_1 hWZeRoRexBQ
+OK en_hiruzen_1 mpKy6QAM4TM
+OK en_hagoromo_1 DJzwUI0Dba8
+OK en_tsunade_1 cstkDZerI5c
+OK en_pain_1 18foq__Yut0
+OK en_madara_1 7Het_3hAVg0
+OK en_kushina_1 kfLbsRY0z1w
+OK en_kurama_1 je7Oqkm0esM
+OK en_konan_1 6TbZsShiK40
+DONE

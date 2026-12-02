@@ -1,0 +1,80 @@
+# Reel3_music_v15_master - 79 tracks before strip (1-based track_index; type from get_track_info)
+1 | MUSIC | group
+2 | BED | audio
+3 | GROOVE | audio
+4 | BASS | audio
+5 | CHORDS | audio
+6 | PERC | audio
+7 | LEAD | audio
+8 | HIT | audio
+9 | LEAD_K | audio
+10 | BED_K | audio
+11 | CHORDS_K | audio
+12 | VOICE EN | audio
+13 | VOICE YOGANIDRA | audio
+14 | V10 HITS | audio
+15 | 15-Analog Lab V | midi
+16 | V10 MUSIC | group
+17 | V10 PAD | midi
+18 | V10 BASS | midi
+19 | V10 PULSE | midi
+20 | V10 MOTIF | midi
+21 | V10 DRUMS | midi
+22 | SR PAD Score | midi
+23 | SR CHOIR | midi
+24 | SR BASS Sub | midi
+25 | SR ZITHER | midi
+26 | V10 KIT | midi
+27 | V10 808 | audio
+28 | V10 BRASS | audio
+29 | V10 BRASS SUS | audio
+30 | V10 CHANT | audio
+31 | V11 MUSIC | group
+32 | R DRONE | audio
+33 | R CHOIR | audio
+34 | R ORCH | audio
+35 | R DHOL | audio
+36 | R PAD | audio
+37 | R TEXTURE | audio
+38 | R TABLA | audio
+39 | R SITAR | audio
+40 | R KICK | audio
+41 | R BASS | audio
+42 | R TALK | audio
+43 | R TOPS | audio
+44 | R TRAP | audio
+45 | R CHORDS | audio
+46 | R CHOPS | audio
+47 | R IMPACT | audio
+48 | R OUTRO | audio
+49 | R CLAP | audio
+50 | R SUBHIT | audio
+51 | R OUTRO PAD | audio
+52 | P KICK | midi
+53 | P SNARE | midi
+54 | P BRAAM | audio
+55 | P CLAP | midi
+56 | P HAT | midi
+57 | P OHAT | midi
+58 | P 808 | midi
+59 | P COWBELL | midi
+60 | P CHOP A | midi
+61 | P CHOP B | midi
+62 | P HEY | midi
+63 | P CHOIR | midi
+64 | P RISER | midi
+65 | P REVERSE | midi
+66 | P IMPACT | midi
+67 | P STRINGS | midi
+68 | G STRINGS | midi
+69 | C LOWSTR | midi
+70 | C TAIKO | midi
+71 | C KICK | midi
+72 | C BRASS | midi
+73 | C CLAP | midi
+74 | G HIGHSTR | midi
+75 | G CHOIR | midi
+76 | C SHAKER | midi
+77 | C HAT | midi
+78 | C CRASH | midi
+79 | C KICK2 | midi

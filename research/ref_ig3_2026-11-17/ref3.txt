@@ -1,0 +1,20 @@
+Your mix sounds wide but flat. It's missing the third dimension. You've panned everything left and right
+But every sound is bright loud and dry
+So they're all standing in the front row shouting at the same time
+The mix feels crowded and tiring even when the balance is right
+panning is left and right
+Depth is front and back and you control it with three tools one level a quieter sound feels further away
+obvious, but most people only use the fader for balance, not for distance.
+2. Top end.
+In real life, sound loses its high frequencies over distance, so roll off a little top on
+a pad or a backing vocal and it moves back. Add some air to the lead vocal and it steps
+forward.
+3. Reverb.
+More reverb pushes a sound back.
+But watch the pre-delay. A short pre-delay blends the sound into the room so it sits
+further away. A longer pre-delay, around 20 to 40 milliseconds, lets the dry voice
+speak first, so the vocal gets space but stays right in front. And a pro detail.
+Transients sound close, so if you want something further back, compress it a
+little more. Then build your rows. Front row. The lead vocal, the kick, and the
+snare. Middle. The bass, the main guitars, and keys. Back. Pads, backing vocals, rooms,
+and effects. Not everything can be the star. Save this for your next mix and follow for more.

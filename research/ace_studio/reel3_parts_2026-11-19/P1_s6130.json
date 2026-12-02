@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "audio": [
+          {
+            "audio_url": {},
+            "type": "audio_url"
+          }
+        ],
+        "audio_codes": "<|audio_code_25319|><|audio_code_13969|><|audio_code_31360|><|audio_code_61304|><|audio_code_2753|><|audio_code_27408|><|audio_code_53954|><|audio_code_13112|><|audio_code_60010|><|audio_code_641|><|audio_code_8993|><|audio_code_60193|><|audio_code_13568|><|audio_code_53561|><|audio_code_7080|><|audio_code_8284|><|audio_code_29802|><|audio_code_114|><|audio_code_16956|><|audio_code_10986|><|audio_code_45632|><|audio_code_46280|><|audio_code_53320|><|audio_code_51448|><|audio_code_9000|><|audio_code_1192|><|audio_code_16584|><|audio_code_19520|><|audio_code_48440|><|audio_code_8360|><|audio_code_6896|><|audio_code_19592|><|audio_code_30336|><|audio_code_63792|><|audio_code_60992|><|audio_code_50448|><|audio_code_51744|><|audio_code_13488|><|audio_code_16672|><|audio_code_4456|><|audio_code_32496|><|audio_code_32960|><|audio_code_40640|><|audio_code_61728|><|audio_code_60840|><|audio_code_17632|><|audio_code_3880|><|audio_code_25832|><|audio_code_41145|><|audio_code_8504|><|audio_code_17425|><|audio_code_57640|><|audio_code_29457|><|audio_code_51448|><|audio_code_30089|><|audio_code_53394|><|audio_code_26040|><|audio_code_48872|><|audio_code_10024|><|audio_code_11424|><|audio_code_52512|><|audio_code_16584|><|audio_code_19192|><|audio_code_20280|><|audio_code_61056|><|audio_code_48472|><|audio_code_51800|><|audio_code_26344|><|audio_code_1208|><|audio_code_9400|><|audio_code_58632|><|audio_code_40456|><|audio_code_48493|><|audio_code_37031|><|audio_code_34829|><|audio_code_13323|><|audio_code_4736|><|audio_code_29328|><|audio_code_30336|><|audio_code_4344|><|audio_code_7168|><|audio_code_58376|><|audio_code_40448|><|audio_code_50848|><|audio_code_24160|><|audio_code_53308|><|audio_code_20341|><|audio_code_32558|><|audio_code_12995|><|audio_code_61182|><|audio_code_13463|><|audio_code_5151|><|audio_code_31799|><|audio_code_49159|><|audio_code_14915|><|audio_code_24480|><|audio_code_38688|><|audio_code_16120|><|audio_code_16064|><|audio_code_6520|><|audio_code_58712|><|audio_code_33048|><|audio_code_10672|><|audio_code_60256|><|audio_code_7000|><|audio_code_30472|><|audio_code_33088|><|audio_code_40744|><|audio_code_61808|><|audio_code_10656|><|audio_code_3896|><|audio_code_13248|><|audio_code_28928|><|audio_code_55736|><|audio_code_45832|><|audio_code_63768|><|audio_code_63816|><|audio_code_13992|><|audio_code_3304|><|audio_code_18616|><|audio_code_19200|><|audio_code_20033|><|audio_code_18985|><|audio_code_19768|><|audio_code_53355|><|audio_code_38024|><|audio_code_4988|><|audio_code_3273|><|audio_code_44289|><|audio_code_36834|><|audio_code_62240|><|audio_code_744|><|audio_code_13024|><|audio_code_5752|><|audio_code_4288|><|audio_code_17024|><|audio_code_38016|><|audio_code_51872|><|audio_code_10904|><|audio_code_3744|><|audio_code_21513|><|audio_code_45752|><|audio_code_32776|><|audio_code_50816|><|audio_code_63736|><|audio_code_50944|><|audio_code_30672|><|audio_code_16522|><|audio_code_5944|><|audio_code_5792|><|audio_code_1264|><|audio_code_3648|><|audio_code_32896|><|audio_code_53448|><|audio_code_50832|><|audio_code_51872|><|audio_code_48920|><|audio_code_24296|><|audio_code_24224|><|audio_code_4665|><|audio_code_50288|><|audio_code_43193|><|audio_code_58498|><|audio_code_12928|><|audio_code_57833|><|audio_code_29979|><|audio_code_40617|><|audio_code_28088|><|audio_code_10984|><|audio_code_6400|><|audio_code_60160|><|audio_code_49408|><|audio_code_36600|><|audio_code_2224|><|audio_code_47432|><|audio_code_39232|><|audio_code_16576|><|audio_code_60672|><|audio_code_25446|><|audio_code_35847|>",
+        "content": "Music generated successfully.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795098223,
+  "id": "chatcmpl-1e19e782448cd98b",
+  "model": "acemusic/acestep-v1.5-turbo",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 69,
+    "total_tokens": 169
+  }
+}

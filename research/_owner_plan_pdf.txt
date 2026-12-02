@@ -1,0 +1,491 @@
+Instead of patching the 19 open issues (#1, #3–6, #11, #13–14, #16, #21, #25, #27–28, #32–33, 
+#36, #39, #43, #45) and the rule-only workarounds one by one, you can eliminate all 46 
+problems by fixing 5 root architectural mechanisms, switching non-seam shots to 
+Start-Frame + Prompt Only (I2VA) to stop end-frame morphing, and using a strict 3-tier 
+Subagent split. 
+1. Most Optimized Architectural Redesign to Make the Pipeline 
+Foolproof 
+Almost every failure in your 46-point post-mortem comes from 5 structural design flaws: (1) 
+rendering video before locking voice durations, (2) maintaining multiple clocks/code trees, (3) 
+running linters too late, (4) trusting LLM self-grading instead of deterministic entity/vision diffs, 
+and (5) running unguarded GPU shells. Here is the 5-part architectural redesign for 
+satviksangamkar11/Anime-Studio: 
+Architectural Change 
+Open & Patched Issues Closed Exact Code & Workflow 
+Change to Implement 
+1. Invert to "Audio-First 
+Animatic Lock" 
+(core/animatic_lock.py) 
+(Voices \rightarrow Timeline 
+Lock \rightarrow Keyframes 
+\rightarrow Render \rightarrow 
+Mix) 
+#1, #2, #3, #4, #5, #6, #7, #8, 
+#9, #11, #12, #13, #14, #39, 
+#42 
+Never generate keyframes or 
+video before ElevenLabs 
+voices are approved and 
+measured. 1. Account & 
+Pronunciation Pre-Flight (#9, 
+#11): Run a mandatory free API 
+check on voice 
+slots/models/cost tiers plus a 
+1-second test clip for hard 
+Puranic nouns (मन्मथ, कंदर्प) 
+before generating full lines. 2. 
+Single Text & File Contract 
+(#8, #12, #13, #14): Delete 
+CAPTION_FIXES so captions 
+read directly from the locked 
+spoken_text field. Export 
+uncompressed PCM WAVs 
+directly as 
+<shot_id>.<lang>.wav (verifying 
+RIFF/WAVE magic bytes #12) 
+and forbid in-place speed 
+rewrites. 3. One Canonical 
+Clock (timeline_lock.json, 
+#1–6, #39, #42): Measure 
+actual WAV durations across 
+en/hi/mr, set edit_frames[i] = 
+max_lang(ceil(wav_sec * 24)) + 
+pad_frames, snap musical cuts 
+to 120 BPM (1 beat = 12.0 
+exact frames at 24 fps, 
+eliminating the 128 BPM 11.25f 
+
+Architectural Change 
+Open & Patched Issues Closed Exact Code & Workflow 
+Change to Implement 
+rounding error #5), and 
+compute H3's 17n + 5 lattice 
+(edit_frames + head_handle + 
+tail_handle). Every downstream 
+tool (H3 compiler, Gate D, reel 
+builder, and the Ableton cue 
+sheet #39) reads 
+timeline_lock.json and targets 
+-14 LUFS post-AAC (#42). 
+2. Merge Code Trees & Shift 
+Prompt/Cast Linting 
+Upstream (Single main repo + 
+2-Phase Linter) 
+#15, #24, #25, #26, #27, #28, 
+#30, #36 
+1. Kill the Branch/Tree Drift 
+(#36): Port build_h3_batch.py 
+and run_colab_batch.py into 
+the single main repository and 
+delete the drifted secondary 
+tree. 2. Split h3/linter.py into 
+Phase A & Phase B (#15, 
+#25): Run Phase A (lattice 
+math, seam tags, mouth rules, 
+sound cue counts) inside 
+director/write_pack.py before 
+Gate A. Run Phase B (PNG 
+IHDR dimensions and 
+watermark residual checks) at 
+Gate B. 3. Fix the Prompt 
+Compiler at the Source (#26, 
+#27, #28, #30): In 
+h3/compile_h3_sing8.py, strip 
+blank lines (#30), remove the 
+broken "with <cue>" string glue 
+(#26), require per-character 
+mouth state when len(cast) > 1 
+("While <Subject 1> and 
+<Subject 2> keep their lips 
+completely closed..." #28), ban 
+animal/creature metaphors in 
+sound cues ("serpents hiss" 
+\rightarrow "sharp sibilant air 
+rush" #27), and auto-append an 
+explicit Cast-Lock Line: "Only 
+[<Subject 1>, ...] appear in this 
+shot; no extra figures or 
+creatures appear." 4. Fail-Loud 
+Watermark Tooling (#24): 
+Make remove_sparkle.py and 
+lama_inpaint.py exit with 
+
+Architectural Change 
+Open & Patched Issues Closed Exact Code & Workflow 
+Change to Implement 
+sys.exit(2) if 0 input files match 
+or if corner high-frequency 
+residual remains. 
+3. Replace Self-Grading with 
+Independent Entity-Diff & 
+Contact-Sheet QA 
+#16, #21, #37, #40 
+1. Source-Fidelity Verifier 
+(#16): Do not let the writer 
+grade itself. Run a separate 
+check that extracts (actor, verb, 
+object, proper_nouns) from 
+SOURCE.md and requires 
+every shot beat to cite a 
+verbatim source line range. 2. 
+Script-Grounded Keyframe 
+Gate (#21): Pass the shot's 
+required cast list and explicit 
+stage_1_pose / stage_7_pose 
+verbs (e.g., Brahma: 
+rising/standing, Shiva: present, 
+Sages: present) into 
+flow/review_shot.py 
+(nvidia/nemotron-3-nano-omni-
+30b-a3b-reasoning) as 
+mandatory boolean pass/fail 
+gates before human approval. 
+3. Automated Video Frame & 
+SFX Scan (#37, #40): When 
+each clip downloads from 
+Colab, automatically extract a 
+12-frame (0.5s interval) 
+contact-sheet PNG for Vision 
+QA (catching extra 
+limbs/creatures) and run 
+ffprobe/astats on the clip's 
+native 32 kHz audio stream to 
+verify peak energy and 
+pre-attenuate model SFX 
+before the Ableton/Gate D mix. 
+4. Harden 
+run_colab_batch.py with Free 
+URL Pre-Flights & Auto-Kill 
+trap 
+#32, #33, #35, #45 
+1. Zero-Cost Pre-Flight (#33, 
+#45): Before opening a paid 
+Colab session, run local HEAD 
+requests on every GitHub/HF 
+dependency URL, cache fragile 
+wheels like chumpy directly in 
+Google Drive so GitHub 504s 
+never touch GPU sessions, and 
+enforce shutil.disk_usage() >= 
+
+Architectural Change 
+Open & Patched Issues Closed Exact Code & Workflow 
+Change to Implement 
+10 GB locally. 2. Mandatory 
+1-Shot Canary Gate (#35): 
+Block batch rendering (shots 
+2..N) in code until SHOT-001 
+finishes and passes automated 
+frame/audio QA. 3. 
+Auto-Unassign Watchdog 
+(#32): Wrap the remote Colab 
+execution script in trap 'python3 
+-c "from google.colab import 
+runtime; runtime.unassign()"' 
+EXIT ERR so the G4 runtime 
+disconnects the second "ALL 
+DONE" or any setup failure 
+occurs, quote all file paths with 
+shlex.quote(), and stream setup 
+stderr to Drive. 
+5. State-Derived Logging & 
+Pre-Commit Guards 
+#43, #44, #46 
+1. Artifact-Derived 
+PROJECT_LOG.md (#43): 
+Generate status lines from 
+verified files on disk 
+(timeline_lock.json, keyframes/, 
+segments/) rather than agent 
+prose claims, and deduplicate 
+rule numbers (46 vs 51). 2. Git 
+Pre-Commit Hook (#44, #46): 
+Block <<EOF Python heredocs, 
+scan staged diffs for hf_ / sk-or- 
+/ nvapi- keys, ping 
+OpenRouter/HF key expiry 
+before runs, and run pytest 
+directly without exit-code 
+wrappers. 
+2. Research: Can Your Setup Generate With Start Frame (Keyframe A) 
++ Text Prompt Only? 
+Yes — your current MiniMax H3 (Singularity v2 + Pika-H3-Flex-Turbo-LoRA) setup 
+supports Start-Frame + Text Prompt Only (I2VA mode, or Start-Frame + Character 
+Ref2VA), and switching away from forced End-Frame (FL2VA) locks on standard shots is 
+the exact cure for the morphing problem. 
+Why FL2VA (Start + End Frame) Causes Morphing 
+When you wire both first_frame (Keyframe A) and last_frame (Keyframe B) at strength = 1.0, the 
+diffusion trajectory is forced to converge pixel-for-pixel onto Keyframe B by the final frame (107 
+
+or 124). If Keyframe B has even a slight shift in camera perspective, background geometry, 
+character scale, or pose timing (such as Problem #20 where Brahma was standing in A and 
+seated in B, or when a 7-stage action doesn't naturally reach Keyframe B's exact coordinates in 
+time), the model warps the background and melts the character during the last 1.5 seconds to 
+force the match. 
+3 Ways to Run Start-Frame + Prompt Only in Your Current Setup 
+Mode in Your Setup 
+How to Wire It in ComfyUI / 
+build_h3_batch.py 
+When to Use It & Why It Works 
+Option 1: Pure I2VA (Start 
+Frame A + Text Prompt Only) 
+(Simplest — uses your exact 
+Singularity v2 checkpoint) 
+In 
+imbutus/ComfyUI-MiniMaxDirec
+tor / MiniMaxH3AddKeyframes 
+(or 
+benjiyaya/ComfyUI-H3-VisionPr
+omptor, which routes 1 image 
+\rightarrow I2VA), connect only 
+first_frame (Keyframe A at 
+0.00s, strength = 1.0) and 
+leave last_frame 
+unconnected (None). In 
+h3/compile_h3_sing8.py, switch 
+the header (base-en.txt §2.1) 
+to: How the reference picture 
+aligns with the target video — 
+Picture 1 (from Shot 1) aligns 
+with the 0.00-second mark of 
+the target video, serving as the 
+opening first frame of Shot 1. 
+Use on 80–90% of shots 
+(acting, dialogue/narration 
+reactions, camera pans, 
+single-direction actions). • Zero 
+tail morphing: Motion flows 
+naturally from Keyframe A 
+following your 7-stage 
+kinematic prompt and 
+Hold-Burst-Hold cadence. • 
+Cuts Google Flow work in 
+half: You only generate and 
+clean 10 keyframes (A only) 
+per 10-shot reel instead of 20. 
+Option 2: Start Frame (A) + 
+Character Turnaround Refs 
+(Hybrid I2V + Ref2VA) (Best 
+when a character turns or 
+moves far from A) 
+Because 
+WAS/Minimax-h3_Singularity_v
+2_pruned fuses ref, fl, and 
+b25-49 hybrid blocks, use 
+kitsune123150/minimax-h3-hyb
+rid-cond (MiniMax H3 Hybrid 
+Cond (R2V + I2V)): • 
+first_frame: Keyframe A 
+(864×1536, 
+also_ref_first_frame: false) • 
+last_frame: None 
+(unconnected) • ref_images: 
+Sliced Face Close-Up (<Picture 
+1>) + Full-Body Front (<Picture 
+2>) from your Flow character 
+sheet (MiniMax H3 
+Optimization Guide). 
+Use when the character turns 
+their head/body or changes 
+angle mid-shot. • first_frame 
+locks the exact opening scene 
+and pose at 0.00s. • Omitting 
+last_frame prevents end-frame 
+morphing. • <Picture 1> and 
+<Picture 2> keep facial identity 
+and ornaments locked even 
+when the character turns to an 
+angle not visible in Keyframe A. 
+Option 3: Render-Chained 
+Instead of pre-generating a 
+Use on continuous multi-shot 
+
+Mode in Your Setup 
+How to Wire It in ComfyUI / 
+build_h3_batch.py 
+When to Use It & Why It Works 
+Match Cuts (When Shot N 
+Must Seamlessly Connect to 
+Shot N+1) 
+guessed Keyframe B in Flow, 
+render Shot N with Start Frame 
+A only (I2VA), extract the 
+actual rendered frame at 
+trim_out_frame (ffmpeg -i 
+shot_N.mp4 -vf 
+"select=eq(n\,T)" -vframes 1), 
+and pass that frame (or a 
+12-frame latent window via 
+ethanfel/ComfyUI-MiniMaxH3-C
+ontext-Loop) as the start of 
+Shot N+1. (If a pre-drawn B 
+frame is ever strictly required, 
+lower end_strength from 1.0 to 
+0.50–0.65 per the Pin-Then-Flip 
+rule in Copy of MiniMax H3 
+Director so H3 doesn't warp the 
+set). 
+action chains (like the Kaliya 
+leap sequence). • Guarantees 
+a 0.0-pixel seam between 
+shots without forcing the 
+diffusion model to morph 
+toward a mismatched Flow 
+drawing. 
+3. Are Flash / Mid-Tier Subagents Good or "Mid" for Your Pipeline? 
+Short answer: Flash / fast subagents (Claude Haiku 4.5, Gemini 2.5 Flash, 
+nvidia/nemotron-3-nano-omni-30b-a3b-reasoning) are excellent (not mid) when given narrow, 
+single-shot or single-file tasks, and they save you from the Opus weekly limit lockouts and 
+$2.62 truncation losses (Problem #18). They only perform "mid" when you ask them to do 
+multi-shot dramatic writing, cross-repo architecture, or self-grade without a Python 
+verifier (Problem #46). 
+Use this 3-Tier Routing Rule so you get Opus-grade quality at Flash speed and cost: 
+Tier 
+Model Class 
+Where It Excels 
+(Use Here) 
+Where It Is "Mid" 
+(Never Use Here) 
+Mandatory 
+Guardrail 
+Tier 1: Lead 
+Director & 
+Architect 
+Claude Opus / 
+Sonnet or 
+Nemotron 3.5 
+Super 120B 
+(streaming) 
+• Writer Stage 1 & 
+Stage 3: 
+Designing the 
+10-shot dramatic 
+arc, emotional 
+reversals, and 
+7-stage kinematic 
+motion. • 
+Cross-Module 
+Refactoring: 
+Designing 
+contracts across 
+timeline.py, 
+compile_h3_sing8.
+py, and 
+assemble_reel.py. 
+• Running 
+repetitive lint fixes, 
+Flow browser 
+clicks, or 
+single-line 
+shortenings 
+(wastes weekly 
+quota #18). • 
+Rewriting a whole 
+stage when 2 lines 
+overrun (#8, #18). 
+Always use 
+streaming joins 
+(#18) and 
+targeted per-shot 
+JSON patches 
+instead of 
+regenerating 
+whole stages. 
+
+Tier 
+Model Class 
+Where It Excels 
+(Use Here) 
+Where It Is "Mid" 
+(Never Use Here) 
+Mandatory 
+Guardrail 
+Tier 2: Flash / 
+Fast Subagents 
+Haiku 4.5, Gemini 
+Flash, Nemotron 3 
+Nano Omni 
+30B-A3B 
+• Per-Shot 
+Keyframe & Clip 
+Vision QA (#21, 
+#37): Checking 1 
+image or 1 contact 
+sheet against a 
+strict 6-item 
+checklist ("Are the 
+sages and Shiva 
+visible? Is Brahma 
+standing or 
+seated? Any extra 
+cobras?"). • 
+Source-Fidelity 
+Diff (#16): 
+Checking 1 shot 
+against 
+SOURCE.md 
+verses. • Targeted 
+Line Trimming 
+(#7, #8): 
+Shortening a 
+single 
+Hindi/Marathi line 
+to fit edit_frames[i] 
+while keeping 
+meaning. • Flow 
+Browser 
+Execution (#23) & 
+Single-File Unit 
+Tests. 
+• Writing a full reel 
+from scratch 
+(produces flat, 
+repetitive anime 
+staging). • Auditing 
+its own code or 
+claiming "done" 
+without running 
+tests (#46). 
+1. One Shot per 
+Call: Pass only 1 
+shot + 1 checklist 
+so attention never 
+dilutes. 2. Zero 
+Trust on "Done" 
+(#46): The main 
+controller must 
+execute pytest and 
+h3/linter.py after 
+every Flash 
+subagent finishes 
+before accepting 
+its output. 
+Tier 3: 
+Deterministic 
+Code Gates 
+Pure Python 
+(pack_validator.py, 
+h3/linter.py, 
+ffprobe) 
+• All Timing, 
+Clocks, Lattice 
+(17n+5), WAV Fit 
+(#2, #6, #7), 
+PNG/WAV 
+Headers (#12, 
+#25), & URL/Disk 
+Pre-Flights (#33, 
+#45). 
+• Visual or 
+semantic 
+judgment. 
+Never let any LLM 
+(Opus or Flash) 
+calculate frame 
+counts, round 
+beats, or estimate 
+speech duration. 
+Would you like me to generate the drop-in Claude Code Implementation Prompt that wires 
+the Audio-First timeline_lock.json, adds I2VA (Start-Frame-Only) routing to 
+h3/compile_h3_sing8.py and build_h3_batch.py, and locks the auto-kill trap + URL pre-flight 
+into run_colab_batch.py? 

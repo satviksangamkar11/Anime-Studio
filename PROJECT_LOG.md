@@ -1426,3 +1426,20 @@ STALE COPY, never written: the one log is D:\aai work\anime_studio\PROJECT_LOG.m
 11-08 00:36 | me | EDIT | ui/test_packet_and_roots.py (new) | guard: packet must carry 18 required items and the story's own folder; per-story roots; Granth folder refused
 11-08 00:36 | me | TEST | ui 565 pass, flow/scripts 132 pass, director 791 pass
 11-08 00:36 | me | EDIT | blot.md canonical + merge copy | rule 21 own Flow folder per story, complete packet (test-guarded)
+11-16 12:37 | agent-redo | CMD | director/build_reel3_pilot.py, gemini_return/fixed/G_colab_run_manifest_FIXED.json | orientation: b=009..016B (10 rows), c plan read
+2026-11-16 19:04 | owner approved all (plates, Shiva sheets, crowns kept in 011, Colab go G4-then-A100, waive-canary + no-qa). Launching reel3_redo_run via Haiku medium agent.
+11-17 15:19 | R3M-04a | CMD | read orders, errata R1-R3, deliverables, RECOVERY_FAILED + FALLBACK | read-only
+11-17 15:19 | R3M-04a | CMD | mkdir S/stembuild; copy run_r2.py to run_r3.py | ok
+11-17 15:19 | R3M-04a | EDIT | stembuild/run_r3.py | paths S/EP_DIR patched; remaining: blend default, EXPORT_MP4, voice wav, KICK_ACTS, F7b wrapper
+11-17 15:20 | R3M-04a | DECISION | stembuild/selection_for_build.json | 38 derived options lacked feel_bpm/premium/indian_pack/index_key: safe defaults 120/False/False/None; sound/selection.json untouched; KICK_ACTS=HOOK,BUILD,DROP (groove active there)
+11-17 15:20 | R3M-04a | CMD | stembuild/run_r3.py --version r3a | build start
+11-17 15:21 | R3M-04a | TEST | sound/stems_r3a, score_mix_r3a.wav | build r3a ran exit 0; untrimmed bus -15.9 LUFS (misses -25..-18), TP -1.0, music median -2.0 dB under voice (19 windows, 0 inside 15-21.5 dB target: expected under VOICE_TARGET -3)
+11-17 15:21 | R3M-04a | CMD | 7 layer stems + music_stem_v9.wav trimmed | ffmpeg -t 121.653 afade 0.15 s, pcm_s24le (sample count checked next)
+11-17 15:21 | R3M-04a | TEST | music_stem_v9.wav (VT -3) | LOUDNESS MISS -15.9 LUFS (need -25..-18); TP -1.0 ok; max 0.896 ok; bass mono ok; F7b lead/perc silent 103.892-104.583 ok. LOOP step 1: VOICE_TARGET -4
+11-17 15:22 | R3M-04a | TEST | sound/stems_r3a_vt4 (untrimmed bus) | VT -4: -16.8 LUFS still above -18; TP -0.6 (untrimmed, check after trim). LOOP step 2: VOICE_TARGET -5
+11-17 15:23 | R3M-04a | TEST | sound/stems_r3a_vt5 (untrimmed) | VT -5: -17.7 LUFS (still 0.3 over -18), TP -1.3. LOOP step 3: VOICE_TARGET -6
+11-17 15:24 | R3M-04a | DECISION | VOICE_TARGET -6 chosen (-18.6 LUFS, TP -1.9 untrimmed) | loop: -3 -15.9 miss, -4 -16.8, -5 -17.7 miss, -6 pass; deliver r3a_vt6
+11-17 15:24 | R3M-04a | CMD | trim + deliverable copies (VT-6 build) | stems x7, music_stem_v9.wav, sample_log.json, audition mp3 written; measured -18.6 LUFS, TP -1.9, 5839344 samples
+11-17 15:25 | R3M-04a | EDIT | stembuild/BUILD_r3a.md | build note written
+11-17 15:25 | R3M-04a | AGENT-DONE | music_stem_v9.wav, stembuild/sound/stems x7, sample_log.json, BUILD_r3a.md | OK: -18.6 LUFS, TP -1.9, 5839344 samples; nobody has listened
+- 2026-11-20: Reel 3 narration captions written (FINAL_REEL3_EN/HI_narration.srt in research/ace_studio/reel3_parts_2026-11-19/FINAL), timed to owner exports by whisper word alignment; cross-check: 002S absent in both, END teaser line present (conflicts with open-question-only rule), specs/loudness OK.

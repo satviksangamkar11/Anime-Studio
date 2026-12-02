@@ -1,0 +1,50 @@
+{
+ "R3X_DA_s1167.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.0246
+ },
+ "R3X_DA_s2167.wav": {
+  "active_pc": 1.0,
+  "chroma_change": 0.0734
+ },
+ "R3X_DA_s2167_VOICE_MUSIC_EN.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.2186
+ },
+ "R3X_DB_s1137.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.0966
+ },
+ "R3X_DB_s1137_VOICE_MUSIC_EN.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.2193
+ },
+ "R3X_DB_s2137.wav": {
+  "active_pc": 1.0,
+  "chroma_change": 0.1159
+ },
+ "R3Y_E1_s3130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.2519
+ },
+ "R3Y_E1_s4130.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.1882
+ },
+ "R3Y_E2_s3160.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.1875
+ },
+ "R3Y_E2_s4160.wav": {
+  "active_pc": 3.0,
+  "chroma_change": 0.1374
+ },
+ "R3Y_E3_s3145.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.1944
+ },
+ "R3Y_E3_s4145.wav": {
+  "active_pc": 2.0,
+  "chroma_change": 0.2089
+ }
+}

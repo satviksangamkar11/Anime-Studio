@@ -1,0 +1,14 @@
+CLIP 007 lang en 0.49
+CLIP 008A lang en 0.47
+CLIP 008B lang en 0.45
+   0.0-5.2 ' The End' nsp 0.32
+CLIP 009 lang en 0.51
+   0.0-2.0 ' You' nsp 0.48
+WAV 011 dur 5.17s speech windows (> -45 dB): 0.0 to 2.5
+   whisper 0.0-2.6 ' Mother of Worlds, Universal Eternal One, be gracious.'
+WAV 014 dur 5.88s speech windows (> -45 dB): 0.25 to 4.75
+   whisper 0.0-6.0 ' Brahma, why praise me? Tell your wish. Your task will succeed.'
+WAV 015A dur 4.46s speech windows (> -45 dB): 0.0 to 3.25
+   whisper 0.0-3.2 ' Shiva alone wants no wife and chant him.'
+WAV 016A dur 5.17s speech windows (> -45 dB): 0.25 to 3.75
+   whisper 0.0-4.0 " I shall become Daksha's daughter and enchant Shiva to marry me."

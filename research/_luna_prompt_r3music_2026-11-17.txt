@@ -1,0 +1,21 @@
+You are a strict READ-ONLY reviewer. Do not edit, create or delete anything. No network.
+
+Review these four files in research/ (all dated 2026-11-17):
+1. REEL3_MUSIC_PLAN_2026-11-17.md (the plan, written by a planner)
+2. REEL3_MUSIC_EXECUTION_ORDERS_2026-11-17.md (agent orders, written by the main session)
+3. REEL3_MUSIC_DELIVERABLES_2026-11-17.md (deliverables and acceptance)
+4. REEL3_MUSIC_PLAN_CROSSCHECK_2026-11-17.md (main session cross-check)
+
+Context: a 121.653 s vertical anime reel (Kalika Puran, English + Hindi finals v8) gets a library-sample background score, built offline by the repo tools in score/ (stem_builder.py, cue_sheet.py, plan_check.py, sound_select.py, harmony_check.py), rules in .claude/skills/score-reel/SKILL.md, blot.md (RULE 44-65), MISTAKES_AND_LESSONS.md section 11 (MU1-MU15), research/MUSIC_PIPELINE_GUIDE_SERIES.md. Haiku-medium agents will execute the orders; the owner has not yet approved.
+
+NOTE: the 4 files were corrected after a first draft. The plan has a new section j (j1-j11) and decisions D11-D13; the orders are version 2 (agents R3M-01..R3M-11); deliverables version 2; crosscheck version 2 (gaps G1-G14). The ORIGINAL BRIEF the planner was given is research/_fable_planner_prompt_2026-11-17.txt. Real tool flags: run `python -m score.<tool> --help` is not possible read-only, read the source files in score/ instead.
+
+Tasks:
+F. Check the 4 files against EVERY item of the original brief (research/_fable_planner_prompt_2026-11-17.txt): the plan items a-h, orders items, deliverables (a)-(f), crosscheck items. List each brief item that is missing or only partly met.
+A. Verify the rule citations in the plan (SKILL rule numbers, B44-B65, MU1-MU15, GUIDE sections) against the real source files. List every citation that is wrong, missing or paraphrased in a way that changes meaning.
+B. Check the plan against the tools: do score/stem_builder.py, cue_sheet.py, plan_check.py, sound_select.py really behave as the plan assumes (loops restart per section, 12 % stretch limit, banned-word filter, check_selection, tempo candidates)? Name each wrong assumption with file and line.
+C. Check that the execution orders match the plan (agent ids R3M-01..R3M-10, cross-references like sfx_map.json, MOTIF_MAP.md, music_bible_r3_proposed.json, ABLETON_GO.txt, F1-F11 rules) and that the deliverables list covers every output the orders produce. List gaps and contradictions.
+D. Check the crosscheck file's claims (P1-P9) are true; add any problem it missed. Recompute any number you doubt.
+E. Find logic or safety holes that would make an agent do the wrong thing: ambiguous stop rules, a step that could overwrite the v8 finals/FROZEN, a path that is wrong, a measurement that cannot be done as written.
+
+Output format (plain text, short, no praise): numbered findings, each = SEVERITY (HIGH/MED/LOW) | file + section | what is wrong | the fix in one line. Then a final line: VERDICT: READY / READY AFTER FIXES / NOT READY, plus the count of HIGH findings. If you cannot verify something, say UNVERIFIED instead of guessing.

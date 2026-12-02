@@ -1,0 +1,9 @@
+1. Severity: Medium  
+   Quoted words: “[Shot 1] … The camera tilts up with large amplitude at fast speed, as one ribbed gold neck climbs out of that single ring.”  
+   Defect: Shot 1 does not include an explicit sound element, so it omits one required shot component.  
+   Fix: Add a clear sound detail to Shot 1, such as rain patter or water crack, so every shot states composition, subjects, environment, actions, camera and sound.
+
+2. Severity: High  
+   Quoted words: “At 00:02.292” and “At 00:04.542”  
+   Defect: Shot 2 and Shot 3 cut times are not exact whole frames at 24 fps.  
+   Fix: Set Shot 2 and Shot 3 cut times to exact whole-frame values at 24 fps so every cut lands on a whole frame.

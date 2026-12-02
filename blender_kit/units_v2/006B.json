@@ -1,0 +1,62 @@
+{
+ "id": "006B",
+ "render_frames": 107,
+ "kept_frames": 96,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.08,
+  -3.5,
+  1.3
+ ],
+ "cam_end": [
+  0.08,
+  -3.32,
+  1.3
+ ],
+ "target_start": [
+  0.05,
+  0.0,
+  1.28
+ ],
+ "target_end": [
+  0.05,
+  0.0,
+  1.28
+ ],
+ "lens": 85.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "OTS_BLOB",
+   "x": -0.5,
+   "y": -1.2,
+   "height": 1.95,
+   "base_z": 0.025
+  },
+  {
+   "name": "Daksha",
+   "colour": "#FFFF00",
+   "shape": "STAND",
+   "x": 0.15,
+   "y": 0.0,
+   "height": 2.0,
+   "base_z": 0.0
+  }
+ ],
+ "dais": null,
+ "prompt_note": "The finished picture shows only the characters of the reference pictures in their environment; Video 1 gives camera path, layout, staging and timing.",
+ "newly_staged": true,
+ "head_px_est": 212.2,
+ "face_risk": false,
+ "label": "006B",
+ "reel_start_s": 34.377,
+ "kept_s": 4.0,
+ "speaking": false,
+ "audio_window_s": null
+}

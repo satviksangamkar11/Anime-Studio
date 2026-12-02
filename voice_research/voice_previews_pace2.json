@@ -1,0 +1,33 @@
+{
+  "narrator": {
+    "en": "Love-god Kamadeva and Rati reunite. Who could move Shiva to marry? But Shiva wanted no wife, remaining alone in deep meditation. Shiva had once rebuked Brahma for desiring a woman. Brahma remembered those words.",
+    "hi": "कामदेव और वधू रति मिल गए—शिव को कौन मनाएगा? पर शिव पत्नी नहीं चाहते थे; वे ध्यान में रहे। स्त्री की इच्छा पर शिव ने ब्रह्मा को फटकारा था। उन्हें याद था। ब्रह्मा को योगनिद्रा विष्णुमाया याद आईं।"
+  },
+  "brahma": {
+    "en": "Daksha, worship her; may she become your daughter and Shiva's wife. Mother of all worlds, Universal Goddess, be gracious, Eternal One! Vishnumaya, I bow for the world's welfare! Shiva lives alone and wants no wife. Enchant him so he chooses marriage for the world's welfare.",
+    "hi": "दक्ष, उनकी आराधना करो; वे तुम्हारी पुत्री और शिव-पत्नी बनें। हे जगत-जननी! हे विश्वरूपा देवी! हे सनातनी, कृपा करें! हे विष्णुमाया, जगत-कल्याण हेतु आपको प्रणाम! शिव अकेले हैं और पत्नी नहीं चाहते। उन्हें मोहिए ताकि लोकहित में वे स्वयं विवाह करना चाहें।"
+  },
+  "_windows_s": {
+    "narrator": [
+      4.0,
+      3.2,
+      4.5,
+      4.6
+    ],
+    "brahma": [
+      3.5,
+      3.3,
+      2.5,
+      3.0,
+      2.6
+    ],
+    "yoganidra": [
+      4.6,
+      4.3
+    ]
+  },
+  "yoganidra": {
+    "en": "Brahma, why praise me? Tell me your wish; your task shall be fulfilled. I shall be born as Daksha's daughter and enchant Shiva to marry me.",
+    "hi": "ब्रह्मा जी, मेरी स्तुति क्यों की? इच्छा बताइए; आपका कार्य अवश्य सिद्ध होगा। मैं दक्ष की पुत्री बनकर जन्म लूँगी और शिव को मोहित करूँगी।"
+  }
+}

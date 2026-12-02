@@ -1,0 +1,213 @@
+[00:02] There is this cool moment, uh, in the
+[00:04] fight scene, Claude was really bad at
+[00:06] describing kung fu moves, so I fed him
+[00:09] images and told him to study how to
+[00:11] properly block hits.
+[00:13] And now my Claude knows kung fu.
+[00:15] >> I know kung fu.
+[00:18] Let's see.
+[00:21] >> Hi, guys.
+[00:22] The previous video with the infinite
+[00:24] timeline in one take got a great
+[00:26] response, so I decided to record the
+[00:28] third video in this series.
+[00:31] The timeline itself has gotten even
+[00:32] better, and now you can attach incoming
+[00:34] video to our infinite timeline.
+[00:37] And what will that give us?
+[00:39] Well, first of all, you can connect a
+[00:41] Blender scene so the model better
+[00:43] understands space and what is happening
+[00:45] in the frame.
+[00:48] Secondly, you can take third-party
+[00:50] videos, for example, movie clips, and
+[00:51] replace characters, faces, and much more
+[00:53] .
+[00:54] There are basically no limitations here
+[00:56] . Everything depends on your imagination
+[00:58] and how much free time you have.
+[01:01] And you can rent a GPU from cloud
+[01:03] services that I mentioned earlier, and
+[01:05] information about them can easily be
+[01:07] found across the internet.
+[01:09] To start, let's look at examples from
+[01:11] Blender.
+[01:13] I understand that a single-take clip
+[01:15] that lasts over a minute is quite boring
+[01:17] to watch, so I split it into two parts.
+[01:19] The first one will be a standard
+[01:21] storyboard with shot changes—close-up,
+[01:23] medium, long shot—everything as usual,
+[01:25] by the book.
+[01:27] And the second one will be in one take
+[01:29] to show the method of how video is
+[01:31] integrated into our timeline.
+[01:33] A long scene, about one minute in length
+[01:36] .
+[01:36] Let's watch.
+[01:44] >> Hey, Kung Fu Panda, where did you come
+[01:46] from looking so sharp? Show me a Bruce
+[01:48] Lee move.
+[01:50] Cool robe, brother. Are you heading to
+[01:53] the bathhouse?
+[01:55] Hey, someone is talking to you, chrome
+[01:56] dome.
+[02:00] No-no, nothing is free around here.
+[02:02] >> Hey, hold on a second, little buddy.
+[02:05] Respectable people asked you a question
+[02:07] . Do you know what this is, uncle?
+[02:09] >> It's a 1080, uncle. Slow down.
+[02:13] >> The fan is fully charged.
+[02:16] >> He's actually wild.
+[02:19] Step back.
+[02:22] Get him!
+[02:29] >> Look at what he's doing.
+[02:34] >> Hey, are you Jackie Chan? Are you
+[02:36] kidding?
+[02:38] Give him a taste of this.
+[02:48] >> Oh, even that.
+[02:55] >> My teeth.
+[02:56] >> Now I'm going to finish you.
+[03:02] That's it, hold on, Jackie Chan.
+[03:35] >> 1080.
+[03:38] Yes.
+[03:40] I use it to heat up my tea, buddy.
+[03:53] >> Who are you, warrior?
+[03:57] >> The path of the warrior is long, my
+[03:59] friend. About as long as the loading
+[04:01] time on your card?
+[04:05] >> Unfortunately, not everything worked out
+[04:07] on the first take, and some scenes had
+[04:09] to be redone, repeatedly.
+[04:10] And in some places, it seems the scene
+[04:12] doesn't quite match the animatic.
+[04:15] Actually, I instructed the model not to
+[04:17] follow the animatic one-to-one, so as
+[04:19] not to turn our film into a boring
+[04:21] imitation of Blender animation, since
+[04:23] all the hits and poses there look quite
+[04:26] schematic.
+[04:27] Many will say, ha, Seedance would do
+[04:30] this better.
+[04:32] And you might be right, because Seedance
+[04:33] really would make it a bit cleaner, and
+[04:35] the image would be more composed.
+[04:38] But if you do it in 1080p, it will cost
+[04:40] you, give or take, a kidney and a half.
+[04:43] Besides, Seedance has a 30-second limit
+[04:46] .
+[04:46] Whereas here, the only thing that can
+[04:48] stop us is our imagination or a total
+[04:50] power outage. And a small downside: each
+[04:53] generation took from 15 to 20 minutes.
+[04:56] The problem here is that a huge number
+[04:58] of references are fed into the input.
+[05:00] The timeline itself has its own native
+[05:02] latents that are fed as input to ensure
+[05:04] seamless video.
+[05:05] And there are two of these latents:
+[05:08] video and audio. Then we feed in the
+[05:10] animatic, which is the second video.
+[05:12] Then we feed in all the bandits and our
+[05:14] hero, plus the location. Because of such
+[05:17] an abundance of references, of course,
+[05:18] the generation speed drops significantly
+[05:20] .
+[05:21] Also, I set it to 20 steps without a
+[05:23] turbo model in multistep mode so that
+[05:25] the image wouldn't drift.
+[05:27] I would like to draw special attention
+[05:29] this time to the block called "takes."
+[05:32] Look at how interestingly it is
+[05:33] implemented. The node here lists each
+[05:36] segment and the number of takes you've
+[05:39] made.
+[05:41] For example, in the first segment, I
+[05:43] ended up with five takes, in the second
+[05:45] three, in the third two, and in the
+[05:47] fourth, a whopping 10 takes.
+[05:49] I couldn't get the fight scene right for
+[05:51] a very long time there. And here is what
+[05:53] I thought.
+[05:54] It's very interesting that the timeline
+[05:55] can branch out like a multiverse.
+[05:58] You can work on your timeline up to the
+[06:01] fifth segment, and then go back to the
+[06:03] first and start a new branch of segments
+[06:05] from the first, which will run in
+[06:07] parallel, to see some other story
+[06:09] development options.
+[06:11] If you don't like it, you can return to
+[06:13] the main segment and continue working on
+[06:15] it.
+[06:16] I believe that for a creative person,
+[06:18] such capabilities greatly expand
+[06:20] boundaries when what matters to you is
+[06:22] not the time spent, but the result
+[06:24] itself.
+[06:26] And a little about the node itself: it
+[06:27] hasn't undergone major changes.
+[06:29] Here we also select the segment and set
+[06:32] the resolution.
+[06:34] You can leave everything here by default
+[06:36] , just choose the number of seconds.
+[06:38] This module is for selecting the
+[06:40] previous segment that will be stitched
+[06:42] to the current one, right?
+[06:43] If we have segment number two, here is
+[06:46] number one,
+[06:50] and its active take. You made five takes
+[06:53] , liked the third one, and kept it. The
+[06:56] most interesting change happened here.
+[06:58] We added a video loader, but it's not
+[07:01] just a loader; this loader will follow
+[07:04] our timeline.
+[07:07] When you switch a segment, it will count
+[07:09] the necessary number of seconds to match
+[07:11] your timeline.
+[07:13] That is, if we calculated the first
+[07:15] segment as 5 seconds, then segment
+[07:18] number two, that next one, will count
+[07:20] from the fifth second to the tenth.
+[07:23] So, segment number three will count from
+[07:25] the tenth to the fifteenth, if you do
+[07:26] them in increments of five. If you do
+[07:28] them in increments of ten, then,
+[07:30] accordingly, you add ten.
+[07:33] You don't need to calculate anything;
+[07:35] it’s built-in right out of the box so
+[07:36] you can insert an animatic of any length
+[07:38] , and it calculates everything itself.
+[07:42] I forgot to mention why the segments
+[07:44] start at zero instead of one.
+[07:47] The thing is, it’s possible here to make
+[07:49] previous segments that precede the zero
+[07:52] segment, and they will be counted as
+[07:54] minus one, minus two, and minus three.
+[07:58] Sometimes you start a scene and realize
+[08:00] that you're missing a little bit of
+[08:02] context before that zero scene.
+[08:04] And in this way, you can add scenes
+[08:06] minus one, minus two, and so on to
+[08:08] infinity.
+[08:10] I was joking a little bit about learning
+[08:12] kung fu at the beginning of the video,
+[08:14] because, of course, you can't teach the
+[08:16] H3 model to perform proper kung fu moves
+[08:18] using regular images.
+[08:20] Even though Clout understood everything
+[08:22] and started describing the timing—how
+[08:25] they should move and how to block—it
+[08:28] didn't work out, so I went online and
+[08:30] found this H3 Combat V2. This is a very
+[08:33] powerful tool, and for fighting games,
+[08:35] especially in the kung fu style, it’s a
+[08:38] must-have. And for those interested in
+[08:40] how I create cinematic sound, stay on
+[08:41] the channel and subscribe. I plan to
+[08:43] make a series of videos about cinematic
+[08:45] sound next.
+[08:47] As usual, all links to my workflow and
+[08:49] my Telegram channel are in the
+[08:50] description.
+[08:52] Hugs to everyone, bye for now.

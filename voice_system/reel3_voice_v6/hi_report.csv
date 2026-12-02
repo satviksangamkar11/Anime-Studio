@@ -1,0 +1,47 @@
+unit,speaker,model,speed,take,text,duration_s,trimmed_s,window_s,over_s,speed_supported,file
+001,Narrator,eleven_v4,default,1,प्रेम-देव कामदेव रति के पास लौट आए हैं! पर शिव को विवाह के लिए कौन मनाएगा?,6.08,5.871,6.8,-0.929,n/a,reel3_voice_v6\hi\001_t1.mp3
+001,Narrator,eleven_v4,default,2,प्रेम-देव कामदेव रति के पास लौट आए हैं! पर शिव को विवाह के लिए कौन मनाएगा?,6.08,6.08,6.8,-0.72,n/a,reel3_voice_v6\hi\001_t2.mp3
+002S,Narrator,eleven_v4,default,1,शिव ध्यान में बैठे थे. उन्हें पत्नी नहीं चाहिए थी.,3.84,3.84,4.1,-0.26,n/a,reel3_voice_v6\hi\002S_t1.mp3
+002S,Narrator,eleven_v4,default,2,शिव ध्यान में बैठे थे. उन्हें पत्नी नहीं चाहिए थी.,3.92,3.708,4.1,-0.392,n/a,reel3_voice_v6\hi\002S_t2.mp3
+003,Narrator,eleven_v4,default,1,"ब्रह्मा को याद आया, कभी पत्नी चाहने पर शिव ने डाँटा था.",4.56,4.56,4.8,-0.24,n/a,reel3_voice_v6\hi\003_t1.mp3
+003,Narrator,eleven_v4,default,2,"ब्रह्मा को याद आया, कभी पत्नी चाहने पर शिव ने डाँटा था.",4.64,4.64,4.8,-0.16,n/a,reel3_voice_v6\hi\003_t2.mp3
+004,Narrator,eleven_v4,default,1,"कामदेव भी हार सकते हैं! अगर शिव विवाह न करें, तो दुनिया कैसे चलेगी?",5.36,5.36,8.8,-3.44,n/a,reel3_voice_v6\hi\004_t1.mp3
+004,Narrator,eleven_v4,default,2,"कामदेव भी हार सकते हैं! अगर शिव विवाह न करें, तो दुनिया कैसे चलेगी?",5.2,5.2,8.8,-3.6,n/a,reel3_voice_v6\hi\004_t2.mp3
+005,Narrator,eleven_v4,default,1,"तब ब्रह्मा को देवी योगनिद्रा याद आईं, जिनका रूप शिव को भी मोह ले.",5.52,5.52,5.8,-0.28,n/a,reel3_voice_v6\hi\005_t1.mp3
+005,Narrator,eleven_v4,default,2,"तब ब्रह्मा को देवी योगनिद्रा याद आईं, जिनका रूप शिव को भी मोह ले.",5.44,5.44,5.8,-0.36,n/a,reel3_voice_v6\hi\005_t2.mp3
+006R,Narrator,eleven_v4,default,1,ब्रह्मा ने ऋषियों के सामने दक्ष से कहा.,2.88,2.88,3.4,-0.52,n/a,reel3_voice_v6\hi\006R_t1.mp3
+006R,Narrator,eleven_v4,default,2,ब्रह्मा ने ऋषियों के सामने दक्ष से कहा.,2.88,2.88,3.4,-0.52,n/a,reel3_voice_v6\hi\006R_t2.mp3
+006S,Brahma,eleven_multilingual_v2,1.0,1,"दक्ष, देवी की पूजा करो.",1.533,1.533,3.4,-1.867,True,reel3_voice_v6\hi\006S_t1.mp3
+006S,Brahma,eleven_multilingual_v2,1.0,2,"दक्ष, देवी की पूजा करो.",2.322,2.322,3.4,-1.078,True,reel3_voice_v6\hi\006S_t2.mp3
+008A,Narrator,eleven_v4,default,1,दक्ष मान गए और क्षीरसागर के किनारे पूजा करने बैठे.,4.24,4.24,4.8,-0.56,n/a,reel3_voice_v6\hi\008A_t1.mp3
+008A,Narrator,eleven_v4,default,2,दक्ष मान गए और क्षीरसागर के किनारे पूजा करने बैठे.,4.24,4.039,4.8,-0.761,n/a,reel3_voice_v6\hi\008A_t2.mp3
+008B,Narrator,eleven_v4,default,1,तीन हज़ार दिव्य वर्षों तक उनके हृदय में देवी रहीं.,4.16,4.16,4.1,0.06,n/a,reel3_voice_v6\hi\008B_t1.mp3
+008B,Narrator,eleven_v4,default,2,तीन हज़ार दिव्य वर्षों तक उनके हृदय में देवी रहीं.,4.16,4.16,4.1,0.06,n/a,reel3_voice_v6\hi\008B_t2.mp3
+009,Narrator,eleven_v4,default,1,इसी बीच ब्रह्मा पवित्र मंदार पर्वत पर गए.,3.52,3.52,4.1,-0.58,n/a,reel3_voice_v6\hi\009_t1.mp3
+009,Narrator,eleven_v4,default,2,इसी बीच ब्रह्मा पवित्र मंदार पर्वत पर गए.,3.36,3.36,4.1,-0.74,n/a,reel3_voice_v6\hi\009_t2.mp3
+010,Narrator,eleven_v4,default,1,ब्रह्मा ने पूरे मन से सौ वर्षों तक योगनिद्रा की पूजा की.,4.8,4.8,4.8,0.0,n/a,reel3_voice_v6\hi\010_t1.mp3
+010,Narrator,eleven_v4,default,2,ब्रह्मा ने पूरे मन से सौ वर्षों तक योगनिद्रा की पूजा की.,4.72,4.72,4.8,-0.08,n/a,reel3_voice_v6\hi\010_t2.mp3
+011,Brahma,eleven_multilingual_v2,1.0,1,"जगत की माँ, हम पर कृपा करो!",2.183,2.183,4.0,-1.817,True,reel3_voice_v6\hi\011_t1.mp3
+011,Brahma,eleven_multilingual_v2,1.0,2,"जगत की माँ, हम पर कृपा करो!",2.554,2.554,4.0,-1.446,True,reel3_voice_v6\hi\011_t2.mp3
+012A,Narrator,eleven_v4,default,1,"तेजस्वी योगनिद्रा अपने शेर पर प्रकट हुईं, तलवार और नीला कमल लिए.",5.36,5.36,5.5,-0.14,n/a,reel3_voice_v6\hi\012A_t1.mp3
+012A,Narrator,eleven_v4,default,2,"तेजस्वी योगनिद्रा अपने शेर पर प्रकट हुईं, तलवार और नीला कमल लिए.",5.44,5.44,5.5,-0.06,n/a,reel3_voice_v6\hi\012A_t2.mp3
+013B,Brahma,eleven_multilingual_v2,1.0,1,"देवी, जगत की भलाई के लिए मैं आपको प्रणाम करता हूँ!",3.39,3.39,4.7,-1.31,True,reel3_voice_v6\hi\013B_t1.mp3
+013B,Brahma,eleven_multilingual_v2,1.0,2,"देवी, जगत की भलाई के लिए मैं आपको प्रणाम करता हूँ!",3.715,3.715,4.7,-0.985,True,reel3_voice_v6\hi\013B_t2.mp3
+014,Yoganidra,eleven_multilingual_v2,1.0,1,"ब्रह्मा, तुम मेरी स्तुति क्यों करते हो? अपनी इच्छा बताओ.",3.808,3.808,4.7,-0.892,True,reel3_voice_v6\hi\014_t1.mp3
+014,Yoganidra,eleven_multilingual_v2,1.0,2,"ब्रह्मा, तुम मेरी स्तुति क्यों करते हो? अपनी इच्छा बताओ.",3.483,3.483,4.7,-1.217,True,reel3_voice_v6\hi\014_t2.mp3
+015A,Brahma,eleven_multilingual_v2,1.0,1,शिव विवाह नहीं चाहते. कृपया उन्हें मोहित करो!,3.204,3.204,3.3,-0.096,True,reel3_voice_v6\hi\015A_t1.mp3
+015A,Brahma,eleven_multilingual_v2,1.0,2,शिव विवाह नहीं चाहते. कृपया उन्हें मोहित करो!,3.158,3.158,3.3,-0.142,True,reel3_voice_v6\hi\015A_t2.mp3
+016A,Yoganidra,eleven_multilingual_v2,1.0,1,"मैं दक्ष की बेटी बनूँगी, ताकि शिव मुझसे विवाह चाहें!",3.762,3.762,4.0,-0.238,True,reel3_voice_v6\hi\016A_t1.mp3
+016A,Yoganidra,eleven_multilingual_v2,1.0,2,"मैं दक्ष की बेटी बनूँगी, ताकि शिव मुझसे विवाह चाहें!",3.576,3.576,4.0,-0.424,True,reel3_voice_v6\hi\016A_t2.mp3
+016B,Narrator,eleven_v4,default,1,क्या ब्रह्मांड का भाग्य तय होगा?,2.32,2.32,3.4,-1.08,n/a,reel3_voice_v6\hi\016B_t1.mp3
+016B,Narrator,eleven_v4,default,2,क्या ब्रह्मांड का भाग्य तय होगा?,2.32,2.32,3.4,-1.08,n/a,reel3_voice_v6\hi\016B_t2.mp3
+END,Narrator,eleven_v4,default,1,अगले भाग में: देवी दक्ष की बेटी बनकर जन्म लेंगी.,4.08,4.08,4.8,-0.72,n/a,reel3_voice_v6\hi\END_t1.mp3
+END,Narrator,eleven_v4,default,2,अगले भाग में: देवी दक्ष की बेटी बनकर जन्म लेंगी.,4.0,4.0,4.8,-0.8,n/a,reel3_voice_v6\hi\END_t2.mp3
+006S,Brahma,eleven_multilingual_v2,0.85,1,"दक्ष, देवी की पूजा करो.",2.368,2.368,3.4,-1.032,True,reel3_voice_v6\hi\006S_t1_2.mp3
+006S,Brahma,eleven_multilingual_v2,0.85,2,"दक्ष, देवी की पूजा करो.",2.322,2.322,3.4,-1.078,True,reel3_voice_v6\hi\006S_t2_2.mp3
+011,Brahma,eleven_multilingual_v2,0.85,1,"जगत की माँ, हम पर कृपा करो!",2.879,2.879,4.0,-1.121,True,reel3_voice_v6\hi\011_t1_2.mp3
+011,Brahma,eleven_multilingual_v2,0.85,2,"जगत की माँ, हम पर कृपा करो!",2.368,2.368,4.0,-1.632,True,reel3_voice_v6\hi\011_t2_2.mp3
+013B,Brahma,eleven_multilingual_v2,0.85,1,"देवी, जगत की भलाई के लिए मैं आपको प्रणाम करता हूँ!",4.551,4.551,4.7,-0.149,True,reel3_voice_v6\hi\013B_t1_2.mp3
+013B,Brahma,eleven_multilingual_v2,0.85,2,"देवी, जगत की भलाई के लिए मैं आपको प्रणाम करता हूँ!",6.177,6.177,4.7,1.477,True,reel3_voice_v6\hi\013B_t2_2.mp3
+014,Yoganidra,eleven_multilingual_v2,0.85,1,"ब्रह्मा, तुम मेरी स्तुति क्यों करते हो? अपनी इच्छा बताओ.",5.294,5.294,4.7,0.594,True,reel3_voice_v6\hi\014_t1_2.mp3
+014,Yoganidra,eleven_multilingual_v2,0.85,2,"ब्रह्मा, तुम मेरी स्तुति क्यों करते हो? अपनी इच्छा बताओ.",5.016,5.016,4.7,0.316,True,reel3_voice_v6\hi\014_t2_2.mp3

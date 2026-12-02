@@ -1,0 +1,90 @@
+{
+ "id": "013",
+ "render_frames": 141,
+ "kept_frames": 135,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.1,
+  -4.0,
+  1.55
+ ],
+ "cam_end": [
+  0.15,
+  -3.8,
+  1.48
+ ],
+ "target_start": [
+  0.05,
+  0.5,
+  1.15
+ ],
+ "target_end": [
+  0.15,
+  0.2,
+  1.1
+ ],
+ "lens": 50.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Yoganidra",
+   "colour": "#FF00FF",
+   "shape": "GODDESS_LION",
+   "x": -0.4,
+   "y": 0.8,
+   "height": 1.95,
+   "base_z": 0.025
+  },
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "BOW",
+   "x": 0.5,
+   "y": -0.3,
+   "height": 1.95,
+   "base_z": 0.025
+  }
+ ],
+ "dais": null,
+ "prompt_note": "The finished picture shows only the characters of the reference pictures in their environment; Video 1 gives camera path, layout, staging and timing.",
+ "newly_staged": true,
+ "head_px_est": 109.2,
+ "face_risk": true,
+ "label": "013",
+ "reel_start_s": 77.601,
+ "kept_s": 5.625,
+ "speaking": true,
+ "audio_window_s": {
+  "en": [
+   [
+    3.0085,
+    5.1448
+   ]
+  ],
+  "hi": [
+   [
+    2.9795,
+    5.3015
+   ]
+  ]
+ },
+ "narrator_window_s": {
+  "en": [
+   [
+    0.1999,
+    2.7085
+   ]
+  ],
+  "hi": [
+   [
+    0.1995,
+    2.6795
+   ]
+  ]
+ },
+ "lens_override_note": "owner approved 2026-11-15: 35 mm -> 50 mm"
+}

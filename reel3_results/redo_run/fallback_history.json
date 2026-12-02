@@ -1,0 +1,138 @@
+{
+  "qa_skipped": true,
+  "schema": 1,
+  "shots": {
+    "SHOT-002S": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "75003d9f220895aaf25f6db899e5edd00d8b7a65d3f8961a3350650f3935384b",
+        "seed": 1012,
+        "settings_sha256": "b34e2566d580cceb2c261e6f9792945ffa5786b04c66581750d669a33a4fde61"
+      }
+    ],
+    "SHOT-005S": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "fc35cb731c3bb690405b8e5066d9dd8f5d375cacbc5c9cf3a972be38185e8744",
+        "seed": 1043,
+        "settings_sha256": "4d6226e708951a0239e91fba6115c1a52f71993bbe3b1b6f6cf39b718e28f4f2"
+      }
+    ],
+    "SHOT-006S": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "83279f533b3e8ac859fd6aa0adf415dee669f37989cec3c7bddbe9cbcb9729dc",
+        "seed": 1062,
+        "settings_sha256": "2f461f1804f1c4e1b9ea6c969aa77e44c76b1fd115af52bd3f6b1a313e08fa39"
+      }
+    ],
+    "SHOT-010": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "0e8ff734532f220a4441895fbc580b2e3ea894c38727f2db6621323879924ef4",
+        "seed": 1111,
+        "settings_sha256": "d9005c1b76650cc9a3d88f76b16df59cc86d41f9d52d229b2530db7d9391c763"
+      }
+    ],
+    "SHOT-011": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "358e3b0efaa7107478ccbe28ef80a7f78a9e51d80693dc2c539089b02bf18613",
+        "seed": 1121,
+        "settings_sha256": "6e763158666aee8f8725ae399b524979393f8f28d5649f160767aee27c0abbf3"
+      }
+    ],
+    "SHOT-012A": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "e7ee2155d6acf9e8ae10f0d5316d8c1c677c859f13aa94d6777057da5e38e107",
+        "seed": 1131,
+        "settings_sha256": "b1681120bdbd8be436ccbbf317478e97033c4f52b0913768db2caea11efbfe97"
+      }
+    ],
+    "SHOT-012B": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "8cdf83ad73299f04adb7f1fe6d0f5c7713a8d6d7b8a045bb403f174de517c6cc",
+        "seed": 1141,
+        "settings_sha256": "7498ae15657075eb8273e47e22956807be8c97e4abd02e2e4f131c0b6f182800"
+      }
+    ],
+    "SHOT-014": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "4488df08d8aa96e0817466b71cbd6a7e5b8602b656f6157dbc6ee18a3baf720c",
+        "seed": 1161,
+        "settings_sha256": "3fc1962afca9d8fd78e8a64aafbbca3edb8ac40469b7f39348bd0fc3ccd636cb"
+      }
+    ],
+    "SHOT-015A": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "85cc71729bd15169f5194612b24ee8843bd6ad9c8db4a2a00731b8a9c686ffec",
+        "seed": 1171,
+        "settings_sha256": "918dbf3fc721f052bc1b97f3c433d793f7d09d8d98038d54b77ac5183e73a8af"
+      }
+    ],
+    "SHOT-015B": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "15fbdbc8d6418a6e1c07dd1f0aaab3e715dd792321cd3f4837e9bc9f863c1acb",
+        "seed": 1181,
+        "settings_sha256": "71e03337071a9591f88f0a9f7e5199f726e8fc263ffacfd6c856e8316d467984"
+      }
+    ],
+    "SHOT-016A": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "2bd33d1b0a9b333b4fc36abef0cec9ffe951f837f663ee3b4f5bf3aaf7f25e79",
+        "seed": 1191,
+        "settings_sha256": "0563f0e39686b4250ee2be2b896eb524d6823b9600e261a75dc74504242a71fd"
+      }
+    ],
+    "SHOT-016B": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "d5c3772bd40db9f27155746d8402808a1763135090b387fd4b103c426856a8f7",
+        "seed": 1201,
+        "settings_sha256": "f7722d4e1797e85c7fe7c0e3b37a6b0416d5a2f1be0d50ec9318aa38c3c9e24b"
+      }
+    ]
+  }
+}

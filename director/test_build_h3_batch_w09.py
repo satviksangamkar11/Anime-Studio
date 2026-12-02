@@ -104,7 +104,7 @@ def test_se_without_lock_end_position_refused():
 def _run_main(tmp_path, monkeypatch, routes_payload):
     seen = {}
 
-    def fake_build(shots, root, batch, ids=None, bible=None, require_bible=False, target="kaggle", profile=5, manifest=None):
+    def fake_build(shots, root, batch, ids=None, bible=None, require_bible=False, target="kaggle", profile=5, manifest=None, **kw):
         settings = {sh["id"]: {"prompt": sh["prompt_override"], "video_length": sh["render_frames"], "image_prompt_type": sh["image_prompt_type"]}
                     for sh in shots}
         seen["settings"] = settings
@@ -121,16 +121,19 @@ def _run_main(tmp_path, monkeypatch, routes_payload):
     monkeypatch.setattr(b, "HERE", tmp_path)
     monkeypatch.setattr(b, "load_lock", lambda p: json.loads(Path(p).read_text(encoding="utf-8")))
     monkeypatch.setattr(b.run_kaggle, "build", fake_build)
-    monkeypatch.setattr(b, "harden", lambda script: script)
+    monkeypatch.setattr(b, "harden", lambda script, **kw: script)
     monkeypatch.setattr(b, "write_wheel_upload", lambda folder, **kw: None)
     monkeypatch.setattr(b.run_kaggle, "png_b64", b.run_kaggle.png_b64)
     monkeypatch.setattr(b.run_kaggle, "embedder", b.run_kaggle.embedder)
     kd = tmp_path / "pack" / "keyframes"   # M-33: render_version hashes the keyframe file bytes
     kd.mkdir(parents=True, exist_ok=True)
+    # H6: the preflight (F3) opens each start/end frame, so the fixtures are real PNGs at the default render size 768x1344
+    from PIL import Image
     for sid in ("SHOT-001", "SHOT-002", "SHOT-003"):
-        (kd / f"{sid}-A.png").write_bytes(b"a")
-        (kd / f"{sid}-B.png").write_bytes(b"b")
-    code = b.main([str(story_p), str(tmp_path / "pack"), "B1", "--routes", str(routes_p), "--lock", str(lock_p)])
+        Image.new("RGB", (768, 1344), (40, 40, 40)).save(kd / f"{sid}-A.png")
+        Image.new("RGB", (768, 1344), (90, 90, 90)).save(kd / f"{sid}-B.png")
+    # H6: --skip-preflight, because F4 refuses every FL2VA row with a prompt_override and a start frame (see the batch notes)
+    code = b.main([str(story_p), str(tmp_path / "pack"), "B1", "--routes", str(routes_p), "--lock", str(lock_p), "--skip-preflight"])
     return code, seen
 
 

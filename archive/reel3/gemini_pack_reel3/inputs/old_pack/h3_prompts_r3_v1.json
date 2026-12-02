@@ -1,0 +1,976 @@
+{
+  "version": "r3_v4.4.2",
+  "repository_target": "stories/kalika_puran_bhag1/pack_reel3_v442/h3_prompts_r3_v1.json",
+  "mode": "Pure-SFX MiniMax-H3 (zero <d> speech tags; non_diegetic_music: N/A)",
+  "poc_units": [
+    "001",
+    "006B",
+    "008B",
+    "011",
+    "016A"
+  ],
+  "units": [
+    {
+      "unit_id": "001",
+      "shot_id": "SHOT 001",
+      "poc_unit": true,
+      "gen_mode": "I2VA",
+      "gen_frames": 124,
+      "local_frames": [
+        0,
+        120
+      ],
+      "global_frames": [
+        0,
+        120
+      ],
+      "global_time_s": [
+        0.0,
+        5.0
+      ],
+      "speech_window_s": [
+        0.4,
+        4.4
+      ],
+      "speech_local_frames": [
+        10,
+        106
+      ],
+      "bound_assets": {
+        "environment": "ENV_E0_GARDEN",
+        "midground": [
+          "ENV_E1_CLOSE_LEDGE"
+        ],
+        "characters": [
+          "CHAR_KAMADEVA_FRONT",
+          "CHAR_RATI_3Q_FRONT"
+        ],
+        "faces": [
+          "FACE_RATI_JOYFUL"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a medium two-shot begins from <Picture 1> inside a warm sunset palace garden with stone arches and flowering trees (ENV_E0_GARDEN). On the right stands a muscular golden-amber-skinned young god with a jagged dark-iron spiked crown, bare chest with a dark floral garland, and navy dhoti holding a vine-and-flower bow in his left hand (CHAR_KAMADEVA_FRONT); on the left stands his bride, a bronze-skinned young goddess with a high black hair bun, gold maang-tikka, two gold hairpins on the right, and an ochre-gold silk sari (CHAR_RATI_3Q_FRONT) with a warm joyful expression (FACE_RATI_JOYFUL), holding his hand at center frame while a pink flower petal floats in the close foreground. Their mouths remain completely closed throughout the shot. The camera pushes in with small amplitude at slow speed as translucent blue frost snaps across the floating foreground petal at 0.80 seconds with a crisp crystalline ice crackle, revealing an icy mountain reflection (ENV_E1_CLOSE_LEDGE) on the petal's surface, and a sudden chill wind sweeps from right to left at 3.50 seconds, rustling their silk garments and scattering fine frost crystals across the lens.",
+        "overall_soundscape": "A soft silk rustle opens the sunset garden scene, followed by a sharp crystalline frost crackle on the foreground petal at 0.80 seconds and a rising cold mountain wind gust in the final second.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a medium two-shot begins from <Picture 1> inside a warm sunset palace garden with stone arches and flowering trees (ENV_E0_GARDEN). On the right stands a muscular golden-amber-skinned young god with a jagged dark-iron spiked crown, bare chest with a dark floral garland, and navy dhoti holding a vine-and-flower bow in his left hand (CHAR_KAMADEVA_FRONT); on the left stands his bride, a bronze-skinned young goddess with a high black hair bun, gold maang-tikka, two gold hairpins on the right, and an ochre-gold silk sari (CHAR_RATI_3Q_FRONT) with a warm joyful expression (FACE_RATI_JOYFUL), holding his hand at center frame while a pink flower petal floats in the close foreground. Their mouths remain completely closed throughout the shot. The camera pushes in with small amplitude at slow speed as translucent blue frost snaps across the floating foreground petal at 0.80 seconds with a crisp crystalline ice crackle, revealing an icy mountain reflection (ENV_E1_CLOSE_LEDGE) on the petal's surface, and a sudden chill wind sweeps from right to left at 3.50 seconds, rustling their silk garments and scattering fine frost crystals across the lens.\noverall_soundscape: A soft silk rustle opens the sunset garden scene, followed by a sharp crystalline frost crackle on the foreground petal at 0.80 seconds and a rising cold mountain wind gust in the final second.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "002",
+      "shot_id": "SHOT 002",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        96
+      ],
+      "global_frames": [
+        120,
+        216
+      ],
+      "global_time_s": [
+        5.0,
+        9.0
+      ],
+      "speech_window_s": [
+        0.3,
+        3.5
+      ],
+      "speech_local_frames": [
+        7,
+        84
+      ],
+      "bound_assets": {
+        "environment": "ENV_E1_KAILASH",
+        "midground": [],
+        "characters": [
+          "CHAR_SHIVA_SEATED"
+        ],
+        "faces": [
+          "FACE_SHIVA_CLOSED_MED"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a high-angle wide shot begins from <Picture 1> against a midnight snow-covered pyramid peak and cyan crescent moon (ENV_E1_KAILASH). At center midground atop a flat dark stone ledge sits a slate-blue-skinned ascetic god in lotus posture on a tiger-skin rug (CHAR_SHIVA_SEATED, FACE_SHIVA_CLOSED_MED), with three white ash stripes on his forehead and upper arms, a silver crescent moon on the left of his topknot, a glowing cyan stream of water arcing to the right, and a green cobra coiled around his neck. His eyes and mouth remain completely closed and his body stays motionless like carved stone throughout the shot. The camera pushes in with small amplitude at slow speed as fast wind-driven snow streaks whip across the foreground with a freezing gale whistle and cold blue mist drifts across the rock base.",
+        "overall_soundscape": "A deep sub-bass ice rumble opens the shot, followed by a freezing high-altitude Himalayan wind howling steadily across the snow crags.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a high-angle wide shot begins from <Picture 1> against a midnight snow-covered pyramid peak and cyan crescent moon (ENV_E1_KAILASH). At center midground atop a flat dark stone ledge sits a slate-blue-skinned ascetic god in lotus posture on a tiger-skin rug (CHAR_SHIVA_SEATED, FACE_SHIVA_CLOSED_MED), with three white ash stripes on his forehead and upper arms, a silver crescent moon on the left of his topknot, a glowing cyan stream of water arcing to the right, and a green cobra coiled around his neck. His eyes and mouth remain completely closed and his body stays motionless like carved stone throughout the shot. The camera pushes in with small amplitude at slow speed as fast wind-driven snow streaks whip across the foreground with a freezing gale whistle and cold blue mist drifts across the rock base.\noverall_soundscape: A deep sub-bass ice rumble opens the shot, followed by a freezing high-altitude Himalayan wind howling steadily across the snow crags.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "003",
+      "shot_id": "SHOT 003",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 141,
+      "local_frames": [
+        0,
+        132
+      ],
+      "global_frames": [
+        216,
+        348
+      ],
+      "global_time_s": [
+        9.0,
+        14.5
+      ],
+      "speech_window_s": [
+        0.4,
+        4.9
+      ],
+      "speech_local_frames": [
+        10,
+        118
+      ],
+      "bound_assets": {
+        "environment": "ENV_E2_BRAHMALOKA",
+        "midground": [
+          "CHAR_SHIVA_3Q_FRONT"
+        ],
+        "characters": [
+          "CHAR_BRAHMA_3Q_FRONT"
+        ],
+        "faces": [
+          "FACE_BRAHMA_REMORSE"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a close-up shot begins from <Picture 1> inside a vaulted celestial hall with vertical gold light-stripes (ENV_E2_BRAHMALOKA). In the lower-left foreground stands a four-headed golden-skinned elder god with three visible white-bearded faces, ornate golden kirita crowns, a cream-white dhoti and shawl draped across his chest, a rolled Vedic scroll in his upper-right hand, and a glowing blue lotus in his upper-left hand (CHAR_BRAHMA_3Q_FRONT, FACE_BRAHMA_REMORSE), while a translucent 35-percent-opacity smoky crimson-and-ash memory silhouette of Shiva's stern profile (CHAR_SHIVA_3Q_FRONT) floats in the upper-right dark background. Brahma's mouths remain completely closed throughout the shot. The camera pushes in with small amplitude at slow speed toward his central face as a low bronze bell tone echoes faintly, his brows furrow, and his eyelids lower in solemn recollection while fine ash motes drift upward in the background.",
+        "overall_soundscape": "A low, reverberant bronze bell tone echoes once in the vast celestial hall, followed by a quiet atmospheric hum and a faint whisper of drifting ash.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a close-up shot begins from <Picture 1> inside a vaulted celestial hall with vertical gold light-stripes (ENV_E2_BRAHMALOKA). In the lower-left foreground stands a four-headed golden-skinned elder god with three visible white-bearded faces, ornate golden kirita crowns, a cream-white dhoti and shawl draped across his chest, a rolled Vedic scroll in his upper-right hand, and a glowing blue lotus in his upper-left hand (CHAR_BRAHMA_3Q_FRONT, FACE_BRAHMA_REMORSE), while a translucent 35-percent-opacity smoky crimson-and-ash memory silhouette of Shiva's stern profile (CHAR_SHIVA_3Q_FRONT) floats in the upper-right dark background. Brahma's mouths remain completely closed throughout the shot. The camera pushes in with small amplitude at slow speed toward his central face as a low bronze bell tone echoes faintly, his brows furrow, and his eyelids lower in solemn recollection while fine ash motes drift upward in the background.\noverall_soundscape: A low, reverberant bronze bell tone echoes once in the vast celestial hall, followed by a quiet atmospheric hum and a faint whisper of drifting ash.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "004",
+      "shot_id": "SHOT 004",
+      "poc_unit": false,
+      "gen_mode": "FL2VA",
+      "gen_frames": 141,
+      "local_frames": [
+        0,
+        132
+      ],
+      "global_frames": [
+        348,
+        480
+      ],
+      "global_time_s": [
+        14.5,
+        20.0
+      ],
+      "speech_window_s": [
+        0.4,
+        5.0
+      ],
+      "speech_local_frames": [
+        10,
+        120
+      ],
+      "bound_assets": {
+        "environment": "ENV_E2_CLOSE_SEAT",
+        "midground": [],
+        "characters": [
+          "CHAR_BRAHMA_FRONT"
+        ],
+        "faces": [
+          "FACE_BRAHMA_WORRIED"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.88-second mark of the target video.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a high-angle medium close-up begins in the position and framing established by Picture 1 inside the vaulted celestial hall (ENV_E2_CLOSE_SEAT). A four-headed golden-skinned elder god with ornate golden kirita crowns, white beards, cream-white shawl, a rolled scroll in his upper-right hand, and a blue lotus in his upper-left hand (CHAR_BRAHMA_FRONT, FACE_BRAHMA_WORRIED) looks down with closed mouths at a symbolic holographic golden lotus and floral arrow hovering above his cupped lower hands. The camera pushes in with small amplitude at slow speed as pale blue frost spreads across the hovering floral arrow and golden lotus with a delicate crystalline crackle, dimming their warm golden light into cold cyan ice and casting cool blue under-lighting across his worried faces until settling into the fully frosted composition established by Picture 2 at the end of the shot.",
+        "overall_soundscape": "A quiet cosmic hum underlies a delicate, spreading crystalline frost crackle that chills the air around the hovering lotus vision.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.88-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a high-angle medium close-up begins in the position and framing established by Picture 1 inside the vaulted celestial hall (ENV_E2_CLOSE_SEAT). A four-headed golden-skinned elder god with ornate golden kirita crowns, white beards, cream-white shawl, a rolled scroll in his upper-right hand, and a blue lotus in his upper-left hand (CHAR_BRAHMA_FRONT, FACE_BRAHMA_WORRIED) looks down with closed mouths at a symbolic holographic golden lotus and floral arrow hovering above his cupped lower hands. The camera pushes in with small amplitude at slow speed as pale blue frost spreads across the hovering floral arrow and golden lotus with a delicate crystalline crackle, dimming their warm golden light into cold cyan ice and casting cool blue under-lighting across his worried faces until settling into the fully frosted composition established by Picture 2 at the end of the shot.\noverall_soundscape: A quiet cosmic hum underlies a delicate, spreading crystalline frost crackle that chills the air around the hovering lotus vision.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "005",
+      "shot_id": "SHOT 005",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 141,
+      "local_frames": [
+        0,
+        132
+      ],
+      "global_frames": [
+        480,
+        612
+      ],
+      "global_time_s": [
+        20.0,
+        25.5
+      ],
+      "speech_window_s": [
+        0.4,
+        5.0
+      ],
+      "speech_local_frames": [
+        10,
+        120
+      ],
+      "bound_assets": {
+        "environment": "ENV_E2_LOOK_UP",
+        "midground": [],
+        "characters": [
+          "CHAR_BRAHMA_3Q_BACK"
+        ],
+        "faces": [],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a low-angle medium-wide shot begins from <Picture 1> looking up through tall golden-striped celestial arches (ENV_E2_LOOK_UP). In the lower third stands the four-headed golden-skinned elder god with ornate golden kirita crowns, white beards, and cream-white dhoti and shawl (CHAR_BRAHMA_3Q_BACK), holding a rolled scroll, blue lotus, rosary, and golden water-pot in his four hands while looking sharply upward with closed mouths. The camera tilts up with small amplitude at slow speed from his uplifted faces into the vast cosmic sky above the arches, where starry purple-black nebula clouds swirl with a soft celestial wind shimmer around a glowing cyan-blue lotus constellation made of starlight, with no goddess figure shown.",
+        "overall_soundscape": "A soft celestial wind sweeps through the high vaulted arches, accompanied by a gentle crystalline starlight shimmer.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a low-angle medium-wide shot begins from <Picture 1> looking up through tall golden-striped celestial arches (ENV_E2_LOOK_UP). In the lower third stands the four-headed golden-skinned elder god with ornate golden kirita crowns, white beards, and cream-white dhoti and shawl (CHAR_BRAHMA_3Q_BACK), holding a rolled scroll, blue lotus, rosary, and golden water-pot in his four hands while looking sharply upward with closed mouths. The camera tilts up with small amplitude at slow speed from his uplifted faces into the vast cosmic sky above the arches, where starry purple-black nebula clouds swirl with a soft celestial wind shimmer around a glowing cyan-blue lotus constellation made of starlight, with no goddess figure shown.\noverall_soundscape: A soft celestial wind sweeps through the high vaulted arches, accompanied by a gentle crystalline starlight shimmer.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "006A",
+      "shot_id": "SHOT 006",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        72
+      ],
+      "global_frames": [
+        612,
+        684
+      ],
+      "global_time_s": [
+        25.5,
+        28.5
+      ],
+      "speech_window_s": [
+        0.2,
+        2.7
+      ],
+      "speech_local_frames": [
+        5,
+        65
+      ],
+      "bound_assets": {
+        "environment": "ENV_E2_BRAHMALOKA",
+        "midground": [
+          "CHAR_MARICHI_3Q_FRONT",
+          "CHAR_SAGES_GROUP"
+        ],
+        "characters": [
+          "CHAR_BRAHMA_SEATED",
+          "CHAR_DAKSHA_3Q_FRONT"
+        ],
+        "faces": [
+          "FACE_BRAHMA_SERENE",
+          "FACE_DAKSHA_RESOLUTE"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a wide-medium shot begins from <Picture 1> inside the vaulted celestial hall with a central glowing lotus dais (ENV_E2_BRAHMALOKA). At upper-left on the lotus dais sits the four-headed golden-skinned elder god with ornate golden crowns, white beards, and calm closed mouths (CHAR_BRAHMA_SEATED, FACE_BRAHMA_SERENE), holding a scroll and blue lotus in his upper hands and raising his lower hand in gesture with a soft cloth rustle; at lower-right stands a bronze-skinned ascetic patriarch with a tied grey-streaked topknot, full beard, and saffron-ochre ascetic dhoti and shawl with no crown (CHAR_DAKSHA_3Q_FRONT, FACE_DAKSHA_RESOLUTE), flanked in the midground by Sage Marichi (CHAR_MARICHI_3Q_FRONT) and three rishis (CHAR_SAGES_GROUP). All characters' mouths remain completely closed throughout the shot. The camera trucks right with small amplitude at slow speed as golden dust motes drift through vertical light beams.",
+        "overall_soundscape": "A soft rustle of linen and silk robes echoes gently inside the vast, quiet celestial council hall.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a wide-medium shot begins from <Picture 1> inside the vaulted celestial hall with a central glowing lotus dais (ENV_E2_BRAHMALOKA). At upper-left on the lotus dais sits the four-headed golden-skinned elder god with ornate golden crowns, white beards, and calm closed mouths (CHAR_BRAHMA_SEATED, FACE_BRAHMA_SERENE), holding a scroll and blue lotus in his upper hands and raising his lower hand in gesture with a soft cloth rustle; at lower-right stands a bronze-skinned ascetic patriarch with a tied grey-streaked topknot, full beard, and saffron-ochre ascetic dhoti and shawl with no crown (CHAR_DAKSHA_3Q_FRONT, FACE_DAKSHA_RESOLUTE), flanked in the midground by Sage Marichi (CHAR_MARICHI_3Q_FRONT) and three rishis (CHAR_SAGES_GROUP). All characters' mouths remain completely closed throughout the shot. The camera trucks right with small amplitude at slow speed as golden dust motes drift through vertical light beams.\noverall_soundscape: A soft rustle of linen and silk robes echoes gently inside the vast, quiet celestial council hall.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "006B",
+      "shot_id": "SHOT 006",
+      "poc_unit": true,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        96
+      ],
+      "global_frames": [
+        684,
+        780
+      ],
+      "global_time_s": [
+        28.5,
+        32.5
+      ],
+      "speech_window_s": [
+        0.2,
+        3.7
+      ],
+      "speech_local_frames": [
+        5,
+        89
+      ],
+      "bound_assets": {
+        "environment": "ENV_E2_CLOSE_SEAT",
+        "midground": [
+          "CHAR_MARICHI_3Q_FRONT"
+        ],
+        "characters": [
+          "CHAR_DAKSHA_FRONT",
+          "CHAR_BRAHMA_3Q_BACK"
+        ],
+        "faces": [
+          "FACE_DAKSHA_RESOLUTE"
+        ],
+        "mouth_mode": "OTS_LISTENER_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, an over-the-shoulder medium close-up begins from <Picture 1> inside the golden-lit hall (ENV_E2_CLOSE_SEAT). In the left foreground bokeh is the blurred cream-shawled back and raised instructing hand of the elder god (CHAR_BRAHMA_3Q_BACK); in sharp focus at center-right is the dignified face of the bronze-skinned ascetic patriarch Daksha with a tied grey-streaked topknot, full beard, red-gold forehead tilak, rudraksha necklace, and saffron-ochre shawl with no crown (CHAR_DAKSHA_FRONT, FACE_DAKSHA_RESOLUTE), while Sage Marichi (CHAR_MARICHI_3Q_FRONT) stands in soft focus behind him. Daksha's mouth remains completely closed as he listens intently. The camera pushes in with small amplitude at slow speed toward Daksha's face as golden light from the foreground hand shimmers warmly across his cheekbones, his eyes widen slightly in solemn understanding, and his brow sets with firm resolve.",
+        "overall_soundscape": "A warm, subtle golden aura hums gently in the quiet council chamber alongside a soft intake of breath.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, an over-the-shoulder medium close-up begins from <Picture 1> inside the golden-lit hall (ENV_E2_CLOSE_SEAT). In the left foreground bokeh is the blurred cream-shawled back and raised instructing hand of the elder god (CHAR_BRAHMA_3Q_BACK); in sharp focus at center-right is the dignified face of the bronze-skinned ascetic patriarch Daksha with a tied grey-streaked topknot, full beard, red-gold forehead tilak, rudraksha necklace, and saffron-ochre shawl with no crown (CHAR_DAKSHA_FRONT, FACE_DAKSHA_RESOLUTE), while Sage Marichi (CHAR_MARICHI_3Q_FRONT) stands in soft focus behind him. Daksha's mouth remains completely closed as he listens intently. The camera pushes in with small amplitude at slow speed toward Daksha's face as golden light from the foreground hand shimmers warmly across his cheekbones, his eyes widen slightly in solemn understanding, and his brow sets with firm resolve.\noverall_soundscape: A warm, subtle golden aura hums gently in the quiet council chamber alongside a soft intake of breath.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "007",
+      "shot_id": "SHOT 007",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        84
+      ],
+      "global_frames": [
+        780,
+        864
+      ],
+      "global_time_s": [
+        32.5,
+        36.0
+      ],
+      "speech_window_s": [
+        0.3,
+        3.2
+      ],
+      "speech_local_frames": [
+        7,
+        77
+      ],
+      "bound_assets": {
+        "environment": "ENV_E3_SAGE_GROVE",
+        "midground": [
+          "CHAR_MARICHI_3Q_FRONT",
+          "CHAR_SAGES_GROUP"
+        ],
+        "characters": [
+          "CHAR_DAKSHA_FRONT"
+        ],
+        "faces": [
+          "FACE_DAKSHA_MED_CLOSED"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a low-angle medium shot begins from <Picture 1> inside a twilight forest sage grove with a stone platform and a small sacred fire (ENV_E3_SAGE_GROVE). At center foreground stands the bronze-skinned ascetic patriarch Daksha in his saffron-ochre dhoti and shawl with no crown (CHAR_DAKSHA_FRONT, FACE_DAKSHA_MED_CLOSED), palms pressed together at his chest, while Sage Marichi (CHAR_MARICHI_3Q_FRONT) and the rishis (CHAR_SAGES_GROUP) stand in soft focus behind him with their right palms raised in blessing. All characters' mouths remain completely closed throughout the shot. The camera pushes in with small amplitude at slow speed as Daksha bows his head once with a soft linen rustle, and luminous pearlescent white mist rises across the lower foreground accompanied by a gentle wash of distant ocean air.",
+        "overall_soundscape": "Soft linen robes rustle and the small sacred fire crackles gently as Daksha bows his head, followed by a rising breeze of distant ocean mist.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a low-angle medium shot begins from <Picture 1> inside a twilight forest sage grove with a stone platform and a small sacred fire (ENV_E3_SAGE_GROVE). At center foreground stands the bronze-skinned ascetic patriarch Daksha in his saffron-ochre dhoti and shawl with no crown (CHAR_DAKSHA_FRONT, FACE_DAKSHA_MED_CLOSED), palms pressed together at his chest, while Sage Marichi (CHAR_MARICHI_3Q_FRONT) and the rishis (CHAR_SAGES_GROUP) stand in soft focus behind him with their right palms raised in blessing. All characters' mouths remain completely closed throughout the shot. The camera pushes in with small amplitude at slow speed as Daksha bows his head once with a soft linen rustle, and luminous pearlescent white mist rises across the lower foreground accompanied by a gentle wash of distant ocean air.\noverall_soundscape: Soft linen robes rustle and the small sacred fire crackles gently as Daksha bows his head, followed by a rising breeze of distant ocean mist.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "008A",
+      "shot_id": "SHOT 008",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        78
+      ],
+      "global_frames": [
+        864,
+        942
+      ],
+      "global_time_s": [
+        36.0,
+        39.25
+      ],
+      "speech_window_s": [
+        0.2,
+        3.0
+      ],
+      "speech_local_frames": [
+        5,
+        72
+      ],
+      "bound_assets": {
+        "environment": "ENV_E4_OCEAN_DAWN",
+        "midground": [
+          "ENV_E4_CLOSE_SHORE"
+        ],
+        "characters": [
+          "CHAR_DAKSHA_SEATED"
+        ],
+        "faces": [
+          "FACE_DAKSHA_MED_CLOSED"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a wide landscape shot begins from <Picture 1> at the northern shore of the pearlescent white Ocean of Milk at golden dawn with dark coastal trees on the left (ENV_E4_OCEAN_DAWN, ENV_E4_CLOSE_SHORE) and a gold text banner reading '3,000 DIVINE YEARS' near the top. On the shore at lower-right sits the bronze-skinned ascetic patriarch Daksha in his saffron-ochre dhoti with a golden water-pot beside him and no crown (CHAR_DAKSHA_SEATED, FACE_DAKSHA_MED_CLOSED), eyes and mouth completely closed in immovable lotus meditation. The camera pushes in with small amplitude at slow speed toward the meditating patriarch while creamy opalescent white waves roll gently onto the shore with a soft, rhythmic lapping sound.",
+        "overall_soundscape": "Dense, opalescent waves lap gently and rhythmically against the shore beneath a calm dawn breeze.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a wide landscape shot begins from <Picture 1> at the northern shore of the pearlescent white Ocean of Milk at golden dawn with dark coastal trees on the left (ENV_E4_OCEAN_DAWN, ENV_E4_CLOSE_SHORE) and a gold text banner reading '3,000 DIVINE YEARS' near the top. On the shore at lower-right sits the bronze-skinned ascetic patriarch Daksha in his saffron-ochre dhoti with a golden water-pot beside him and no crown (CHAR_DAKSHA_SEATED, FACE_DAKSHA_MED_CLOSED), eyes and mouth completely closed in immovable lotus meditation. The camera pushes in with small amplitude at slow speed toward the meditating patriarch while creamy opalescent white waves roll gently onto the shore with a soft, rhythmic lapping sound.\noverall_soundscape: Dense, opalescent waves lap gently and rhythmically against the shore beneath a calm dawn breeze.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "008B",
+      "shot_id": "SHOT 008",
+      "poc_unit": true,
+      "gen_mode": "I2VA_BLENDER_TIMELAPSE",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        78
+      ],
+      "global_frames": [
+        942,
+        1020
+      ],
+      "global_time_s": [
+        39.25,
+        42.5
+      ],
+      "speech_window_s": [
+        0.0,
+        3.0
+      ],
+      "speech_local_frames": [
+        0,
+        72
+      ],
+      "bound_assets": {
+        "environment": "ENV_E4_OCEAN_DAWN",
+        "midground": [
+          "ENV_E4_OCEAN_DUSK",
+          "ENV_E4_OCEAN_NIGHT",
+          "ENV_E4_CLOSE_SHORE"
+        ],
+        "characters": [
+          "CHAR_DAKSHA_SEATED"
+        ],
+        "faces": [
+          "FACE_DAKSHA_MED_CLOSED"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a medium close-up begins from <Picture 1> showing the bronze-skinned ascetic patriarch Daksha in his saffron-ochre shawl with no crown (CHAR_DAKSHA_SEATED, FACE_DAKSHA_MED_CLOSED), seated in motionless meditation beside the pearlescent white Ocean of Milk with a soft golden devotional glow at the center of his chest and a gold banner reading '3,000 DIVINE YEARS' above. His eyes and mouth remain completely closed and his body stays motionless throughout the shot. The camera pushes in with small amplitude at slow speed as the background sky and ocean shore cycle rapidly through golden dawn (ENV_E4_OCEAN_DAWN), violet dusk (ENV_E4_OCEAN_DUSK), and crescent-moonlit starry night (ENV_E4_OCEAN_NIGHT) across three recurring celestial passages accompanied by a soft celestial wind sweep.",
+        "overall_soundscape": "Gentle ocean waves continue beneath a soft, recurring celestial wind sweep that marks the rapid passage of three thousand divine years.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a medium close-up begins from <Picture 1> showing the bronze-skinned ascetic patriarch Daksha in his saffron-ochre shawl with no crown (CHAR_DAKSHA_SEATED, FACE_DAKSHA_MED_CLOSED), seated in motionless meditation beside the pearlescent white Ocean of Milk with a soft golden devotional glow at the center of his chest and a gold banner reading '3,000 DIVINE YEARS' above. His eyes and mouth remain completely closed and his body stays motionless throughout the shot. The camera pushes in with small amplitude at slow speed as the background sky and ocean shore cycle rapidly through golden dawn (ENV_E4_OCEAN_DAWN), violet dusk (ENV_E4_OCEAN_DUSK), and crescent-moonlit starry night (ENV_E4_OCEAN_NIGHT) across three recurring celestial passages accompanied by a soft celestial wind sweep.\noverall_soundscape: Gentle ocean waves continue beneath a soft, recurring celestial wind sweep that marks the rapid passage of three thousand divine years.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "009",
+      "shot_id": "SHOT 009",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        84
+      ],
+      "global_frames": [
+        1020,
+        1104
+      ],
+      "global_time_s": [
+        42.5,
+        46.0
+      ],
+      "speech_window_s": [
+        0.3,
+        3.2
+      ],
+      "speech_local_frames": [
+        7,
+        77
+      ],
+      "bound_assets": {
+        "environment": "ENV_E5_MANDARA",
+        "midground": [],
+        "characters": [
+          "CHAR_BRAHMA_3Q_FRONT"
+        ],
+        "faces": [
+          "FACE_BRAHMA_SERENE"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a low-angle wide establishing shot begins from <Picture 1> in the misty valley foothills before the colossal dark twin crags of sacred Mount Mandara under a starry sky (ENV_E5_MANDARA). On the flat foreground rock ledge in the lower-left valley floor stands the four-headed golden-skinned elder god Brahma with ornate golden crowns, white beards, and cream-white dhoti and shawl (CHAR_BRAHMA_3Q_FRONT, FACE_BRAHMA_SERENE), holding a rolled scroll, blue lotus, rosary, and golden water-pot in his four hands while his mouths remain completely closed. The camera pedestals up with small amplitude at slow speed as cool mountain mist drifts across the valley floor between the foreground ledge and distant Mount Mandara.",
+        "overall_soundscape": "A deep, resonant mountain valley wind blows steadily across the stone crags and misty foothills.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a low-angle wide establishing shot begins from <Picture 1> in the misty valley foothills before the colossal dark twin crags of sacred Mount Mandara under a starry sky (ENV_E5_MANDARA). On the flat foreground rock ledge in the lower-left valley floor stands the four-headed golden-skinned elder god Brahma with ornate golden crowns, white beards, and cream-white dhoti and shawl (CHAR_BRAHMA_3Q_FRONT, FACE_BRAHMA_SERENE), holding a rolled scroll, blue lotus, rosary, and golden water-pot in his four hands while his mouths remain completely closed. The camera pedestals up with small amplitude at slow speed as cool mountain mist drifts across the valley floor between the foreground ledge and distant Mount Mandara.\noverall_soundscape: A deep, resonant mountain valley wind blows steadily across the stone crags and misty foothills.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "010",
+      "shot_id": "SHOT 010",
+      "poc_unit": false,
+      "gen_mode": "FL2VA",
+      "gen_frames": 141,
+      "local_frames": [
+        0,
+        132
+      ],
+      "global_frames": [
+        1104,
+        1236
+      ],
+      "global_time_s": [
+        46.0,
+        51.5
+      ],
+      "speech_window_s": [
+        0.3,
+        4.1
+      ],
+      "speech_local_frames": [
+        7,
+        98
+      ],
+      "bound_assets": {
+        "environment": "ENV_E5_LOW_LEDGE",
+        "midground": [
+          "ENV_E5_GOLDEN_LIGHT"
+        ],
+        "characters": [
+          "CHAR_BRAHMA_SEATED"
+        ],
+        "faces": [
+          "FACE_BRAHMA_PRAY_CLOSED"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.88-second mark of the target video.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a medium shot begins in the position and framing established by Picture 1 on the foreground valley stone ledge before Mount Mandara (ENV_E5_LOW_LEDGE), with a gold banner reading '100 YEARS' near the top. The four-headed golden-skinned elder god Brahma with ornate golden crowns, white beards, and cream-white dhoti and shawl (CHAR_BRAHMA_SEATED, FACE_BRAHMA_PRAY_CLOSED) sits in lotus posture on a glowing lotus with his upper hands holding a scroll and blue lotus and his lower hands resting with a rosary, eyes and mouths completely closed. The camera pushes in with small amplitude at slow speed while Brahma remains completely still and the surrounding valley passes repeatedly through monsoon rain mist, falling autumn leaves, winter frost haze, and rising spring golden sparks until Mount Mandara and the sky erupt in radiant golden light as established by Picture 2 (ENV_E5_GOLDEN_LIGHT) at the end of the shot.",
+        "overall_soundscape": "Seasonal mountain winds, rain mist, and rustling leaves sweep past in rapid time-lapse cycles, culminating in a warm golden resonance.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.88-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a medium shot begins in the position and framing established by Picture 1 on the foreground valley stone ledge before Mount Mandara (ENV_E5_LOW_LEDGE), with a gold banner reading '100 YEARS' near the top. The four-headed golden-skinned elder god Brahma with ornate golden crowns, white beards, and cream-white dhoti and shawl (CHAR_BRAHMA_SEATED, FACE_BRAHMA_PRAY_CLOSED) sits in lotus posture on a glowing lotus with his upper hands holding a scroll and blue lotus and his lower hands resting with a rosary, eyes and mouths completely closed. The camera pushes in with small amplitude at slow speed while Brahma remains completely still and the surrounding valley passes repeatedly through monsoon rain mist, falling autumn leaves, winter frost haze, and rising spring golden sparks until Mount Mandara and the sky erupt in radiant golden light as established by Picture 2 (ENV_E5_GOLDEN_LIGHT) at the end of the shot.\noverall_soundscape: Seasonal mountain winds, rain mist, and rustling leaves sweep past in rapid time-lapse cycles, culminating in a warm golden resonance.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "011",
+      "shot_id": "SHOT 011",
+      "poc_unit": true,
+      "gen_mode": "I2VA_BLENDER_EYESWAP",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        108
+      ],
+      "global_frames": [
+        1236,
+        1344
+      ],
+      "global_time_s": [
+        51.5,
+        56.0
+      ],
+      "speech_window_s": [
+        0.2,
+        3.5
+      ],
+      "speech_local_frames": [
+        5,
+        84
+      ],
+      "bound_assets": {
+        "environment": "ENV_E5_GOLDEN_LIGHT",
+        "midground": [],
+        "characters": [
+          "CHAR_BRAHMA_SEATED"
+        ],
+        "faces": [
+          "FACE_BRAHMA_PRAY_CLOSED",
+          "FACE_BRAHMA_GLOW_OPEN"
+        ],
+        "mouth_mode": "PHONEME_ALIGNED_BRAHMA"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a close-up shot begins from <Picture 1> against the golden-lit sky of Mount Mandara (ENV_E5_GOLDEN_LIGHT), framing the four-headed golden-skinned elder god Brahma with ornate golden crowns, flowing white beards, cream-white shawl, upper hands holding a scroll and blue lotus at the frame edges, and lower palms pressed together in prayer before his chest (CHAR_BRAHMA_SEATED, FACE_BRAHMA_PRAY_CLOSED). The camera pushes in with small amplitude at slow speed across frames [0, 84) as golden light particles rise around his faces with a warm spiritual hum. At 3.50 seconds (local frame 84), the camera settles into a static shot as all wind stops and the rising golden particles suspend weightlessly in mid-air; over local frames [86, 108) (3.5833 to 4.5000 seconds), Brahma's eyes snap open glowing with radiant golden light (FACE_BRAHMA_GLOW_OPEN) with his mouth closed (MOUTH_BRAHMA_CLOSED) and hold motionless through the end of the shot.",
+        "overall_soundscape": "A warm spiritual hum rises softly for the first 3.50 seconds, drops into 416.7 milliseconds of complete silence over local frames [86, 96), and concludes with a quiet 500.0-millisecond high crystalline shimmer over local frames [96, 108).",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a close-up shot begins from <Picture 1> against the golden-lit sky of Mount Mandara (ENV_E5_GOLDEN_LIGHT), framing the four-headed golden-skinned elder god Brahma with ornate golden crowns, flowing white beards, cream-white shawl, upper hands holding a scroll and blue lotus at the frame edges, and lower palms pressed together in prayer before his chest (CHAR_BRAHMA_SEATED, FACE_BRAHMA_PRAY_CLOSED). The camera pushes in with small amplitude at slow speed across frames [0, 84) as golden light particles rise around his faces with a warm spiritual hum. At 3.50 seconds (local frame 84), the camera settles into a static shot as all wind stops and the rising golden particles suspend weightlessly in mid-air; over local frames [86, 108) (3.5833 to 4.5000 seconds), Brahma's eyes snap open glowing with radiant golden light (FACE_BRAHMA_GLOW_OPEN) with his mouth closed (MOUTH_BRAHMA_CLOSED) and hold motionless through the end of the shot.\noverall_soundscape: A warm spiritual hum rises softly for the first 3.50 seconds, drops into 416.7 milliseconds of complete silence over local frames [86, 96), and concludes with a quiet 500.0-millisecond high crystalline shimmer over local frames [96, 108).\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "012A",
+      "shot_id": "SHOT 012",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        96
+      ],
+      "global_frames": [
+        1344,
+        1440
+      ],
+      "global_time_s": [
+        56.0,
+        60.0
+      ],
+      "speech_window_s": [
+        0.3,
+        3.7
+      ],
+      "speech_local_frames": [
+        7,
+        89
+      ],
+      "bound_assets": {
+        "environment": "ENV_E6_STAGE",
+        "midground": [
+          "ENV_E5_GOLDEN_LIGHT"
+        ],
+        "characters": [
+          "CHAR_YOGANIDRA_LION_FULL"
+        ],
+        "faces": [],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a low-angle full-body hero shot begins from <Picture 1> inside the supernatural obsidian manifestation mandala with vertical golden light-slits and a circular black-eclipse oculus unfolding within the golden glow of Mount Mandara (ENV_E6_STAGE over ENV_E5_GOLDEN_LIGHT). A tall, glossy kajal-black-skinned four-armed goddess with luminous white pupilless eyes, a glowing vertical third-eye mark on her forehead, voluminous unbound dark hair, and a starry purple-indigo nebula silk sari sits regally side-saddle upon a massive deep-violet lion whose mane glows with bioluminescent cyan-and-violet stardust (CHAR_YOGANIDRA_LION_FULL). Her upper-right hand grips a flaming crimson-magenta curved sword, her upper-left hand holds a glowing cyan-blue lotus, her lower-right hand is raised in an open-palm Abhaya gesture, and her lower-left hand is lowered in an open-palm Varada gesture, while her lips remain completely closed (MOUTH_YOGANIDRA_CLOSED). The camera pushes in with small amplitude at slow speed as a deep cosmic resonance and a low, calm lion breath echo, and her unbound hair and starry sari billow gently in slow motion.",
+        "overall_soundscape": "A deep, velvet cosmic resonance opens the shot, accompanied by a low, calm lion breath and the soft billow of silk in a celestial breeze.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a low-angle full-body hero shot begins from <Picture 1> inside the supernatural obsidian manifestation mandala with vertical golden light-slits and a circular black-eclipse oculus unfolding within the golden glow of Mount Mandara (ENV_E6_STAGE over ENV_E5_GOLDEN_LIGHT). A tall, glossy kajal-black-skinned four-armed goddess with luminous white pupilless eyes, a glowing vertical third-eye mark on her forehead, voluminous unbound dark hair, and a starry purple-indigo nebula silk sari sits regally side-saddle upon a massive deep-violet lion whose mane glows with bioluminescent cyan-and-violet stardust (CHAR_YOGANIDRA_LION_FULL). Her upper-right hand grips a flaming crimson-magenta curved sword, her upper-left hand holds a glowing cyan-blue lotus, her lower-right hand is raised in an open-palm Abhaya gesture, and her lower-left hand is lowered in an open-palm Varada gesture, while her lips remain completely closed (MOUTH_YOGANIDRA_CLOSED). The camera pushes in with small amplitude at slow speed as a deep cosmic resonance and a low, calm lion breath echo, and her unbound hair and starry sari billow gently in slow motion.\noverall_soundscape: A deep, velvet cosmic resonance opens the shot, accompanied by a low, calm lion breath and the soft billow of silk in a celestial breeze.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "012B",
+      "shot_id": "SHOT 012",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        96
+      ],
+      "global_frames": [
+        1440,
+        1536
+      ],
+      "global_time_s": [
+        60.0,
+        64.0
+      ],
+      "speech_window_s": [
+        0.2,
+        3.7
+      ],
+      "speech_local_frames": [
+        5,
+        89
+      ],
+      "bound_assets": {
+        "environment": "ENV_E6_STAGE_HOLD",
+        "midground": [],
+        "characters": [
+          "CHAR_YOGANIDRA_LION_FULL"
+        ],
+        "faces": [],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a medium-long portrait shot begins from <Picture 1> inside the supernatural obsidian stage (ENV_E6_STAGE_HOLD), framing the four-armed kajal-black-skinned goddess with luminous white pupilless eyes seated on her nebula-maned violet lion (CHAR_YOGANIDRA_LION_FULL) from the lion's head to the tip of her upper sword, keeping all four of her hands completely inside the frame throughout the shot while her lips remain closed (MOUTH_YOGANIDRA_CLOSED). The camera pushes in with small amplitude at slow speed without tilting or cropping any hand, as crimson-magenta flame energy flickers with a soft fire hum along the curved sword in her upper-right hand, cyan-blue light shimmers with a delicate chime on the blue lotus in her upper-left hand, her lower open-palm Abhaya and Varada hands stay steady, and her unbound dark hair sways gently.",
+        "overall_soundscape": "A soft energy hum along the flaming sword blends with a delicate crystalline chime from the glowing blue lotus and gentle wind in her hair.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a medium-long portrait shot begins from <Picture 1> inside the supernatural obsidian stage (ENV_E6_STAGE_HOLD), framing the four-armed kajal-black-skinned goddess with luminous white pupilless eyes seated on her nebula-maned violet lion (CHAR_YOGANIDRA_LION_FULL) from the lion's head to the tip of her upper sword, keeping all four of her hands completely inside the frame throughout the shot while her lips remain closed (MOUTH_YOGANIDRA_CLOSED). The camera pushes in with small amplitude at slow speed without tilting or cropping any hand, as crimson-magenta flame energy flickers with a soft fire hum along the curved sword in her upper-right hand, cyan-blue light shimmers with a delicate chime on the blue lotus in her upper-left hand, her lower open-palm Abhaya and Varada hands stay steady, and her unbound dark hair sways gently.\noverall_soundscape: A soft energy hum along the flaming sword blends with a delicate crystalline chime from the glowing blue lotus and gentle wind in her hair.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "013",
+      "shot_id": "SHOT 013",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 141,
+      "local_frames": [
+        0,
+        132
+      ],
+      "global_frames": [
+        1536,
+        1668
+      ],
+      "global_time_s": [
+        64.0,
+        69.5
+      ],
+      "speech_window_s": [
+        0.2,
+        5.0
+      ],
+      "speech_local_frames": [
+        5,
+        120
+      ],
+      "bound_assets": {
+        "environment": "ENV_E6_STAGE_SIDE",
+        "midground": [
+          "CHAR_YOGANIDRA_LION_FULL"
+        ],
+        "characters": [
+          "CHAR_BRAHMA_BOWING"
+        ],
+        "faces": [
+          "FACE_BRAHMA_PRAY_CLOSED"
+        ],
+        "mouth_mode": "PHONEME_ALIGNED_BRAHMA_60_120"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, an elevated two-plane medium-wide shot begins from <Picture 1> along the side colonnade of the supernatural obsidian stage (ENV_E6_STAGE_SIDE). In the upper-left background plane sits the four-armed kajal-black-skinned goddess with luminous white pupilless eyes upon her nebula-maned violet lion (CHAR_YOGANIDRA_LION_FULL); in the lower-right foreground plane with an unobstructed view stands the four-headed golden-skinned elder god Brahma in his bowing pose (CHAR_BRAHMA_BOWING, FACE_BRAHMA_PRAY_CLOSED), with ornate golden crowns, white beards, and cream-white dhoti and shawl, holding a rolled scroll and blue lotus in his upper hands while his lower palms are pressed together in reverent pranama. The camera pushes in with small amplitude at slow speed toward the bowing elder god as he inclines his heads with a soft cloth rustle while glowing starlight motes drift down around him.",
+        "overall_soundscape": "A soft rustle of silk and linen robes accompanies the elder god's bow over a quiet cosmic stage ambience.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, an elevated two-plane medium-wide shot begins from <Picture 1> along the side colonnade of the supernatural obsidian stage (ENV_E6_STAGE_SIDE). In the upper-left background plane sits the four-armed kajal-black-skinned goddess with luminous white pupilless eyes upon her nebula-maned violet lion (CHAR_YOGANIDRA_LION_FULL); in the lower-right foreground plane with an unobstructed view stands the four-headed golden-skinned elder god Brahma in his bowing pose (CHAR_BRAHMA_BOWING, FACE_BRAHMA_PRAY_CLOSED), with ornate golden crowns, white beards, and cream-white dhoti and shawl, holding a rolled scroll and blue lotus in his upper hands while his lower palms are pressed together in reverent pranama. The camera pushes in with small amplitude at slow speed toward the bowing elder god as he inclines his heads with a soft cloth rustle while glowing starlight motes drift down around him.\noverall_soundscape: A soft rustle of silk and linen robes accompanies the elder god's bow over a quiet cosmic stage ambience.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "014",
+      "shot_id": "SHOT 014",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 141,
+      "local_frames": [
+        0,
+        132
+      ],
+      "global_frames": [
+        1668,
+        1800
+      ],
+      "global_time_s": [
+        69.5,
+        75.0
+      ],
+      "speech_window_s": [
+        0.4,
+        5.0
+      ],
+      "speech_local_frames": [
+        10,
+        120
+      ],
+      "bound_assets": {
+        "environment": "ENV_E6_STAGE_CLOSE",
+        "midground": [],
+        "characters": [
+          "CHAR_YOGANIDRA_LION_FULL"
+        ],
+        "faces": [],
+        "mouth_mode": "PHONEME_ALIGNED_YOGANIDRA"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a low-angle medium close-up begins from <Picture 1> framing the kajal-black-skinned goddess from upper chest to crown in front of the circular black-and-gold eclipse oculus (ENV_E6_STAGE_CLOSE), positioned slightly right of center and looking down-left with luminous white pupilless eyes, a glowing vertical forehead third-eye mark, gold necklaces, starry purple silk sari, her lower-right open-palm Abhaya hand at bottom-left, and the glowing cyan-blue lotus at the right edge (CHAR_YOGANIDRA_LION_FULL). The camera pushes in with small amplitude at slow speed as a single concentric golden light ripple expands slowly inside the circular oculus halo behind her unbound dark hair accompanied by a soft, warm distant monsoon-cloud rumble.",
+        "overall_soundscape": "A soft, warm, non-threatening distant raincloud rumble resonates gently beneath a quiet celestial breeze.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a low-angle medium close-up begins from <Picture 1> framing the kajal-black-skinned goddess from upper chest to crown in front of the circular black-and-gold eclipse oculus (ENV_E6_STAGE_CLOSE), positioned slightly right of center and looking down-left with luminous white pupilless eyes, a glowing vertical forehead third-eye mark, gold necklaces, starry purple silk sari, her lower-right open-palm Abhaya hand at bottom-left, and the glowing cyan-blue lotus at the right edge (CHAR_YOGANIDRA_LION_FULL). The camera pushes in with small amplitude at slow speed as a single concentric golden light ripple expands slowly inside the circular oculus halo behind her unbound dark hair accompanied by a soft, warm distant monsoon-cloud rumble.\noverall_soundscape: A soft, warm, non-threatening distant raincloud rumble resonates gently beneath a quiet celestial breeze.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "015A",
+      "shot_id": "SHOT 015",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        84
+      ],
+      "global_frames": [
+        1800,
+        1884
+      ],
+      "global_time_s": [
+        75.0,
+        78.5
+      ],
+      "speech_window_s": [
+        0.2,
+        3.2
+      ],
+      "speech_local_frames": [
+        5,
+        77
+      ],
+      "bound_assets": {
+        "environment": "ENV_E6_STAGE_SIDE",
+        "midground": [],
+        "characters": [
+          "CHAR_BRAHMA_BOWING"
+        ],
+        "faces": [
+          "FACE_BRAHMA_PRAY_CLOSED"
+        ],
+        "mouth_mode": "PHONEME_ALIGNED_BRAHMA"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a high-angle medium close-up begins from <Picture 1> inside the obsidian colonnade (ENV_E6_STAGE_SIDE), framing the four-headed golden-skinned elder god Brahma with ornate golden crowns, white beards, and cream-white shawl (CHAR_BRAHMA_BOWING, FACE_BRAHMA_PRAY_CLOSED), holding a rolled scroll in his upper-right hand and a blue lotus in his upper-left hand while his lower two hands are pressed together near his chin, looking earnestly upward-right. The camera pushes in with small amplitude at slow speed as cyan and violet starlight from above shimmers softly across his upturned faces and golden crowns.",
+        "overall_soundscape": "Quiet cosmic hall air and a soft rustle of pressed hands continue throughout the shot.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a high-angle medium close-up begins from <Picture 1> inside the obsidian colonnade (ENV_E6_STAGE_SIDE), framing the four-headed golden-skinned elder god Brahma with ornate golden crowns, white beards, and cream-white shawl (CHAR_BRAHMA_BOWING, FACE_BRAHMA_PRAY_CLOSED), holding a rolled scroll in his upper-right hand and a blue lotus in his upper-left hand while his lower two hands are pressed together near his chin, looking earnestly upward-right. The camera pushes in with small amplitude at slow speed as cyan and violet starlight from above shimmers softly across his upturned faces and golden crowns.\noverall_soundscape: Quiet cosmic hall air and a soft rustle of pressed hands continue throughout the shot.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "015B",
+      "shot_id": "SHOT 015",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        72
+      ],
+      "global_frames": [
+        1884,
+        1956
+      ],
+      "global_time_s": [
+        78.5,
+        81.5
+      ],
+      "speech_window_s": [
+        0.2,
+        2.8
+      ],
+      "speech_local_frames": [
+        5,
+        67
+      ],
+      "bound_assets": {
+        "environment": "ENV_E6_STAGE_CLOSE",
+        "midground": [],
+        "characters": [
+          "CHAR_YOGANIDRA_LION_FULL"
+        ],
+        "faces": [],
+        "mouth_mode": "OTS_LISTENER_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a close-up shot begins from <Picture 1> framing the kajal-black-skinned goddess's face with luminous white pupilless eyes and the glowing cyan-blue lotus held near her right shoulder before the circular eclipse oculus (ENV_E6_STAGE_CLOSE, CHAR_YOGANIDRA_LION_FULL), looking down-left with closed lips (MOUTH_YOGANIDRA_CLOSED). The camera pushes in with small amplitude at slow speed as the cyan-blue lotus brightens with rising sapphire light particles and a soft crystalline chime while her luminous white eyes and vertical forehead third-eye mark glow softly in solemn acceptance.",
+        "overall_soundscape": "A soft crystalline shimmer rises from the glowing blue lotus over quiet cosmic air in the final second of the shot.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a close-up shot begins from <Picture 1> framing the kajal-black-skinned goddess's face with luminous white pupilless eyes and the glowing cyan-blue lotus held near her right shoulder before the circular eclipse oculus (ENV_E6_STAGE_CLOSE, CHAR_YOGANIDRA_LION_FULL), looking down-left with closed lips (MOUTH_YOGANIDRA_CLOSED). The camera pushes in with small amplitude at slow speed as the cyan-blue lotus brightens with rising sapphire light particles and a soft crystalline chime while her luminous white eyes and vertical forehead third-eye mark glow softly in solemn acceptance.\noverall_soundscape: A soft crystalline shimmer rises from the glowing blue lotus over quiet cosmic air in the final second of the shot.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "016A",
+      "shot_id": "SHOT 016",
+      "poc_unit": true,
+      "gen_mode": "I2VA",
+      "gen_frames": 124,
+      "local_frames": [
+        0,
+        120
+      ],
+      "global_frames": [
+        1956,
+        2076
+      ],
+      "global_time_s": [
+        81.5,
+        86.5
+      ],
+      "speech_window_s": [
+        0.3,
+        4.6
+      ],
+      "speech_local_frames": [
+        7,
+        110
+      ],
+      "bound_assets": {
+        "environment": "ENV_E6_STAGE_HOLD",
+        "midground": [],
+        "characters": [
+          "CHAR_YOGANIDRA_LION_FULL"
+        ],
+        "faces": [],
+        "mouth_mode": "PHONEME_ALIGNED_YOGANIDRA"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, a low-angle medium-wide hero shot begins from <Picture 1> inside the supernatural obsidian stage (ENV_E6_STAGE_HOLD) showing the four-armed kajal-black-skinned goddess with luminous white pupilless eyes seated side-saddle upon her nebula-maned violet lion (CHAR_YOGANIDRA_LION_FULL), with all four arms clearly visible: upper-right hand gripping the flaming crimson-magenta sword, upper-left hand holding the glowing cyan-blue lotus, lower-right hand in upright open-palm Abhaya gesture, and lower-left hand in downward open-palm Varada gesture. The camera pushes in with small amplitude at slow speed as the cyan-blue lotus and her starry nebula sari flare brighter with radiant light and a warm cosmic hum while her unbound dark hair floats gently.",
+        "overall_soundscape": "A warm, resonant cosmic hum and soft sapphire chime accompany the glowing lotus, ending with a sudden cold mountain wind breath in the final fraction of a second.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, a low-angle medium-wide hero shot begins from <Picture 1> inside the supernatural obsidian stage (ENV_E6_STAGE_HOLD) showing the four-armed kajal-black-skinned goddess with luminous white pupilless eyes seated side-saddle upon her nebula-maned violet lion (CHAR_YOGANIDRA_LION_FULL), with all four arms clearly visible: upper-right hand gripping the flaming crimson-magenta sword, upper-left hand holding the glowing cyan-blue lotus, lower-right hand in upright open-palm Abhaya gesture, and lower-left hand in downward open-palm Varada gesture. The camera pushes in with small amplitude at slow speed as the cyan-blue lotus and her starry nebula sari flare brighter with radiant light and a warm cosmic hum while her unbound dark hair floats gently.\noverall_soundscape: A warm, resonant cosmic hum and soft sapphire chime accompany the glowing lotus, ending with a sudden cold mountain wind breath in the final fraction of a second.\nnon_diegetic_music: N/A"
+    },
+    {
+      "unit_id": "016B",
+      "shot_id": "SHOT 016",
+      "poc_unit": false,
+      "gen_mode": "I2VA",
+      "gen_frames": 107,
+      "local_frames": [
+        0,
+        84
+      ],
+      "global_frames": [
+        2076,
+        2160
+      ],
+      "global_time_s": [
+        86.5,
+        90.0
+      ],
+      "speech_window_s": [
+        0.3,
+        2.0
+      ],
+      "speech_local_frames": [
+        7,
+        48
+      ],
+      "bound_assets": {
+        "environment": "ENV_E1_LOW_HOLD",
+        "midground": [],
+        "characters": [
+          "CHAR_SHIVA_SEATED"
+        ],
+        "faces": [
+          "FACE_SHIVA_CLOSED_MED"
+        ],
+        "mouth_mode": "LOCKED_CLOSED"
+      },
+      "h3_payload": {
+        "alignment_header": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.",
+        "integrated_multimodal_description": "[Shot 1] 2D-animated, dark mythological anime style, an extreme close-up shot begins from <Picture 1> framing the slate-blue-skinned ascetic god's face (CHAR_SHIVA_SEATED, FACE_SHIVA_CLOSED_MED) against the freezing midnight snow peak (ENV_E1_LOW_HOLD), centering on his sealed eyelids, closed lips, three horizontal white vibhuti ash stripes on his forehead, and dormant vertical third-eye mark with no spark, while the silver crescent moon and dim 15-percent-luminance cyan water stream on his topknot remain softly out of focus in the upper background bokeh. The camera pushes in with small amplitude at slow speed across local frames [0, 48) and then holds a static shot over local frames [48, 84) (2.00 to 3.50 seconds) as fine snow crystals drift slowly across the foreground bokeh while his face remains completely motionless like frozen stone through the final frame.",
+        "overall_soundscape": "A cold, desolate high-altitude Himalayan wind whispers softly across the snow peak before fading into silence at the end of the shot.",
+        "non_diegetic_music": "N/A"
+      },
+      "full_prompt_text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 2D-animated, dark mythological anime style, an extreme close-up shot begins from <Picture 1> framing the slate-blue-skinned ascetic god's face (CHAR_SHIVA_SEATED, FACE_SHIVA_CLOSED_MED) against the freezing midnight snow peak (ENV_E1_LOW_HOLD), centering on his sealed eyelids, closed lips, three horizontal white vibhuti ash stripes on his forehead, and dormant vertical third-eye mark with no spark, while the silver crescent moon and dim 15-percent-luminance cyan water stream on his topknot remain softly out of focus in the upper background bokeh. The camera pushes in with small amplitude at slow speed across local frames [0, 48) and then holds a static shot over local frames [48, 84) (2.00 to 3.50 seconds) as fine snow crystals drift slowly across the foreground bokeh while his face remains completely motionless like frozen stone through the final frame.\noverall_soundscape: A cold, desolate high-altitude Himalayan wind whispers softly across the snow peak before fading into silence at the end of the shot.\nnon_diegetic_music: N/A"
+    }
+  ]
+}

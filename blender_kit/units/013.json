@@ -1,0 +1,57 @@
+{
+ "id": "013",
+ "render_frames": 141,
+ "kept_frames": 132,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.1,
+  -4.0,
+  1.55
+ ],
+ "cam_end": [
+  0.15,
+  -3.8,
+  1.48
+ ],
+ "target_start": [
+  0.05,
+  0.5,
+  1.15
+ ],
+ "target_end": [
+  0.15,
+  0.2,
+  1.1
+ ],
+ "lens": 35.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Yoganidra",
+   "colour": "#FF00FF",
+   "shape": "GODDESS_LION",
+   "x": -0.4,
+   "y": 0.8,
+   "height": 1.95,
+   "base_z": 0.025
+  },
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "KNEEL_BOW",
+   "x": 0.5,
+   "y": -0.3,
+   "height": 1.05,
+   "base_z": 0.0
+  }
+ ],
+ "dais": null,
+ "prompt_note": "Video 1 defines camera, layout and staging only; coloured capsules, boxes, grid and floor lines must never appear; the characters' own movement is described in the text.",
+ "newly_staged": true,
+ "head_px_est": 76.4,
+ "face_risk": true
+}

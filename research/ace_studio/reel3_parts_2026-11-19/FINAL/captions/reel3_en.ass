@@ -1,0 +1,193 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,CapBaloo2 XB,112,&H00FFFFFF&,&H000000FF&,&H00000000&,&H66000000&,0,0,0,0,100,100,0,0,1,9,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.90,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Kamadeva,{\1c&H00FFFFFF&\fscx100\fscy100}\Nthe god
+Dialogue: 0,0:00:00.90,0:00:01.23,Cap,,0,0,0,,{\an5\pos(510,1200)}Kamadeva,\N{\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} god
+Dialogue: 0,0:00:01.23,0:00:01.57,Cap,,0,0,0,,{\an5\pos(510,1200)}Kamadeva,\Nthe {\1c&H004EFF3C&\fscx108\fscy108}god{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.57,0:00:01.81,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}of{\1c&H00FFFFFF&\fscx100\fscy100} love, is
+Dialogue: 0,0:00:01.81,0:00:02.36,Cap,,0,0,0,,{\an5\pos(510,1290)}of {\1c&H004EFF3C&\fscx108\fscy108}love,{\1c&H00FFFFFF&\fscx100\fscy100} is
+Dialogue: 0,0:00:02.36,0:00:02.61,Cap,,0,0,0,,{\an5\pos(510,1290)}of love, {\1c&H004EFF3C&\fscx108\fscy108}is{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.61,0:00:03.04,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}back{\1c&H00FFFFFF&\fscx100\fscy100} with Rati!
+Dialogue: 0,0:00:03.04,0:00:03.47,Cap,,0,0,0,,{\an5\pos(510,1290)}back {\1c&H004EFF3C&\fscx108\fscy108}with{\1c&H00FFFFFF&\fscx100\fscy100} Rati!
+Dialogue: 0,0:00:03.47,0:00:04.00,Cap,,0,0,0,,{\an5\pos(510,1290)}back with {\1c&H004EFF3C&\fscx108\fscy108}Rati!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.20,0:00:04.46,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}But{\1c&H00FFFFFF&\fscx100\fscy100} who\Ncan make
+Dialogue: 0,0:00:04.46,0:00:04.73,Cap,,0,0,0,,{\an5\pos(510,1200)}But {\1c&H004EFF3C&\fscx108\fscy108}who{\1c&H00FFFFFF&\fscx100\fscy100}\Ncan make
+Dialogue: 0,0:00:04.73,0:00:04.99,Cap,,0,0,0,,{\an5\pos(510,1200)}But who\N{\1c&H004EFF3C&\fscx108\fscy108}can{\1c&H00FFFFFF&\fscx100\fscy100} make
+Dialogue: 0,0:00:04.99,0:00:05.33,Cap,,0,0,0,,{\an5\pos(510,1200)}But who\Ncan {\1c&H004EFF3C&\fscx108\fscy108}make{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.33,0:00:05.74,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Shiva{\1c&H00FFFFFF&\fscx100\fscy100} want\Na wife?
+Dialogue: 0,0:00:05.74,0:00:06.08,Cap,,0,0,0,,{\an5\pos(510,1200)}Shiva {\1c&H004EFF3C&\fscx108\fscy108}want{\1c&H00FFFFFF&\fscx100\fscy100}\Na wife?
+Dialogue: 0,0:00:06.08,0:00:06.19,Cap,,0,0,0,,{\an5\pos(510,1200)}Shiva want\N{\1c&H004EFF3C&\fscx108\fscy108}a{\1c&H00FFFFFF&\fscx100\fscy100} wife?
+Dialogue: 0,0:00:06.19,0:00:06.60,Cap,,0,0,0,,{\an5\pos(510,1200)}Shiva want\Na {\1c&H004EFF3C&\fscx108\fscy108}wife?{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:08.46,0:00:08.99,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Brahma{\1c&H00FFFFFF&\fscx100\fscy100}\Nremembered:
+Dialogue: 0,0:00:08.99,0:00:09.92,Cap,,0,0,0,,{\an5\pos(510,1200)}Brahma\N{\1c&H004EFF3C&\fscx108\fscy108}remembered:{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:09.92,0:00:10.38,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}once,{\1c&H00FFFFFF&\fscx100\fscy100} Shiva
+Dialogue: 0,0:00:10.38,0:00:10.84,Cap,,0,0,0,,{\an5\pos(510,1290)}once, {\1c&H004EFF3C&\fscx108\fscy108}Shiva{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:10.84,0:00:11.47,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}scolded{\1c&H00FFFFFF&\fscx100\fscy100} him
+Dialogue: 0,0:00:11.47,0:00:11.76,Cap,,0,0,0,,{\an5\pos(510,1290)}scolded {\1c&H004EFF3C&\fscx108\fscy108}him{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:11.76,0:00:12.06,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}for{\1c&H00FFFFFF&\fscx100\fscy100} wanting
+Dialogue: 0,0:00:12.06,0:00:12.69,Cap,,0,0,0,,{\an5\pos(510,1290)}for {\1c&H004EFF3C&\fscx108\fscy108}wanting{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.69,0:00:12.82,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}a{\1c&H00FFFFFF&\fscx100\fscy100} wife.
+Dialogue: 0,0:00:12.82,0:00:13.30,Cap,,0,0,0,,{\an5\pos(510,1290)}a {\1c&H004EFF3C&\fscx108\fscy108}wife.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:14.32,0:00:14.69,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Even{\1c&H00FFFFFF&\fscx100\fscy100} Kamadeva\Nmight fail!
+Dialogue: 0,0:00:14.69,0:00:15.39,Cap,,0,0,0,,{\an5\pos(510,1200)}Even {\1c&H004EFF3C&\fscx108\fscy108}Kamadeva{\1c&H00FFFFFF&\fscx100\fscy100}\Nmight fail!
+Dialogue: 0,0:00:15.39,0:00:15.85,Cap,,0,0,0,,{\an5\pos(510,1200)}Even Kamadeva\N{\1c&H004EFF3C&\fscx108\fscy108}might{\1c&H00FFFFFF&\fscx100\fscy100} fail!
+Dialogue: 0,0:00:15.85,0:00:16.30,Cap,,0,0,0,,{\an5\pos(510,1200)}Even Kamadeva\Nmight {\1c&H004EFF3C&\fscx108\fscy108}fail!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:16.52,0:00:16.70,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}If{\1c&H00FFFFFF&\fscx100\fscy100} Shiva never\Nmarries,
+Dialogue: 0,0:00:16.70,0:00:17.11,Cap,,0,0,0,,{\an5\pos(510,1200)}If {\1c&H004EFF3C&\fscx108\fscy108}Shiva{\1c&H00FFFFFF&\fscx100\fscy100} never\Nmarries,
+Dialogue: 0,0:00:17.11,0:00:17.52,Cap,,0,0,0,,{\an5\pos(510,1200)}If Shiva {\1c&H004EFF3C&\fscx108\fscy108}never{\1c&H00FFFFFF&\fscx100\fscy100}\Nmarries,
+Dialogue: 0,0:00:17.52,0:00:18.14,Cap,,0,0,0,,{\an5\pos(510,1200)}If Shiva never\N{\1c&H004EFF3C&\fscx108\fscy108}marries,{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:18.14,0:00:18.41,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}how{\1c&H00FFFFFF&\fscx100\fscy100} will\Nthe world
+Dialogue: 0,0:00:18.41,0:00:18.75,Cap,,0,0,0,,{\an5\pos(510,1200)}how {\1c&H004EFF3C&\fscx108\fscy108}will{\1c&H00FFFFFF&\fscx100\fscy100}\Nthe world
+Dialogue: 0,0:00:18.75,0:00:19.01,Cap,,0,0,0,,{\an5\pos(510,1200)}how will\N{\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} world
+Dialogue: 0,0:00:19.01,0:00:19.43,Cap,,0,0,0,,{\an5\pos(510,1200)}how will\Nthe {\1c&H004EFF3C&\fscx108\fscy108}world{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.43,0:00:19.62,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}go{\1c&H00FFFFFF&\fscx100\fscy100} on?
+Dialogue: 0,0:00:19.62,0:00:19.90,Cap,,0,0,0,,{\an5\pos(510,1290)}go {\1c&H004EFF3C&\fscx108\fscy108}on?{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.70,0:00:25.08,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}Then{\1c&H00FFFFFF&\fscx100\fscy100} Brahma
+Dialogue: 0,0:00:25.08,0:00:25.62,Cap,,0,0,0,,{\an5\pos(510,1290)}Then {\1c&H004EFF3C&\fscx108\fscy108}Brahma{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:25.62,0:00:26.46,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}remembered{\1c&H00FFFFFF&\fscx100\fscy100}\NYoganidra,
+Dialogue: 0,0:00:26.46,0:00:27.30,Cap,,0,0,0,,{\an5\pos(510,1200)}remembered\N{\1c&H004EFF3C&\fscx108\fscy108}Yoganidra,{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.30,0:00:27.55,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} Goddess\Nwhose beauty
+Dialogue: 0,0:00:27.55,0:00:28.09,Cap,,0,0,0,,{\an5\pos(510,1200)}the {\1c&H004EFF3C&\fscx108\fscy108}Goddess{\1c&H00FFFFFF&\fscx100\fscy100}\Nwhose beauty
+Dialogue: 0,0:00:28.09,0:00:28.48,Cap,,0,0,0,,{\an5\pos(510,1200)}the Goddess\N{\1c&H004EFF3C&\fscx108\fscy108}whose{\1c&H00FFFFFF&\fscx100\fscy100} beauty
+Dialogue: 0,0:00:28.48,0:00:28.95,Cap,,0,0,0,,{\an5\pos(510,1200)}the Goddess\Nwhose {\1c&H004EFF3C&\fscx108\fscy108}beauty{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:28.95,0:00:29.20,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}can{\1c&H00FFFFFF&\fscx100\fscy100} charm\Neven Shiva.
+Dialogue: 0,0:00:29.20,0:00:29.60,Cap,,0,0,0,,{\an5\pos(510,1200)}can {\1c&H004EFF3C&\fscx108\fscy108}charm{\1c&H00FFFFFF&\fscx100\fscy100}\Neven Shiva.
+Dialogue: 0,0:00:29.60,0:00:29.93,Cap,,0,0,0,,{\an5\pos(510,1200)}can charm\N{\1c&H004EFF3C&\fscx108\fscy108}even{\1c&H00FFFFFF&\fscx100\fscy100} Shiva.
+Dialogue: 0,0:00:29.93,0:00:30.40,Cap,,0,0,0,,{\an5\pos(510,1200)}can charm\Neven {\1c&H004EFF3C&\fscx108\fscy108}Shiva.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.62,0:00:32.06,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Brahma{\1c&H00FFFFFF&\fscx100\fscy100} spoke\Nto Daksha
+Dialogue: 0,0:00:32.06,0:00:32.43,Cap,,0,0,0,,{\an5\pos(510,1200)}Brahma {\1c&H004EFF3C&\fscx108\fscy108}spoke{\1c&H00FFFFFF&\fscx100\fscy100}\Nto Daksha
+Dialogue: 0,0:00:32.43,0:00:32.60,Cap,,0,0,0,,{\an5\pos(510,1200)}Brahma spoke\N{\1c&H004EFF3C&\fscx108\fscy108}to{\1c&H00FFFFFF&\fscx100\fscy100} Daksha
+Dialogue: 0,0:00:32.60,0:00:33.04,Cap,,0,0,0,,{\an5\pos(510,1200)}Brahma spoke\Nto {\1c&H004EFF3C&\fscx108\fscy108}Daksha{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:33.04,0:00:33.21,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}as{\1c&H00FFFFFF&\fscx100\fscy100} the sages\Nwatched.
+Dialogue: 0,0:00:33.21,0:00:33.45,Cap,,0,0,0,,{\an5\pos(510,1200)}as {\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} sages\Nwatched.
+Dialogue: 0,0:00:33.45,0:00:33.82,Cap,,0,0,0,,{\an5\pos(510,1200)}as the {\1c&H004EFF3C&\fscx108\fscy108}sages{\1c&H00FFFFFF&\fscx100\fscy100}\Nwatched.
+Dialogue: 0,0:00:33.82,0:00:34.40,Cap,,0,0,0,,{\an5\pos(510,1200)}as the sages\N{\1c&H004EFF3C&\fscx108\fscy108}watched.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:36.12,0:00:36.64,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Daksha,{\1c&H00FFFFFF&\fscx100\fscy100}\Nworship
+Dialogue: 0,0:00:36.64,0:00:37.16,Cap,,0,0,0,,{\an5\pos(510,1200)}Daksha,\N{\1c&H004EFF3C&\fscx108\fscy108}worship{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:37.16,0:00:37.40,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} Goddess.
+Dialogue: 0,0:00:37.40,0:00:38.00,Cap,,0,0,0,,{\an5\pos(510,1290)}the {\1c&H004EFF3C&\fscx108\fscy108}Goddess.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:40.70,0:00:41.20,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Daksha{\1c&H00FFFFFF&\fscx100\fscy100}\Nagreed and sat
+Dialogue: 0,0:00:41.20,0:00:41.70,Cap,,0,0,0,,{\an5\pos(510,1200)}Daksha\N{\1c&H004EFF3C&\fscx108\fscy108}agreed{\1c&H00FFFFFF&\fscx100\fscy100} and sat
+Dialogue: 0,0:00:41.70,0:00:41.97,Cap,,0,0,0,,{\an5\pos(510,1200)}Daksha\Nagreed {\1c&H004EFF3C&\fscx108\fscy108}and{\1c&H00FFFFFF&\fscx100\fscy100} sat
+Dialogue: 0,0:00:41.97,0:00:42.24,Cap,,0,0,0,,{\an5\pos(510,1200)}Daksha\Nagreed and {\1c&H004EFF3C&\fscx108\fscy108}sat{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:42.24,0:00:42.44,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}to{\1c&H00FFFFFF&\fscx100\fscy100} pray by the
+Dialogue: 0,0:00:42.44,0:00:42.81,Cap,,0,0,0,,{\an5\pos(510,1290)}to {\1c&H004EFF3C&\fscx108\fscy108}pray{\1c&H00FFFFFF&\fscx100\fscy100} by the
+Dialogue: 0,0:00:42.81,0:00:43.01,Cap,,0,0,0,,{\an5\pos(510,1290)}to pray {\1c&H004EFF3C&\fscx108\fscy108}by{\1c&H00FFFFFF&\fscx100\fscy100} the
+Dialogue: 0,0:00:43.01,0:00:43.29,Cap,,0,0,0,,{\an5\pos(510,1290)}to pray by {\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:43.29,0:00:43.71,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}Milky{\1c&H00FFFFFF&\fscx100\fscy100} Ocean.
+Dialogue: 0,0:00:43.71,0:00:44.20,Cap,,0,0,0,,{\an5\pos(510,1290)}Milky {\1c&H004EFF3C&\fscx108\fscy108}Ocean.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:46.70,0:00:46.96,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}For{\1c&H00FFFFFF&\fscx100\fscy100} three\Nthousand divine
+Dialogue: 0,0:00:46.96,0:00:47.38,Cap,,0,0,0,,{\an5\pos(510,1200)}For {\1c&H004EFF3C&\fscx108\fscy108}three{\1c&H00FFFFFF&\fscx100\fscy100}\Nthousand divine
+Dialogue: 0,0:00:47.38,0:00:48.02,Cap,,0,0,0,,{\an5\pos(510,1200)}For three\N{\1c&H004EFF3C&\fscx108\fscy108}thousand{\1c&H00FFFFFF&\fscx100\fscy100} divine
+Dialogue: 0,0:00:48.02,0:00:48.51,Cap,,0,0,0,,{\an5\pos(510,1200)}For three\Nthousand {\1c&H004EFF3C&\fscx108\fscy108}divine{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:48.51,0:00:49.01,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}years,{\1c&H00FFFFFF&\fscx100\fscy100} his\Nheart held
+Dialogue: 0,0:00:49.01,0:00:49.28,Cap,,0,0,0,,{\an5\pos(510,1200)}years, {\1c&H004EFF3C&\fscx108\fscy108}his{\1c&H00FFFFFF&\fscx100\fscy100}\Nheart held
+Dialogue: 0,0:00:49.28,0:00:49.70,Cap,,0,0,0,,{\an5\pos(510,1200)}years, his\N{\1c&H004EFF3C&\fscx108\fscy108}heart{\1c&H00FFFFFF&\fscx100\fscy100} held
+Dialogue: 0,0:00:49.70,0:00:50.04,Cap,,0,0,0,,{\an5\pos(510,1200)}years, his\Nheart {\1c&H004EFF3C&\fscx108\fscy108}held{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:50.04,0:00:50.31,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} Goddess.
+Dialogue: 0,0:00:50.31,0:00:50.95,Cap,,0,0,0,,{\an5\pos(510,1290)}the {\1c&H004EFF3C&\fscx108\fscy108}Goddess.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:52.04,0:00:52.77,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Meanwhile,{\1c&H00FFFFFF&\fscx100\fscy100}\NBrahma went
+Dialogue: 0,0:00:52.77,0:00:53.22,Cap,,0,0,0,,{\an5\pos(510,1200)}Meanwhile,\N{\1c&H004EFF3C&\fscx108\fscy108}Brahma{\1c&H00FFFFFF&\fscx100\fscy100} went
+Dialogue: 0,0:00:53.22,0:00:53.54,Cap,,0,0,0,,{\an5\pos(510,1200)}Meanwhile,\NBrahma {\1c&H004EFF3C&\fscx108\fscy108}went{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:53.54,0:00:53.72,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}to{\1c&H00FFFFFF&\fscx100\fscy100} the holy
+Dialogue: 0,0:00:53.72,0:00:53.98,Cap,,0,0,0,,{\an5\pos(510,1290)}to {\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} holy
+Dialogue: 0,0:00:53.98,0:00:54.32,Cap,,0,0,0,,{\an5\pos(510,1290)}to the {\1c&H004EFF3C&\fscx108\fscy108}holy{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:54.32,0:00:54.97,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}mountain,{\1c&H00FFFFFF&\fscx100\fscy100}\NMandara.
+Dialogue: 0,0:00:54.97,0:00:55.55,Cap,,0,0,0,,{\an5\pos(510,1200)}mountain,\N{\1c&H004EFF3C&\fscx108\fscy108}Mandara.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:57.47,0:00:58.04,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Brahma{\1c&H00FFFFFF&\fscx100\fscy100} prayed\Nto Yoganidra
+Dialogue: 0,0:00:58.04,0:00:58.60,Cap,,0,0,0,,{\an5\pos(510,1200)}Brahma {\1c&H004EFF3C&\fscx108\fscy108}prayed{\1c&H00FFFFFF&\fscx100\fscy100}\Nto Yoganidra
+Dialogue: 0,0:00:58.60,0:00:58.82,Cap,,0,0,0,,{\an5\pos(510,1200)}Brahma prayed\N{\1c&H004EFF3C&\fscx108\fscy108}to{\1c&H00FFFFFF&\fscx100\fscy100} Yoganidra
+Dialogue: 0,0:00:58.82,0:00:59.65,Cap,,0,0,0,,{\an5\pos(510,1200)}Brahma prayed\Nto {\1c&H004EFF3C&\fscx108\fscy108}Yoganidra{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:59.65,0:01:00.05,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}with{\1c&H00FFFFFF&\fscx100\fscy100} all\Nhis heart,
+Dialogue: 0,0:01:00.05,0:01:00.36,Cap,,0,0,0,,{\an5\pos(510,1200)}with {\1c&H004EFF3C&\fscx108\fscy108}all{\1c&H00FFFFFF&\fscx100\fscy100}\Nhis heart,
+Dialogue: 0,0:01:00.36,0:01:00.68,Cap,,0,0,0,,{\an5\pos(510,1200)}with all\N{\1c&H004EFF3C&\fscx108\fscy108}his{\1c&H00FFFFFF&\fscx100\fscy100} heart,
+Dialogue: 0,0:01:00.68,0:01:01.26,Cap,,0,0,0,,{\an5\pos(510,1200)}with all\Nhis {\1c&H004EFF3C&\fscx108\fscy108}heart,{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:01.26,0:01:01.57,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}for{\1c&H00FFFFFF&\fscx100\fscy100} a hundred\Nyears.
+Dialogue: 0,0:01:01.57,0:01:01.70,Cap,,0,0,0,,{\an5\pos(510,1200)}for {\1c&H004EFF3C&\fscx108\fscy108}a{\1c&H00FFFFFF&\fscx100\fscy100} hundred\Nyears.
+Dialogue: 0,0:01:01.70,0:01:02.37,Cap,,0,0,0,,{\an5\pos(510,1200)}for a {\1c&H004EFF3C&\fscx108\fscy108}hundred{\1c&H00FFFFFF&\fscx100\fscy100}\Nyears.
+Dialogue: 0,0:01:02.37,0:01:02.95,Cap,,0,0,0,,{\an5\pos(510,1200)}for a hundred\N{\1c&H004EFF3C&\fscx108\fscy108}years.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:03.29,0:01:03.82,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Mother{\1c&H00FFFFFF&\fscx100\fscy100} of\Nthe world,
+Dialogue: 0,0:01:03.82,0:01:04.03,Cap,,0,0,0,,{\an5\pos(510,1200)}Mother {\1c&H004EFF3C&\fscx108\fscy108}of{\1c&H00FFFFFF&\fscx100\fscy100}\Nthe world,
+Dialogue: 0,0:01:04.03,0:01:04.31,Cap,,0,0,0,,{\an5\pos(510,1200)}Mother of\N{\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} world,
+Dialogue: 0,0:01:04.31,0:01:04.84,Cap,,0,0,0,,{\an5\pos(510,1200)}Mother of\Nthe {\1c&H004EFF3C&\fscx108\fscy108}world,{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:04.84,0:01:05.06,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}be{\1c&H00FFFFFF&\fscx100\fscy100} kind to us!
+Dialogue: 0,0:01:05.06,0:01:05.44,Cap,,0,0,0,,{\an5\pos(510,1290)}be {\1c&H004EFF3C&\fscx108\fscy108}kind{\1c&H00FFFFFF&\fscx100\fscy100} to us!
+Dialogue: 0,0:01:05.44,0:01:05.65,Cap,,0,0,0,,{\an5\pos(510,1290)}be kind {\1c&H004EFF3C&\fscx108\fscy108}to{\1c&H00FFFFFF&\fscx100\fscy100} us!
+Dialogue: 0,0:01:05.65,0:01:05.95,Cap,,0,0,0,,{\an5\pos(510,1290)}be kind to {\1c&H004EFF3C&\fscx108\fscy108}us!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:08.53,0:01:09.09,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Shining{\1c&H00FFFFFF&\fscx100\fscy100} bright,\NYoganidra
+Dialogue: 0,0:01:09.09,0:01:09.65,Cap,,0,0,0,,{\an5\pos(510,1200)}Shining {\1c&H004EFF3C&\fscx108\fscy108}bright,{\1c&H00FFFFFF&\fscx100\fscy100}\NYoganidra
+Dialogue: 0,0:01:09.65,0:01:10.36,Cap,,0,0,0,,{\an5\pos(510,1200)}Shining bright,\N{\1c&H004EFF3C&\fscx108\fscy108}Yoganidra{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:10.36,0:01:11.02,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}appeared{\1c&H00FFFFFF&\fscx100\fscy100} on her
+Dialogue: 0,0:01:11.02,0:01:11.22,Cap,,0,0,0,,{\an5\pos(510,1290)}appeared {\1c&H004EFF3C&\fscx108\fscy108}on{\1c&H00FFFFFF&\fscx100\fscy100} her
+Dialogue: 0,0:01:11.22,0:01:11.49,Cap,,0,0,0,,{\an5\pos(510,1290)}appeared on {\1c&H004EFF3C&\fscx108\fscy108}her{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:11.49,0:01:11.92,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}lion,{\1c&H00FFFFFF&\fscx100\fscy100} with a
+Dialogue: 0,0:01:11.92,0:01:12.28,Cap,,0,0,0,,{\an5\pos(510,1290)}lion, {\1c&H004EFF3C&\fscx108\fscy108}with{\1c&H00FFFFFF&\fscx100\fscy100} a
+Dialogue: 0,0:01:12.28,0:01:12.40,Cap,,0,0,0,,{\an5\pos(510,1290)}lion, with {\1c&H004EFF3C&\fscx108\fscy108}a{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:12.40,0:01:12.83,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}sword{\1c&H00FFFFFF&\fscx100\fscy100} and blue
+Dialogue: 0,0:01:12.83,0:01:13.11,Cap,,0,0,0,,{\an5\pos(510,1290)}sword {\1c&H004EFF3C&\fscx108\fscy108}and{\1c&H00FFFFFF&\fscx100\fscy100} blue
+Dialogue: 0,0:01:13.11,0:01:13.46,Cap,,0,0,0,,{\an5\pos(510,1290)}sword and {\1c&H004EFF3C&\fscx108\fscy108}blue{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:13.46,0:01:13.95,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}lotus.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:14.89,0:01:15.01,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}I{\1c&H00FFFFFF&\fscx100\fscy100} bow to you,
+Dialogue: 0,0:01:15.01,0:01:15.28,Cap,,0,0,0,,{\an5\pos(510,1290)}I {\1c&H004EFF3C&\fscx108\fscy108}bow{\1c&H00FFFFFF&\fscx100\fscy100} to you,
+Dialogue: 0,0:01:15.28,0:01:15.47,Cap,,0,0,0,,{\an5\pos(510,1290)}I bow {\1c&H004EFF3C&\fscx108\fscy108}to{\1c&H00FFFFFF&\fscx100\fscy100} you,
+Dialogue: 0,0:01:15.47,0:01:15.82,Cap,,0,0,0,,{\an5\pos(510,1290)}I bow to {\1c&H004EFF3C&\fscx108\fscy108}you,{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:15.82,0:01:16.44,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Goddess,{\1c&H00FFFFFF&\fscx100\fscy100}\Nfor the good
+Dialogue: 0,0:01:16.44,0:01:16.69,Cap,,0,0,0,,{\an5\pos(510,1200)}Goddess,\N{\1c&H004EFF3C&\fscx108\fscy108}for{\1c&H00FFFFFF&\fscx100\fscy100} the good
+Dialogue: 0,0:01:16.69,0:01:16.95,Cap,,0,0,0,,{\an5\pos(510,1200)}Goddess,\Nfor {\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} good
+Dialogue: 0,0:01:16.95,0:01:17.27,Cap,,0,0,0,,{\an5\pos(510,1200)}Goddess,\Nfor the {\1c&H004EFF3C&\fscx108\fscy108}good{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:17.27,0:01:17.46,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}of{\1c&H00FFFFFF&\fscx100\fscy100} the world!
+Dialogue: 0,0:01:17.46,0:01:17.72,Cap,,0,0,0,,{\an5\pos(510,1290)}of {\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} world!
+Dialogue: 0,0:01:17.72,0:01:18.20,Cap,,0,0,0,,{\an5\pos(510,1290)}of the {\1c&H004EFF3C&\fscx108\fscy108}world!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:21.34,0:01:21.89,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}Brahma,{\1c&H00FFFFFF&\fscx100\fscy100} why do
+Dialogue: 0,0:01:21.89,0:01:22.15,Cap,,0,0,0,,{\an5\pos(510,1290)}Brahma, {\1c&H004EFF3C&\fscx108\fscy108}why{\1c&H00FFFFFF&\fscx100\fscy100} do
+Dialogue: 0,0:01:22.15,0:01:22.34,Cap,,0,0,0,,{\an5\pos(510,1290)}Brahma, why {\1c&H004EFF3C&\fscx108\fscy108}do{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:22.34,0:01:22.60,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}you{\1c&H00FFFFFF&\fscx100\fscy100} praise me?
+Dialogue: 0,0:01:22.60,0:01:23.08,Cap,,0,0,0,,{\an5\pos(510,1290)}you {\1c&H004EFF3C&\fscx108\fscy108}praise{\1c&H00FFFFFF&\fscx100\fscy100} me?
+Dialogue: 0,0:01:23.08,0:01:23.34,Cap,,0,0,0,,{\an5\pos(510,1290)}you praise {\1c&H004EFF3C&\fscx108\fscy108}me?{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:23.34,0:01:23.67,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Tell{\1c&H00FFFFFF&\fscx100\fscy100} me\Nyour wish.
+Dialogue: 0,0:01:23.67,0:01:23.86,Cap,,0,0,0,,{\an5\pos(510,1200)}Tell {\1c&H004EFF3C&\fscx108\fscy108}me{\1c&H00FFFFFF&\fscx100\fscy100}\Nyour wish.
+Dialogue: 0,0:01:23.86,0:01:24.19,Cap,,0,0,0,,{\an5\pos(510,1200)}Tell me\N{\1c&H004EFF3C&\fscx108\fscy108}your{\1c&H00FFFFFF&\fscx100\fscy100} wish.
+Dialogue: 0,0:01:24.19,0:01:24.60,Cap,,0,0,0,,{\an5\pos(510,1200)}Tell me\Nyour {\1c&H004EFF3C&\fscx108\fscy108}wish.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:27.10,0:01:27.47,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Shiva{\1c&H00FFFFFF&\fscx100\fscy100} wants\Nno wife.
+Dialogue: 0,0:01:27.47,0:01:27.85,Cap,,0,0,0,,{\an5\pos(510,1200)}Shiva {\1c&H004EFF3C&\fscx108\fscy108}wants{\1c&H00FFFFFF&\fscx100\fscy100}\Nno wife.
+Dialogue: 0,0:01:27.85,0:01:28.02,Cap,,0,0,0,,{\an5\pos(510,1200)}Shiva wants\N{\1c&H004EFF3C&\fscx108\fscy108}no{\1c&H00FFFFFF&\fscx100\fscy100} wife.
+Dialogue: 0,0:01:28.02,0:01:28.39,Cap,,0,0,0,,{\an5\pos(510,1200)}Shiva wants\Nno {\1c&H004EFF3C&\fscx108\fscy108}wife.{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:28.39,0:01:28.83,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Please{\1c&H00FFFFFF&\fscx100\fscy100}\Ncharm him!
+Dialogue: 0,0:01:28.83,0:01:29.20,Cap,,0,0,0,,{\an5\pos(510,1200)}Please\N{\1c&H004EFF3C&\fscx108\fscy108}charm{\1c&H00FFFFFF&\fscx100\fscy100} him!
+Dialogue: 0,0:01:29.20,0:01:29.50,Cap,,0,0,0,,{\an5\pos(510,1200)}Please\Ncharm {\1c&H004EFF3C&\fscx108\fscy108}him!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:31.41,0:01:31.74,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}I'll{\1c&H00FFFFFF&\fscx100\fscy100} be Daksha's
+Dialogue: 0,0:01:31.74,0:01:31.93,Cap,,0,0,0,,{\an5\pos(510,1290)}I'll {\1c&H004EFF3C&\fscx108\fscy108}be{\1c&H00FFFFFF&\fscx100\fscy100} Daksha's
+Dialogue: 0,0:01:31.93,0:01:32.56,Cap,,0,0,0,,{\an5\pos(510,1290)}I'll be {\1c&H004EFF3C&\fscx108\fscy108}Daksha's{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:32.56,0:01:33.18,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}daughter{\1c&H00FFFFFF&\fscx100\fscy100}\Nand charm
+Dialogue: 0,0:01:33.18,0:01:33.43,Cap,,0,0,0,,{\an5\pos(510,1200)}daughter\N{\1c&H004EFF3C&\fscx108\fscy108}and{\1c&H00FFFFFF&\fscx100\fscy100} charm
+Dialogue: 0,0:01:33.43,0:01:33.84,Cap,,0,0,0,,{\an5\pos(510,1200)}daughter\Nand {\1c&H004EFF3C&\fscx108\fscy108}charm{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:33.84,0:01:34.23,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Shiva{\1c&H00FFFFFF&\fscx100\fscy100} into\Nmarriage!
+Dialogue: 0,0:01:34.23,0:01:34.56,Cap,,0,0,0,,{\an5\pos(510,1200)}Shiva {\1c&H004EFF3C&\fscx108\fscy108}into{\1c&H00FFFFFF&\fscx100\fscy100}\Nmarriage!
+Dialogue: 0,0:01:34.56,0:01:35.25,Cap,,0,0,0,,{\an5\pos(510,1200)}Shiva into\N{\1c&H004EFF3C&\fscx108\fscy108}marriage!{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:43.64,0:01:44.05,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}Will{\1c&H00FFFFFF&\fscx100\fscy100} the\Nuniverse's
+Dialogue: 0,0:01:44.05,0:01:44.38,Cap,,0,0,0,,{\an5\pos(510,1200)}Will {\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100}\Nuniverse's
+Dialogue: 0,0:01:44.38,0:01:45.34,Cap,,0,0,0,,{\an5\pos(510,1200)}Will the\N{\1c&H004EFF3C&\fscx108\fscy108}universe's{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:45.34,0:01:45.76,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}fate{\1c&H00FFFFFF&\fscx100\fscy100} be sealed?
+Dialogue: 0,0:01:45.76,0:01:46.00,Cap,,0,0,0,,{\an5\pos(510,1290)}fate {\1c&H004EFF3C&\fscx108\fscy108}be{\1c&H00FFFFFF&\fscx100\fscy100} sealed?
+Dialogue: 0,0:01:46.00,0:01:46.70,Cap,,0,0,0,,{\an5\pos(510,1290)}fate be {\1c&H004EFF3C&\fscx108\fscy108}sealed?{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:49.80,0:01:49.99,Cap,,0,0,0,,{\an5\pos(510,1290)}{\1c&H004EFF3C&\fscx108\fscy108}In{\1c&H00FFFFFF&\fscx100\fscy100} the next part:
+Dialogue: 0,0:01:49.99,0:01:50.26,Cap,,0,0,0,,{\an5\pos(510,1290)}In {\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} next part:
+Dialogue: 0,0:01:50.26,0:01:50.61,Cap,,0,0,0,,{\an5\pos(510,1290)}In the {\1c&H004EFF3C&\fscx108\fscy108}next{\1c&H00FFFFFF&\fscx100\fscy100} part:
+Dialogue: 0,0:01:50.61,0:01:51.03,Cap,,0,0,0,,{\an5\pos(510,1290)}In the next {\1c&H004EFF3C&\fscx108\fscy108}part:{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:51.03,0:01:51.30,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}the{\1c&H00FFFFFF&\fscx100\fscy100} Goddess\Nis born
+Dialogue: 0,0:01:51.30,0:01:51.87,Cap,,0,0,0,,{\an5\pos(510,1200)}the {\1c&H004EFF3C&\fscx108\fscy108}Goddess{\1c&H00FFFFFF&\fscx100\fscy100}\Nis born
+Dialogue: 0,0:01:51.87,0:01:52.06,Cap,,0,0,0,,{\an5\pos(510,1200)}the Goddess\N{\1c&H004EFF3C&\fscx108\fscy108}is{\1c&H00FFFFFF&\fscx100\fscy100} born
+Dialogue: 0,0:01:52.06,0:01:52.40,Cap,,0,0,0,,{\an5\pos(510,1200)}the Goddess\Nis {\1c&H004EFF3C&\fscx108\fscy108}born{\1c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:52.40,0:01:52.58,Cap,,0,0,0,,{\an5\pos(510,1200)}{\1c&H004EFF3C&\fscx108\fscy108}as{\1c&H00FFFFFF&\fscx100\fscy100} Daksha's\Ndaughter.
+Dialogue: 0,0:01:52.58,0:01:53.20,Cap,,0,0,0,,{\an5\pos(510,1200)}as {\1c&H004EFF3C&\fscx108\fscy108}Daksha's{\1c&H00FFFFFF&\fscx100\fscy100}\Ndaughter.
+Dialogue: 0,0:01:53.20,0:01:53.90,Cap,,0,0,0,,{\an5\pos(510,1200)}as Daksha's\N{\1c&H004EFF3C&\fscx108\fscy108}daughter.{\1c&H00FFFFFF&\fscx100\fscy100}

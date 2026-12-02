@@ -1,0 +1,58 @@
+| unit | C1 frames | C2 files | C3 refs | C4 prompt | C5 settings | C6 video-only | C7 sheet |
+|---|---|---|---|---|---|---|---|
+| 001 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 002 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 003 | PASS | PASS | PASS | PASS | PASS | PASS | FAIL |
+| 004 | PASS | PASS | PASS | PASS | PASS | PASS | FAIL |
+| 005 | PASS | PASS | PASS | PASS | PASS | PASS | FAIL |
+| 006A | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 006B | PASS | PASS | PASS | PASS | PASS | PASS | FAIL |
+| 007 | PASS | PASS | PASS | PASS | PASS | PASS | FAIL |
+| 008A | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 008B | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 009 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 010 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 011 | PASS | PASS | PASS | PASS | PASS | PASS | FAIL |
+| 012A | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 012B | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 013 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 014 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 015A | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 015B | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 016A | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 016B | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 013A KS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 013B AS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 006AA none | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 006AB none | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 001A none | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| 001B none | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| PASS/FAIL | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 21/0 | 15/6 |
+| PILOT TAKES | 6/0 | 6/0 | 6/0 | 6/0 | 6/0 | 6/0 | 6/0 |
+8 findings; details in the report
+SHOT-T0-A-S1051: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt - res 768x1344 frames 107 seed 1051 refs ['refs__SHEET_BRAHMA_BODY_native__final.jpg', 'refs__ENV_E2_BRAHMALOKA_9x16_2K__final.jpg', 'refs__SHEET_DAKSHA_BODY_native__final.jpg'] video_guide refvideo__006A.mp4 audio_guide -
+SHOT-T0-A-S1191: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt - res 768x1344 frames 124 seed 1191 refs ['refs__YOGANIDRA_MASTER_FROZEN_v2__final.jpg', 'refs__ENV_E6_STAGE_HOLD_9x16_2K__final.jpg'] video_guide refvideo__016A.mp4 audio_guide -
+SHOT-T0-B-S1191: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt KS res 768x1344 frames 124 seed 1191 refs ['refs__YOGANIDRA_MASTER_FROZEN_v2__final.jpg', 'refs__ENV_E6_STAGE_HOLD_9x16_2K__final.jpg'] video_guide refvideo__016A_ks.mp4 audio_guide -
+SHOT-T0-C-S1191: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt AS res 768x1344 frames 124 seed 1191 refs ['refs__YOGANIDRA_MASTER_FROZEN_v2__final.jpg', 'refs__ENV_E6_STAGE_HOLD_9x16_2K__final.jpg'] video_guide refvideo__016A.mp4 audio_guide audio__016A.wav
+SHOT-T0-B-S1141: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt KS res 768x1344 frames 141 seed 1141 refs ['refs__YOGANIDRA_MASTER_FROZEN_v2__final.jpg', 'refs__ENV_E6_STAGE_CLOSE_9x16_2K__final.jpg'] video_guide refvideo__014_ks.mp4 audio_guide -
+SHOT-T0-C-S1141: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt AS res 768x1344 frames 141 seed 1141 refs ['refs__YOGANIDRA_MASTER_FROZEN_v2__final.jpg', 'refs__ENV_E6_STAGE_CLOSE_9x16_2K__final.jpg'] video_guide refvideo__014.mp4 audio_guide audio__014.wav
+SHOT-T0-FL-S1141: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt AS res 768x1344 frames 141 seed 1141 refs ['refs__YOGANIDRA_MASTER_FROZEN_v2__final.jpg', 'refs__ENV_E6_STAGE_CLOSE_9x16_2K__final.jpg'] video_guide refvideo__014.mp4 audio_guide audio__014.wav
+SHOT-T0-B-S1151: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt KS res 768x1344 frames 141 seed 1151 refs ['refs__SHEET_BRAHMA_BODY_native__final.jpg', 'refs__ENV_E6_STAGE_SIDE_9x16_2K__final.jpg', 'refs__YOGANIDRA_MASTER_FROZEN_v2__final.jpg'] video_guide refvideo__013_ks.mp4 audio_guide -
+SHOT-T0-C-S1151: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt AS res 768x1344 frames 141 seed 1151 refs ['refs__SHEET_BRAHMA_BODY_native__final.jpg', 'refs__ENV_E6_STAGE_SIDE_9x16_2K__final.jpg', 'refs__YOGANIDRA_MASTER_FROZEN_v2__final.jpg'] video_guide refvideo__013.mp4 audio_guide audio__013.wav
+SHOT-T0-A-S1001: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt - res 768x1344 frames 141 seed 1001 refs ['refs__KAMADEVA_FROZEN_owner_sheet_2026-11-14.jpg', 'refs__ENV_E0_GARDEN_9x16_2K__final.jpg', 'refs__SHEET_RATI_BODY_native__final.jpg'] video_guide refvideo__001.mp4 audio_guide -
+SHOT-T0-REF-S1051: route sing8 model minimax_h3_singularity_v2_pruned lora pika_h3_flex_turbo_8step_hd_ref2va.safetensors solver euler steps 8 shift 12 guidance 1 vpt IV-U apt - res 768x1344 frames 107 seed 1051 refs ['refs__CROP_BRAHMA_SEATED.jpg', 'refs__ENV_E2_BRAHMALOKA_9x16_2K__final.jpg', 'refs__CROP_DAKSHA_FRONT.jpg'] video_guide refvideo__006A.mp4 audio_guide -
+SHOT-T0-D-S1051: route pika6 model minimax_h3_ref2va_pruned lora pika_h3_flex_ref2va_6step_v1_bf16.safetensors solver pika_renoise steps 6 shift 12 guidance 1 vpt IV-U apt - res 768x1344 frames 107 seed 1051 refs ['refs__SHEET_BRAHMA_BODY_native__final.jpg', 'refs__ENV_E2_BRAHMALOKA_9x16_2K__final.jpg', 'refs__SHEET_DAKSHA_BODY_native__final.jpg'] video_guide refvideo__006A.mp4 audio_guide -
+| row | C1 frames | C2 files | C3 refs | C4 prompt | C5 settings | C6 video-only | C7 sheet |
+| SHOT-T0-A-S1051 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-A-S1191 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-B-S1191 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-C-S1191 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-B-S1141 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-C-S1141 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-FL-S1141 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-B-S1151 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-C-S1151 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-A-S1001 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-REF-S1051 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| SHOT-T0-D-S1051 | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| PASS/FAIL | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 | 12/0 |

@@ -1,0 +1,27 @@
+SHOT-002S/2026-11-16-14h51m58s_seed1012_subject_definitions Subject 1 is Lord Shiva from Picture 1 (a character look reference sheet; i.mp4
+SHOT-005S/2026-11-16-15h19m00s_seed1043_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4
+SHOT-006S/2026-11-16-15h00m58s_seed1062_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Praj.mp4
+SHOT-010/2026-11-16-14h41m37s_seed1111_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4
+SHOT-011/2026-11-16-14h28m21s_seed1121_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4
+SHOT-012A/2026-11-16-15h34m19s_seed1131_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is the.mp4
+SHOT-012B/2026-11-16-15h46m39s_seed1141_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 (a chara.mp4
+SHOT-014/2026-11-16-15h58m58s_seed1161_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 (a chara.mp4
+SHOT-015A/2026-11-16-14h16m58s_seed1171_Picture 1 is the start frame of [Shot 1] at 0.00 seconds. subject_definitions Subject 1 is Lord.mp4
+SHOT-015B/2026-11-16-16h07m16s_seed1181_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 (a chara.mp4
+SHOT-016A/2026-11-16-16h17m34s_seed1191_subject_definitions Subject 1 is the Great Goddess Yoganidra Vishnumaya from Picture 1 (a chara.mp4
+SHOT-016B/2026-11-16-16h25m57s_seed1201_subject_definitions Subject 1 is Lord Shiva from Picture 1 (a character look reference sheet; i.mp4
+RESULT.json
+gpu.csv
+timeline.txt
+wgp_SHOT-002S.log
+wgp_SHOT-005S.log
+wgp_SHOT-006S.log
+wgp_SHOT-010.log
+wgp_SHOT-011.log
+wgp_SHOT-012A.log
+wgp_SHOT-012B.log
+wgp_SHOT-014.log
+wgp_SHOT-015A.log
+wgp_SHOT-015B.log
+wgp_SHOT-016A.log
+wgp_SHOT-016B.log

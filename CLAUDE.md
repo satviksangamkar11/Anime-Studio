@@ -1,3 +1,5 @@
+# RULE 0 (owner 2026-11-28, repeated many times): after EVERY step, update PROJECT_LOG.md at once (D:/aai work/anime_studio/PROJECT_LOG.md), plus the NOW block and memory when a decision changes. No step without its log line. Also: GPU tries = G4 and A100 IN PARALLEL (loop_par*.sh), first assigned runs, the other stops; if both are assigned, G4 wins.
+
 Read `blot.md` first. Rule 1: after EVERY step append one short line to PROJECT_LOG.md (format in blot.md). Then read the NOW block in PROJECT_LOG.md and CHECKLIST_ARCHITECTURE_2026-11-07.md.
 
 # LOGGING RULE (owner, 2026-11-07, repeated several times: it must never stop)

@@ -1,0 +1,138 @@
+{
+  "qa_skipped": true,
+  "schema": 1,
+  "shots": {
+    "SHOT-T0-A-S1001": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "cafd6ccf7b9e4b73946bdb27353656eb56156101039c6fdab4eaf8b4826d0359",
+        "seed": 1001,
+        "settings_sha256": "c307df0aba49217a5e9e398a5b12ccca9f137c88eebd7d9f8c60fc1bf71a1b46"
+      }
+    ],
+    "SHOT-T0-A-S1051": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "959c58093ec1e1e667437738f74c04a7f66e7c374896df11c0076cda393acf0d",
+        "seed": 1051,
+        "settings_sha256": "f49ac94ae23a6b147c7fe0bf5cf2703dea81ff919e61cb88ee223ff4325e6604"
+      }
+    ],
+    "SHOT-T0-A-S1191": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "aab3e3b054270e1df3aa4dbc0ed57a27df300857f4d4f36707c644553593d7a3",
+        "seed": 1191,
+        "settings_sha256": "e6b0f9889ee3ecf9e3a75b3d54ca970d878676440f8b21e63d23c7d3029bfe9e"
+      }
+    ],
+    "SHOT-T0-B-S1141": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "e0113821e8150019a864c907c96ced3adce9e3fd4d4c472c77447379b53c2ecf",
+        "seed": 1141,
+        "settings_sha256": "72f5deca6e537f4c8671d6ba67a4aed893103f2df65aad0d362bfe764a4e3c4c"
+      }
+    ],
+    "SHOT-T0-B-S1151": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "a1bf5fa49b44898e2837f4da8b4ca8020688f05a4d817b6cefe6e954f982c3c9",
+        "seed": 1151,
+        "settings_sha256": "855ccdbfdbed4886566b47c83d84a17fb30b8df8a86171d78d5b620e51921e2e"
+      }
+    ],
+    "SHOT-T0-B-S1191": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "a15bb536b0962a5dd3eadefb5d1eb3a5cf1f034ca3ea5ac02b2abd31cee51af7",
+        "seed": 1191,
+        "settings_sha256": "19b5ee09a84f583e8b93ffe23d59b14011314cd68c422c63e507f7b40d5d1962"
+      }
+    ],
+    "SHOT-T0-C-S1141": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "c0c19fa0d7b30e851f4e9b30b9c34ca707231be991d9e23f9469b86b060ab8ad",
+        "seed": 1141,
+        "settings_sha256": "5c7b776be3123e07ca328ce0704702065ca5112681acc3bbb84ca5de4615d9c7"
+      }
+    ],
+    "SHOT-T0-C-S1151": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "15a00e9b0dd99851be194bfb2ffb483f7f3f24f9979db90708c598b7598c385f",
+        "seed": 1151,
+        "settings_sha256": "0f2affdb6633b732094b4cba6ef7b54b5cfac10449e3a517e79152176931fa20"
+      }
+    ],
+    "SHOT-T0-C-S1191": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "d560ddea058fec0e1b82d3afd6b548491a737ff3688cc9f535040c0b896d3bd2",
+        "seed": 1191,
+        "settings_sha256": "4869563c24e80050bc93b1c1b01e739e3c29e2cd2c97369b57718b758ff6f8fb"
+      }
+    ],
+    "SHOT-T0-D-S1001": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "72a827323991186fe3e15413d073c18c0d758c6e84aea3b59ec1a25ffdd0c5e9",
+        "seed": 1001,
+        "settings_sha256": "def289fcc7fd955171b8014ad20dbb159cdace587cb91561d1087ebe7da468fd"
+      }
+    ],
+    "SHOT-T0-FL-S1141": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "1e69614010fdd251fcb4f033957bb57a11147c2ee80caa54c40aacdcda95d874",
+        "seed": 1141,
+        "settings_sha256": "5078ccc2bd09492be949d282cf20679922c3e93dba92dccc152560d50827281f"
+      }
+    ],
+    "SHOT-T0-REF-S1051": [
+      {
+        "drift_step": null,
+        "kind": "render",
+        "n": 1,
+        "qa_skipped": true,
+        "render_version": "af95a029c6f1b754481d4643ebdcfaff15dbf424ac40e03ae30981f94fd0f438",
+        "seed": 1051,
+        "settings_sha256": "83e25b2fa17ecc6c471723040b21d121f1f30e19fa1b16244f8ae3b436aa945b"
+      }
+    ]
+  }
+}

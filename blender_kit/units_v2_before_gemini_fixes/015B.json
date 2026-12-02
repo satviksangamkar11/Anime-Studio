@@ -1,0 +1,66 @@
+{
+ "id": "015B",
+ "render_frames": 107,
+ "kept_frames": 72,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.06,
+  -3.05,
+  1.52
+ ],
+ "cam_end": [
+  0.06,
+  -2.93,
+  1.52
+ ],
+ "target_start": [
+  0.02,
+  0.0,
+  1.58
+ ],
+ "target_end": [
+  0.02,
+  0.0,
+  1.58
+ ],
+ "lens": 85.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Yoganidra",
+   "colour": "#FF00FF",
+   "shape": "GODDESS_LION",
+   "x": 0.0,
+   "y": 0.0,
+   "height": 2.35,
+   "base_z": -0.175
+  }
+ ],
+ "dais": null,
+ "prompt_note": "Video 1 defines camera, layout and staging only; coloured capsules, boxes, grid and floor lines must never appear; the characters' own movement is described in the text.",
+ "newly_staged": false,
+ "head_px_est": 293.4,
+ "face_risk": false,
+ "label": "015AB",
+ "reel_start_s": 92.203,
+ "kept_s": 3.0,
+ "speaking": true,
+ "audio_window_s": {
+  "en": [
+   [
+    -0.6495,
+    2.2727
+   ]
+  ],
+  "hi": [
+   [
+    -0.4248,
+    1.9472
+   ]
+  ]
+ }
+}

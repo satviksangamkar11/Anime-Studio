@@ -1,0 +1,53 @@
+{
+ "id": "007",
+ "render_frames": 107,
+ "kept_frames": 101,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -3.9,
+  1.0
+ ],
+ "cam_end": [
+  0.0,
+  -3.7,
+  1.05
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.2
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.2
+ ],
+ "lens": 50.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Daksha",
+   "colour": "#FFFF00",
+   "shape": "STAND",
+   "x": 0.0,
+   "y": 0.0,
+   "height": 1.95,
+   "base_z": 0.025
+  }
+ ],
+ "dais": null,
+ "prompt_note": "Video 1 defines camera, layout and staging only; coloured capsules, boxes, grid and floor lines must never appear; the characters' own movement is described in the text.",
+ "newly_staged": false,
+ "head_px_est": 112.0,
+ "face_risk": true,
+ "label": "007",
+ "reel_start_s": 38.377,
+ "kept_s": 4.2083,
+ "speaking": false,
+ "audio_window_s": null
+}

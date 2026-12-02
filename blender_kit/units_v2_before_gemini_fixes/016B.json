@@ -1,0 +1,53 @@
+{
+ "id": "016B",
+ "render_frames": 107,
+ "kept_frames": 84,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -2.85,
+  1.38
+ ],
+ "cam_end": [
+  0.0,
+  -2.76,
+  1.38
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.38
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.38
+ ],
+ "lens": 135.0,
+ "lock_frame": 48,
+ "standins": [
+  {
+   "name": "Shiva",
+   "colour": "#00FFFF",
+   "shape": "SEATED",
+   "x": 0.0,
+   "y": 0.0,
+   "height": 1.65,
+   "base_z": 0.175
+  }
+ ],
+ "dais": null,
+ "prompt_note": "Video 1 defines camera, layout and staging only; coloured capsules, boxes, grid and floor lines must never appear; the characters' own movement is described in the text.",
+ "newly_staged": false,
+ "head_px_est": 350.1,
+ "face_risk": false,
+ "label": "016B",
+ "reel_start_s": 100.203,
+ "kept_s": 3.5,
+ "speaking": false,
+ "audio_window_s": null
+}

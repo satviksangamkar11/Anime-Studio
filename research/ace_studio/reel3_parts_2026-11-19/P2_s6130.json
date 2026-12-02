@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "audio": [
+          {
+            "audio_url": {},
+            "type": "audio_url"
+          }
+        ],
+        "audio_codes": "<|audio_code_35392|><|audio_code_42696|><|audio_code_53560|><|audio_code_47449|><|audio_code_14088|><|audio_code_35643|><|audio_code_7997|><|audio_code_35768|><|audio_code_60650|><|audio_code_14032|><|audio_code_6928|><|audio_code_2753|><|audio_code_48545|><|audio_code_63816|><|audio_code_39069|><|audio_code_15601|><|audio_code_59816|><|audio_code_9266|><|audio_code_10001|><|audio_code_3778|><|audio_code_3346|><|audio_code_60920|><|audio_code_53633|><|audio_code_45908|><|audio_code_30480|><|audio_code_45881|><|audio_code_61362|><|audio_code_57784|><|audio_code_52924|><|audio_code_30098|><|audio_code_61880|><|audio_code_56640|><|audio_code_10128|><|audio_code_15112|><|audio_code_2810|><|audio_code_15737|><|audio_code_63650|><|audio_code_19408|><|audio_code_55659|><|audio_code_20930|><|audio_code_29908|><|audio_code_39671|><|audio_code_49362|><|audio_code_38554|><|audio_code_36494|><|audio_code_59589|><|audio_code_38741|><|audio_code_52429|><|audio_code_55018|><|audio_code_20373|><|audio_code_60557|><|audio_code_3688|><|audio_code_5709|><|audio_code_7285|><|audio_code_13365|><|audio_code_4295|><|audio_code_54965|><|audio_code_21630|><|audio_code_11911|><|audio_code_9879|><|audio_code_14003|><|audio_code_12463|><|audio_code_28863|><|audio_code_24111|><|audio_code_33407|><|audio_code_63507|><|audio_code_60622|><|audio_code_52278|><|audio_code_13918|><|audio_code_51909|><|audio_code_8742|><|audio_code_751|><|audio_code_7359|><|audio_code_61062|><|audio_code_63810|><|audio_code_35825|><|audio_code_40954|><|audio_code_16849|><|audio_code_25497|><|audio_code_21427|><|audio_code_7605|><|audio_code_59368|><|audio_code_60674|><|audio_code_30408|><|audio_code_33088|><|audio_code_51137|><|audio_code_19432|><|audio_code_60896|><|audio_code_44988|><|audio_code_15274|><|audio_code_28608|><|audio_code_63146|><|audio_code_61346|><|audio_code_11522|><|audio_code_1434|><|audio_code_46584|><|audio_code_53752|><|audio_code_59301|><|audio_code_27608|><|audio_code_29633|><|audio_code_30138|><|audio_code_8120|><|audio_code_52531|><|audio_code_17360|><|audio_code_26608|><|audio_code_7936|><|audio_code_61432|><|audio_code_28040|><|audio_code_26098|><|audio_code_26529|><|audio_code_60714|><|audio_code_28560|><|audio_code_52994|><|audio_code_49088|><|audio_code_20418|><|audio_code_56124|><|audio_code_12978|><|audio_code_24240|><|audio_code_14525|><|audio_code_18692|><|audio_code_48857|><|audio_code_39059|><|audio_code_52520|><|audio_code_13523|><|audio_code_32901|><|audio_code_16504|><|audio_code_13962|><|audio_code_29826|><|audio_code_12421|><|audio_code_2247|><|audio_code_51948|><|audio_code_19070|><|audio_code_21383|><|audio_code_25559|><|audio_code_29056|><|audio_code_7414|><|audio_code_26414|><|audio_code_18598|><|audio_code_37180|><|audio_code_63764|><|audio_code_16131|><|audio_code_14499|><|audio_code_861|><|audio_code_20907|><|audio_code_51876|><|audio_code_2245|><|audio_code_34670|><|audio_code_30534|><|audio_code_45444|><|audio_code_20457|><|audio_code_40897|><|audio_code_53186|><|audio_code_10114|><|audio_code_39337|><|audio_code_28606|><|audio_code_10107|><|audio_code_62800|><|audio_code_58640|><|audio_code_62968|><|audio_code_53736|><|audio_code_60875|><|audio_code_22008|><|audio_code_26539|><|audio_code_38301|><|audio_code_38337|><|audio_code_63226|><|audio_code_58779|><|audio_code_60864|><|audio_code_53704|><|audio_code_1360|><|audio_code_51136|><|audio_code_39913|><|audio_code_23032|><|audio_code_50640|><|audio_code_59893|><|audio_code_58873|><|audio_code_53178|><|audio_code_40898|><|audio_code_17872|><|audio_code_31738|><|audio_code_30690|><|audio_code_11232|><|audio_code_63441|><|audio_code_54243|><|audio_code_18563|><|audio_code_51009|><|audio_code_30552|><|audio_code_55712|><|audio_code_19331|><|audio_code_14194|><|audio_code_33204|><|audio_code_50040|><|audio_code_8549|><|audio_code_43861|><|audio_code_46856|><|audio_code_46866|><|audio_code_36850|><|audio_code_56076|><|audio_code_44987|><|audio_code_34170|><|audio_code_27336|><|audio_code_19308|><|audio_code_8581|><|audio_code_22863|><|audio_code_48902|><|audio_code_26350|><|audio_code_63476|><|audio_code_20476|><|audio_code_16258|><|audio_code_17870|><|audio_code_43342|><|audio_code_49423|><|audio_code_61301|><|audio_code_36148|><|audio_code_15172|><|audio_code_57269|><|audio_code_23342|><|audio_code_51589|><|audio_code_48982|><|audio_code_11182|><|audio_code_6015|><|audio_code_16639|><|audio_code_48252|><|audio_code_10261|><|audio_code_35329|><|audio_code_10803|><|audio_code_18995|><|audio_code_18946|><|audio_code_25171|><|audio_code_48128|><|audio_code_48664|><|audio_code_51744|><|audio_code_3112|><|audio_code_13856|><|audio_code_21560|><|audio_code_35384|><|audio_code_50696|><|audio_code_61976|><|audio_code_544|><|audio_code_2592|><|audio_code_27192|><|audio_code_11784|><|audio_code_52272|><|audio_code_13352|><|audio_code_43072|><|audio_code_14392|><|audio_code_34872|><|audio_code_58968|><|audio_code_1576|><|audio_code_29816|>",
+        "content": "Music generated successfully.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1795098242,
+  "id": "chatcmpl-079fa634926d0e66",
+  "model": "acemusic/acestep-v1.5-turbo",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 79,
+    "total_tokens": 179
+  }
+}

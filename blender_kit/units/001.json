@@ -1,0 +1,57 @@
+{
+ "id": "001",
+ "render_frames": 124,
+ "kept_frames": 120,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -4.0,
+  1.15
+ ],
+ "cam_end": [
+  0.0,
+  -3.8,
+  1.17
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.1
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.12
+ ],
+ "lens": 50.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Kamadeva",
+   "colour": "#0040FF",
+   "shape": "STAND",
+   "x": 0.45,
+   "y": 0.0,
+   "height": 1.95,
+   "base_z": 0.025
+  },
+  {
+   "name": "Rati",
+   "colour": "#FF80C0",
+   "shape": "STAND",
+   "x": -0.45,
+   "y": 0.0,
+   "height": 1.85,
+   "base_z": 0.075
+  }
+ ],
+ "dais": null,
+ "prompt_note": "Video 1 defines camera, layout and staging only; coloured capsules, boxes, grid and floor lines must never appear; the characters' own movement is described in the text.",
+ "newly_staged": true,
+ "head_px_est": 109.2,
+ "face_risk": true
+}

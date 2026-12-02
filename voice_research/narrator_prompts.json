@@ -1,0 +1,12 @@
+{
+  "hi": {
+    "A": "Native Hindi, standard North Indian intonation. Male, 40-50. Very good quality. Persona: mythological storyteller. Emotion: calm, reverent, attentive. Mid-pitched, smooth, warm and clear voice with even pacing and soft pauses at sentence ends, a small lift on moments of wonder, and a held, rising tone on a closing question.",
+    "B": "Native Hindi, standard North Indian intonation. Male, 40-50. Broadcast quality. Persona: calm broadcast announcer. Emotion: clear, steady, authoritative. Smooth, mid-pitched voice with even pacing and consistent timing between words, restrained and never theatrical.",
+    "C": "Native Hindi, standard North Indian intonation. Male, 40-50. Very good quality. Persona: epic tale teller. Emotion: solemn, reverent, awe-struck. Slightly lower-pitched, rich, smooth voice with slow measured pacing and a pause before key names, never theatrical."
+  },
+  "en": {
+    "A": "Native English, neutral American accent. Male, 40-50. Very good quality. Persona: mythological storyteller. Emotion: calm, reverent, attentive. Mid-pitched, smooth, warm and clear voice with even pacing and soft pauses at sentence ends, a small lift on moments of wonder, and a held, rising tone on a closing question.",
+    "B": "Native English, neutral American accent. Male, 40-50. Broadcast quality. Persona: calm broadcast announcer. Emotion: clear, steady, authoritative. Smooth, mid-pitched voice with even pacing and consistent timing between words, restrained and never theatrical.",
+    "C": "Native English, neutral American accent. Male, 40-50. Very good quality. Persona: epic tale teller. Emotion: solemn, reverent, awe-struck. Slightly lower-pitched, rich, smooth voice with slow measured pacing and a pause before key names, never theatrical."
+  }
+}

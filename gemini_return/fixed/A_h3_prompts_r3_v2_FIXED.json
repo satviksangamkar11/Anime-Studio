@@ -1,0 +1,1146 @@
+{
+  "version": 2,
+  "route": "sing8",
+  "fps": 24,
+  "canvas": [
+    768,
+    1344
+  ],
+  "units": [
+    {
+      "unit_id": "001",
+      "location_id": "E0_GARDEN",
+      "kept_frames": 136,
+      "render_frames": 141,
+      "characters": [
+        "KAMADEVA",
+        "RATI"
+      ],
+      "reference_video": "clips_v2/001.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "KAMADEVA_FROZEN_owner_sheet_2026-11-14.jpg",
+          "job": "Kamadeva character identity and costume"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E0_GARDEN_9x16_2K__final.png",
+          "job": "E0 pleasure garden environment and style"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "SHEET_RATI_BODY_native__final.png",
+          "job": "Rati character identity and costume"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Kamadeva from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): a muscular golden-amber-skinned young god with a jagged dark-iron spiked crown, dark wavy hair, bare chest with a dark floral garland, gold armlets, and a navy silk dhoti holding a vine-and-flower sugarcane bow in his left hand. <Subject 2> is Rati from <Picture 3> (a character look reference sheet; its labels and text never appear in the video): a graceful bronze-skinned young goddess with a high black hair bun, gold maang-tikka, two gold hairpins on the right, jhumka earrings, gold necklaces, and an ochre-gold silk sari. <Picture 2> is the warm golden-hour Indian palace pleasure garden environment. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.66-second dark mythological anime medium two-shot in a golden-hour palace garden where reunited lovers <Subject 1> and <Subject 2> hold hands as a floating rose petal freezes with blue frost, following <Video 1>. retention_analysis: fully_preserved: <Video 1> camera push-in path, framing, and 5.66-second timing; <Subject 1> golden-amber anatomy, spiked crown, and floral bow from <Picture 1>; <Subject 2> bronze skin, hair bun, and ochre-gold sari from <Picture 3>. partially_preserved: <Picture 2> golden-hour Indian garden arches and ashoka trees with animated foreground frost transition. attribute_transfer: Solo Leveling cel-shaded ink contours and warm 5500K sunset rim lighting shifting to cool cyan frost reflections. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines the second character identity and costume. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Inside the walled royal pleasure garden of <Picture 2> at golden hour with carved Indian stone arches, blossoming ashoka trees, and rose-gold sunlight, <Subject 1> stands on the right at x=+0.45 metres holding his flower-twined bow in his left hand, while <Subject 2> stands on the left at x=-0.45 metres in her ochre-gold silk sari. Their inner hands meet warmly at the centre of the frame, and a delicate pink ashoka petal drifts in the close foreground. Action in playback order: Across the full 5.66-second duration (136 kept frames), <Subject 1> and <Subject 2> stand in serene closeness with their lips closed, relaxed, and their chests rising in a slow, calm breath while warm rose-gold sunlight glints across their gold ornaments with a soft silk rustle. From 0.00 to 1.40 seconds, warm pink petals drift lazily across the midground pond and carved stone bench. At 1.40 seconds, translucent cyan-blue frost snaps across the floating foreground petal with a crisp crystalline ice crackle, turning the soft pink petal into a shimmering ice mirror. From 1.40 to 4.00 seconds, the frosted petal glides slowly across the lower foreground while cool cyan rim light begins to edge the lovers' shoulders. From 4.00 to 5.66 seconds, a sudden cold Himalayan wind gust sweeps from right to left across the garden with a rising chill wind whistle, billowing <Subject 2>'s ochre-gold sari pallu and <Subject 1>'s dark hair strands while fine frost crystals scatter across the lens. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 5.66 seconds, the camera makes a slow, continuous five-percent forward push-in at eye-level height from 1.15 metres to 1.17 metres along the central axis toward the reunited couple. Diegetic sound cues: Soft silk garments rustle in the warm breeze at 0.50 seconds, a crisp crystalline frost crackle snaps across the floating foreground petal at 1.40 seconds, and a rising chill mountain wind gust sweeps across the garden from 4.00 to 5.66 seconds. Ending state: The shot ends at 5.66 seconds on a medium close two-shot of the couple holding hands as icy cyan frost crystals fill the foreground air. Visual craft: painted multi-plane depth separates the soft-focus background and cel-shaded midground with crisp ink contours and a deep indigo shadow floor. overall_soundscape: Sound effects only: Warm golden garden air with gentle breeze through flowering branches. Soft silk garments rustle in the warm breeze at 0.50 seconds, a crisp crystalline frost crackle snaps across the floating foreground petal at 1.40 seconds, and a rising chill mountain wind gust sweeps across the garden from 4.00 to 5.66 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 5.66 seconds, the camera makes a slow, continuous five-percent forward push-in at eye-level height from 1.15 metres to 1.17 metres along the central axis toward the reunited couple.",
+      "soundscape": "Sound effects only: Warm golden garden air with gentle breeze through flowering branches. Soft silk garments rustle in the warm breeze at 0.50 seconds, a crisp crystalline frost crackle snaps across the floating foreground petal at 1.40 seconds, and a rising chill mountain wind gust sweeps across the garden from 4.00 to 5.66 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> camera push-in path, framing, and 5.66-second timing",
+          "<Subject 1> golden-amber anatomy, spiked crown, and floral bow from <Picture 1>",
+          "<Subject 2> bronze skin, hair bun, and ochre-gold sari from <Picture 3>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> golden-hour Indian garden arches and ashoka trees with animated foreground frost transition"
+        ],
+        "attribute_transfer": [
+          "Solo Leveling cel-shaded ink contours and warm 5500K sunset rim lighting shifting to cool cyan frost reflections"
+        ],
+        "weak_reference": [
+          "<Video 1> plain grey stand-in geometry replaced completely by painted 2D anime figures and garden architecture"
+        ]
+      },
+      "qc_focus": [
+        "Kamadeva on right and Rati on left matching Video 1",
+        "Lips closed, relaxed throughout",
+        "Foreground petal frost transition fills extended 5.66s length",
+        "Clean painted garden floor with zero proxy shapes"
+      ],
+      "risk": "medium",
+      "risk_note": "Two-character medium shot (head_px_est 109.2 px) extended to 136 kept / 141 render frames; verify Kamadeva (right) and Rati (left) do not swap sides or drift in facial detail."
+    },
+    {
+      "unit_id": "002",
+      "location_id": "E1_KAILASH",
+      "kept_frames": 111,
+      "render_frames": 124,
+      "characters": [
+        "SHIVA"
+      ],
+      "reference_video": "clips_v2/002.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_SHIVA_BODY_2K__final.png",
+          "job": "Shiva seated yogi identity and anatomy"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E1_KAILASH_9x16_2K__final.png",
+          "job": "E1 Mount Kailash midnight snow summit environment and style"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Lord Shiva from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): a slate-blue-skinned supreme yogi seated in immovable padmasana lotus posture on a tiger-skin rug, with matted dark locks bound in a high jatamukuta topknot, a silver crescent moon on the left, a gentle cyan Ganga water arc on the right, three horizontal white vibhuti ash stripes on his forehead and muscular arms, a dormant vertical third-eye mark, a green cobra coiled calmly around his neck, rudraksha beads, and a tiger-skin waist wrap. <Picture 2> is the cold 3500K Mount Kailash snow summit under a starry indigo night sky. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.60-second dark mythological anime high-angle wide shot of <Subject 1> meditating in absolute stillness on Mount Kailash at night, following <Video 1>. retention_analysis: fully_preserved: <Video 1> high-angle push-in camera path and 4.60-second timing; <Subject 1> slate-blue ascetic anatomy, closed eyes, crescent moon, cobra, and tiger-skin rug from <Picture 1>. partially_preserved: <Picture 2> snow-covered Mount Kailash peak, flat black rock ledge, and starry indigo sky. attribute_transfer: Cold 3500K cyan-indigo Solo Leveling palette with crisp cel-shaded rim lighting. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Atop the bare flat dark rock ledge of <Picture 2> before the colossal snow-clad pyramid peak of Mount Kailash under a vast star field and thin cyan crescent moon, <Subject 1> sits centred at the origin in deep lotus meditation, his hands resting on his knees in chin-mudra. Action in playback order: Across the entire 4.60-second duration (111 kept frames), <Subject 1> remains as motionless as carved stone with his eyes sealed shut and his lips closed, relaxed, embodying supreme yogic detachment. From 0.00 to 1.80 seconds, a deep sub-bass glacial resonance hums beneath the mountain ledge while flat, calm sea-of-cloud mist drifts slowly across the lower crags. From 1.80 to 3.40 seconds, cold cyan moonlight shimmers along the silver crescent moon on his topknot and the scales of the resting cobra around his neck as a high-altitude breeze whispers softly across the snow ridge. From 3.40 to 4.60 seconds, fine crystalline frost motes float weightlessly through the indigo night air with a faint ice chime while <Subject 1>'s posture and expression remain completely unchanged. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 4.60 seconds, the camera executes a slow, steady five-percent forward push-in from a high angle, descending gently from 1.65 metres to 1.55 metres while aiming down at the meditating yogi on the central rock ledge. Diegetic sound cues: A deep sub-bass glacial ice resonance settles at 0.20 seconds, a cold high-altitude breeze whispers across the snow ridge at 1.80 seconds, and crystalline frost motes chime faintly through 4.60 seconds. Ending state: The shot finishes at 4.60 seconds in a slightly closer high-angle wide framing of the immovable meditating god against the vast snow peak. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Cold high-altitude Himalayan night air across silent snow crags. A deep sub-bass glacial ice resonance settles at 0.20 seconds, a cold high-altitude breeze whispers across the snow ridge at 1.80 seconds, and crystalline frost motes chime faintly through 4.60 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 4.60 seconds, the camera executes a slow, steady five-percent forward push-in from a high angle, descending gently from 1.65 metres to 1.55 metres while aiming down at the meditating yogi on the central rock ledge.",
+      "soundscape": "Sound effects only: Cold high-altitude Himalayan night air across silent snow crags. A deep sub-bass glacial ice resonance settles at 0.20 seconds, a cold high-altitude breeze whispers across the snow ridge at 1.80 seconds, and crystalline frost motes chime faintly through 4.60 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> high-angle push-in camera path and 4.60-second timing",
+          "<Subject 1> slate-blue ascetic anatomy, closed eyes, crescent moon, cobra, and tiger-skin rug from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> snow-covered Mount Kailash peak, flat black rock ledge, and starry indigo sky"
+        ],
+        "attribute_transfer": [
+          "Cold 3500K cyan-indigo Solo Leveling palette with crisp cel-shaded rim lighting"
+        ],
+        "weak_reference": [
+          "<Video 1> cyan capsule stand-in replaced completely by Shiva on the dark rock ledge"
+        ]
+      },
+      "qc_focus": [
+        "Shiva eyes and lips closed, relaxed",
+        "Total bodily stillness across all 111 kept frames",
+        "Cold 3500K cyan-indigo palette contrasting with Unit 001's warm gold",
+        "Clean rock ledge with zero grid lines"
+      ],
+      "risk": "medium",
+      "risk_note": "Wide 24mm shot leaves Shiva's head at ~42.2 px (face_risk=true); rely on strong silhouette, crescent moon, and ash markings rather than micro facial detail."
+    },
+    {
+      "unit_id": "003",
+      "location_id": "E2_BRAHMALOKA",
+      "kept_frames": 132,
+      "render_frames": 141,
+      "characters": [
+        "BRAHMA",
+        "SHIVA"
+      ],
+      "reference_video": "clips_v2/003.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_HEAD_EXPR_native__final.png",
+          "job": "Brahma four-headed remorseful close-up identity and crowns"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E2_BRAHMALOKA_9x16_2K__final.png",
+          "job": "E2 Brahmaloka golden-on-indigo celestial hall environment"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "SHEET_SHIVA_FACE_PROPS_native__final.png",
+          "job": "Shiva stern profile reference for translucent smoky memory apparition"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the four-headed golden-skinned Creator with three visible bearded faces from the front, ornate golden kirita crowns, flowing white beards, rudraksha malas, a cream-white silk shawl, a rolled Vedic scroll in his upper-right hand, and a glowing blue lotus in his upper-left hand. <Subject 2> is the translucent smoky crimson-and-ash memory silhouette of Lord Shiva's stern profile from <Picture 3>. <Picture 2> is the vaulted gold-on-indigo celestial hall of Brahmaloka. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.50-second dark mythological anime close-up of <Subject 1> in Brahmaloka solemn recollection as a translucent smoky memory silhouette of <Subject 2> appears in the upper background, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm close-up push-in path and 5.50-second timing; <Subject 1> three visible crowned bearded faces, scroll, and blue lotus from <Picture 1>. partially_preserved: <Picture 2> tall slender columns of golden light in soft shallow depth of field. attribute_transfer: <Subject 2> rendered as a 35-percent-opacity smoky crimson-and-ash memory apparition in upper-right bokeh. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines the second character identity and costume. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Inside the deep indigo-and-gold celestial space of <Picture 2>, <Subject 1> stands in sharp 85mm close-up in the lower-left and central foreground, his three visible crowned faces unified on his shoulders, holding the Vedic scroll and blue lotus at the edges of the frame with all lips closed, relaxed. Action in playback order: From 0.00 to 1.50 seconds, a low bronze bell tone echoes through the hall as <Subject 1>'s central brow furrows in solemn remembrance and his eyelids lower slightly. From 1.50 to 3.80 seconds, a prompt-only translucent smoky crimson-and-ash memory silhouette of <Subject 2>'s stern ascetic profile coalesces softly at thirty-five percent opacity in the upper-right dark indigo background bokeh with a faint whisper of drifting ash motes, visually communicating Brahma's recollection of Shiva's past rebuke. From 3.80 to 5.50 seconds, fine golden and ash-grey motes drift upward through the vertical gold light columns with a soft silk rustle as the smoky memory apparition slowly dissolves back into the indigo haze while <Subject 1> holds his contemplative gaze with his lips closed, relaxed. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 5.50 seconds, the camera performs a slow, continuous five-percent forward push-in at 1.35 metres height with an 85mm telephoto lens toward Brahma's central face. Diegetic sound cues: A low reverberant bronze temple bell tolls softly at 0.40 seconds, a faint smoky ash whisper rises at 2.00 seconds as the memory silhouette forms, and soft silk robes settle at 4.50 seconds. Ending state: The shot concludes at 5.50 seconds on a tight close-up of Brahma's three visible faces in quiet remorseful thought. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. A low reverberant bronze temple bell tolls softly at 0.40 seconds, a faint smoky ash whisper rises at 2.00 seconds as the memory silhouette forms, and soft silk robes settle at 4.50 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 5.50 seconds, the camera performs a slow, continuous five-percent forward push-in at 1.35 metres height with an 85mm telephoto lens toward Brahma's central face.",
+      "soundscape": "Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. A low reverberant bronze temple bell tolls softly at 0.40 seconds, a faint smoky ash whisper rises at 2.00 seconds as the memory silhouette forms, and soft silk robes settle at 4.50 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 85mm close-up push-in path and 5.50-second timing",
+          "<Subject 1> three visible crowned bearded faces, scroll, and blue lotus from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> tall slender columns of golden light in soft shallow depth of field"
+        ],
+        "attribute_transfer": [
+          "<Subject 2> rendered as a 35-percent-opacity smoky crimson-and-ash memory apparition in upper-right bokeh"
+        ],
+        "weak_reference": [
+          "<Video 1> orange stand-in replaced by Brahma's detailed close-up portrait"
+        ]
+      },
+      "qc_focus": [
+        "All 3 visible faces of Brahma intact with white beards and crowns",
+        "Shiva memory apparition stays translucent (35% smoky silhouette) in upper-right background",
+        "Lips closed, relaxed on all faces",
+        "Head size ~211.6 px stays sharp"
+      ],
+      "risk": "low",
+      "risk_note": "Close-up 85mm framing (head_px_est 211.6 px) gives ample resolution for Brahma's three visible faces; watch that the prompt-only smoky Shiva silhouette stays translucent in background bokeh."
+    },
+    {
+      "unit_id": "004",
+      "location_id": "E2_CLOSE_SEAT",
+      "kept_frames": 188,
+      "render_frames": 192,
+      "characters": [
+        "BRAHMA"
+      ],
+      "reference_video": "clips_v2/004.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_BODY_native__final.png",
+          "job": "Brahma four-headed standing figure, scroll, and blue lotus"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E2_BRAHMALOKA_CLOSE_SEAT_9x16_2K__final.png",
+          "job": "E2 Brahmaloka close lotus seat environment and style"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "SHEET_BRAHMA_HEAD_EXPR_native__final.png",
+          "job": "Brahma worried facial expression reference"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> and <Picture 3>: the four-headed golden-skinned Creator with three visible white-bearded faces wearing ornate golden kirita crowns, cream-white silk dhoti and shawl, holding a rolled Vedic scroll in his upper-right hand and a blue lotus in his upper-left hand, while his lower two hands are cupped together at chest height. <Picture 2> is the close lotus-seat chamber of Brahmaloka with golden light pillars. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 7.82-second dark mythological anime high-angle medium close-up of <Subject 1> watching a symbolic golden lotus and floral arrow freeze over in icy cyan frost above his cupped hands, following <Video 1>. retention_analysis: fully_preserved: <Video 1> high-angle push-in path and extended 7.82-second (188 kept frames) timing; <Subject 1> four-headed anatomy, four arms, scroll, and blue lotus from <Picture 1> and <Picture 3>. partially_preserved: <Picture 2> golden lotus pedestal and deep indigo celestial background. attribute_transfer: Warm golden glow transitioning smoothly into cold cyan frost under-lighting across Brahma's worried faces. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines a second reference view of the same character (expressions and head details); it is not a second character. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Above the golden lotus pedestal of <Picture 2>, <Subject 1> stands at the centre of the frame seen from a high 35mm angle, his upper hands holding the scroll and blue lotus while his lower palms are cupped together before his chest, all lips closed, relaxed. Action in playback order: The action paces smoothly across the full extended 7.82-second duration (188 kept frames). From 0.00 to 2.20 seconds, a luminous golden holographic projection of a creation lotus and Kamadeva's flower-twined arrow hovers gently above <Subject 1>'s cupped lower palms with a soft golden energy shimmer, casting warm amber light upward onto his white beards. From 2.20 to 5.40 seconds, pale cyan-blue frost creeps slowly from the tip of the hovering floral arrow across every petal of the golden lotus with a delicate, continuous crystalline frost crackle, visually symbolizing that Kamadeva's arrows may fail against Shiva and creation itself may stall. From 5.40 to 7.82 seconds, the warm golden glow dims into cold cyan ice light across <Subject 1>'s worried brows and lowered eyes while frosted motes drift downward between his cupped hands with a soft silk shawl rustle, and his mouths remain lips closed, relaxed until the final frame. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 7.82 seconds, the camera makes a slow, continuous five-percent high-angle push-in from 1.75 metres down to 1.65 metres, looking down at Brahma and the symbolic vision hovering above his cupped lower hands. Diegetic sound cues: A soft golden energy shimmer blooms at 0.80 seconds as the symbolic lotus and floral arrow appear, a spreading crystalline frost crackle chills the projection from 2.80 to 6.00 seconds, and a low worried breath rustles his silk shawl through 7.82 seconds. Ending state: At 7.82 seconds, the hovering lotus and floral arrow remain encased in glowing cyan rime ice as Brahma gazes down in deep concern. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. A soft golden energy shimmer blooms at 0.80 seconds as the symbolic lotus and floral arrow appear, a spreading crystalline frost crackle chills the projection from 2.80 to 6.00 seconds, and a low worried breath rustles his silk shawl through 7.82 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 7.82 seconds, the camera makes a slow, continuous five-percent high-angle push-in from 1.75 metres down to 1.65 metres, looking down at Brahma and the symbolic vision hovering above his cupped lower hands.",
+      "soundscape": "Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. A soft golden energy shimmer blooms at 0.80 seconds as the symbolic lotus and floral arrow appear, a spreading crystalline frost crackle chills the projection from 2.80 to 6.00 seconds, and a low worried breath rustles his silk shawl through 7.82 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> high-angle push-in path and extended 7.82-second (188 kept frames) timing",
+          "<Subject 1> four-headed anatomy, four arms, scroll, and blue lotus from <Picture 1> and <Picture 3>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> golden lotus pedestal and deep indigo celestial background"
+        ],
+        "attribute_transfer": [
+          "Warm golden glow transitioning smoothly into cold cyan frost under-lighting across Brahma's worried faces"
+        ],
+        "weak_reference": [
+          "<Video 1> orange capsule stand-in replaced by Brahma in the lotus chamber"
+        ]
+      },
+      "qc_focus": [
+        "Paced slowly to fill all 188 kept frames (7.82s) without freezing early",
+        "All 4 arms accounted for (upper scroll + blue lotus, lower cupped palms)",
+        "Lips closed, relaxed",
+        "Clean transition from warm gold to cyan frost light"
+      ],
+      "risk": "high",
+      "risk_note": "Longest single unit in the reel (7.82s = 188 kept / 192 render frames) with head_px_est 82.5 px; progressive frost progression must be paced across three distinct phases so motion does not stall after 4 seconds."
+    },
+    {
+      "unit_id": "005",
+      "location_id": "E2_LOOK_UP",
+      "kept_frames": 159,
+      "render_frames": 175,
+      "characters": [
+        "BRAHMA"
+      ],
+      "reference_video": "clips_v2/005.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_BODY_native__final.png",
+          "job": "Brahma three-quarter back turnaround pose with four arms"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E2_BRAHMALOKA_LOOKUP_9x16_2K__final.png",
+          "job": "E2 Brahmaloka upward celestial arches and cosmic sky environment"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1>, seen in three-quarter rear view: the four-headed golden-skinned Creator with ornate golden kirita crowns, flowing white hair and beards, cream-white silk dhoti and shawl, holding a rolled scroll and blue lotus in his upper hands and a rosary and golden kamandalu water-pot in his lower hands. <Picture 2> is the low-angle view through tall golden light columns into the deep indigo cosmos of Brahmaloka. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 6.62-second dark mythological anime low-angle shot tilting up from <Subject 1> in Brahmaloka to a starry cyan-blue lotus constellation in the cosmic nebula sky, following <Video 1>. retention_analysis: fully_preserved: <Video 1> low-angle upward tilt path and extended 6.62-second (159 kept frames) timing; <Subject 1> three-quarter rear four-armed silhouette and props from <Picture 1>. partially_preserved: <Picture 2> towering golden light pillars and upper cosmic void. attribute_transfer: Solo Leveling deep indigo-violet nebula clouds with glowing cyan starlight accents. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: At the base of the towering golden light columns of <Picture 2>, <Subject 1> stands in the lower third of the vertical frame seen from a low rear-three-quarter angle, his four hands holding the scroll, blue lotus, rosary, and water-pot while his crowned heads tilt upward toward the heavens with lips closed, relaxed. Action in playback order: The action unfolds steadily across the full 6.62-second duration (159 kept frames). From 0.00 to 2.00 seconds, <Subject 1> lifts his crowned heads higher toward the open vault above with a soft silk robe rustle as warm golden rim light traces his shoulders and white beards. From 2.00 to 4.60 seconds, as the camera tilts smoothly upward past the golden arches into the vast indigo-violet cosmos, swirling stardust clouds part with a gentle celestial wind sweep. From 4.60 to 6.62 seconds, luminous cyan-blue stars link together in the upper sky with a delicate crystalline starlight chime to form a radiant blue-lotus constellation emblem representing his remembrance of Vishnumaya Yoganidra, holding in luminous splendour through the end of the shot. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 6.62 seconds, the camera makes a slow four-percent forward push-in from a low angle at 0.85 metres height while tilting steadily upward from Brahma's uplifted crowns at 1.35 metres toward the cosmic sky at 2.20 metres. Diegetic sound cues: Silk robes rustle softly at 0.50 seconds as Brahma lifts his heads, a celestial wind sweeps through the tall golden arches at 2.40 seconds, and a crystalline starlight chime shimmers across the nebula lotus constellation through 6.62 seconds. Ending state: At 6.62 seconds, the frame holds on the glowing cyan-blue lotus constellation high in the starry nebula sky above the golden arches with Brahma's crowned heads in the lower foreground. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. Silk robes rustle softly at 0.50 seconds as Brahma lifts his heads, a celestial wind sweeps through the tall golden arches at 2.40 seconds, and a crystalline starlight chime shimmers across the nebula lotus constellation through 6.62 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 6.62 seconds, the camera makes a slow four-percent forward push-in from a low angle at 0.85 metres height while tilting steadily upward from Brahma's uplifted crowns at 1.35 metres toward the cosmic sky at 2.20 metres.",
+      "soundscape": "Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. Silk robes rustle softly at 0.50 seconds as Brahma lifts his heads, a celestial wind sweeps through the tall golden arches at 2.40 seconds, and a crystalline starlight chime shimmers across the nebula lotus constellation through 6.62 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> low-angle upward tilt path and extended 6.62-second (159 kept frames) timing",
+          "<Subject 1> three-quarter rear four-armed silhouette and props from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> towering golden light pillars and upper cosmic void"
+        ],
+        "attribute_transfer": [
+          "Solo Leveling deep indigo-violet nebula clouds with glowing cyan starlight accents"
+        ],
+        "weak_reference": [
+          "<Video 1> orange stand-in capsule replaced by Brahma's rear-angle figure"
+        ]
+      },
+      "qc_focus": [
+        "Upward tilt spans the full 159 kept frames smoothly",
+        "Starlight blue-lotus emblem only in the sky (full Goddess figure saved for Unit 012A)",
+        "All 4 hands and props of Brahma visible in rear-3/4 view",
+        "Zero grid or capsule leakage"
+      ],
+      "risk": "medium",
+      "risk_note": "Extended 159 kept / 175 render frames with a significant upward tilt (look-at z 1.35 -> 2.20 m); in Grawwww EP08 tilt scored 0.86 follow with 1.45x main-axis overshoot, so check that Brahma does not drop out of frame too early."
+    },
+    {
+      "unit_id": "006A",
+      "location_id": "E2_BRAHMALOKA",
+      "kept_frames": 101,
+      "render_frames": 107,
+      "characters": [
+        "BRAHMA",
+        "DAKSHA",
+        "MARICHI",
+        "SAGES"
+      ],
+      "reference_video": "clips_v2/006A.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_BODY_native__final.png",
+          "job": "Brahma seated on lotus dais with four arms"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E2_BRAHMALOKA_9x16_2K__final.png",
+          "job": "E2 Brahmaloka council hall environment and style"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "SHEET_DAKSHA_BODY_native__final.png",
+          "job": "Daksha standing ascetic patriarch identity (no crown)"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the four-headed golden-skinned Creator seated in padmasana on an elevated golden lotus dais at upper-left, wearing ornate golden crowns and cream-white silk robes, holding a scroll and blue lotus in his upper hands. <Subject 2> is Prajapati Daksha from <Picture 3> (a character look reference sheet; its labels and text never appear in the video): a dignified bronze-skinned ascetic patriarch standing at lower-right with a tied grey-streaked topknot, full beard, rudraksha beads, and saffron-ochre dhoti and shawl with a bare head and zero crown. <Picture 2> is the golden-columned celestial council hall of Brahmaloka, with Sage Marichi and three rishis in saffron-and-white ascetic robes standing calmly in soft-focus midground. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.18-second dark mythological anime wide-medium council shot in Brahmaloka where <Subject 1> on his upper-left lotus dais addresses <Subject 2> standing at lower-right before Marichi and the sages, following <Video 1>. retention_analysis: fully_preserved: <Video 1> two-level staging (Brahma elevated left, Daksha standing right) and 4.18-second timing; <Subject 1> four-headed seated design from <Picture 1>; <Subject 2> crownless ascetic patriarch design from <Picture 3>. partially_preserved: <Picture 2> golden lotus dais and celestial columns with soft-focus background sages. attribute_transfer: Warm golden light beams and deep indigo shadows in Solo Leveling cel-shaded style. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines the second character identity and costume. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Inside the celestial council hall of <Picture 2>, <Subject 1> sits elevated on the golden lotus dais at upper-left (x=-0.50 m, base_z=0.35 m), while <Subject 2> stands attentively at lower-right (x=+0.50 m) in three-quarter view facing him, with Sage Marichi and three rishis standing quietly in the soft-focus midground. Action in playback order: Throughout all 4.18 seconds (101 kept frames), every character's mouth remains lips closed, relaxed during the off-screen narration. From 0.00 to 2.00 seconds, <Subject 1> raises his lower-right hand in a calm instructing gesture with a soft silk robe rustle while golden dust motes drift slowly through the vertical shafts of light. From 2.00 to 4.18 seconds, <Subject 2> inclines his head slightly in attentive respect with a quiet linen shift as the camera completes its gentle rightward glide across the council floor. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 4.18 seconds, the camera glides slowly to the right from x=-0.12 metres to x=+0.04 metres at a steady 1.20-metre height and 4.10-metre distance, framing Brahma on the upper-left lotus dais and Daksha standing at lower-right. Diegetic sound cues: A soft linen and silk robe rustle accompanies Brahma's raised right hand at 0.80 seconds, followed by a quiet, reverent footstep shift on the stone floor at 2.60 seconds. Ending state: The shot ends at 4.18 seconds on a balanced wide-medium composition linking Brahma's raised instructing hand at upper-left to Daksha's attentive posture at lower-right. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. A soft linen and silk robe rustle accompanies Brahma's raised right hand at 0.80 seconds, followed by a quiet, reverent footstep shift on the stone floor at 2.60 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 4.18 seconds, the camera glides slowly to the right from x=-0.12 metres to x=+0.04 metres at a steady 1.20-metre height and 4.10-metre distance, framing Brahma on the upper-left lotus dais and Daksha standing at lower-right.",
+      "soundscape": "Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. A soft linen and silk robe rustle accompanies Brahma's raised right hand at 0.80 seconds, followed by a quiet, reverent footstep shift on the stone floor at 2.60 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> two-level staging (Brahma elevated left, Daksha standing right) and 4.18-second timing",
+          "<Subject 1> four-headed seated design from <Picture 1>",
+          "<Subject 2> crownless ascetic patriarch design from <Picture 3>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> golden lotus dais and celestial columns with soft-focus background sages"
+        ],
+        "attribute_transfer": [
+          "Warm golden light beams and deep indigo shadows in Solo Leveling cel-shaded style"
+        ],
+        "weak_reference": [
+          "<Video 1> orange and yellow capsules and dais block replaced by painted figures and lotus throne"
+        ]
+      },
+      "qc_focus": [
+        "Brahma's mouths remain lips closed, relaxed (narrator unit)",
+        "Daksha has a tied topknot and zero royal crown",
+        "Dais block replaced cleanly by golden lotus seat",
+        "Lateral camera move stays smooth without background warping"
+      ],
+      "risk": "high",
+      "risk_note": "Grawwww EP08 showed lateral truck failed (-0.28 follow score), and head_px_est is 63.1 px with multiple characters; keep the 0.16m move ultra-subtle and rely on the merged look plate for Marichi/sages."
+    },
+    {
+      "unit_id": "006B",
+      "location_id": "E2_CLOSE_SEAT",
+      "kept_frames": 96,
+      "render_frames": 107,
+      "characters": [
+        "DAKSHA",
+        "BRAHMA",
+        "MARICHI"
+      ],
+      "reference_video": "clips_v2/006B.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_DAKSHA_FACE_PROPS_native__final.png",
+          "job": "Daksha resolute close-up face, beard, tilak, and topknot (no crown)"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E2_BRAHMALOKA_CLOSE_SEAT_9x16_2K__final.png",
+          "job": "E2 Brahmaloka golden-lit hall environment and style"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "SHEET_BRAHMA_BODY_native__final.png",
+          "job": "Brahma cream-shawled foreground OTS shoulder reference"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Prajapati Daksha from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): a dignified bronze-skinned ascetic patriarch in sharp focus at centre-right with a grey-streaked topknot, full beard, red-gold forehead tilak, rudraksha mala, and saffron-ochre shawl with a bare head and zero crown. <Subject 2> is the softly blurred over-the-shoulder foreground back and cream-white shawl of Lord Brahma from <Picture 3> at the left edge of the frame. <Picture 2> is the golden-lit council hall of Brahmaloka with Sage Marichi in soft background bokeh. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.00-second dark mythological anime over-the-shoulder medium close-up on <Subject 1> listening intently with closed lips as <Subject 2> instructs him from the left foreground, following <Video 1>. retention_analysis: fully_preserved: <Video 1> OTS depth framing (foreground shoulder at y=-1.2m, Daksha sharp at y=0.0m) and 4.00-second timing; <Subject 1> resolute bearded face, topknot, and ascetic shawl from <Picture 1>. partially_preserved: <Picture 2> golden light columns in shallow f/1.8 depth of field. attribute_transfer: Warm golden rim light from Brahma's aura illuminating Daksha's cheekbones. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines the second character identity and costume. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: In an 85mm over-the-shoulder framing inside <Picture 2>, the softly blurred cream-shawled left shoulder and raised instructing hand of <Subject 2> occupy the lower-left foreground bokeh, while <Subject 1> stands in crisp focus at centre-right (x=+0.15 m) with his lips closed, relaxed. Action in playback order: Across all 4.00 seconds (96 kept frames), <Subject 1> listens intently with his lips closed, relaxed while off-screen Brahma speaks from the foreground shoulder perspective. From 0.00 to 1.80 seconds, <Subject 2>'s blurred foreground hand gestures gently with a soft silk rustle, casting a warm golden light shimmer across <Subject 1>'s bearded cheek and red-gold forehead tilak. From 1.80 to 4.00 seconds, <Subject 1>'s eyes widen slightly in solemn comprehension and his brow sets with unwavering duty as his chest rises with a quiet, steady breath. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 4.00 seconds, the camera pushes in slowly by five percent at 1.30 metres height with an 85mm lens past Brahma's blurred left-foreground shoulder toward Daksha's resolute face. Diegetic sound cues: A soft cloth rustle from the foreground instructing hand opens at 0.30 seconds, followed by a warm golden light shimmer at 1.80 seconds and a quiet, steady intake of breath at 3.20 seconds. Ending state: At 4.00 seconds, the shot holds on a tight medium close-up of Daksha's resolute face framed against the blurred foreground shoulder. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. A soft cloth rustle from the foreground instructing hand opens at 0.30 seconds, followed by a warm golden light shimmer at 1.80 seconds and a quiet, steady intake of breath at 3.20 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 4.00 seconds, the camera pushes in slowly by five percent at 1.30 metres height with an 85mm lens past Brahma's blurred left-foreground shoulder toward Daksha's resolute face.",
+      "soundscape": "Sound effects only: Quiet celestial hall ambience with a warm resonant golden air hum. A soft cloth rustle from the foreground instructing hand opens at 0.30 seconds, followed by a warm golden light shimmer at 1.80 seconds and a quiet, steady intake of breath at 3.20 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> OTS depth framing (foreground shoulder at y=-1.2m, Daksha sharp at y=0.0m) and 4.00-second timing",
+          "<Subject 1> resolute bearded face, topknot, and ascetic shawl from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> golden light columns in shallow f/1.8 depth of field"
+        ],
+        "attribute_transfer": [
+          "Warm golden rim light from Brahma's aura illuminating Daksha's cheekbones"
+        ],
+        "weak_reference": [
+          "<Video 1> OTS_BLOB orange capsule replaced by blurred cream silk shawl and raised hand"
+        ]
+      },
+      "qc_focus": [
+        "Daksha's mouth stays lips closed, relaxed (he is the listener)",
+        "Foreground OTS_BLOB renders as blurred cream shawl/shoulder, never an orange cylinder",
+        "Daksha has no crown",
+        "Sharp 212.2 px head detail"
+      ],
+      "risk": "low",
+      "risk_note": "Strong 85mm close-up (head_px_est 212.2 px); main watch item is ensuring the foreground OTS_BLOB capsule at y=-1.2m renders as Brahma's blurred shoulder rather than a solid orange shape."
+    },
+    {
+      "unit_id": "007",
+      "location_id": "E3_SAGE_GROVE",
+      "kept_frames": 101,
+      "render_frames": 107,
+      "characters": [
+        "DAKSHA",
+        "MARICHI",
+        "SAGES"
+      ],
+      "reference_video": "clips_v2/007.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_DAKSHA_BODY_native__final.png",
+          "job": "Daksha standing ascetic figure with palms joined in pranama"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E3_GROVE_9x16_2K__final.png",
+          "job": "E3 hilltop sacred banyan grove and yajna fire environment"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "SHEET_SAGES_GROUP_native__final.png",
+          "job": "Background rishis and Marichi in blessing posture"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Prajapati Daksha from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the bronze-skinned ascetic patriarch with a tied grey-streaked topknot, full beard, rudraksha mala, and saffron-ochre dhoti and shawl with a bare head, standing at centre foreground with his palms pressed together in pranama at his chest. <Subject 2> is the group of ascetic rishis and Sage Marichi from <Picture 3> standing in soft focus in the midground behind him with their right palms raised in blessing. <Picture 2> is the twilight hilltop sacred banyan grove with a stone platform and a glowing orange agnikunda fire pit. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.20-second dark mythological anime low-angle medium shot in a sacred twilight grove where <Subject 1> bows in acceptance before <Subject 2> as pearlescent mist rises, following <Video 1>. retention_analysis: fully_preserved: <Video 1> low-angle 50mm push-in path and 4.20-second timing; <Subject 1> saffron ascetic attire, topknot, and joined palms from <Picture 1>. partially_preserved: <Picture 2> banyan trunks, stone platform, and warm yajna fire contrasted against cool indigo dusk; <Subject 2> blessing sages in soft-focus background. attribute_transfer: Two-band warm firelight orange vs cool twilight indigo lighting. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines the second character identity and costume. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: On the stone platform of the twilight banyan grove in <Picture 2>, warm orange light from the sacred fire pit illuminates <Subject 1> standing at the centre foreground with his palms joined at his chest and his lips closed, relaxed, while <Subject 2> stand in soft focus behind him. Action in playback order: Across the 4.20-second duration (101 kept frames), all characters keep their lips closed, relaxed. From 0.00 to 1.50 seconds, orange sparks rise from the sacred fire pit with a warm wood crackle against the cool indigo twilight sky. From 1.50 to 3.00 seconds, <Subject 1> inclines his head in a solemn bow of acceptance with a soft linen robe rustle while the background sages hold their blessing gesture. From 3.00 to 4.20 seconds, luminous pearlescent white mist drifts softly across the lower foreground stone steps with a gentle wash of distant ocean air, visually bridging toward the Ocean of Milk. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 4.20 seconds, the camera makes a slow five-percent forward push-in from a low angle, rising gently from 1.00 metre to 1.05 metres toward Daksha at the centre of the sacred grove. Diegetic sound cues: The sacred yajna fire crackles warmly with rising sparks at 0.40 seconds, soft linen robes rustle as Daksha bows his head at 1.60 seconds, and a gentle coastal mist breeze whispers in at 3.20 seconds. Ending state: At 4.20 seconds, Daksha holds his reverent head bow as soft pearlescent mist curls around the lower frame. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Twilight forest grove air with gentle sacred fire warmth and breeze. The sacred yajna fire crackles warmly with rising sparks at 0.40 seconds, soft linen robes rustle as Daksha bows his head at 1.60 seconds, and a gentle coastal mist breeze whispers in at 3.20 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 4.20 seconds, the camera makes a slow five-percent forward push-in from a low angle, rising gently from 1.00 metre to 1.05 metres toward Daksha at the centre of the sacred grove.",
+      "soundscape": "Sound effects only: Twilight forest grove air with gentle sacred fire warmth and breeze. The sacred yajna fire crackles warmly with rising sparks at 0.40 seconds, soft linen robes rustle as Daksha bows his head at 1.60 seconds, and a gentle coastal mist breeze whispers in at 3.20 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> low-angle 50mm push-in path and 4.20-second timing",
+          "<Subject 1> saffron ascetic attire, topknot, and joined palms from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> banyan trunks, stone platform, and warm yajna fire contrasted against cool indigo dusk",
+          "<Subject 2> blessing sages in soft-focus background"
+        ],
+        "attribute_transfer": [
+          "Two-band warm firelight orange vs cool twilight indigo lighting"
+        ],
+        "weak_reference": [
+          "<Video 1> yellow capsule replaced by Daksha bowing his head"
+        ]
+      },
+      "qc_focus": [
+        "Daksha bows his head smoothly (prompted action on static stand-in)",
+        "Lips closed, relaxed on all figures",
+        "Warm fire orange vs cool indigo dusk palette",
+        "No royal crown on Daksha"
+      ],
+      "risk": "low",
+      "risk_note": "Medium 50mm shot (head_px_est 112.0 px) with reliable 5% push-in; verify background sages stay calm in soft focus."
+    },
+    {
+      "unit_id": "008A",
+      "location_id": "E4_OCEAN_DAWN",
+      "kept_frames": 101,
+      "render_frames": 107,
+      "characters": [
+        "DAKSHA"
+      ],
+      "reference_video": "clips_v2/008A.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_DAKSHA_BODY_native__final.png",
+          "job": "Daksha seated lotus meditation pose in saffron ascetic dhoti"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E4_OCEAN_DAWN_9x16_2K__final.png",
+          "job": "E4 northern shore of the pearlescent white Ocean of Milk at dawn"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Prajapati Daksha from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the bronze-skinned ascetic patriarch with a tied grey-streaked topknot, full beard, rudraksha beads, and saffron-ochre dhoti, seated in immovable lotus posture on the pale sand shore with a golden kamandalu water-pot beside him. <Picture 2> is the northern shore of the milky-white luminous Ocean of Milk (Kshirasagara) at golden dawn with ancient twisted trees on the left and a distant mountain horizon. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.19-second dark mythological anime wide establishing shot of <Subject 1> seated in penance on the northern shore of the pearlescent white Ocean of Milk at dawn, following <Video 1>. retention_analysis: fully_preserved: <Video 1> wide establishing push-in path and 4.19-second timing; <Subject 1> seated ascetic silhouette and saffron dhoti from <Picture 1>. partially_preserved: <Picture 2> opaque pearlescent milk-white sea, pale sand shore, and twisted coastal trees. attribute_transfer: Pearl-white and dawn-gold Solo Leveling lighting with clean cel-shaded water highlights. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: On the pale sand northern shore of <Picture 2> beside the vast, opaque pearlescent milk-white sea under a warm golden dawn sky, <Subject 1> sits in lotus meditation near the centre-left of the shore with his eyes sealed and his lips closed, relaxed. Action in playback order: Across the full 4.19-second duration (101 kept frames), <Subject 1> sits in unbroken stillness with his eyes closed and lips closed, relaxed. From 0.00 to 2.10 seconds, gentle creamy milk-white waves roll onto the pale sand shore with a soft rhythmic lapping sound while low pearlescent mist drifts across the water surface. From 2.10 to 4.19 seconds, a calm dawn breeze stirs the dark leaves of the twisted coastal trees on the left and the hem of <Subject 1>'s saffron shawl while warm golden dawn light shimmers across the milky sea. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 4.19 seconds, the camera makes a slow five-percent forward push-in with a 24mm wide lens, descending slightly from 1.40 metres to 1.35 metres toward Daksha meditating on the shore. Diegetic sound cues: Creamy opalescent waves lap rhythmically against the pale sand at 0.40 seconds, a soft coastal dawn breeze stirs the twisted shore trees at 2.00 seconds, and a gentle water wash settles at 4.00 seconds. Ending state: The shot ends at 4.19 seconds on a serene wide composition of Daksha meditating beside the luminous milk-white ocean. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Calm pearlescent ocean shore waves lapping softly under coastal air. Creamy opalescent waves lap rhythmically against the pale sand at 0.40 seconds, a soft coastal dawn breeze stirs the twisted shore trees at 2.00 seconds, and a gentle water wash settles at 4.00 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 4.19 seconds, the camera makes a slow five-percent forward push-in with a 24mm wide lens, descending slightly from 1.40 metres to 1.35 metres toward Daksha meditating on the shore.",
+      "soundscape": "Sound effects only: Calm pearlescent ocean shore waves lapping softly under coastal air. Creamy opalescent waves lap rhythmically against the pale sand at 0.40 seconds, a soft coastal dawn breeze stirs the twisted shore trees at 2.00 seconds, and a gentle water wash settles at 4.00 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> wide establishing push-in path and 4.19-second timing",
+          "<Subject 1> seated ascetic silhouette and saffron dhoti from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> opaque pearlescent milk-white sea, pale sand shore, and twisted coastal trees"
+        ],
+        "attribute_transfer": [
+          "Pearl-white and dawn-gold Solo Leveling lighting with clean cel-shaded water highlights"
+        ],
+        "weak_reference": [
+          "<Video 1> yellow seated capsule replaced by meditating Daksha on the sand"
+        ]
+      },
+      "qc_focus": [
+        "Ocean water reads as opaque pearlescent milk-white, not blue glass",
+        "Zero on-screen text (3,000 DIVINE YEARS label is added in post)",
+        "Daksha eyes and lips closed, relaxed",
+        "Clean sand shore with zero grid lines"
+      ],
+      "risk": "medium",
+      "risk_note": "Wide 24mm shot with small head size (head_px_est 38.4 px) and a slight camera x-offset (+0.15m vs target +0.10m) that places Daksha slightly left of center; verify look plate matches Blender Frame 1."
+    },
+    {
+      "unit_id": "008B",
+      "location_id": "E4_OCEAN_DAWN",
+      "kept_frames": 109,
+      "render_frames": 124,
+      "characters": [
+        "DAKSHA"
+      ],
+      "reference_video": "clips_v2/008B.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_DAKSHA_FACE_PROPS_native__final.png",
+          "job": "Daksha meditating close-up with eyes closed and saffron shawl"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E4_OCEAN_DAWN_9x16_2K__final.png",
+          "job": "E4 Ocean of Milk dawn shore environment"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "ENV_E4_OCEAN_OF_MILK_NIGHT_9x16_2K__final.png",
+          "job": "E4 Ocean of Milk starry night sky reference for time-lapse transition"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Prajapati Daksha from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the bronze-skinned ascetic patriarch with a tied grey-streaked topknot, full beard, rudraksha mala, and saffron-ochre shawl, seated in motionless lotus meditation with his eyes and lips closed, relaxed. <Picture 2> and <Picture 3> define the northern shore of the pearlescent Ocean of Milk transitioning across dawn, dusk, and starry night. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.54-second dark mythological anime 85mm close-up on <Subject 1> holding Ambika in his heart in immovable meditation while the Ocean of Milk sky cycles through dawn, dusk, and night, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm close-up push-in path and extended 4.54-second (109 kept frames) timing; <Subject 1> closed-eye meditating face, beard, and topknot from <Picture 1>. partially_preserved: <Picture 2> and <Picture 3> pearlescent ocean horizon cycling smoothly in soft-focus background. attribute_transfer: Warm golden heart-glow on Daksha contrasted against shifting dawn-gold, violet-dusk, and cyan-night sky lighting. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines a second reference view of the same character (expressions and head details); it is not a second character. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: In a tight 85mm medium close-up beside the pearlescent white Ocean of Milk of <Picture 2>, <Subject 1> sits centred in immovable meditation with his eyes sealed shut, his lips closed, relaxed, and a soft warm golden devotional glow radiating gently from the centre of his chest. Action in playback order: Across the full extended 4.54-second duration (109 kept frames), <Subject 1> remains completely still while a prompt-only environmental time-lapse unfolds behind him to represent three thousand divine years. From 0.00 to 1.50 seconds, warm golden dawn light from <Picture 2> shimmers across the milky waves and his bearded face while the soft golden glow at his heart pulses gently with a warm devotional resonance. From 1.50 to 3.00 seconds, the background sky and ocean reflections dissolve smoothly into deep violet-pearl dusk accompanied by a soft celestial wind sweep, shifting the rim light on his shoulders to cool lavender. From 3.00 to 4.54 seconds, the background sky transitions into the starry crescent-moonlit night of <Picture 3> with a second celestial wind sweep and cyan moonlight on the milky sea, while the warm golden light in <Subject 1>'s chest remains steady and unbroken. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 4.54 seconds, the camera makes a slow four-percent forward push-in at 1.20 metres height with an 85mm close-up lens toward the meditating patriarch Daksha. Diegetic sound cues: A warm devotional resonance hums softly at Daksha's heart at 0.40 seconds, gentle celestial wind sweeps mark the sky transitions at 1.60 and 3.10 seconds, and calm milk-ocean waves lap through 4.54 seconds. Ending state: At 4.54 seconds, Daksha remains motionless in starry night moonlight with the steady golden devotional glow at his heart. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Calm pearlescent ocean shore waves lapping softly under coastal air. A warm devotional resonance hums softly at Daksha's heart at 0.40 seconds, gentle celestial wind sweeps mark the sky transitions at 1.60 and 3.10 seconds, and calm milk-ocean waves lap through 4.54 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 4.54 seconds, the camera makes a slow four-percent forward push-in at 1.20 metres height with an 85mm close-up lens toward the meditating patriarch Daksha.",
+      "soundscape": "Sound effects only: Calm pearlescent ocean shore waves lapping softly under coastal air. A warm devotional resonance hums softly at Daksha's heart at 0.40 seconds, gentle celestial wind sweeps mark the sky transitions at 1.60 and 3.10 seconds, and calm milk-ocean waves lap through 4.54 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 85mm close-up push-in path and extended 4.54-second (109 kept frames) timing",
+          "<Subject 1> closed-eye meditating face, beard, and topknot from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> and <Picture 3> pearlescent ocean horizon cycling smoothly in soft-focus background"
+        ],
+        "attribute_transfer": [
+          "Warm golden heart-glow on Daksha contrasted against shifting dawn-gold, violet-dusk, and cyan-night sky lighting"
+        ],
+        "weak_reference": [
+          "<Video 1> yellow seated capsule replaced by Daksha's close-up portrait"
+        ]
+      },
+      "qc_focus": [
+        "Daksha stays motionless while only the background sky/lighting transitions (Dawn -> Dusk -> Night)",
+        "Zero on-screen text (post caption only)",
+        "Lips and eyes closed, relaxed",
+        "Sharp 168.0 px head detail"
+      ],
+      "risk": "medium",
+      "risk_note": "Prompt-only time-lapse over 109 kept / 124 render frames; watch that H3 changes the background sky lighting smoothly without morphing Daksha's face or beard."
+    },
+    {
+      "unit_id": "009",
+      "location_id": "E5_MANDARA",
+      "kept_frames": 113,
+      "render_frames": 124,
+      "characters": [
+        "BRAHMA"
+      ],
+      "reference_video": "clips_v2/009.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_BODY_native__final.png",
+          "job": "Brahma four-headed standing figure with four arms"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E5_MANDARA_MASTER_FLATTOP_9x16_2K__final.png",
+          "job": "E5 colossal Mount Mandara and foreground valley hermit ledge"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the four-headed golden-skinned Creator with ornate golden kirita crowns, white beards, and cream-white silk dhoti and shawl, holding a rolled scroll, blue lotus, rosary, and golden water-pot in his four hands. <Picture 2> is the colossal layered massif of sacred Mount Mandara rising above misty forested foothills under a starry indigo night sky, seen from a low foreground rock ledge. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.68-second dark mythological anime low-angle wide establishing shot of <Subject 1> standing on a foreground valley ledge near the colossal crags of Mount Mandara, following <Video 1>. retention_analysis: fully_preserved: <Video 1> low-angle wide camera rise and 4.68-second (113 kept frames) timing; <Subject 1> four-headed standing silhouette and four-armed props from <Picture 1>. partially_preserved: <Picture 2> colossal flat-topped Mount Mandara massif and foreground hermit ledge. attribute_transfer: Solo Leveling monumental scale (1:12 figure-to-mountain ratio) and indigo-gold night atmosphere. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: On the flat foreground hermit rock ledge in the lower valley of <Picture 2>, <Subject 1> stands at the centre-lower third facing three-quarters toward the colossal dark layered cliffs of sacred Mount Mandara that tower into the starry indigo sky above, all his mouths lips closed, relaxed. Action in playback order: Across the full extended 4.68-second duration (113 kept frames), <Subject 1> stands in dignified stillness near the foot of the sacred mountain with his lips closed, relaxed. From 0.00 to 2.20 seconds, his cream-white silk shawl stirs gently with a soft cloth rustle as pale silver-blue valley mist drifts slowly between the foreground rock ledge and the forested base of Mount Mandara. From 2.20 to 4.68 seconds, as the camera rises and pushes gently forward, a deep mountain wind sweeps across the high crags and faint golden starlight glints along the upper ridges of Mount Mandara. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 4.68 seconds, the camera makes a slow four-percent forward push-in and gentle crane rise from 0.90 metres to 1.05 metres height while tilting slightly upward toward the colossal peaks of Mount Mandara. Diegetic sound cues: Soft silk robes rustle as Brahma stands on the stone ledge at 0.50 seconds, a deep mountain valley wind sweeps through the mist at 2.00 seconds, and distant stone crags echo softly through 4.68 seconds. Ending state: At 4.68 seconds, the wide shot holds on Brahma standing near the base of the towering mountain as mist curls across the valley floor. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep mountain valley air resonating softly across stone crags and mist. Soft silk robes rustle as Brahma stands on the stone ledge at 0.50 seconds, a deep mountain valley wind sweeps through the mist at 2.00 seconds, and distant stone crags echo softly through 4.68 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 4.68 seconds, the camera makes a slow four-percent forward push-in and gentle crane rise from 0.90 metres to 1.05 metres height while tilting slightly upward toward the colossal peaks of Mount Mandara.",
+      "soundscape": "Sound effects only: Deep mountain valley air resonating softly across stone crags and mist. Soft silk robes rustle as Brahma stands on the stone ledge at 0.50 seconds, a deep mountain valley wind sweeps through the mist at 2.00 seconds, and distant stone crags echo softly through 4.68 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> low-angle wide camera rise and 4.68-second (113 kept frames) timing",
+          "<Subject 1> four-headed standing silhouette and four-armed props from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> colossal flat-topped Mount Mandara massif and foreground hermit ledge"
+        ],
+        "attribute_transfer": [
+          "Solo Leveling monumental scale (1:12 figure-to-mountain ratio) and indigo-gold night atmosphere"
+        ],
+        "weak_reference": [
+          "<Video 1> orange stand-in capsule replaced by Brahma on the valley rock ledge"
+        ]
+      },
+      "qc_focus": [
+        "Brahma is on the low foreground ledge NEAR Mandara, never on the summit",
+        "Camera phrased as push-in + crane rise (since pure pedestal failed in Grawwww EP08)",
+        "Lips closed, relaxed",
+        "Clean rock ledge with zero grid lines"
+      ],
+      "risk": "medium",
+      "risk_note": "Wide 24mm shot (head_px_est 51.2 px) and vertical camera rise (dz +0.15m); phrasing the move as a combined push-in and crane rise with look-at tilt avoids pure-pedestal failure."
+    },
+    {
+      "unit_id": "010",
+      "location_id": "E5_LOW_LEDGE",
+      "kept_frames": 132,
+      "render_frames": 141,
+      "characters": [
+        "BRAHMA"
+      ],
+      "reference_video": "clips_v2/010.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_BODY_native__final.png",
+          "job": "Brahma seated in lotus posture with four arms"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E5_MANDARA_LOW_LEDGE_9x16_2K__final.png",
+          "job": "E5 Mount Mandara low hermit ledge at night"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "ENV_E5_MANDARA_GOLDEN_9x16_2K__final.png",
+          "job": "E5 Mount Mandara golden light gathering environment"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the four-headed golden-skinned Creator seated in immovable padmasana on a glowing lotus upon the stone ledge, wearing ornate golden crowns and cream-white silk robes, holding a rolled scroll and blue lotus in his upper hands while his lower hands rest in meditation with a rudraksha rosary. <Picture 2> and <Picture 3> define the Mount Mandara hermit ledge transitioning from cold starry night to radiant golden light. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.50-second dark mythological anime medium shot of <Subject 1> praising Yoganidra in one-pointed meditation for a hundred years as seasonal particles cycle into golden light around Mount Mandara, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 50mm medium push-in path and 5.50-second timing; <Subject 1> seated four-headed, four-armed lotus posture from <Picture 1>. partially_preserved: <Picture 2> and <Picture 3> Mount Mandara ledge transitioning from night to golden radiance. attribute_transfer: Prompt-only seasonal atmospheric particles culminating in warm 5500K golden light. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines a second reference view of the same character (expressions and head details); it is not a second character. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: On the foreground hermit stone ledge of <Picture 2> before the dark massif of Mount Mandara, <Subject 1> sits centred in unwavering lotus meditation with his eyes sealed shut and all mouths lips closed, relaxed, holding the scroll, blue lotus, and rosary. Action in playback order: Across all 5.50 seconds (132 kept frames), <Subject 1> remains completely still while a prompt-only four-season environmental time-lapse sweeps past to signify one hundred years of single-minded devotion. From 0.00 to 1.40 seconds, fine silver monsoon mist drifts across the stone ledge with a soft rain whisper. From 1.40 to 2.80 seconds, warm russet autumn leaves swirl gently across the midground valley with a crisp leaf rustle. From 2.80 to 4.10 seconds, pale blue winter frost haze glides over the rock base with a crystalline winter sigh. From 4.10 to 5.50 seconds, radiant golden light from <Picture 3> blooms across the summit of Mount Mandara and rises in warm golden sparks around <Subject 1>'s crowned heads with a deep golden spiritual resonance. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 5.50 seconds, the camera makes a slow, continuous six-percent forward push-in at 1.10 metres height with a 50mm lens toward the meditating Brahma on the valley ledge. Diegetic sound cues: Soft monsoon rain mist whispers at 0.60 seconds, dry autumn leaves rustle past at 2.00 seconds, a crystalline winter frost breeze sighs at 3.40 seconds, and a warm golden resonance blooms through 5.50 seconds. Ending state: At 5.50 seconds, Brahma sits bathed in gathering golden light on the Mandara ledge with his eyes and lips calmly closed. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep mountain valley air resonating softly across stone crags and mist. Soft monsoon rain mist whispers at 0.60 seconds, dry autumn leaves rustle past at 2.00 seconds, a crystalline winter frost breeze sighs at 3.40 seconds, and a warm golden resonance blooms through 5.50 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 5.50 seconds, the camera makes a slow, continuous six-percent forward push-in at 1.10 metres height with a 50mm lens toward the meditating Brahma on the valley ledge.",
+      "soundscape": "Sound effects only: Deep mountain valley air resonating softly across stone crags and mist. Soft monsoon rain mist whispers at 0.60 seconds, dry autumn leaves rustle past at 2.00 seconds, a crystalline winter frost breeze sighs at 3.40 seconds, and a warm golden resonance blooms through 5.50 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 50mm medium push-in path and 5.50-second timing",
+          "<Subject 1> seated four-headed, four-armed lotus posture from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> and <Picture 3> Mount Mandara ledge transitioning from night to golden radiance"
+        ],
+        "attribute_transfer": [
+          "Prompt-only seasonal atmospheric particles culminating in warm 5500K golden light"
+        ],
+        "weak_reference": [
+          "<Video 1> orange seated capsule replaced by meditating Brahma"
+        ]
+      },
+      "qc_focus": [
+        "Brahma remains still while seasonal particles and golden light transition around him",
+        "Zero on-screen text (100 YEARS label added in post)",
+        "Lips and eyes closed, relaxed",
+        "All 4 arms clearly readable"
+      ],
+      "risk": "medium",
+      "risk_note": "Medium 50mm shot (head_px_est 94.8 px) with prompt-only seasonal particle progression; ensure golden light bloom at 4.10-5.50s matches Unit 011's opening lighting."
+    },
+    {
+      "unit_id": "011",
+      "location_id": "E5_GOLDEN_LIGHT",
+      "kept_frames": 108,
+      "render_frames": 124,
+      "characters": [
+        "BRAHMA"
+      ],
+      "reference_video": "clips_v2/011.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_HEAD_PROPS_native__final.png",
+          "job": "Brahma four-headed close-up in prayer with scroll, blue lotus, and joined lower palms"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E5_MANDARA_GOLDEN_9x16_2K__final.png",
+          "job": "E5 Mount Mandara bathed in radiant golden light"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "SHEET_BRAHMA_HEAD_EXPR_native__final.png",
+          "job": "Brahma glowing golden open-eye expression reference"
+        }
+      ],
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/011.wav",
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> and <Picture 3>: the four-headed golden-skinned Creator in tight 85mm close-up with three visible white-bearded faces, ornate golden kirita crowns, cream-white silk shawl, upper hands holding a rolled scroll and blue lotus at the frame edges, and lower palms pressed together in reverent prayer before his chest. <Picture 2> is the radiant golden-lit sky and summit of Mount Mandara. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.50-second dark mythological anime 85mm close-up of <Subject 1> concluding his hundred-year hymn in golden light and opening his radiant golden eyes at 3.58 seconds, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm push-in to frame 84 (3.50s) and static hold to 4.50s (108 kept frames); <Subject 1> three visible crowned faces, prayer hands, scroll, and blue lotus from <Picture 1> and <Picture 3>. partially_preserved: <Picture 2> warm golden-lit Mount Mandara sky in soft f/1.8 bokeh. attribute_transfer: Prompt-only luminous golden eye-glow awakening at 3.58 seconds and suspended golden light motes. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines a second reference view of the same character (expressions and head details); it is not a second character. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Against the radiant golden-lit sky of <Picture 2>, <Subject 1> fills the central close-up frame with his three visible white-bearded faces, ornate golden crowns, upper hands holding the scroll and blue lotus at the outer margins, and lower palms joined in prayer at his chest, eyes reverently closed. Action in playback order: From 0.00 to 3.50 seconds, as the camera pushes slowly in, <Subject 1> holds his reverent prayer posture with his eyes closed and his lips closed, relaxed while warm golden light particles rise steadily around his crowns with a soft silk rustle and gentle golden chime. At 3.50 seconds (local frame 84), the camera settles into a static hold and the rising golden particles suspend weightlessly in mid-air. At 3.58 seconds (local frame 86), <Subject 1>'s eyes open smoothly, glowing with radiant golden divine light as shown in <Picture 3> accompanied by a high crystalline aura resonance, and hold in awe-struck stillness with his lips closed, relaxed through 4.50 seconds. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 3.50 seconds, the camera makes a slow four-percent forward push-in at 1.25 metres height with an 85mm close-up lens toward Brahma's central face, and from 3.50 to 4.50 seconds the camera locks into a completely static hold. Diegetic sound cues: Soft silk robes rustle as Brahma presses his palms in prayer at 0.20 seconds, rising golden light motes chime gently through 3.50 seconds, and a high crystalline golden aura resonance rings softly as his glowing eyes open from 3.58 to 4.50 seconds. Ending state: At 4.50 seconds, the static close-up holds on Brahma's three visible faces with glowing golden open eyes and suspended golden light motes. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep mountain valley air resonating softly across stone crags and mist. Soft silk robes rustle as Brahma presses his palms in prayer at 0.20 seconds, rising golden light motes chime gently through 3.50 seconds, and a high crystalline golden aura resonance rings softly as his glowing eyes open from 3.58 to 4.50 seconds. non_diegetic_music: N/A",
+      "prompt_audio": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> and <Picture 3>: the four-headed golden-skinned Creator in tight 85mm close-up with three visible white-bearded faces, ornate golden kirita crowns, cream-white silk shawl, upper hands holding a rolled scroll and blue lotus at the frame edges, and lower palms pressed together in reverent prayer before his chest. <Picture 2> is the radiant golden-lit sky and summit of Mount Mandara. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 4.50-second dark mythological anime 85mm close-up of <Subject 1> concluding his hundred-year hymn in golden light and opening his radiant golden eyes at 3.58 seconds, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm push-in to frame 84 (3.50s) and static hold to 4.50s (108 kept frames); <Subject 1> three visible crowned faces, prayer hands, scroll, and blue lotus from <Picture 1> and <Picture 3>. partially_preserved: <Picture 2> warm golden-lit Mount Mandara sky in soft f/1.8 bokeh. attribute_transfer: Prompt-only luminous golden eye-glow awakening at 3.58 seconds and suspended golden light motes. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines a second reference view of the same character (expressions and head details); it is not a second character. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Against the radiant golden-lit sky of <Picture 2>, <Subject 1> fills the central close-up frame with his three visible white-bearded faces, ornate golden crowns, upper hands holding the scroll and blue lotus at the outer margins, and lower palms joined in prayer at his chest, eyes reverently closed. Action in playback order: From 0.20 to 2.60 seconds, as the camera pushes slowly in, <Subject 1>'s central face chants his concluding invocation, speaking with natural lip movements synchronized while his eyes remain reverently closed and warm golden light particles rise steadily around his crowns with a soft silk rustle and gentle golden chime. From 2.60 to 3.50 seconds, his lips return to a calm closed state as the prayer concludes. At 3.50 seconds (local frame 84), the camera settles into a static hold and the rising golden particles suspend weightlessly in mid-air. At 3.58 seconds (local frame 86), <Subject 1>'s eyes open smoothly, glowing with radiant golden divine light as shown in <Picture 3> accompanied by a high crystalline aura resonance, and hold in awe-struck stillness with his lips closed, relaxed through 4.50 seconds. Mouth and expression lock: speaking with natural lip movements synchronized. Camera behaviour: From 0.00 to 3.50 seconds, the camera makes a slow four-percent forward push-in at 1.25 metres height with an 85mm close-up lens toward Brahma's central face, and from 3.50 to 4.50 seconds the camera locks into a completely static hold. Diegetic sound cues: Soft silk robes rustle as Brahma presses his palms in prayer at 0.20 seconds, rising golden light motes chime gently through 3.50 seconds, and a high crystalline golden aura resonance rings softly as his glowing eyes open from 3.58 to 4.50 seconds. Ending state: At 4.50 seconds, the static close-up holds on Brahma's three visible faces with glowing golden open eyes and suspended golden light motes. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Soft natural ambience only. non_diegetic_music: N/A",
+      "camera_sentence": "From 0.00 to 3.50 seconds, the camera makes a slow four-percent forward push-in at 1.25 metres height with an 85mm close-up lens toward Brahma's central face, and from 3.50 to 4.50 seconds the camera locks into a completely static hold.",
+      "soundscape": "Sound effects only: Deep mountain valley air resonating softly across stone crags and mist. Soft silk robes rustle as Brahma presses his palms in prayer at 0.20 seconds, rising golden light motes chime gently through 3.50 seconds, and a high crystalline golden aura resonance rings softly as his glowing eyes open from 3.58 to 4.50 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 85mm push-in to frame 84 (3.50s) and static hold to 4.50s (108 kept frames)",
+          "<Subject 1> three visible crowned faces, prayer hands, scroll, and blue lotus from <Picture 1> and <Picture 3>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> warm golden-lit Mount Mandara sky in soft f/1.8 bokeh"
+        ],
+        "attribute_transfer": [
+          "Prompt-only luminous golden eye-glow awakening at 3.58 seconds and suspended golden light motes"
+        ],
+        "weak_reference": [
+          "<Video 1> orange seated capsule replaced by Brahma's close-up portrait"
+        ]
+      },
+      "qc_focus": [
+        "Full 108 kept frames preserved (rendered at 124 frames)",
+        "Camera locks static at frame 84 (3.50s)",
+        "Prompt-only golden eye glow opens cleanly at ~3.58s",
+        "In audio mode, only the central face speaks during 0.20-2.60s and closes thereafter"
+      ],
+      "risk": "medium",
+      "risk_note": "Speaking unit with 3 visible faces (head_px_est 190.4 px) and a prompt-only golden eye-opening transition at 3.58s; test Mode S vs Mode K in pilot so side faces do not babble."
+    },
+    {
+      "unit_id": "012A",
+      "location_id": "E6_STAGE",
+      "kept_frames": 154,
+      "render_frames": 158,
+      "characters": [
+        "YOGANIDRA"
+      ],
+      "reference_video": "clips_v2/012A.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+          "job": "Yoganidra four-armed sovereign goddess on violet nebula-maned lion"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E6_STAGE_9x16_2K__final.png",
+          "job": "E6 cosmic manifestation stage with vertical gold light columns and dark eclipse disc"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is the Great Goddess Yoganidra Vishnumaya from <Picture 1>: a tall, exalted, glossy collyrium-dark (kajal-black) goddess with luminous white pupilless eyes, a glowing vertical golden third-eye mark on her forehead, voluminous unbound dark hair, gold jewellery, and a starry purple-indigo silk sari, seated regally side-saddle upon her massive deep-violet lion whose mane shimmers with cyan-and-violet nebula stardust. She has exactly four arms: her upper-right hand grips a curved sword wreathed in crimson-magenta flame, her upper-left hand holds a glowing cyan-blue lotus, her lower-right hand is raised in an open-palm Abhaya gesture, and her lower-left hand is lowered in an open-palm Varada gesture. <Picture 2> is the colossal cosmic manifestation stage with vertical columns of gold light, concentric golden mandala rings, and a reflective dark floor. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 6.40-second dark mythological anime low-angle full-figure hero reveal of four-armed <Subject 1> seated on her lion in the cosmic manifestation stage, following <Video 1>. retention_analysis: fully_preserved: <Video 1> low-angle push-in path and extended 6.40-second (154 kept frames) timing; <Subject 1> exact four arms, sword, blue lotus, glossy kajal-dark skin, white pupilless eyes, vertical third eye, unbound hair, and lion from <Picture 1>. partially_preserved: <Picture 2> vertical gold light columns, dark eclipse mandala disc, and reflective dark floor. attribute_transfer: High-contrast gold columns against glossy collyrium-black skin and violet-cyan nebula accents. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: At the centre of the monumental cosmic manifestation stage of <Picture 2>, framed in a low-angle 35mm full-body hero shot against the giant dark eclipse disc and vertical columns of gold light, <Subject 1> sits regally side-saddle on her massive nebula-maned lion with all four arms, her sword, and her blue lotus clearly visible inside the frame and her lips closed, relaxed. Action in playback order: The hero reveal paces majestically across the full extended 6.40-second duration (154 kept frames). From 0.00 to 2.00 seconds, golden mandala rings shimmer softly behind <Subject 1> with a deep cosmic manifestation resonance as her glossy kajal-dark form and four arms hold their sovereign silhouette with her lips closed, relaxed. From 2.00 to 4.20 seconds, the massive violet lion beneath her shifts its front paw slightly on the reflective dark floor and exhales a low, calm breath while bioluminescent cyan-and-violet stardust drifts through its mane. From 4.20 to 6.40 seconds, crimson-magenta energy ripples slowly along the curved sword in her upper-right hand and sapphire light pulses gently from the blue lotus in her upper-left hand with a soft energy hum while her voluminous unbound dark hair and starry silk sari billow in slow motion. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 6.40 seconds, the camera makes a slow, continuous five-percent forward push-in from a low hero angle, rising gently from 0.85 metres to 0.95 metres while keeping the entire goddess and lion silhouette inside the frame. Diegetic sound cues: A deep cosmic manifestation resonance blooms at 0.30 seconds, the lion exhales a low calm breath at 2.20 seconds, and silk robes and sword flame hum softly through 6.40 seconds. Ending state: At 6.40 seconds, the low-angle full-figure shot holds on the complete, uncropped silhouette of four-armed Yoganidra on her lion. Visual craft: painted multi-plane depth separates the soft-focus background and cel-shaded midground with crisp ink contours and a deep indigo shadow floor. overall_soundscape: Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A deep cosmic manifestation resonance blooms at 0.30 seconds, the lion exhales a low calm breath at 2.20 seconds, and silk robes and sword flame hum softly through 6.40 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 6.40 seconds, the camera makes a slow, continuous five-percent forward push-in from a low hero angle, rising gently from 0.85 metres to 0.95 metres while keeping the entire goddess and lion silhouette inside the frame.",
+      "soundscape": "Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A deep cosmic manifestation resonance blooms at 0.30 seconds, the lion exhales a low calm breath at 2.20 seconds, and silk robes and sword flame hum softly through 6.40 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> low-angle push-in path and extended 6.40-second (154 kept frames) timing",
+          "<Subject 1> exact four arms, sword, blue lotus, glossy kajal-dark skin, white pupilless eyes, vertical third eye, unbound hair, and lion from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> vertical gold light columns, dark eclipse mandala disc, and reflective dark floor"
+        ],
+        "attribute_transfer": [
+          "High-contrast gold columns against glossy collyrium-black skin and violet-cyan nebula accents"
+        ],
+        "weak_reference": [
+          "<Video 1> magenta capsule-on-box stand-in replaced completely by Yoganidra and her lion"
+        ]
+      },
+      "qc_focus": [
+        "Exactly four arms with sword in upper-right and blue lotus in upper-left",
+        "Whole figure from lion paws to sword tip stays inside frame across all 154 kept frames",
+        "Glossy kajal-dark skin, white pupilless eyes, and vertical golden third-eye mark",
+        "Zero magenta capsule or box leakage"
+      ],
+      "risk": "high",
+      "risk_note": "Main visual highlight of Reel 3, extended to 154 kept / 158 render frames with a small 35mm head size (85.8 px; owner considering 35mm L35); watch four-arm anatomy stability across the long take. (lens now 35 mm, owner approved)"
+    },
+    {
+      "unit_id": "012B",
+      "location_id": "E6_STAGE_HOLD",
+      "kept_frames": 126,
+      "render_frames": 141,
+      "characters": [
+        "YOGANIDRA"
+      ],
+      "reference_video": "clips_v2/012B.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+          "job": "Yoganidra four-armed medium-long portrait on lion with sword and blue lotus"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E6_STAGE_HOLD_9x16_2K__final.png",
+          "job": "E6 cosmic manifestation stage medium hold background"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is the Great Goddess Yoganidra Vishnumaya from <Picture 1>: the glossy kajal-dark four-armed goddess with luminous white pupilless eyes, vertical golden forehead third-eye mark, unbound dark hair, gold necklaces, and starry purple-indigo silk sari seated on her violet nebula-maned lion, displaying her upper-right flaming curved sword, upper-left glowing cyan-blue lotus, lower-right open-palm Abhaya hand, and lower-left open-palm Varada hand. <Picture 2> is the cosmic manifestation stage with vertical gold light columns and concentric mandala rings. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.22-second dark mythological anime 50mm medium-long portrait shot showcasing <Subject 1>'s four arms, sword, blue lotus, unbound hair, and lion in the cosmic stage, following <Video 1>. retention_analysis: fully_preserved: <Video 1> level 50mm push-in path and extended 5.22-second (126 kept frames) timing; <Subject 1> four-arm iconography, sword, blue lotus, and lion head from <Picture 1>. partially_preserved: <Picture 2> golden light columns and dark mandala stage backdrop. attribute_transfer: Crisp cel-shaded rim lighting from the crimson sword flame and cyan blue lotus. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Framed in a 50mm medium-long portrait inside <Picture 2> from the lion's noble head up to the tip of her raised sword, <Subject 1> sits centred with all four arms and hands clearly visible inside the vertical canvas and her lips closed, relaxed. Action in playback order: Across the full extended 5.22-second duration (126 kept frames), <Subject 1> holds her serene sovereign posture with her lips closed, relaxed. From 0.00 to 1.80 seconds, slow crimson-magenta flame tongues ripple along the curved sword blade in her upper-right hand with a soft fire hum, casting warm highlights across her upper-right armlet. From 1.80 to 3.60 seconds, the cyan-blue lotus in her upper-left hand pulses with sapphire light and releases fine glowing pollen motes accompanied by a delicate crystalline chime, while her lower Abhaya and Varada palms remain steady. From 3.60 to 5.22 seconds, her voluminous unbound dark hair and the bioluminescent cyan-violet mane of her lion sway gently in a slow cosmic breeze. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 5.22 seconds, the camera makes a slow, level four-percent forward push-in at 1.25 metres height with a 50mm lens, keeping all four hands, the sword, the blue lotus, and the lion's head inside the frame. Diegetic sound cues: A soft crimson flame hums along the curved sword at 0.60 seconds, a delicate crystalline chime rings from the glowing blue lotus at 2.40 seconds, and silk robes billow gently in the cosmic breeze through 5.22 seconds. Ending state: At 5.22 seconds, the shot holds on a clear, uncropped portrait of Yoganidra's four arms, sword, blue lotus, and lion. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft crimson flame hums along the curved sword at 0.60 seconds, a delicate crystalline chime rings from the glowing blue lotus at 2.40 seconds, and silk robes billow gently in the cosmic breeze through 5.22 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 5.22 seconds, the camera makes a slow, level four-percent forward push-in at 1.25 metres height with a 50mm lens, keeping all four hands, the sword, the blue lotus, and the lion's head inside the frame.",
+      "soundscape": "Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft crimson flame hums along the curved sword at 0.60 seconds, a delicate crystalline chime rings from the glowing blue lotus at 2.40 seconds, and silk robes billow gently in the cosmic breeze through 5.22 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> level 50mm push-in path and extended 5.22-second (126 kept frames) timing",
+          "<Subject 1> four-arm iconography, sword, blue lotus, and lion head from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> golden light columns and dark mandala stage backdrop"
+        ],
+        "attribute_transfer": [
+          "Crisp cel-shaded rim lighting from the crimson sword flame and cyan blue lotus"
+        ],
+        "weak_reference": [
+          "<Video 1> magenta stand-in replaced by Yoganidra's medium-long portrait"
+        ]
+      },
+      "qc_focus": [
+        "All 4 hands stay completely uncropped inside the 50mm frame",
+        "Exactly 4 arms with no extra weapons",
+        "Lips closed, relaxed",
+        "Smooth slow motion across all 126 kept frames"
+      ],
+      "risk": "medium",
+      "risk_note": "Extended to 126 kept / 141 render frames at 50mm (head_px_est 142.3 px); verify the upper-right sword tip and lower-left Varada hand are not clipped by camera overshoot."
+    },
+    {
+      "unit_id": "013",
+      "location_id": "E6_STAGE_SIDE",
+      "kept_frames": 135,
+      "render_frames": 141,
+      "characters": [
+        "BRAHMA",
+        "YOGANIDRA"
+      ],
+      "reference_video": "clips_v2/013.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_BODY_native__final.png",
+          "job": "Brahma bowing four-headed figure with scroll, blue lotus, and joined lower palms"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E6_STAGE_SIDE_9x16_2K__final.png",
+          "job": "E6 cosmic manifestation stage side colonnade environment"
+        },
+        {
+          "slot": "Picture 3",
+          "file": "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+          "job": "Yoganidra seated on her lion in the upper-left background plane"
+        }
+      ],
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/013.wav",
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the four-headed golden-skinned Creator standing in the lower-right foreground (x=+0.50 m, y=-0.30 m) in a reverent bow, wearing ornate golden kirita crowns and cream-white silk robes, holding a rolled scroll and blue lotus in his upper hands while his lower palms are joined in pranama. <Subject 2> is the Great Goddess Yoganidra from <Picture 3>: the four-armed kajal-dark goddess seated on her violet nebula-maned lion in the upper-left background plane (x=-0.40 m, y=+0.80 m) looking calmly down toward Brahma with her lips closed, relaxed. <Picture 2> is the side colonnade of the cosmic manifestation stage with vertical gold light columns and a reflective dark floor. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.60-second dark mythological anime elevated two-plane medium-wide shot where <Subject 1> bows in the lower-right foreground and praises <Subject 2> seated on her lion at upper-left, following <Video 1>. retention_analysis: fully_preserved: <Video 1> two-plane diagonal staging (Yoganidra upper-left y=+0.8m, Brahma lower-right y=-0.3m) and 5.60-second timing; <Subject 1> four-headed bowing silhouette from <Picture 1>; <Subject 2> four-armed lion-mounted silhouette from <Picture 3>. partially_preserved: <Picture 2> side colonnade of golden light pillars and reflective obsidian floor. attribute_transfer: Golden rim light on bowing Brahma and sapphire-violet aura around Yoganidra. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines the second character identity and costume. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Along the golden-columned side perspective of <Picture 2>, <Subject 2> sits regally on her violet lion in the upper-left background plane with her lips closed, relaxed, while <Subject 1> stands in the lower-right foreground plane facing toward her with his lower palms pressed together in pranama. Action in playback order: The shot unfolds in two clear narrative beats across the 5.60-second duration (135 kept frames) with all characters' mouths remaining lips closed, relaxed. In Beat 1 (from 0.00 to 2.75 seconds, the narrator beat), <Subject 1> inclines his crowned heads and upper torso in a deep, reverent bow toward <Subject 2> with a soft silk and linen robe rustle while golden starlight motes drift down between them. In Beat 2 (from 2.75 to 5.60 seconds, the praise beat), <Subject 1> lifts his crowned heads slightly from the bow with a gentle golden chime, holding his joined lower palms at his chest in earnest devotion while <Subject 2> gazes down upon him in serene stillness. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 5.60 seconds, the camera makes a slow five-percent forward push-in from an elevated angle at 1.55 metres down to 1.48 metres, shifting its aim smoothly toward Brahma bowing in the lower-right foreground while keeping Yoganidra on her lion in the upper-left background. Diegetic sound cues: Silk and linen robes rustle softly at 0.50 seconds as Brahma bows his cuatro-crowned heads, a gentle golden bell chime rings at 2.60 seconds as he lifts his gaze in praise, and calm cosmic air hums through 5.60 seconds. Ending state: At 5.60 seconds, the camera holds on the two-plane composition with Brahma bowing in devotion at lower-right before Yoganidra on her lion at upper-left. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. Silk and linen robes rustle softly at 0.50 seconds as Brahma bows his cuatro-crowned heads, a gentle golden bell chime rings at 2.60 seconds as he lifts his gaze in praise, and calm cosmic air hums through 5.60 seconds. non_diegetic_music: N/A",
+      "prompt_audio": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the four-headed golden-skinned Creator standing in the lower-right foreground (x=+0.50 m, y=-0.30 m) in a reverent bow, wearing ornate golden kirita crowns and cream-white silk robes, holding a rolled scroll and blue lotus in his upper hands while his lower palms are joined in pranama. <Subject 2> is the Great Goddess Yoganidra from <Picture 3>: the four-armed kajal-dark goddess seated on her violet nebula-maned lion in the upper-left background plane (x=-0.40 m, y=+0.80 m) looking calmly down toward Brahma with her lips closed, relaxed. <Picture 2> is the side colonnade of the cosmic manifestation stage with vertical gold light columns and a reflective dark floor. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.60-second dark mythological anime elevated two-plane medium-wide shot where <Subject 1> bows in the lower-right foreground and praises <Subject 2> seated on her lion at upper-left, following <Video 1>. retention_analysis: fully_preserved: <Video 1> two-plane diagonal staging (Yoganidra upper-left y=+0.8m, Brahma lower-right y=-0.3m) and 5.60-second timing; <Subject 1> four-headed bowing silhouette from <Picture 1>; <Subject 2> four-armed lion-mounted silhouette from <Picture 3>. partially_preserved: <Picture 2> side colonnade of golden light pillars and reflective obsidian floor. attribute_transfer: Golden rim light on bowing Brahma and sapphire-violet aura around Yoganidra. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the primary character identity and costume. Picture 2 defines the environment and style. Picture 3 defines the second character identity and costume. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Along the golden-columned side perspective of <Picture 2>, <Subject 2> sits regally on her violet lion in the upper-left background plane with her lips closed, relaxed, while <Subject 1> stands in the lower-right foreground plane facing toward her with his lower palms pressed together in pranama. Action in playback order: The shot unfolds in two clear narrative beats across the 5.60-second duration (135 kept frames). In Beat 1 (from 0.00 to 3.00 seconds, the narrator beat), <Subject 1> inclines his crowned heads and upper torso in a deep, reverent bow toward <Subject 2> with his lips closed, relaxed and a soft silk and linen robe rustle while golden starlight motes drift down between them. In Beat 2 (from 3.00 to 5.15 seconds, Brahma's spoken praise beat), <Subject 1> lifts his crowned heads slightly from the bow with a gentle golden chime and offers his praise, speaking with natural lip movements synchronized while <Subject 2> gazes down upon him with her lips closed, relaxed, before both hold in calm reverence through 5.60 seconds. Mouth and expression lock: speaking with natural lip movements synchronized. Camera behaviour: From 0.00 to 5.60 seconds, the camera makes a slow five-percent forward push-in from an elevated angle at 1.55 metres down to 1.48 metres, shifting its aim smoothly toward Brahma bowing in the lower-right foreground while keeping Yoganidra on her lion in the upper-left background. Diegetic sound cues: Silk and linen robes rustle softly at 0.50 seconds as Brahma bows his cuatro-crowned heads, a gentle golden bell chime rings at 2.60 seconds as he lifts his gaze in praise, and calm cosmic air hums through 5.60 seconds. Ending state: At 5.60 seconds, the camera holds on the two-plane composition with Brahma bowing in devotion at lower-right before Yoganidra on her lion at upper-left. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Soft natural ambience only. non_diegetic_music: N/A",
+      "camera_sentence": "From 0.00 to 5.60 seconds, the camera makes a slow five-percent forward push-in from an elevated angle at 1.55 metres down to 1.48 metres, shifting its aim smoothly toward Brahma bowing in the lower-right foreground while keeping Yoganidra on her lion in the upper-left background.",
+      "soundscape": "Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. Silk and linen robes rustle softly at 0.50 seconds as Brahma bows his cuatro-crowned heads, a gentle golden bell chime rings at 2.60 seconds as he lifts his gaze in praise, and calm cosmic air hums through 5.60 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> two-plane diagonal staging (Yoganidra upper-left y=+0.8m, Brahma lower-right y=-0.3m) and 5.60-second timing",
+          "<Subject 1> four-headed bowing silhouette from <Picture 1>",
+          "<Subject 2> four-armed lion-mounted silhouette from <Picture 3>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> side colonnade of golden light pillars and reflective obsidian floor"
+        ],
+        "attribute_transfer": [
+          "Golden rim light on bowing Brahma and sapphire-violet aura around Yoganidra"
+        ],
+        "weak_reference": [
+          "<Video 1> magenta and orange capsules replaced by Yoganidra and bowing Brahma"
+        ]
+      },
+      "qc_focus": [
+        "Two beats clearly staged: bow in 0.00-2.80s (lips closed), praise in 2.80-5.30s",
+        "Brahma leans toward Yoganidra (upper-left), not away",
+        "Yoganidra's lips stay closed throughout",
+        "Check Brahma's face clarity at 50mm (109.2 px head; L50 50mm variant recommended if face softens)"
+      ],
+      "risk": "high",
+      "risk_note": "Two complex characters (4-armed Yoganidra + 4-headed bowing Brahma), two audio beats (013N narrator + 013B Brahma), and a small 109.2 px head size at 50mm; silence 013N in H3's conditioning audio so lips stay closed during 0.0-2.8s."
+    },
+    {
+      "unit_id": "014",
+      "location_id": "E6_STAGE_CLOSE",
+      "kept_frames": 132,
+      "render_frames": 141,
+      "characters": [
+        "YOGANIDRA"
+      ],
+      "reference_video": "clips_v2/014.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+          "job": "Yoganidra medium close-up face, third eye, Abhaya hand, and blue lotus"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E6_STAGE_CLOSE_9x16_2K__final.png",
+          "job": "E6 cosmic manifestation stage close-up with dark eclipse oculus halo"
+        }
+      ],
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/014.wav",
+      "prompt": "subject_definitions: <Subject 1> is the Great Goddess Yoganidra Vishnumaya from <Picture 1>: framed in an 85mm low-angle medium close-up from upper chest to crown, with glossy collyrium-dark skin, luminous white pupilless eyes, a glowing vertical golden forehead third-eye mark, gold jhumka earrings and necklaces, unbound dark hair, starry purple-indigo silk sari, her lower-right hand raised in an open-palm Abhaya gesture at lower-left, and the glowing cyan-blue lotus held at the right edge. <Picture 2> is the close-up cosmic manifestation stage with the giant circular black-and-gold eclipse oculus behind her head. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.50-second dark mythological anime 85mm close-up of <Subject 1> addressing Brahma with calm sovereign dignity before the golden eclipse oculus, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm close-up push-in path and 5.50-second timing; <Subject 1> kajal-dark face, white pupilless eyes, vertical third-eye mark, Abhaya hand, and blue lotus from <Picture 1>. partially_preserved: <Picture 2> concentric golden mandala oculus behind her head in shallow f/1.8 depth of field. attribute_transfer: Slow golden light ripple in the oculus halo and sapphire rim light from the blue lotus. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Framed in a sharp 85mm low-angle medium close-up in front of the circular black-and-gold eclipse oculus of <Picture 2>, <Subject 1> gazes calmly down-left toward Brahma with her luminous white pupilless eyes and glowing vertical forehead third-eye mark, her open Abhaya palm raised in reassurance and the cyan-blue lotus glowing beside her left shoulder. Action in playback order: Across the 5.50-second duration (132 kept frames), <Subject 1> maintains a serene, sovereign expression with her lips closed, relaxed. From 0.00 to 1.80 seconds, her lower-right Abhaya palm steadies in a gesture of fearlessness with a soft silk rustle while her unbound dark hair floats gently in the cosmic air. From 1.80 to 4.20 seconds, a single concentric golden light ripple expands slowly outward across the circular oculus halo behind her crown accompanied by a warm, benevolent distant monsoon-cloud resonance. From 4.20 to 5.50 seconds, the cyan-blue lotus beside her shoulder shimmers with a soft sapphire chime as her luminous white eyes hold their calm downward-left gaze. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 5.50 seconds, the camera makes a slow, continuous five-percent forward push-in at 1.48 metres height with an 85mm close-up lens toward Yoganidra's face framed before the dark eclipse oculus. Diegetic sound cues: A soft silk rustle opens at 0.30 seconds as she raises her Abhaya palm slightly, a warm distant monsoon-cloud resonance rumbles gently at 1.80 seconds, and a soft sapphire chime shimmers from the blue lotus at 4.60 seconds. Ending state: At 5.50 seconds, the close-up holds on Yoganidra's serene, reassuring expression framed by the golden oculus halo. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft silk rustle opens at 0.30 seconds as she raises her Abhaya palm slightly, a warm distant monsoon-cloud resonance rumbles gently at 1.80 seconds, and a soft sapphire chime shimmers from the blue lotus at 4.60 seconds. non_diegetic_music: N/A",
+      "prompt_audio": "subject_definitions: <Subject 1> is the Great Goddess Yoganidra Vishnumaya from <Picture 1>: framed in an 85mm low-angle medium close-up from upper chest to crown, with glossy collyrium-dark skin, luminous white pupilless eyes, a glowing vertical golden forehead third-eye mark, gold jhumka earrings and necklaces, unbound dark hair, starry purple-indigo silk sari, her lower-right hand raised in an open-palm Abhaya gesture at lower-left, and the glowing cyan-blue lotus held at the right edge. <Picture 2> is the close-up cosmic manifestation stage with the giant circular black-and-gold eclipse oculus behind her head. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.50-second dark mythological anime 85mm close-up of <Subject 1> addressing Brahma with calm sovereign dignity before the golden eclipse oculus, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm close-up push-in path and 5.50-second timing; <Subject 1> kajal-dark face, white pupilless eyes, vertical third-eye mark, Abhaya hand, and blue lotus from <Picture 1>. partially_preserved: <Picture 2> concentric golden mandala oculus behind her head in shallow f/1.8 depth of field. attribute_transfer: Slow golden light ripple in the oculus halo and sapphire rim light from the blue lotus. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Framed in a sharp 85mm low-angle medium close-up in front of the circular black-and-gold eclipse oculus of <Picture 2>, <Subject 1> gazes calmly down-left toward Brahma with her luminous white pupilless eyes and glowing vertical forehead third-eye mark, her open Abhaya palm raised in reassurance and the cyan-blue lotus glowing beside her left shoulder. Action in playback order: From 0.00 to 0.40 seconds, <Subject 1> gazes calmly down-left with her lips closed, relaxed as her lower-right Abhaya palm steadies with a soft silk rustle. From 0.40 to 4.65 seconds, <Subject 1> addresses Brahma with calm sovereign dignity, speaking with natural lip movements synchronized while a concentric golden light ripple expands slowly across the circular oculus halo behind her crown accompanied by a warm, benevolent distant monsoon-cloud resonance and gentle hair drift. From 4.65 to 5.50 seconds, her lips return smoothly to a calm closed state as the cyan-blue lotus beside her shoulder shimmers with a soft sapphire chime. Mouth and expression lock: speaking with natural lip movements synchronized. Camera behaviour: From 0.00 to 5.50 seconds, the camera makes a slow, continuous five-percent forward push-in at 1.48 metres height with an 85mm close-up lens toward Yoganidra's face framed before the dark eclipse oculus. Diegetic sound cues: A soft silk rustle opens at 0.30 seconds as she raises her Abhaya palm slightly, a warm distant monsoon-cloud resonance rumbles gently at 1.80 seconds, and a soft sapphire chime shimmers from the blue lotus at 4.60 seconds. Ending state: At 5.50 seconds, the close-up holds on Yoganidra's serene, reassuring expression framed by the golden oculus halo. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Soft natural ambience only. non_diegetic_music: N/A",
+      "camera_sentence": "From 0.00 to 5.50 seconds, the camera makes a slow, continuous five-percent forward push-in at 1.48 metres height with an 85mm close-up lens toward Yoganidra's face framed before the dark eclipse oculus.",
+      "soundscape": "Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft silk rustle opens at 0.30 seconds as she raises her Abhaya palm slightly, a warm distant monsoon-cloud resonance rumbles gently at 1.80 seconds, and a soft sapphire chime shimmers from the blue lotus at 4.60 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 85mm close-up push-in path and 5.50-second timing",
+          "<Subject 1> kajal-dark face, white pupilless eyes, vertical third-eye mark, Abhaya hand, and blue lotus from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> concentric golden mandala oculus behind her head in shallow f/1.8 depth of field"
+        ],
+        "attribute_transfer": [
+          "Slow golden light ripple in the oculus halo and sapphire rim light from the blue lotus"
+        ],
+        "weak_reference": [
+          "<Video 1> magenta stand-in replaced by Yoganidra's close-up portrait"
+        ]
+      },
+      "qc_focus": [
+        "Pilot unit for Mode K vs Mode S lip-sync comparison (head_px_est 275.3 px)",
+        "Luminous white pupilless eyes and vertical golden third-eye mark stay locked",
+        "Dignified calm expression without exaggerated jaw distortion",
+        "Down-left eyeline toward Brahma"
+      ],
+      "risk": "low",
+      "risk_note": "Ideal close-up speaking test unit (head_px_est 275.3 px, single face); selected as Pilot P2/P3 unit to benchmark Mode KS vs Mode K audio sync."
+    },
+    {
+      "unit_id": "015A",
+      "location_id": "E6_STAGE_SIDE",
+      "kept_frames": 84,
+      "render_frames": 107,
+      "characters": [
+        "BRAHMA"
+      ],
+      "reference_video": "clips_v2/015A.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_BRAHMA_HEAD_PROPS_native__final.png",
+          "job": "Brahma four-headed close-up with joined lower hands looking earnestly upward-right"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E6_STAGE_SIDE_9x16_2K__final.png",
+          "job": "E6 cosmic manifestation stage side colonnade background"
+        }
+      ],
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/015A.wav",
+      "prompt": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the four-headed golden-skinned Creator in an 85mm high-angle medium close-up with three visible white-bearded faces, ornate golden kirita crowns, cream-white silk shawl, upper hands holding a rolled scroll and blue lotus at the frame margins, and lower palms pressed together near his chin, looking earnestly upward-right toward Yoganidra. <Picture 2> is the side colonnade of the cosmic manifestation stage with vertical gold light columns. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 3.50-second dark mythological anime high-angle 85mm close-up of <Subject 1> making the first half of his earnest plea to Yoganidra (Part 1 of continuous action block 015AB), following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm high-angle push-in path and 3.50-second (84 kept frames) timing; <Subject 1> three visible crowned faces, white beards, joined lower palms, scroll, and blue lotus from <Picture 1>. partially_preserved: <Picture 2> golden light columns and dark obsidian colonnade in shallow f/1.8 bokeh. attribute_transfer: Cyan and violet starlight from Yoganidra above shimmering across Brahma's upturned faces. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Inside the golden-lit obsidian colonnade of <Picture 2>, seen from a high 85mm angle matching Yoganidra's downward perspective, <Subject 1> stands in close-up with his lower palms pressed together near his chin and his three visible crowned faces looking earnestly upward-right. Action in playback order: This shot forms the first half of one continuous action sentence that continues directly into Unit 015B across all 3.50 seconds (84 kept frames). From 0.00 to 1.80 seconds, <Subject 1> lifts his joined lower palms slightly closer to his chin with a soft silk shawl rustle while his central brow creases in earnest supplication and all his mouths remain lips closed, relaxed. From 1.80 to 3.50 seconds, cool cyan-and-violet starlight from the Goddess above shimmers softly across his golden crowns and white beards with a gentle starlight chime as he holds his upward-right gaze into the cut to Unit 015B. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 3.50 seconds, the camera makes a slow four-percent forward push-in at 1.45 metres height with an 85mm close-up lens toward Brahma's upturned faces. Diegetic sound cues: A soft silk shawl rustle opens at 0.20 seconds as Brahma lifts his joined palms toward his chin, followed by a gentle golden-cyan starlight shimmer across his crowns at 2.20 seconds. Ending state: At 3.50 seconds, the shot ends mid-plea on Brahma's earnest upturned faces looking upward-right. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft silk shawl rustle opens at 0.20 seconds as Brahma lifts his joined palms toward his chin, followed by a gentle golden-cyan starlight shimmer across his crowns at 2.20 seconds. non_diegetic_music: N/A",
+      "prompt_audio": "subject_definitions: <Subject 1> is Lord Brahma from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): the four-headed golden-skinned Creator in an 85mm high-angle medium close-up with three visible white-bearded faces, ornate golden kirita crowns, cream-white silk shawl, upper hands holding a rolled scroll and blue lotus at the frame margins, and lower palms pressed together near his chin, looking earnestly upward-right toward Yoganidra. <Picture 2> is the side colonnade of the cosmic manifestation stage with vertical gold light columns. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 3.50-second dark mythological anime high-angle 85mm close-up of <Subject 1> making the first half of his earnest plea to Yoganidra (Part 1 of continuous action block 015AB), following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm high-angle push-in path and 3.50-second (84 kept frames) timing; <Subject 1> three visible crowned faces, white beards, joined lower palms, scroll, and blue lotus from <Picture 1>. partially_preserved: <Picture 2> golden light columns and dark obsidian colonnade in shallow f/1.8 bokeh. attribute_transfer: Cyan and violet starlight from Yoganidra above shimmering across Brahma's upturned faces. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Inside the golden-lit obsidian colonnade of <Picture 2>, seen from a high 85mm angle matching Yoganidra's downward perspective, <Subject 1> stands in close-up with his lower palms pressed together near his chin and his three visible crowned faces looking earnestly upward-right. Action in playback order: This shot forms the first half of one continuous spoken plea that continues directly into Unit 015B across all 3.50 seconds (84 kept frames). From 0.20 to 3.00 seconds, <Subject 1> lifts his joined lower palms slightly closer to his chin with a soft silk shawl rustle while his central face delivers the opening half of his plea, speaking with natural lip movements synchronized as his brow creases in earnest supplication. From 3.00 to 3.50 seconds, cool cyan-and-violet starlight from the Goddess above shimmers softly across his golden crowns and white beards with a gentle starlight chime as the continuous sentence bridges directly into Unit 015B. Mouth and expression lock: speaking with natural lip movements synchronized. Camera behaviour: From 0.00 to 3.50 seconds, the camera makes a slow four-percent forward push-in at 1.45 metres height with an 85mm close-up lens toward Brahma's upturned faces. Diegetic sound cues: A soft silk shawl rustle opens at 0.20 seconds as Brahma lifts his joined palms toward his chin, followed by a gentle golden-cyan starlight shimmer across his crowns at 2.20 seconds. Ending state: At 3.50 seconds, the shot ends mid-plea on Brahma's earnest upturned faces looking upward-right. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Soft natural ambience only. non_diegetic_music: N/A",
+      "camera_sentence": "From 0.00 to 3.50 seconds, the camera makes a slow four-percent forward push-in at 1.45 metres height with an 85mm close-up lens toward Brahma's upturned faces.",
+      "soundscape": "Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft silk shawl rustle opens at 0.20 seconds as Brahma lifts his joined palms toward his chin, followed by a gentle golden-cyan starlight shimmer across his crowns at 2.20 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 85mm high-angle push-in path and 3.50-second (84 kept frames) timing",
+          "<Subject 1> three visible crowned faces, white beards, joined lower palms, scroll, and blue lotus from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> golden light columns and dark obsidian colonnade in shallow f/1.8 bokeh"
+        ],
+        "attribute_transfer": [
+          "Cyan and violet starlight from Yoganidra above shimmering across Brahma's upturned faces"
+        ],
+        "weak_reference": [
+          "<Video 1> orange bowing capsule replaced by Brahma's upturned close-up"
+        ]
+      },
+      "qc_focus": [
+        "Pilot P4 unit testing 4-headed Brahma speaking in close-up (head_px_est 221.7 px)",
+        "Upward-right eyeline matches Unit 014/015B downward-left eyeline",
+        "Continuous action handoff into Unit 015B",
+        "All 3 visible faces and crowns remain locked"
+      ],
+      "risk": "medium",
+      "risk_note": "Pilot P4 unit (head_px_est 221.7 px); tests how H3 handles lip-sync on four-headed Brahma when only the central face should articulate."
+    },
+    {
+      "unit_id": "015B",
+      "location_id": "E6_STAGE_CLOSE",
+      "kept_frames": 72,
+      "render_frames": 107,
+      "characters": [
+        "YOGANIDRA"
+      ],
+      "reference_video": "clips_v2/015B.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+          "job": "Yoganidra close-up face and glowing cyan-blue lotus looking down-left"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E6_STAGE_CLOSE_9x16_2K__final.png",
+          "job": "E6 cosmic manifestation stage close-up oculus background"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": "unit_audio/en/015AB.wav",
+      "prompt": "subject_definitions: <Subject 1> is the Great Goddess Yoganidra Vishnumaya from <Picture 1>: framed in a tight 85mm close-up with glossy collyrium-dark skin, luminous white pupilless eyes, glowing vertical golden forehead third-eye mark, unbound dark hair, gold jewellery, and the glowing cyan-blue lotus held near her left shoulder. <Picture 2> is the close cosmic manifestation stage with the circular black-and-gold eclipse oculus behind her head. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 3.00-second dark mythological anime 85mm close-up of <Subject 1> listening in solemn acceptance as her blue lotus brightens (Part 2 of continuous action block 015AB), following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm close-up push-in path and 3.00-second (72 kept frames) timing; <Subject 1> kajal-dark face, white pupilless eyes, vertical third-eye mark, and blue lotus from <Picture 1>. partially_preserved: <Picture 2> circular golden eclipse oculus in shallow f/1.8 depth of field. attribute_transfer: Rising sapphire light particles from the blue lotus illuminating her cheek. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Completing the continuous sentence of action begun in Unit 015A, <Subject 1> fills the tight 85mm close-up frame before the golden eclipse oculus of <Picture 2>, looking calmly down-left toward Brahma with her luminous white pupilless eyes and her lips closed, relaxed as she listens to the conclusion of his plea. Action in playback order: This shot forms the second half of the continuous 015AB action block across all 3.00 seconds (72 kept frames). From 0.00 to 1.60 seconds, as <Subject 1> listens to Brahma's off-screen words with her lips closed, relaxed, the cyan-blue lotus held near her shoulder brightens with a soft sapphire hum, casting cool cyan highlights across her glossy kajal-dark jawline. From 1.60 to 3.00 seconds, fine sapphire light particles rise gently from the lotus petals with a clear crystalline chime while her vertical golden forehead third-eye mark and white pupilless eyes glow softly in solemn acceptance, inclining her head by a fraction in silent assent. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 3.00 seconds, the camera makes a slow four-percent forward push-in at 1.52 metres height with an 85mm close-up lens toward Yoganidra's face and the glowing blue lotus beside her shoulder. Diegetic sound cues: A soft sapphire light pulse hums from the blue lotus at 0.50 seconds as Brahma's off-screen plea concludes, followed by a clear crystalline chime of divine acceptance at 2.10 seconds. Ending state: At 3.00 seconds, the close-up holds on Yoganidra's radiant eyes and brightening blue lotus ready to speak her vow in Unit 016A. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft sapphire light pulse hums from the blue lotus at 0.50 seconds as Brahma's off-screen plea concludes, followed by a clear crystalline chime of divine acceptance at 2.10 seconds. non_diegetic_music: N/A",
+      "prompt_audio": "subject_definitions: <Subject 1> is the Great Goddess Yoganidra Vishnumaya from <Picture 1>: framed in a tight 85mm close-up with glossy collyrium-dark skin, luminous white pupilless eyes, glowing vertical golden forehead third-eye mark, unbound dark hair, gold jewellery, and the glowing cyan-blue lotus held near her left shoulder. <Picture 2> is the close cosmic manifestation stage with the circular black-and-gold eclipse oculus behind her head. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 3.00-second dark mythological anime 85mm close-up of <Subject 1> listening in solemn acceptance as her blue lotus brightens (Part 2 of continuous action block 015AB), following <Video 1>. retention_analysis: fully_preserved: <Video 1> 85mm close-up push-in path and 3.00-second (72 kept frames) timing; <Subject 1> kajal-dark face, white pupilless eyes, vertical third-eye mark, and blue lotus from <Picture 1>. partially_preserved: <Picture 2> circular golden eclipse oculus in shallow f/1.8 depth of field. attribute_transfer: Rising sapphire light particles from the blue lotus illuminating her cheek. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Completing the continuous sentence of action begun in Unit 015A, <Subject 1> fills the tight 85mm close-up frame before the golden eclipse oculus of <Picture 2>, looking calmly down-left toward Brahma with her luminous white pupilless eyes and her lips closed, relaxed as she listens to the conclusion of his plea. Action in playback order: This shot forms the second half of the continuous 015AB action block across all 3.00 seconds (72 kept frames). When conditioned on the shared 015AB audio clip in an audio-mode test, <Subject 1> receives the concluding phrase of the plea with natural lip movements synchronized or calm receptive stillness while the cyan-blue lotus held near her shoulder brightens with a soft sapphire hum. From 1.60 to 3.00 seconds, fine sapphire light particles rise gently from the lotus petals with a clear crystalline chime while her vertical golden forehead third-eye mark and white pupilless eyes glow softly in solemn acceptance. Mouth and expression lock: speaking with natural lip movements synchronized. Camera behaviour: From 0.00 to 3.00 seconds, the camera makes a slow four-percent forward push-in at 1.52 metres height with an 85mm close-up lens toward Yoganidra's face and the glowing blue lotus beside her shoulder. Diegetic sound cues: A soft sapphire light pulse hums from the blue lotus at 0.50 seconds as Brahma's off-screen plea concludes, followed by a clear crystalline chime of divine acceptance at 2.10 seconds. Ending state: At 3.00 seconds, the close-up holds on Yoganidra's radiant eyes and brightening blue lotus ready to speak her vow in Unit 016A. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft sapphire light pulse hums from the blue lotus at 0.50 seconds as Brahma's off-screen plea concludes, followed by a clear crystalline chime of divine acceptance at 2.10 seconds. non_diegetic_music: N/A",
+      "camera_sentence": "From 0.00 to 3.00 seconds, the camera makes a slow four-percent forward push-in at 1.52 metres height with an 85mm close-up lens toward Yoganidra's face and the glowing blue lotus beside her shoulder.",
+      "soundscape": "Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A soft sapphire light pulse hums from the blue lotus at 0.50 seconds as Brahma's off-screen plea concludes, followed by a clear crystalline chime of divine acceptance at 2.10 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 85mm close-up push-in path and 3.00-second (72 kept frames) timing",
+          "<Subject 1> kajal-dark face, white pupilless eyes, vertical third-eye mark, and blue lotus from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> circular golden eclipse oculus in shallow f/1.8 depth of field"
+        ],
+        "attribute_transfer": [
+          "Rising sapphire light particles from the blue lotus illuminating her cheek"
+        ],
+        "weak_reference": [
+          "<Video 1> magenta stand-in replaced by Yoganidra's close-up portrait"
+        ]
+      },
+      "qc_focus": [
+        "In the final edit Yoganidra is the listener while Brahma finishes speaking off-screen, so use the closed-mouth render (`audio_mode: none` / `015B.txt`)",
+        "Eyeline down-left matches Unit 015A upward-right",
+        "Sapphire lotus glow builds cleanly into Unit 016A",
+        "Sharp 293.4 px head detail"
+      ],
+      "risk": "low",
+      "risk_note": "Unit 015B is flagged `speaking: true` in `015B.json` because it shares label `015AB`, but visually Yoganidra is listening to off-screen Brahma; default `audio_mode` to `none` so Yoganidra does not mouth Brahma's voice."
+    },
+    {
+      "unit_id": "016A",
+      "location_id": "E6_STAGE_HOLD",
+      "kept_frames": 120,
+      "render_frames": 124,
+      "characters": [
+        "YOGANIDRA"
+      ],
+      "reference_video": "clips_v2/016A.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "YOGANIDRA_MASTER_FROZEN_v2__final.png",
+          "job": "Yoganidra four-armed sovereign goddess on violet lion with sword and blue lotus"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E6_STAGE_HOLD_9x16_2K__final.png",
+          "job": "E6 cosmic manifestation stage medium-wide hero background"
+        }
+      ],
+      "audio_mode": "S",
+      "audio_file": "unit_audio/en/016A.wav",
+      "prompt": "subject_definitions: <Subject 1> is the Great Goddess Yoganidra Vishnumaya from <Picture 1>: the tall, glossy collyrium-dark four-armed goddess with luminous white pupilless eyes, vertical golden forehead third-eye mark, voluminous unbound dark hair, gold jewellery, and starry purple-indigo silk sari seated side-saddle on her massive violet nebula-maned lion, with all four arms clearly visible holding the flaming crimson-magenta curved sword in her upper-right hand, the glowing cyan-blue lotus in her upper-left hand, her lower-right hand in upright open-palm Abhaya gesture, and her lower-left hand in downward open-palm Varada gesture. <Picture 2> is the cosmic manifestation stage with vertical columns of gold light and concentric mandala rings. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.00-second dark mythological anime 35mm medium-wide hero shot of four-armed <Subject 1> on her lion delivering her solemn vow in the cosmic stage, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 35mm medium-wide push-in path and 5.00-second (120 kept frames) timing; <Subject 1> four arms, sword, blue lotus, white pupilless eyes, third-eye mark, unbound hair, and lion from <Picture 1>. partially_preserved: <Picture 2> vertical gold light columns and dark mandala disc. attribute_transfer: Radiant sapphire-and-gold aura flare during her vow transitioning to a chill wind breath at 4.60s. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: In a 35mm medium-wide hero framing inside <Picture 2>, <Subject 1> sits regally side-saddle on her violet nebula-maned lion at the centre of the stage (elevated at base_z=0.20 m, height=2.60 m), with all four arms, her flaming sword, and her glowing blue lotus completely visible inside the frame. Action in playback order: Across the 5.00-second duration (120 kept frames), <Subject 1> holds her sovereign posture with her lips closed, relaxed. From 0.00 to 2.20 seconds, a warm cosmic resonance blooms across the stage as the cyan-blue lotus in her upper-left hand and the golden mandala rings behind her flare brighter with sapphire-and-gold light. From 2.20 to 4.50 seconds, starry light motes rise from her purple-indigo nebula sari with a soft crystalline chime while her unbound dark hair and the lion's bioluminescent mane float gently. From 4.50 to 5.00 seconds, a sudden cold Himalayan wind breath sweeps across the foreground lens, heralding the cut back to Mount Kailash. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 5.00 seconds, the camera makes a slow, continuous six-percent forward push-in from a slightly low angle, rising from 1.10 metres to 1.15 metres with a 35mm lens toward Yoganidra seated on her lion. Diegetic sound cues: A warm cosmic vow resonance blooms at 0.30 seconds, sapphire light chimes from the blue lotus at 2.20 seconds, and a sudden cold Himalayan mountain wind gust sweeps in at 4.60 seconds to bridge into the final cut. Ending state: At 5.00 seconds, the medium-wide hero shot holds on Yoganidra and her lion glowing with sapphire-and-gold radiance as cold wind crosses the lens. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A warm cosmic vow resonance blooms at 0.30 seconds, sapphire light chimes from the blue lotus at 2.20 seconds, and a sudden cold Himalayan mountain wind gust sweeps in at 4.60 seconds to bridge into the final cut. non_diegetic_music: N/A",
+      "prompt_audio": "subject_definitions: <Subject 1> is the Great Goddess Yoganidra Vishnumaya from <Picture 1>: the tall, glossy collyrium-dark four-armed goddess with luminous white pupilless eyes, vertical golden forehead third-eye mark, voluminous unbound dark hair, gold jewellery, and starry purple-indigo silk sari seated side-saddle on her massive violet nebula-maned lion, with all four arms clearly visible holding the flaming crimson-magenta curved sword in her upper-right hand, the glowing cyan-blue lotus in her upper-left hand, her lower-right hand in upright open-palm Abhaya gesture, and her lower-left hand in downward open-palm Varada gesture. <Picture 2> is the cosmic manifestation stage with vertical columns of gold light and concentric mandala rings. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 5.00-second dark mythological anime 35mm medium-wide hero shot of four-armed <Subject 1> on her lion delivering her solemn vow in the cosmic stage, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 35mm medium-wide push-in path and 5.00-second (120 kept frames) timing; <Subject 1> four arms, sword, blue lotus, white pupilless eyes, third-eye mark, unbound hair, and lion from <Picture 1>. partially_preserved: <Picture 2> vertical gold light columns and dark mandala disc. attribute_transfer: Radiant sapphire-and-gold aura flare during her vow transitioning to a chill wind breath at 4.60s. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: In a 35mm medium-wide hero framing inside <Picture 2>, <Subject 1> sits regally side-saddle on her violet nebula-maned lion at the centre of the stage (elevated at base_z=0.20 m, height=2.60 m), with all four arms, her flaming sword, and her glowing blue lotus completely visible inside the frame. Action in playback order: From 0.00 to 0.30 seconds, <Subject 1> sits in sovereign stillness on her lion with her lips closed, relaxed. From 0.30 to 3.90 seconds, <Subject 1> delivers her solemn promise, speaking with natural lip movements synchronized while a warm cosmic resonance blooms and the cyan-blue lotus in her upper-left hand flares brighter with sapphire light and a soft crystalline chime, keeping all four arms steady and uncropped. From 3.90 to 5.00 seconds, her lips return to a calm closed state as a sudden cold Himalayan wind breath sweeps across the foreground lens, heralding the cut back to Mount Kailash. Mouth and expression lock: speaking with natural lip movements synchronized. Camera behaviour: From 0.00 to 5.00 seconds, the camera makes a slow, continuous six-percent forward push-in from a slightly low angle, rising from 1.10 metres to 1.15 metres with a 35mm lens toward Yoganidra seated on her lion. Diegetic sound cues: A warm cosmic vow resonance blooms at 0.30 seconds, sapphire light chimes from the blue lotus at 2.20 seconds, and a sudden cold Himalayan mountain wind gust sweeps in at 4.60 seconds to bridge into the final cut. Ending state: At 5.00 seconds, the medium-wide hero shot holds on Yoganidra and her lion glowing with sapphire-and-gold radiance as cold wind crosses the lens. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Soft natural ambience only. non_diegetic_music: N/A",
+      "camera_sentence": "From 0.00 to 5.00 seconds, the camera makes a slow, continuous six-percent forward push-in from a slightly low angle, rising from 1.10 metres to 1.15 metres with a 35mm lens toward Yoganidra seated on her lion.",
+      "soundscape": "Sound effects only: Deep cosmic manifestation stage resonance with a calm velvet air hum. A warm cosmic vow resonance blooms at 0.30 seconds, sapphire light chimes from the blue lotus at 2.20 seconds, and a sudden cold Himalayan mountain wind gust sweeps in at 4.60 seconds to bridge into the final cut.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 35mm medium-wide push-in path and 5.00-second (120 kept frames) timing",
+          "<Subject 1> four arms, sword, blue lotus, white pupilless eyes, third-eye mark, unbound hair, and lion from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> vertical gold light columns and dark mandala disc"
+        ],
+        "attribute_transfer": [
+          "Radiant sapphire-and-gold aura flare during her vow transitioning to a chill wind breath at 4.60s"
+        ],
+        "weak_reference": [
+          "<Video 1> magenta capsule-on-box stand-in replaced completely by Yoganidra on her lion"
+        ]
+      },
+      "qc_focus": [
+        "PILOT P1 UNIT: verify zero magenta capsule/box/grid leakage",
+        "All 4 arms, sword, and blue lotus remain intact and uncropped",
+        "Check face and lip-sync readability at 103.2 px head height (35mm lens)",
+        "Camera amplitude ratio logged against 6% planned push-in"
+      ],
+      "risk": "high",
+      "risk_note": "Primary Colab Pilot P1 unit: tests four-arm anatomy stability, GODDESS_LION box replacement, and speaking face clarity at 103.2 px head height."
+    },
+    {
+      "unit_id": "016B",
+      "location_id": "E1_LOW_HOLD",
+      "kept_frames": 84,
+      "render_frames": 107,
+      "characters": [
+        "SHIVA"
+      ],
+      "reference_video": "clips_v2/016B.mp4",
+      "reference_images": [
+        {
+          "slot": "Picture 1",
+          "file": "SHEET_SHIVA_FACE_PROPS_native__final.png",
+          "job": "Shiva extreme close-up meditating face with sealed eyes, vibhuti ash stripes, and dormant third eye"
+        },
+        {
+          "slot": "Picture 2",
+          "file": "ENV_E1_KAILASH_LOW_HOLD_9x16_2K__final.png",
+          "job": "E1 Mount Kailash cold midnight snow peak low-hold background"
+        }
+      ],
+      "audio_mode": "none",
+      "audio_file": null,
+      "prompt": "subject_definitions: <Subject 1> is Lord Shiva from <Picture 1> (a character look reference sheet; its labels and text never appear in the video): framed in a tight close-up on his calm slate-blue face with sealed eyelids, lips closed, relaxed, three horizontal white vibhuti ash stripes across his forehead, a calm dormant vertical third-eye seam with zero spark, a silver crescent moon on the left of his dark matted topknot, a dim soft-focus cyan water arc on the upper-right, and the green cobra resting at his neck. <Picture 2> is the freezing midnight snow summit of Mount Kailash under a starry indigo sky. <Video 1> is the source reference video for camera path, layout, staging, and timing. summary: [reference generation] A 3.50-second dark mythological anime 100mm extreme close-up of <Subject 1>'s motionless meditating face on Mount Kailash, pushing in for 2.00 seconds and holding static to the final frame, following <Video 1>. retention_analysis: fully_preserved: <Video 1> 100mm push-in to frame 48 (2.00s) and static hold to 3.50s (84 kept frames); <Subject 1> sealed eyelids, closed lips, three ash stripes, and dormant third-eye seam from <Picture 1>. partially_preserved: <Picture 2> cold indigo-cyan snow peak in deep f/1.8 background bokeh. attribute_transfer: Cold 3500K cyan rim light contrasting sharply against Unit 016A's warm gold. weak_reference: <Video 1> surface tones and marker colours, which are not carried into the picture. detailed_description: 2D-animated, dark mythological anime style (Solo Leveling / Demon Slayer / Jujutsu Kaisen influence), cel-shaded, hand-drawn line weight, painted multi-plane depth. Video 1 is a plain grey Blender previs: it defines camera path, layout, staging and timing only. Picture 1 defines the character identity and costume. Picture 2 defines the environment and style. The characters' own subtle movements of breathing, robes, and hair come entirely from this text description. The finished picture shows only the characters of the reference pictures in their environment, with a clean painted floor and background. [Shot 1] Opening scene: Hard-cutting from the warm golden stage to the freezing midnight snow peak of <Picture 2>, <Subject 1>'s slate-blue face fills the tight close-up frame with his eyelids sealed shut, his lips closed, relaxed, three white vibhuti ash stripes across his brow, and his vertical third-eye mark completely dormant. Action in playback order: Across the entire 3.50-second duration (84 kept frames), <Subject 1>'s face, sealed eyelids, and dormant third-eye mark remain as motionless as frozen stone with his lips closed, relaxed. From 0.00 to 2.00 seconds (frames 0 to 48), as the camera completes its subtle three-percent push-in, a cold glacial resonance and desolate Himalayan wind whisper softly while fine snow crystals drift slowly across the foreground bokeh and the dim cyan water arc in the upper-right background stays softly out of focus. From 2.00 to 3.50 seconds (frames 48 to 84), the camera holds completely static on his unchanged, impenetrable meditative expression as the wind fades into quiet crystalline stillness. Mouth and expression lock: lips closed, relaxed. Camera behaviour: From 0.00 to 2.00 seconds, the camera makes a slow three-percent forward push-in at 1.38 metres height with a 100mm telephoto lens toward Shiva's meditating face, and from 2.00 to 3.50 seconds the camera locks into a completely static hold. Diegetic sound cues: A cold glacial sub-bass thud lands on the cut at 0.10 seconds, a desolate high-altitude Himalayan wind whispers softly across the snow peak through 2.00 seconds, and quiet crystalline frost settles into stillness through 3.50 seconds. Ending state: At 3.50 seconds, the reel ends on a static close-up hold of Shiva's sealed eyes and dormant forehead mark in absolute stillness. Visual craft and lighting continuity: painted multi-plane depth separates the soft-focus far background, two-tone cel-shaded midground architecture, and crisp hand-drawn ink contours on the foreground character, maintaining a deep indigo shadow floor between three and six IRE with consistent colour temperature and stable anatomical proportions across every frame. overall_soundscape: Sound effects only: Cold high-altitude Himalayan night air across silent snow crags. A cold glacial sub-bass thud lands on the cut at 0.10 seconds, a desolate high-altitude Himalayan wind whispers softly across the snow peak through 2.00 seconds, and quiet crystalline frost settles into stillness through 3.50 seconds. non_diegetic_music: N/A",
+      "prompt_audio": null,
+      "camera_sentence": "From 0.00 to 2.00 seconds, the camera makes a slow three-percent forward push-in at 1.38 metres height with a 100mm telephoto lens toward Shiva's meditating face, and from 2.00 to 3.50 seconds the camera locks into a completely static hold.",
+      "soundscape": "Sound effects only: Cold high-altitude Himalayan night air across silent snow crags. A cold glacial sub-bass thud lands on the cut at 0.10 seconds, a desolate high-altitude Himalayan wind whispers softly across the snow peak through 2.00 seconds, and quiet crystalline frost settles into stillness through 3.50 seconds.",
+      "retention_analysis": {
+        "fully_preserved": [
+          "<Video 1> 100mm push-in to frame 48 (2.00s) and static hold to 3.50s (84 kept frames)",
+          "<Subject 1> sealed eyelids, closed lips, three ash stripes, and dormant third-eye seam from <Picture 1>"
+        ],
+        "partially_preserved": [
+          "<Picture 2> cold indigo-cyan snow peak in deep f/1.8 background bokeh"
+        ],
+        "attribute_transfer": [
+          "Cold 3500K cyan rim light contrasting sharply against Unit 016A's warm gold"
+        ],
+        "weak_reference": [
+          "<Video 1> cyan capsule stand-in replaced by Shiva's close-up face"
+        ]
+      },
+      "qc_focus": [
+        "Dormant third-eye mark with ZERO spark or glow",
+        "Camera locks static at frame 48 (2.00s) through frame 84 (3.50s)",
+        "Check 100mm framing on Blender Frame 1 (head_px_est 350.1 px; NEXT_STEPS notes L100 100mm option if topknot clips)",
+        "Eyes and lips closed, relaxed"
+      ],
+      "risk": "low",
+      "risk_note": "Tight 100mm close-up (head_px_est 350.1 px); in Blender Frame 1 check whether 100mm clips the crescent moon on his topknot (owner approved the 100mm lens on the contact sheet)."
+    }
+  ]
+}

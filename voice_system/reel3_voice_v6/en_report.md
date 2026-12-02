@@ -1,0 +1,62 @@
+# Reel 3 voice takes, EN
+
+over_s = trimmed_s - window_s (positive = the take is longer than its window).
+
+| unit | speaker | model | speed | take | duration_s | trimmed_s | window_s | over_s | speed_supported | file |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 001 | Narrator | eleven_v4 | default | 1 | 6.24 | 6.24 | 6.8 | -0.56 | n/a | reel3_voice_v6\en\001_t1.mp3 |
+| 001 | Narrator | eleven_v4 | default | 2 | 6.24 | 6.24 | 6.8 | -0.56 | n/a | reel3_voice_v6\en\001_t2.mp3 |
+| 002S | Narrator | eleven_v4 | default | 1 | 3.92 | 3.92 | 4.1 | -0.18 | n/a | reel3_voice_v6\en\002S_t1.mp3 |
+| 002S | Narrator | eleven_v4 | default | 2 | 4.0 | 4.0 | 4.1 | -0.1 | n/a | reel3_voice_v6\en\002S_t2.mp3 |
+| 003 | Narrator | eleven_v4 | default | 1 | 4.96 | 4.96 | 4.8 | 0.16 | n/a | reel3_voice_v6\en\003_t1.mp3 |
+| 003 | Narrator | eleven_v4 | default | 2 | 4.8 | 4.8 | 4.8 | 0.0 | n/a | reel3_voice_v6\en\003_t2.mp3 |
+| 004 | Narrator | eleven_v4 | default | 1 | 5.28 | 5.28 | 8.8 | -3.52 | n/a | reel3_voice_v6\en\004_t1.mp3 |
+| 004 | Narrator | eleven_v4 | default | 2 | 5.28 | 5.28 | 8.8 | -3.52 | n/a | reel3_voice_v6\en\004_t2.mp3 |
+| 005 | Narrator | eleven_v4 | default | 1 | 5.52 | 5.306 | 5.8 | -0.494 | n/a | reel3_voice_v6\en\005_t1.mp3 |
+| 005 | Narrator | eleven_v4 | default | 2 | 5.6 | 5.6 | 5.8 | -0.2 | n/a | reel3_voice_v6\en\005_t2.mp3 |
+| 006R | Narrator | eleven_v4 | default | 1 | 3.12 | 3.12 | 3.4 | -0.28 | n/a | reel3_voice_v6\en\006R_t1.mp3 |
+| 006R | Narrator | eleven_v4 | default | 2 | 3.12 | 3.12 | 3.4 | -0.28 | n/a | reel3_voice_v6\en\006R_t2.mp3 |
+| 006S | Brahma | eleven_multilingual_v2 | 1.0 | 1 | 1.625 | 1.625 | 3.4 | -1.775 | True | reel3_voice_v6\en\006S_t1.mp3 |
+| 006S | Brahma | eleven_multilingual_v2 | 1.0 | 2 | 1.625 | 1.625 | 3.4 | -1.775 | True | reel3_voice_v6\en\006S_t2.mp3 |
+| 008A | Narrator | eleven_v4 | default | 1 | 3.68 | 3.68 | 4.8 | -1.12 | n/a | reel3_voice_v6\en\008A_t1.mp3 |
+| 008A | Narrator | eleven_v4 | default | 2 | 3.68 | 3.68 | 4.8 | -1.12 | n/a | reel3_voice_v6\en\008A_t2.mp3 |
+| 008B | Narrator | eleven_v4 | default | 1 | 4.64 | 4.64 | 4.1 | 0.54 | n/a | reel3_voice_v6\en\008B_t1.mp3 |
+| 008B | Narrator | eleven_v4 | default | 2 | 4.48 | 4.48 | 4.1 | 0.38 | n/a | reel3_voice_v6\en\008B_t2.mp3 |
+| 009 | Narrator | eleven_v4 | default | 1 | 3.76 | 3.76 | 4.1 | -0.34 | n/a | reel3_voice_v6\en\009_t1.mp3 |
+| 009 | Narrator | eleven_v4 | default | 2 | 3.84 | 3.84 | 4.1 | -0.26 | n/a | reel3_voice_v6\en\009_t2.mp3 |
+| 010 | Narrator | eleven_v4 | default | 1 | 4.88 | 4.88 | 4.8 | 0.08 | n/a | reel3_voice_v6\en\010_t1.mp3 |
+| 010 | Narrator | eleven_v4 | default | 2 | 4.96 | 4.96 | 4.8 | 0.16 | n/a | reel3_voice_v6\en\010_t2.mp3 |
+| 011 | Brahma | eleven_multilingual_v2 | 1.15 | 1 | 1.765 | 1.765 | 4.0 | -2.235 | True | reel3_voice_v6\en\011_t1.mp3 |
+| 011 | Brahma | eleven_multilingual_v2 | 1.15 | 2 | 1.997 | 1.997 | 4.0 | -2.003 | True | reel3_voice_v6\en\011_t2.mp3 |
+| 012A | Narrator | eleven_v4 | default | 1 | 5.6 | 5.6 | 5.5 | 0.1 | n/a | reel3_voice_v6\en\012A_t1.mp3 |
+| 012A | Narrator | eleven_v4 | default | 2 | 5.68 | 5.68 | 5.5 | 0.18 | n/a | reel3_voice_v6\en\012A_t2.mp3 |
+| 013B | Brahma | eleven_multilingual_v2 | 1.15 | 1 | 1.997 | 1.997 | 4.7 | -2.703 | True | reel3_voice_v6\en\013B_t1.mp3 |
+| 013B | Brahma | eleven_multilingual_v2 | 1.15 | 2 | 2.694 | 2.694 | 4.7 | -2.006 | True | reel3_voice_v6\en\013B_t2.mp3 |
+| 014 | Yoganidra | eleven_multilingual_v2 | 1.0 | 1 | 2.833 | 2.833 | 4.7 | -1.867 | True | reel3_voice_v6\en\014_t1.mp3 |
+| 014 | Yoganidra | eleven_multilingual_v2 | 1.0 | 2 | 2.879 | 2.879 | 4.7 | -1.821 | True | reel3_voice_v6\en\014_t2.mp3 |
+| 015A | Brahma | eleven_multilingual_v2 | 1.0 | 1 | 2.461 | 2.461 | 3.3 | -0.839 | True | reel3_voice_v6\en\015A_t1.mp3 |
+| 015A | Brahma | eleven_multilingual_v2 | 1.0 | 2 | 2.276 | 2.276 | 3.3 | -1.024 | True | reel3_voice_v6\en\015A_t2.mp3 |
+| 016A | Yoganidra | eleven_multilingual_v2 | 1.0 | 1 | 3.437 | 3.437 | 4.0 | -0.563 | True | reel3_voice_v6\en\016A_t1.mp3 |
+| 016A | Yoganidra | eleven_multilingual_v2 | 1.0 | 2 | 3.39 | 3.39 | 4.0 | -0.61 | True | reel3_voice_v6\en\016A_t2.mp3 |
+| 016B | Narrator | eleven_v4 | default | 1 | 2.32 | 2.32 | 3.4 | -1.08 | n/a | reel3_voice_v6\en\016B_t1.mp3 |
+| 016B | Narrator | eleven_v4 | default | 2 | 2.32 | 2.32 | 3.4 | -1.08 | n/a | reel3_voice_v6\en\016B_t2.mp3 |
+| 011 | Brahma | eleven_multilingual_v2 | 1.0 | 1 | 2.276 | 2.276 | 4.0 | -1.724 | True | reel3_voice_v6\en\011_t1_2.mp3 |
+| 011 | Brahma | eleven_multilingual_v2 | 1.0 | 2 | 2.322 | 2.1 | 4.0 | -1.9 | True | reel3_voice_v6\en\011_t2_2.mp3 |
+| 013B | Brahma | eleven_multilingual_v2 | 1.0 | 1 | 2.601 | 2.601 | 4.7 | -2.099 | True | reel3_voice_v6\en\013B_t1_2.mp3 |
+| 013B | Brahma | eleven_multilingual_v2 | 1.0 | 2 | 2.694 | 2.694 | 4.7 | -2.006 | True | reel3_voice_v6\en\013B_t2_2.mp3 |
+| 006S | Brahma | eleven_multilingual_v2 | 0.85 | 1 | 2.043 | 2.043 | 3.4 | -1.357 | True | reel3_voice_v6\en\006S_t1_2.mp3 |
+| 006S | Brahma | eleven_multilingual_v2 | 0.85 | 2 | 1.95 | 1.95 | 3.4 | -1.45 | True | reel3_voice_v6\en\006S_t2_2.mp3 |
+| 011 | Brahma | eleven_multilingual_v2 | 0.85 | 1 | 2.833 | 2.833 | 4.0 | -1.167 | True | reel3_voice_v6\en\011_t1_3.mp3 |
+| 011 | Brahma | eleven_multilingual_v2 | 0.85 | 2 | 2.601 | 2.601 | 4.0 | -1.399 | True | reel3_voice_v6\en\011_t2_3.mp3 |
+| 013B | Brahma | eleven_multilingual_v2 | 0.85 | 1 | 3.019 | 3.019 | 4.7 | -1.681 | True | reel3_voice_v6\en\013B_t1_3.mp3 |
+| 013B | Brahma | eleven_multilingual_v2 | 0.85 | 2 | 3.111 | 3.111 | 4.7 | -1.589 | True | reel3_voice_v6\en\013B_t2_3.mp3 |
+| 014 | Yoganidra | eleven_multilingual_v2 | 0.85 | 1 | 3.762 | 3.762 | 4.7 | -0.938 | True | reel3_voice_v6\en\014_t1_2.mp3 |
+| 014 | Yoganidra | eleven_multilingual_v2 | 0.85 | 2 | 3.715 | 3.715 | 4.7 | -0.985 | True | reel3_voice_v6\en\014_t2_2.mp3 |
+| 015A | Brahma | eleven_multilingual_v2 | 0.85 | 1 | 2.554 | 2.554 | 3.3 | -0.746 | True | reel3_voice_v6\en\015A_t1_2.mp3 |
+| 015A | Brahma | eleven_multilingual_v2 | 0.85 | 2 | 2.74 | 2.517 | 3.3 | -0.783 | True | reel3_voice_v6\en\015A_t2_2.mp3 |
+| 016A | Yoganidra | eleven_multilingual_v2 | 0.85 | 1 | 4.087 | 3.874 | 4.0 | -0.126 | True | reel3_voice_v6\en\016A_t1_2.mp3 |
+| 016A | Yoganidra | eleven_multilingual_v2 | 0.85 | 2 | 4.83 | 4.83 | 4.0 | 0.83 | True | reel3_voice_v6\en\016A_t2_2.mp3 |
+| 003 | Narrator | eleven_v4 | default | 1 | 4.88 | 4.88 | 4.8 | 0.08 | n/a | reel3_voice_v6\en\003_t1_2.mp3 |
+| 003 | Narrator | eleven_v4 | default | 2 | 4.88 | 4.88 | 4.8 | 0.08 | n/a | reel3_voice_v6\en\003_t2_2.mp3 |
+| END | Narrator | eleven_v4 | default | 1 | 4.24 | 4.24 | 4.8 | -0.56 | n/a | reel3_voice_v6\en\END_t1.mp3 |
+| END | Narrator | eleven_v4 | default | 2 | 4.08 | 4.08 | 4.8 | -0.72 | n/a | reel3_voice_v6\en\END_t2.mp3 |

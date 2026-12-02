@@ -1,0 +1,27 @@
+DRY RUN: colab usage
+DRY RUN: colab new -s reel3-all-in --gpu A100
+DRY RUN: colab exec -s reel3-all-in -f upload_NN.py (each part, 300 s limit)
+DRY RUN: colab exec -s reel3-all-in -f D:\aai work\anime_studio_merge\director\colab_batches\reel3_all_in\run.py (background)
+DRY RUN: colab ls -s reel3-all-in /content (proof within 180 s: out/ must appear, else stop)
+DRY RUN: colab exec -s reel3-all-in (list files)
+DRY RUN: colab download -s reel3-all-in /content/out/FILES.txt ...
+DRY RUN: colab stop -s reel3-all-in
+CANARY: 12 shots; --go needs --canary-proof of one shot of this manifest (a one-shot batch of that shot, same settings, then --write-canary-proof --owner-ok)
+DEADLINE: 10800 s used (owner --deadline-seconds)
+dry run printed
+DRYRUN_RC 0
+ROW_MAP written D:/aai work/anime_studio_merge/reel3_pack/results_all_in/ROW_MAP.md
+TABLE
+1|SHOT-T0-A-S1051|006A|none|sing8|1051|107|4726|006A.txt|Sound effects only: Quiet celestial hall ambience with a war|
+2|SHOT-T0-A-S1191|016A|none|sing8|1191|124|4611|016A.txt|Sound effects only: Deep cosmic manifestation stage resonanc|
+3|SHOT-T0-B-S1191|016A|KS|sing8|1191|124|4305|016A_audio.txt|Soft natural ambience only.|
+4|SHOT-T0-C-S1191|016A|AS|sing8|1191|124|4305|016A_audio.txt|Soft natural ambience only.|
+5|SHOT-T0-B-S1141|014|KS|sing8|1141|141|4234|014_audio.txt|Soft natural ambience only.|
+6|SHOT-T0-C-S1141|014|AS|sing8|1141|141|4234|014_audio.txt|Soft natural ambience only.|
+7|SHOT-T0-FL-S1141|014|AS|sing8|1141|141|4231|014_audio_presetsound.txt|The supplied soundtrack.|
+8|SHOT-T0-B-S1151|013|KS|sing8|1151|141|4723|013_audio.txt|Soft natural ambience only.|0.00 to 3.00; 3.00 to 5.15
+9|SHOT-T0-C-S1151|013|AS|sing8|1151|141|4723|013_audio.txt|Soft natural ambience only.|0.00 to 3.00; 3.00 to 5.15
+10|SHOT-T0-A-S1001|001|none|sing8|1001|141|5119|001.txt|Sound effects only: Warm golden garden air with gentle breez|
+11|SHOT-T0-REF-S1051|006A|none|sing8|1051|107|4562|006A.txt|Sound effects only: Quiet celestial hall ambience with a war|
+12|SHOT-T0-D-S1051|006A|none|pika6|1051|107|4726|006A.txt|Sound effects only: Quiet celestial hall ambience with a war|
+TOTAL_FRAMES 1539 EST_S 1154.2 LIMIT_S 10800

@@ -1,0 +1,48 @@
+{
+ "id": "011",
+ "render_frames": 124,
+ "kept_frames": 108,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  0.0,
+  -3.3,
+  1.25
+ ],
+ "cam_end": [
+  0.0,
+  -3.17,
+  1.25
+ ],
+ "target_start": [
+  0.0,
+  0.0,
+  1.2
+ ],
+ "target_end": [
+  0.0,
+  0.0,
+  1.2
+ ],
+ "lens": 85.0,
+ "lock_frame": 84,
+ "standins": [
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "KNEEL",
+   "x": 0.0,
+   "y": 0.0,
+   "height": 1.05,
+   "base_z": 0.0
+  }
+ ],
+ "dais": null,
+ "prompt_note": "Video 1 defines camera, layout and staging only; coloured capsules, boxes, grid and floor lines must never appear; the characters' own movement is described in the text.",
+ "newly_staged": false,
+ "head_px_est": 121.2,
+ "face_risk": true
+}

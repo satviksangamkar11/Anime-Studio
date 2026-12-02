@@ -1,0 +1,2 @@
+# Unit audio for the 5 speaking units (made by us, not by Gemini)
+Files (EN and HI) are cut from the frozen voice tracks to the exact unit lengths: units 011, 013 (013N narrator beat + 013B Brahma), 014, 015AB (ONE clip across units 015A and 015B), 016A. Audio windows per unit are in `inputs/blender/units_v2/<unit>.json` (field audio_window_s, seconds inside the unit; 015B shows a negative start because the sentence began in 015A). The wav files are added to the Colab run folder, not to this pack.

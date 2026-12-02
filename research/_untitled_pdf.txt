@@ -1,0 +1,867 @@
+Here is the complete technical audit and research brief for your Anime-Studio + Wan2GP + 
+MiniMax H3 devotional-anime pipeline, separating [VERIFIED] source-code and paper facts 
+from [UNVERIFIED / SPECULATION]. 
+Executive Verification of Section 6 Claims & Recent YouTube / 
+MOSS-Image Workflows 
+Claim / Question 
+Status 
+What the Code & 
+Documentation Actually Show 
+1. Can Wan2GP / MiniMax H3 
+run START-FRAME-ONLY 
+(image_prompt_type="S", no 
+image_end) on 
+minimax_h3_fl2va_pruned + 
+Pika 6-step LoRA without 
+quality loss? 
+[VERIFIED: YES] 
+In 
+WanGP/models/minimax_h3/pi
+peline.py (lines 371–384, 
+663–706), 
+_add_image_condition() and 
+prepare_keyframes() 
+dynamically append only 
+image_start (anchor="first", 
+frame_index=0, timestep=None 
+-> 0.999) when 
+image_end=None. Both 
+MiniMaxAI/MiniMax-H3 and 
+Pika-Labs/Pika-H3-Flex 
+explicitly train H3-Base-FL2VA 
+and the Pika Flex FL2VA 
+adapter on both i2va (1 
+opening frame) and fl2va (first 
++ last frame). Note: your 
+h3/compile_h3_sing8.py (lines 
+42–46) currently hardcodes 
+"Picture 2 (from Shot 1) aligns 
+with the {pf / fps:.2f}-second 
+mark" even for start-only—you 
+must strip the Picture 2 line 
+when image_end is omitted. 
+2. Does an "end strength" of 
+0.5–0.65 ("pin then flip") exist 
+in Wan2GP to soften the end 
+lock? 
+[VERIFIED: YES via 
+input_video_strength] / 
+[REFUTED: "pin then flip" is 
+ComfyUI / Viggle-only] 
+Major finding in Wan2GP: 
+WanGP/models/minimax_h3/pi
+peline.py (lines 655–697, raw 
+lines 1210–1251) has a built-in 
+end-frame softener controlled 
+by input_video_strength 
+(documented in 
+WanGP/docs/API.md): # Below 
+full strength, end images and 
+injected frames become noised 
+conditions that the video eases 
+into instead of jumping to them 
+soft_anchor_timestep = 
+
+Claim / Question 
+Status 
+What the Code & 
+Documentation Actually Show 
+float(input_video_strength) if 
+float(input_video_strength) < 
+VISUAL_COND_TIMESTEP 
+else None While image_start 
+always stays hard-pinned at 
+VISUAL_COND_TIMESTEP = 
+0.999 (packing.py line 20), 
+setting "input_video_strength": 
+0.55 to 0.65 in your shot .json 
+mixes (1 - strength) Gaussian 
+noise into image_end 
+(_prepare_condition_rows, 
+pipeline.py lines 473–485) and 
+lowers its AdaLN timestep 
+embedding 
+(_keyframe_timesteps, 
+transformer.py lines 67–75). By 
+contrast, "pin then flip" 
+(dropping keyframe tokens 
+mid-denoising) is a ComfyUI 
+custom-node trick 
+(BSG-Walter/ComfyUI-H3-Moti
+on-Context-Timeline) and 
+inside Wan2GP is hardcoded 
+only for viggle_remake 
+(VIGGLE_REMAKE_KEYFRA
+ME_UNTIL = 0.9 in viggle.py 
+line 53). 
+3. Do ComfyUI node names 
+(MiniMaxH3AddKeyframes, 
+H3 Custom Keyframes, 
+MiniMaxH3ReferenceVideoFa
+deModelPatch) apply to 
+Wan2GP? 
+[VERIFIED: COMFYUI-ONLY] Those node names come from 
+MiniMaxAI/ComfyUI-MiniMax-H
+3 and 
+BSG-Walter/ComfyUI-H3-Motio
+n-Context-Timeline. Headless 
+Wan2GP ignores ComfyUI 
+node names and uses flat 
+JSON keys in 
+minimax_h3_handler.py (lines 
+850–1034): 
+image_prompt_type, 
+video_prompt_type, 
+image_start, image_end, 
+image_end_frame_position, 
+image_refs, frames_positions, 
+and input_video_strength. 
+4. Do Wan 2.x FLF2V or VACE [VERIFIED: NO for 
+Wan-AI/Wan2.1-FLF2V-14B-72
+
+Claim / Question 
+Status 
+What the Code & 
+Documentation Actually Show 
+do better than MiniMax H3 for 
+flat-colour 2D anime? 
+single-pass audio+video; 
+YES only for spatial mask / 
+pose control] 
+0P is silent video-only (16 
+fps) and injects first/last frames 
+via dense 3D channel 
+concatenation ([z_0, 0...0, 
+z_T]), which still suffers from 
+morphing/popping when A and 
+B conflict (which is why 
+Wan-AI/Wan2.2-VACE and 
+First-Last-Frame-to-Video 
+(arXiv:2506.21565) had to add 
+explicit layout/mask 
+decoupling). Worse, community 
+benchmarks on flat-colour 2D 
+anime report that Wan 2.1 
+FLF2V 14B introduces 
+undesired 2.5D shading 
+gradients unless paired with a 
+custom 2D cel LoRA, whereas 
+MiniMax H3 natively preserves 
+flat cel fills and generates 
+lip-synced audio + video in one 
+pass at 24 fps. 
+5. Recent YouTube Tutorials 
+(Last 10 Days) & Should You 
+Switch from Google Flow 
+(Nano Banana) to 
+MOSS-Image? 
+[VERIFIED: KEEP Nano 
+Banana Pro for Keyframe A, 
+ADD MOSS-Image for B-Edits 
+/ BBox Locking] 
+Recent YouTube creator tests 
+from the last 10 
+days—including James Doss AI 
+(Nov 8, 2026), Prince does AI 
+(Nov 7, 2026), Prompt Mastery 
+(Nov 6, 2026), Loop Forge (Nov 
+1, 2026), and James Doss AI 
+on MOSS-Image (Oct 27, 
+2026)—show that "100% 
+consistency" claims rely on 
+three techniques: (1) 
+Start-frame-only (i2va) + 
+Ref2VA for single acting beats 
+(Prince does AI, Nov 7, 2026), 
+(2) MOSS-Image 
+(OpenMOSS/MOSS-Image, 
+10B Unified AR+DiT) with 
+Structured JSON + 
+Bounding-Box (bbox) 
+conditioning 
+(keep_unchanged: true on 
+background/throne while editing 
+only one character's pose) 
+
+Claim / Question 
+Status 
+What the Code & 
+Documentation Actually Show 
+(OpenMOSS/MOSS-Image, 
+Academia SD, Oct 18, 2026), 
+and (3) Viggle Remake 
+(viggle_remake) for complex 
+body arcs (Prompt Mastery, 
+Nov 6, 2026). 
+Audit of Your Repository (satviksangamkar11/Anime-Studio) & 
+Wan2GP Code 
+Every requested file across your four branches (merge-v4-universal-2026-11-07, 
+v4-architecture-2026-11-07, universal-v1.1, and main) and upstream deepbeepmeep/Wan2GP 
+(WanGP) was inspected directly: 
+●​ director/h3_director.py (main, lines 346–358): [VERIFIED] Line 346 computes 
+image_prompt_type = ("S" if start_of(shot) else "") + ("E" if end_of(shot) else "") and 
+populates s["image_start"] and s["image_end"] inside a settings_version: 2.82 dictionary 
+(flow_shift: 12, guidance_scale: 1, sliding_window_size: FRAMES_MAX = 243). It does 
+not currently emit input_video_strength (so Wan2GP defaults to 1.0, enforcing a 100% 
+hard end-frame lock), nor does it support "KFI" (middle keyframes) or "SR" / "SER" 
+(combining start/end keyframes with image_refs in Ref2VA). 
+●​ h3/compile_h3_sing8.py (merge-v4-universal-2026-11-07, lines 42–97): [VERIFIED] 
+Lines 42–46 unconditionally emit both "Picture 1 (from Shot 1) aligns with the 0.00-second 
+mark..." and "Picture 2 (from Shot 1) aligns with the {pf / fps:.2f}-second mark..." for 
+non-Ref2VA shots, and join sections with "\n\n".join(parts) (which triggers Wan2GP's 
+blank-line prompt splitter unless flattened downstream, as recorded in 
+MISTAKES_AND_LESSONS.md C6). 
+●​ h3/v4_to_h3.py (merge-v4-universal-2026-11-07, lines 144–166): [VERIFIED] In 
+_stages(), line 151 (line 153 on v4-architecture-2026-11-07) takes c.get("audio_cue") and 
+glues it directly onto the visual action_pose_expression sentence via vis = 
+f"{vis.rstrip('.')}{tail}." where tail = ", with " + " and ".join(x for x in cues if x). That exact line 
+is why "serpents hiss" was injected into the visual action stream in SHOT-008 and caused 
+the DiT to draw two cobras behind Brahma from frame 48 onward 
+(MISTAKES_AND_LESSONS.md Q3 / W9). 
+●​ h3/shot_table_spec.py (v4-architecture-2026-11-07, lines 8–56), 
+director/build_h3_batch.py, & director/run_colab_batch.py: [VERIFIED] Lattice pf = 5 
++ 17 * n (n in 6..20, 107..345 frames), VIDEO_SHIFT = {"keyframe": 6.0, "ref2va": 12.0}, 
+PNG-to-JPEG q90 conversion to stay under the Colab CLI upload ceiling, and 
+MIN_CLIP_BYTES = 50_000. 
+●​ research/OPUS_INDEPENDENT_REVIEW_2026-11-04.md, 
+DECISION_best_workflow_2026-11-05.md, W3_wan2gp_capabilities.md, 
+MISTAKES_AND_LESSONS.md, blot.md, & 
+research/SEQ_MERGED_REPORT_2026-11-09.md: [VERIFIED] All read in full. Note on 
+two repo discrepancies: (1) blot.md ends at Rule 51 (line 183), while Rule 52 (R52: visual 
+verification after trim/mux) is cited in MISTAKES_AND_LESSONS.md (line 88) but was 
+never committed to blot.md; (2) PLAN_REVIEW_TRIAGE_2026-11-10.md does not exist 
+on any pushed branch of satviksangamkar11/Anime-Studio (it appears to be an 
+
+uncommitted local file). 
+1. WHY the Inconsistency Happens on Both Sides 
+1A. Why Image Generation / Edit (Nano Banana 2.1 / Pro) Changes Unrequested 
+Things & How to Lock It 
+1.​ Global Full-Canvas Re-Tokenization without Spatial Masking ([VERIFIED]): Closed 
+API editors like Google Flow (Nano Banana 2.1 / Pro) encode the reference image into 
+semantic vision tokens and re-synthesize the entire canvas from scratch rather than 
+running pixel-locked masked inpainting (DiffEdit, arXiv:2210.11427; kv-Edit, 
+arXiv:2502.17363). Any change to a character's verb ("rises", "draws bow") alters 
+cross-attention weights across neighboring patches—turning a flat throne into a stepped 
+dais (SHOT-008) or changing 4 arms to 2 (SHOT-002). 
+2.​ How to Lock Set, Characters, and Camera Before Paying for a Video Render 
+([VERIFIED]): 
+○​ Hard Alpha-Mask Composite (0 GPU units, Local Python): When editing 
+Keyframe A -> Keyframe B in Nano Banana Pro, never accept the raw edited PNG. 
+Run a local Python script using rembg / SAM2 or a bounding-box mask of only the 
+moving character/limb and alpha-composite the edited character back onto the 
+exact pixel buffer of Keyframe A's background plate. This guarantees SSIM = 
+1.000 on the throne, pillars, and non-moving characters. 
+○​ Switch Keyframe B Edits to MOSS-Image JSON + BBox Mode ([VERIFIED]): 
+OpenMOSS/MOSS-Image (tested in Loop Forge, Nov 1, 2026 and Academia SD, 
+Oct 18, 2026) accepts explicit JSON bounding boxes per entity ({"id": "throne_dais", 
+"bbox": [...], "keep_unchanged": true}). Keep Nano Banana Pro for generating initial 
+Keyframe A plates (where its Indian iconography and "Deva Neon" aesthetics 
+excel), and use local/Colab MOSS-Image or hard pixel-mask compositing for 
+Keyframe B edits. 
+1B. What the Video Model's End-Frame Lock Really Does in Wan2GP / MiniMax H3 
+Code 
+1.​ What minimax_h3_handler.py Line ~117 vs. pipeline.py Actually Do ([VERIFIED]): 
+○​ In current upstream WanGP/models/minimax_h3/minimax_h3_handler.py (lines 
+112–121), line 117 is the FL2VA_INFOS UI help string describing S / E / SE modes. 
+The actual sliding-window quote from your 
+OPUS_INDEPENDENT_REVIEW_2026-11-04.md (line 56) corresponds to the 
+window-boundary keyframe anchoring implemented in 
+WanGP/models/minimax_h3/pipeline.py (lines 663–706) and 
+WanGP/models/minimax_h3/components/packing.py (lines 20, 74–138). 
+○​ Specifically, MiniMax H3 does not overwrite latent frames in-place like Wan 2.1. 
+Instead, _add_image_condition() encodes Keyframe A (frame_index = 0) and 
+Keyframe B (frame_index = num_frames - 1, mapped via (frame_index - 1) // 4 + 1 
+to the final causal 3D VAE latent slot T_lat - 1) and appends them as separate 
+condition token sequences (cond_sequences) with 3D RoPE temporal position 
+T_lat - 1 and AdaLN timestep VISUAL_COND_TIMESTEP = 0.999 
+
+(MINIMAX_H3_KEYFRAME_NOISE_AUG = 0.999 in packing.py line 20). 
+○​ Because the condition token has timestep = 0.999 (meaning 99.9% clean signal) at 
+the exact RoPE coordinate of the final frame, the 3D full-attention blocks treat 
+Keyframe B as an immutable boundary condition. Under the 6-step Pika Flex 
+schedule (pika_renoise, flow_shift = 12.0 in pika.py lines 25–155), high flow_shift = 
+12.0 compresses the rectified-flow trajectory toward high noise levels for the first 4 
+steps (letting text prompts and Ref2VA drive the middle frames) and then rapidly 
+resolves low-noise spatial detail in the final 2 steps—causing the last 16–32 frames 
+(3–6 latent slots) to violently warp or teleport onto Keyframe B if the middle 
+trajectory drifted away. 
+2.​ Which Wan2GP Settings Actually Change This Lock ([VERIFIED]): 
+○​ input_video_strength (0.50 to 0.65): Verified in pipeline.py (lines 655–697). 
+Lowering input_video_strength below 0.999 leaves image_start 100% locked 
+(timestep = 0.999) while converting image_end (and any middle injected_frames) 
+into a soft, noise-augmented target (timestep = input_video_strength) so the 
+video eases toward Keyframe B's pose without snapping or morphing background 
+geometry. 
+○​ flow_shift (6.0 vs 12.0): Note that your h3/shot_table_spec.py (line 33) defines 
+VIDEO_SHIFT = {"keyframe": 6.0, "ref2va": 12.0}, yet your director/h3_director.py 
+(line 348) hardcodes "flow_shift": 12 for all shots! Lowering flow_shift from 12 to 
+6–8 on FL2VA shots spreads the denoising trajectory more evenly across steps 1–6 
+instead of snapping at steps 5–6 ([VERIFIED] in shot_table_spec.py, [UNVERIFIED 
+/ SPECULATION] on exact visual difference with Pika 6-step LoRA until tested in 
+the SHOT-008 experiment below). 
+○​ image_end_frame_position: Verified in pipeline.py (lines 650–653). Lets you pin 
+Keyframe B earlier than the final frame (e.g., at the editorial trim-out frame ed, 
+leaving the tail handle frames ed..pf unpinned to settle naturally). 
+○​ Combining Ref2VA + Start/End Keyframes (image_prompt_type: "SR" or 
+"SER"): Verified in minimax_h3_handler.py (lines 874–880) and 
+W3_wan2gp_capabilities.md (line 53). On the minimax_h3_ref2va_pruned 
+checkpoint (Singularity v2 + Turbo 8-step HD LoRA), Wan2GP allows passing both 
+image_refs (character sheets) AND image_start ("SR") or image_start + image_end 
+("SER"). 
+2. Six Storyboarding & Generation Methods That Avoid the Morphing 
+Trap 
+Method 
+How It Works in Wan2GP / 
+Anime-Studio 
+Evidence & Verification Status 
+M1. Start-Only 
+(image_prompt_type: "S") + 
+Tail Handle Trim 
+Generate only Keyframe A 
+(image_start), omit image_end, 
+and let the 7-stage prompt drive 
+a single directional action 
+(sit-hold, slow push-in, head 
+turn, bow draw start). Cut at the 
+exact voice duration ed. 
+[VERIFIED] Supported natively 
+by minimax_h3_fl2va_pruned + 
+Pika 6-step (pipeline.py lines 
+682–685) and 
+minimax_h3_ref2va_pruned 
+("SR" mode). Eliminates 100% 
+of A/B mismatch morphing and 
+cuts Flow keyframe work in 
+
+Method 
+How It Works in Wan2GP / 
+Anime-Studio 
+Evidence & Verification Status 
+half. Confirmed as the 
+dominant workflow in Prince 
+does AI's 15-test Pika H3 Flex 
+benchmark (Nov 7, 2026). 
+M2. Soft-End FL2VA 
+(image_prompt_type: "SE", 
+input_video_strength: 0.60) + 
+Alpha-Locked Keyframe B 
+When a shot must hit a specific 
+end pose B, generate B via 
+Nano Banana Pro / 
+MOSS-Image, alpha-composite 
+B's moving figure onto A's 
+exact background pixels, and 
+set "input_video_strength": 0.60 
+in the Wan2GP JSON. 
+[VERIFIED] in pipeline.py lines 
+655–697: image_start remains 
+locked at 0.999 while 
+image_end is noise-softened to 
+0.60, preventing the 
+last-few-frames jump while still 
+guiding the character into pose 
+B. 
+M3. Native Multi-Keyframe 
+(video_prompt_type: "KFI", 
+image_refs + 
+frames_positions) 
+Instead of splitting a 7 s arc into 
+two separate clips or relying on 
+A+B alone, pass [Keyframe_A, 
+Keyframe_Mid, Keyframe_B] 
+via video_prompt_type="KFI" 
+and 
+frames_positions="0,88,174". 
+[VERIFIED] in pipeline.py lines 
+659–706: prepare_keyframes 
+injects intermediate frames with 
+anchor="middle" and 
+timestep=soft_anchor_timestep 
+at exact latent indices in a 
+single GPU pass. 
+M4. Hybrid Start-Locked 
+Ref2VA (image_prompt_type: 
+"SR" on Singularity v2 + 
+Turbo 8-step HD) 
+Use 
+minimax_h3_ref2va_pruned + 
+Pika Turbo 8-step HD LoRA, 
+pass image_start = Keyframe A 
+(Picture 1) plus image_refs = 
+character face/body turnaround 
+crops (Picture 2, Picture 3). 
+[VERIFIED] in 
+minimax_h3_handler.py line 
+186, 874–880 and noted in 
+OPUS_INDEPENDENT_REVIE
+W_2026-11-04.md line 70. 
+Starts on the exact layout of 
+Keyframe A while locking 
+multi-arm/hair/ornament identity 
+via Ref2VA tokens throughout 
+the clip. 
+M5. 2.5D Layered Cutout / 
+Depth Parallax (POST Route 
+— 0 GPU Units) 
+Split Keyframe A into 
+foreground character, 
+mid-ground throne/props, and 
+background neon mandala 
+(rembg + Depth-Anything-V2), 
+and animate pan/zoom/aura 
+glow/eye-blink in 
+Python/FFmpeg/After Effects. 
+[VERIFIED] Already validated 
+in your 
+DECISION_best_workflow_202
+6-11-05.md. Zero morphing, 
+zero Colab units, 100% 
+on-model sacred iconography. 
+M6. Split Long Multi-Beat 
+Shots (6–9 s) into Two 
+Sub-Shots on the Shared 
+Picture Timeline 
+Since your picture timeline is 
+shared across 
+English/Hindi/Marathi (6–9 s 
+per voice block), split any shot 
+containing two distinct 
+physical beats (e.g., "Brahma 
+rises, then raises hands in 
+blessing") into two 3.5–4.5 s 
+[VERIFIED] Your T0 
+benchmark (LEAP-03 at 124 
+frames = 5.17 s) held scene 
+and identity cleanly, whereas 
+209–243 frame (8.7–10.1 s) 
+renders drifted significantly 
+more. 
+
+Method 
+How It Works in Wan2GP / 
+Anime-Studio 
+Evidence & Verification Status 
+clips (pf = 107 or 124 frames) 
+with a reaction insert or camera 
+cut on the beat. 
+3. Shot-Type Decision Tree & Colab G4 Unit Cost Table 
+(Cost basis verified from MISTAKES_AND_LESSONS.md: Colab G4 RTX PRO 6000 Blackwell 
+= ~10 units/hr; 6-step FL2VA/S render at 768×1344, 158–209 frames ≈ 4.5–6.5 min = 0.75–1.1 
+Colab units; 8-step Singularity Turbo HD Ref2VA ≈ 6.5–8.5 min = 1.1–1.4 Colab units; POST 
+route = 0.0 Colab units.) 
+Shot Type 
+Recommended 
+Route & Wan2GP 
+Settings 
+Why This Route 
+Wins 
+Expected Retries Cost per Try 
+(Colab G4 Units) 
+1. Single Acting 
+Beat (head turn, 
+hand mudra, eyes 
+opening, slow aura 
+pulse, < 30% body 
+translation) 
+M1: Start-Only 
+FL2VA 
+(minimax_h3_fl2va
+_pruned + Pika 
+6-step, 
+image_prompt_typ
+e: "S", flow_shift: 
+8, no image_end) 
+No Keyframe B 
+lock means zero 
+background 
+morphing and zero 
+tail-jump pop; 1 
+keyframe to draw 
+instead of 2. 
+1.0–1.2x 
+0.75–1.0 units 
+2. Big Body 
+Action / Arc > 1.5 
+s (leap, full bow 
+draw -> release, 
+standing up from 
+throne, weapon 
+strike) 
+M3: 
+Multi-Keyframe 
+KFI 
+(image_prompt_ty
+pe: "SE", 
+video_prompt_typ
+e: "KFI", 1 middle 
+keyframe at apex, 
+input_video_streng
+th: 0.65) OR M2: 
+Soft-End FL2VA 
+(input_video_stren
+gth: 0.60, 
+alpha-locked 
+background) 
+Prevents mid-clip 
+limb 
+disappearance 
+(SHOT-002) by 
+anchoring the 
+apex pose while 
+softening the final 
+landing 
+(0.60–0.65) so the 
+tail never snaps. 
+1.2–1.5x 
+0.9–1.2 units 
+3. Pure Camera 
+Move / Tableau 
+Hold (slow push-in 
+on deity, pan 
+across assembly, 
+parallax reveal) 
+M5: Local 2.5D 
+POST Route 
+(rembg + layered 
+pan/zoom + 
+particle/neon 
+overlay in 
+Python/FFmpeg) 
+Video DiTs 
+hallucinate on slow 
+camera moves 
+over static 
+characters; local 
+2.5D parallax 
+gives 100% 
+anatomical/iconogr
+aphic lock for free. 
+1.0x 
+0.0 units (Free) 
+4. Multi-Character M1: Start-Only 
+Multi-character 
+1.1–1.3x 
+0.85–1.3 units 
+
+Shot Type 
+Recommended 
+Route & Wan2GP 
+Settings 
+Why This Route 
+Wins 
+Expected Retries Cost per Try 
+(Colab G4 Units) 
+/ Assembly / 
+Crowd 
+(SHOT-008, 
+SHOT-007: 3+ 
+deities/sages in 
+one frame) 
+("S") if poses stay 
+seated/standing, 
+OR M4: 
+Start-Locked 
+Ref2VA ("SR") 
+(minimax_h3_ref2
+va_pruned + Turbo 
+8-step HD, 
+image_start = A, 
+image_refs = 
+character sheets) 
+A/B pairs almost 
+always disagree in 
+background 
+geometry or 
+secondary 
+character hair 
+(SHOT-008). "S" 
+or "SR" anchors 
+the full assembly 
+from Frame 0 
+without an 
+incompatible 
+B-frame lock. 
+5. Dialogue / 
+Reaction 
+Close-Up (lip-sync 
+or silent reaction of 
+sacred figure with 
+strict iconography: 
+third eye, 
+multi-head/arms, 
+crown) 
+M4: Start-Locked 
+Ref2VA ("SR") 
+(minimax_h3_ref2
+va_pruned + Pika 
+Turbo 8-step HD, 
+image_start = 
+close-up A, 
+image_refs = face 
++ body sheet, 
+flow_shift: 12) 
+Your T0 Arm C 
+proved Singularity 
++ Turbo 8-step HD 
+gives the crispest 
+hands/faces and 
+holds identity; 
+adding 
+image_start locks 
+the exact framing. 
+1.0–1.2x 
+1.1–1.4 units 
+6. Seam into Next 
+Shot 
+(match-on-action 
+vs. standard scene 
+cut) 
+Standard Cut: 
+Fresh Keyframe A 
+from character 
+sheet + place 
+plate. 
+Match-on-Action 
+Cut ONLY: Extract 
+frame ed (last kept 
+editorial frame of 
+Shot N, before tail 
+handle) -> pass 
+through Nano 
+Banana Pro / 
+MOSS-Image 
+cleanup at denoise 
+<= 0.25 -> use as 
+Shot N+1 
+Keyframe A. 
+Avoids 
+compounding VAE 
+blur 
+(OPUS_INDEPEN
+DENT_REVIEW_2
+026-11-04.md line 
+57) while 
+preserving exact 
+cut continuity on 
+true match-cuts. 
+1.0x 
+0.0 extra GPU 
+units 
+4. Automatic Pre-Render & Post-Render Checks (Local Windows 
+CPU/GPU, 0 Colab Units) 
+
+Add a single gate script (director/qa_gate.py) that runs automatically on Windows before 
+build_h3_batch.py packages the .zip and immediately after run_colab_batch.py downloads the 
+.mp4: 
+4A. Pre-Render Gate (Runs in < 3 Seconds Before Spending Any Colab Units) 
+1.​ Prompt Audio-Noun & Blank-Line Sanitizer ([VERIFIED FIX for SHOT-008 & C6]): 
+○​ Fix h3/v4_to_h3.py line 151: Stop appending audio_cue onto 
+action_pose_expression inside _stages(). Move all sound cues exclusively to the 
+overall_soundscape / Audio: tail block, and translate metaphorical nouns into 
+acoustic textures ("serpents hiss" -> "high sibilant air-hiss sound", "thunder claps" 
+-> "low sub-bass rumble"). 
+○​ Regex Linter: Reject any visual stage containing physical nouns inside audio 
+clauses or any prompt containing \n\n (assert "\n\n" not in prompt). 
+○​ Start-Only Header Check: If image_prompt_type == "S", assert "Picture 2" does 
+not appear in the compiled prompt (h3/compile_h3_sing8.py line 44). 
+2.​ Background / Set Lock Check (opencv-python + scikit-image + rembg): 
+○​ For any "SE" shot, mask out the moving characters in Keyframe A and Keyframe B 
+using rembg (u2net) and compute masked skimage.metrics.structural_similarity 
+(SSIM) and ORB homography scale/shift on the background plate (throne, dais, 
+pillars). 
+○​ Gate Rule: If background SSIM < 0.88 or camera scale shift > 3%, BLOCK 
+RENDER and auto-run background alpha-compositing (paste B's foreground 
+characters onto A's background plate). Would have caught SHOT-008 (flat throne 
+vs. stepped dais) instantly at 0 Colab units. 
+3.​ Character Count, Arm/Hand Count & Pose Feasibility Check (ultralytics 
+YOLOv8-pose / mediapipe + onnxruntime): 
+○​ Run YOLOv8x-pose (or RTMPose-m via mmdeploy/onnxruntime) on Keyframe A 
+and Keyframe B to count detected persons (N_A == N_B == 
+script_required_characters) and visible wrist/elbow keypoints. For multi-armed 
+deities (4-arm Brahma/Vishnu), run a lightweight Grounded-SAM-2 / 
+Florence-2-large local prompt ("arm", "hand", "bow") to verify arm count in A equals 
+arm count in B (SHOT-002 guard). 
+○​ Compute normalized hip-to-ankle / torso keypoint displacement \Delta P = \|K_A - 
+K_B\|_2 / H_{\text{img}} divided by shot duration T_{\text{clip}}. If \Delta P / 
+T_{\text{clip}} exceeds feasible speed (e.g., sitting-to-standing across < 1.0 s or 
+contradicts script pose_start == pose_end), BLOCK RENDER. 
+4B. Post-Render Gate (Runs on Downloaded .mp4 Before Human Review) 
+1.​ Tail-Jump / Pop Detector (opencv-python Farnebäck Optical Flow + Frame-to-Frame 
+LPIPS): 
+○​ Measure mean optical flow magnitude F_t and lpips (AlexNet) distance D_t 
+between consecutive frames across the kept editorial range [ti, ti + ed] and the tail 
+transition [ti + ed - 16, pf]. 
+○​ Pass/Fail Rule: Flag a Tail Pop if \max_{t \in [ed-12, ed]} F_t > 2.5 \times 
+\text{median}_{t \in [ti, ed-16]}(F_t) or frame-to-frame LPIPS spikes > 0.12. 
+2.​ End-Frame Match Check (scikit-image SSIM + lpips + insightface / CSD ViT 
+
+Embedding): 
+○​ Compare the last kept editorial frame (frame[ti + ed - 1]) and final raw frame 
+(frame[pf - 1]) against Keyframe B (lpips < 0.22, SSIM > 0.72). 
+3.​ High-Frequency Hair / Prop Flicker Detector (Temporal Laplacian Variance): 
+○​ Compute temporal second-derivative energy \text{Flicker}(t) = \|I_{t+1} - 2I_t + 
+I_{t-1}\|_1 compensated by optical flow warp (cv2.remap). If high-frequency edge 
+flicker in hair/crown regions exceeds threshold, auto-apply a 3-frame 
+motion-compensated temporal median filter (ffmpeg -vf tmedian=radius=1 or 
+hqdn3d) on the non-moving regions before discarding the render. 
+5. Cheap 4-Arm Experiment Plan on ONE Shot (SHOT-008: Brahma, 
+Shiva, Kamadeva on Assembly Throne) 
+Use SHOT-008 (pf = 175 frames = 7.29 s at 768×1344, 24 fps, ed = 148 frames editorial keep, 
+fixed seed 42, with "serpents hiss" sanitized out of visual stages) to test the 4 candidate routes 
+head-to-head: 
+Arm 
+Model & Mode 
+Keyframes & 
+Wan2GP JSON 
+Settings 
+Tries 
+Expected Colab 
+G4 Units 
+Arm 1 (Baseline 
+Control) 
+minimax_h3_fl2va
+_pruned + Pika 
+6-step LoRA 
+(FL2VA Hard 
+Lock) 
+image_prompt_typ
+e: "SE", Keyframe 
+8A (seated) + 
+Alpha-Locked 
+Keyframe 8B 
+(seated, edited 
+from 8A with 8A's 
+exact throne 
+pixels), 
+input_video_streng
+th: 1.0, flow_shift: 
+12 
+1 
+~0.85 units 
+Arm 2 (Soft-End 
+Lock + Shift 8) 
+minimax_h3_fl2va
+_pruned + Pika 
+6-step LoRA 
+(FL2VA Soft Lock) 
+Same 8A + 
+Alpha-Locked 8B, 
+image_prompt_typ
+e: "SE", 
+"input_video_str
+ength": 0.60, 
+"flow_shift": 8 
+1 
+~0.85 units 
+Arm 3 (Start-Only 
+S) 
+minimax_h3_fl2va
+_pruned + Pika 
+6-step LoRA (I2VA 
+Start-Only) 
+Keyframe 8A 
+ONLY 
+(image_prompt_ty
+pe: "S", omit 
+image_end, strip 
+"Picture 2" from 
+prompt header), 
+flow_shift: 8 
+1 
+~0.80 units 
+Arm 4 
+minimax_h3_ref2v image_prompt_typ 1 
+~1.15 units 
+
+Arm 
+Model & Mode 
+Keyframes & 
+Wan2GP JSON 
+Settings 
+Tries 
+Expected Colab 
+G4 Units 
+(Start-Locked 
+Ref2VA SR) 
+a_pruned 
+(Singularity v2) + 
+Pika Turbo 8-step 
+HD LoRA 
+e: "SR", 
+image_start = 
+Keyframe 8A, 
+image_refs = 
+[brahma_sheet.jpg
+, shiva_sheet.jpg, 
+kamadeva_sheet.j
+pg], flow_shift: 12 
+Total Experiment 
+Budget 
+4 renders total on 
+1 shot 
+All 4 arms 
+packaged in a 
+single 
+build_h3_batch.py 
+run to pay 
+model-load 
+overhead only 
+once (~45 s load + 
+~22 min total 
+compute) 
+4 clips 
+~3.65 Colab units 
+total 
+What to Measure & Clear Pass/Fail Rule: 
+1.​ Throne / Dais Stability (SSIM_bg): Masked background SSIM between Frame 0 and 
+Frame 148 (ed). PASS: SSIM_bg >= 0.85 with zero geometric morphing of the flat throne 
+into a stepped dais. 
+2.​ Tail-Jump Ratio (J_tail): Ratio of max optical flow in frames 132..148 to median optical 
+flow in frames 16..131. PASS: J_tail <= 1.8 (no end-of-clip snap). 
+3.​ Shiva Hair / Brahma Crown Flicker (E_flicker): Motion-compensated temporal 
+Laplacian energy on the upper-torso crops of Shiva and Brahma. PASS: < 50% of the 
+Reel 1 SHOT-008 failure clip's flicker score, and zero hallucinated cobras. 
+4.​ Winner Selection Rule: Pick the cheapest arm (Arm 3 at 0.80 units -> Arm 2 at 0.85 
+units -> Arm 4 at 1.15 units) that passes all three quantitative thresholds and human 
+full-screen inspection. 
+6. Repositories, Papers, Docs & YouTube Videos Read (Verified 
+Source Ledger) 
+●​ satviksangamkar11/Anime-Studio ([VERIFIED]): Read across branches 
+merge-v4-universal-2026-11-07, v4-architecture-2026-11-07, universal-v1.1, and main, 
+specifically director/h3_director.py, h3/compile_h3_sing8.py, h3/shot_table_spec.py, 
+h3/v4_to_h3.py, director/build_h3_batch.py, director/run_colab_batch.py, 
+research/OPUS_INDEPENDENT_REVIEW_2026-11-04.md, 
+research/workflow_review/DECISION_best_workflow_2026-11-05.md, 
+research/workflow_review/W3_wan2gp_capabilities.md, 
+MISTAKES_AND_LESSONS.md, blot.md, and 
+research/SEQ_MERGED_REPORT_2026-11-09.md. 
+(PLAN_REVIEW_TRIAGE_2026-11-10.md was verified absent from all remote branches.) 
+
+●​ deepbeepmeep/Wan2GP (WanGP) ([VERIFIED]): Read 
+models/minimax_h3/minimax_h3_handler.py, models/minimax_h3/pipeline.py, 
+models/minimax_h3/transformer.py, models/minimax_h3/components/packing.py, 
+models/minimax_h3/pika.py, models/minimax_h3/viggle.py, 
+models/minimax_h3/video_vae.py, and docs/API.md. 
+●​ Model Cards, ComfyUI Repos & Research Papers ([VERIFIED]): 
+MiniMaxAI/MiniMax-H3, Pika-Labs/Pika-H3-Flex, MiniMaxAI/ComfyUI-MiniMax-H3, 
+BSG-Walter/ComfyUI-H3-Motion-Context-Timeline, OpenMOSS/MOSS-Image, 
+Wan-AI/Wan2.1-FLF2V-14B-720P, ali-vilab/VACE (VACE arXiv:2503.07598), 
+First-Last-Frame-to-Video (arXiv:2506.21565), DiffEdit (arXiv:2210.11427), and kv-Edit 
+(arXiv:2502.17363). 
+●​ Recent YouTube Tutorials Transcribed & Verified ([VERIFIED]): 
+○​ James Doss AI — "The Secret to Perfect AI Influencers (No Subscriptions) 
+#comfyui" (Nov 8, 2026) 
+○​ Prince does AI — "I Tested Pika H3 Flex Talking Heads: 15 Hard Tests (vs MiniMax 
+H3)" (Nov 7, 2026) 
+○​ Prompt Mastery — "Viggle Remake: Swap Any Character in Your Videos (Free & 
+Local)" (Nov 6, 2026) 
+○​ Loop Forge — "MOSS-Image: Multiple Add-Ons Tested" (Nov 1, 2026) 
+○​ Vladimir Chopine [GeekatPlay] — "Stunning AI Video Generation in ComfyUI! FAST 
+H3" (Oct 28, 2026) 
+○​ James Doss AI — "I Tested the New MOSS Image Model and It's Surprisingly 
+Good" (Oct 27, 2026) 
+○​ Academia SD — "¡ASOMBROSO MOSS-IMAGE! SIN CENSURA, EDICIÓN JSON 
++ BBOX" (Oct 18, 2026) 
+If you want to run the 4-arm SHOT-008 test next, I can generate the exact patched 
+director/h3_director.py, h3/compile_h3_sing8.py, h3/v4_to_h3.py, and director/qa_gate.py files 
+for you to drop directly into your repository. 

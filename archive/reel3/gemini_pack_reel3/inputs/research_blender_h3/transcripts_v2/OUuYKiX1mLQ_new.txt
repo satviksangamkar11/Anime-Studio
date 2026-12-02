@@ -1,0 +1,348 @@
+[00:00] Hello guys, welcome back to another
+[00:01] video. So, the last couple months we
+[00:02] seen a ton of AI tools that can create
+[00:04] images, videos, code, 3D models, and
+[00:07] pretty much everything else. But, the
+[00:08] biggest problems with all these tools is
+[00:10] that they usually feel disconnected. You
+[00:12] might generate an image on one website,
+[00:14] download it, and upload it somewhere
+[00:15] else. You might write some code in
+[00:17] another program, and then manually move
+[00:19] everything into Blender or Unreal
+[00:20] Engine. Mini Max Design or MMD is
+[00:23] attempting to bring more of that
+[00:24] workflow into one place. It gives you a
+[00:26] large canvas and workspace where you can
+[00:28] organize your projects, generate
+[00:30] different types
+[00:31] create 3D assets, work with AI models,
+[00:33] and connect everything together as part
+[00:35] of one workflow. But, the part that I
+[00:37] find most interesting is that MMD can
+[00:38] also connect directly to external
+[00:40] programs such as Blender and Unreal
+[00:42] Engine. This means that Astra isn't
+[00:43] limited to generating something inside
+[00:45] of a chat window. It could potentially
+[00:47] interact with the actual programs we use
+[00:49] to create games, environments,
+[00:50] animations, and other types of content.
+[00:52] So, in this video I'm going to show you
+[00:53] how to download and install Mini Max
+[00:55] Design, how its canvas and project
+[00:57] system work, and some of the different
+[00:59] AI tools built directly into MMD. Then,
+[01:01] we're going to connect Mini Max to
+[01:02] Blender and use Astra to create an
+[01:04] entire custom 3D scene. And once our
+[01:06] block out is finished, we'll bring the
+[01:08] result back into Mini Max Design and use
+[01:10] Mini Max H3 to turn that basic 3D scene
+[01:13] into a realistic cinematic video. So,
+[01:15] let's go ahead and get started. So, once
+[01:16] you open up Mini Max Design, the first
+[01:18] thing that you'll notice is that this
+[01:19] isn't just a normal AI chat interface.
+[01:21] The main part of the application is the
+[01:23] canvas. This gives us a visual workspace
+[01:26] where we can organize our prompts,
+[01:27] images, videos, references, 3D assets,
+[01:30] and generate results as one larger
+[01:32] project. You can think of it almost like
+[01:33] a digital production board. Instead of
+[01:35] generating something and downloading it,
+[01:36] then immediately losing track of where
+[01:38] it came from, we can keep all the
+[01:40] different stages of a project together
+[01:42] in one place. So, for example, we could
+[01:43] have an original idea on one side, you
+[01:46] know, the references, images underneath
+[01:48] it, our 3D planning and Blender
+[01:49] screenshots in the middle, and then our
+[01:51] finished video generations on the other
+[01:53] side. It's extremely useful for a larger
+[01:55] project because AI generation usually
+[01:57] involves a lot of experimentation. You
+[02:00] know, your first prompt might create the
+[02:01] general direction. Then the next
+[02:03] generation might fix the camera angle.
+[02:05] Another might improve the lighting or
+[02:06] the environment. So, having everything
+[02:08] visible on one canvas makes the complete
+[02:10] process much easier to follow. And
+[02:11] MinimaX Design itself also has the tools
+[02:14] for working with images, video, and 3D
+[02:16] content directly from the canvas. So,
+[02:18] for this video, we're going to use
+[02:20] several different parts of that
+[02:21] workflow. And we'll start inside of
+[02:23] MinimaX Design to block out our scene.
+[02:25] And then use Astra with the Blender
+[02:27] connector to actually build a more
+[02:29] detailed 3D blockout. But, before we can
+[02:31] do that, we'll need to install the
+[02:32] desktop application and connect Blender.
+[02:35] So, to get started, we'll head over to
+[02:36] the official MinimaX Design website.
+[02:38] I'll leave a link in the description
+[02:40] below so you don't have to go around and
+[02:41] search for it. But, from here, we can
+[02:43] find the option to download the desktop
+[02:45] application. Go into select the version
+[02:47] for your operating system. Once the
+[02:48] download finishes, we'll open up the
+[02:50] installer and follow the steps on the
+[02:51] screen. The installation process should
+[02:53] be fairly straightforward. You know, you
+[02:55] just choose where you want the
+[02:56] application to be installed and complete
+[02:58] the setup and then launch MinimaX
+[03:00] Design. For the first time you open it,
+[03:01] you'll just create an account. You'll
+[03:03] need to sign in or create a MinimaX
+[03:05] account. So, after signing in, we're
+[03:07] going to create a new project. This will
+[03:09] actually give us a clean canvas that we
+[03:10] can use for the rest of the video. Now,
+[03:12] the desktop application is especially
+[03:14] important when we start using connectors
+[03:16] because MinimaX Design needs a way to
+[03:19] communicate with the programs running
+[03:20] locally on your computer. And that's
+[03:22] what's going to allow us to bring
+[03:23] Blender into the workflow later. So,
+[03:25] first we need to actually set up the
+[03:26] connector. So, inside MinimaX Design,
+[03:29] open up the connectors or integration
+[03:30] section. This is where we can see all
+[03:32] the external programs currently
+[03:33] supported by the application. You can
+[03:35] see that we have Blender over here, and
+[03:37] there's also an option for Unreal
+[03:38] Engine. We're going to be using Blender
+[03:39] for this particular test because I want
+[03:41] Astra to create the initial geometry and
+[03:44] the organize a blockout for us. So,
+[03:46] we're going to select the Blender
+[03:47] connector, and we're just going to
+[03:48] follow the installation instructions.
+[03:50] So, depending on your current version,
+[03:51] MinimaX Design will either install the
+[03:53] connector automatically or provide a
+[03:55] add-on file that will need to install
+[03:56] manually. If you receive an add-on file,
+[03:58] you just go to Blender and edit
+[04:00] preferences, add-ons, and then from here
+[04:02] you just select the file add-on disk.
+[04:05] And once it appears, make sure that it's
+[04:06] enabled. Now we can return to MinimaX
+[04:08] Design and verify that Blender is
+[04:10] connected. You might need to restart
+[04:12] both programs before the connection
+[04:14] appears, but once the status has changed
+[04:16] to connected, MinimaX Design should be
+[04:18] able to send instructions to Blender
+[04:20] through this connector. And that's where
+[04:22] these things start to get interesting.
+[04:23] Before we jump into Blender, I want to
+[04:25] show you another reason why MinimaX
+[04:27] Design is useful for the central
+[04:29] workspace for this project. So, instead
+[04:31] of asking Astra to build a huge airport
+[04:33] from nothing, we can actually start from
+[04:34] planning the scene directly inside of
+[04:36] MinimaX Design. MinimaX Design has the
+[04:38] tools like its 3D director stage and
+[04:40] one-click 3D model that allow you to
+[04:42] start working with 3D ideas directly in
+[04:44] the canvas. So, for our airport, I don't
+[04:46] want to build the entire finished
+[04:48] environment here. I mainly want to
+[04:49] establish the idea and start thinking
+[04:51] about the major elements we're going to
+[04:53] need, you know, things like the
+[04:54] terminal, the runway, the control tower,
+[04:56] the aircraft, and the general camera
+[04:58] composition. Basically, this gives us a
+[05:00] quick previous stage before we start
+[05:02] building the more complete blockout. And
+[05:04] because we're doing this inside MinimaX
+[05:05] Design, all these references and
+[05:07] planning stages can stay right here on
+[05:09] the same project canvas. So, now that we
+[05:11] have the direction established, let's
+[05:13] use a MinimaX Design Blender connector
+[05:15] and Astra to build a much more complete
+[05:17] version. I've opened a completely new
+[05:18] Blender project, and right now we have
+[05:20] just the default cube on camera and
+[05:22] light. Instead of manually modeling the
+[05:24] environment, I'm going to ask Astra to
+[05:26] create an entire blockout through
+[05:27] MinimaX Design. The goal isn't to
+[05:30] produce a finished game-ready
+[05:31] environment with perfect models or
+[05:33] textures. We're just testing whether
+[05:34] Astra can understand a larger scene,
+[05:37] divide it into individual elements, and
+[05:39] place those elements properly, and just
+[05:40] create something useful enough to serve
+[05:42] as the base for the next stage. For this
+[05:44] test, we'll be creating a cinematic
+[05:46] airport environment that gives Astra
+[05:47] several different things to work with: a
+[05:49] terminal building, runway, control
+[05:51] tower, aircraft, gates, roads, smaller
+[05:53] props, and background elements. And
+[05:55] because we'll eventually use this
+[05:56] blockout as a reference for Minimax H3,
+[05:58] it should give the video model a cleaner
+[06:00] idea of the consumption we actually
+[06:02] want. So, here's the prompt I'm going to
+[06:03] use. Using Blender, create a detailed 3D
+[06:05] blockout of a modern international
+[06:07] airport viewed from a cinematic elevated
+[06:10] camera angle. Include one large terminal
+[06:12] building with multiple connected
+[06:14] concourses, and much more. I don't just
+[06:16] want Astra to place a couple cubes. I
+[06:18] want to see whether it can manage the
+[06:19] scene as an actual environment. So, I'm
+[06:21] sending the prompt through Minimax
+[06:22] Design, and because Blender is
+[06:23] connected, Astra should now begin
+[06:25] working inside the application. Now, we
+[06:27] can see it starting to create the main
+[06:29] layout. It's placing the terminal and
+[06:31] adding some of the larger background
+[06:32] structures. This part of the process is
+[06:34] especially useful for blockouts because
+[06:36] AI doesn't really need to create
+[06:37] perfect, you know, artwork. It mainly
+[06:39] just needs to understand the spatial
+[06:41] relationships. The runway needs to be
+[06:42] significantly longer than the terminal,
+[06:44] the gates need to face the aircraft, the
+[06:46] control tower needs to be tall enough to
+[06:48] see the overall airport, and of course,
+[06:50] all these objects need to look like they
+[06:51] belong in the same environment. So, now
+[06:53] that the generation is finished, let's
+[06:54] actually take a look at the scene. So, I
+[06:55] think this looks pretty good. You know,
+[06:57] some of the objects might look very
+[06:59] basic to you guys, but that's completely
+[07:00] fine for this workflow. We're not going
+[07:02] to be using this Blender viewport as
+[07:04] like the finished render. Instead, we're
+[07:06] going to be taking this 3D scene and
+[07:07] giving it to Minimax H3 for better
+[07:09] information about the layout, the scale,
+[07:11] the camera perspective, and just the
+[07:13] overall composition. So, before we move
+[07:15] back to Minimax Design, I want to make a
+[07:16] few small adjustments. First, I'm going
+[07:17] to check the camera composition. I want
+[07:19] the terminal to remain the main focus,
+[07:21] but also enough that the runway is
+[07:23] visible for the scene to feel large.
+[07:25] I'll also check the position of the
+[07:27] airplanes to make sure that none of them
+[07:28] are, you know, merge into some
+[07:29] buildings. Again, none of this needs to
+[07:31] be perfect. We just simply need a strong
+[07:33] reference image for Minimax H3. Now,
+[07:35] once I'm happy with the camera angle,
+[07:37] I'm going to render this blockout. So,
+[07:38] back in Minimax Design, I'm going to add
+[07:40] the render blockout to our canvas, and
+[07:42] this is where the complete Mini Max
+[07:44] design workflow begins to make more
+[07:45] sense. We have the original idea, the
+[07:47] pre-vis, the Blender stage created
+[07:49] through Astra, and now the reference
+[07:51] video for our final generation. For the
+[07:53] final stage, we're going to use Mini Max
+[07:55] H3 or H3 Max, depending on the
+[07:57] generation settings available here, and
+[07:58] we're going to use Omni reference to
+[07:59] give the model a more accurate control
+[08:01] over the composition and reference we're
+[08:03] providing. The idea here is pretty
+[08:04] simple. I don't want H3 to completely
+[08:06] redesign what Astra just built. I want
+[08:09] it to use our block out as the
+[08:10] foundation and preserve as much of the
+[08:12] original composition as possible while
+[08:14] adding realistic, you know, materials,
+[08:16] lighting, and environment detail. So,
+[08:17] here's our prompt. Transform this 3D
+[08:19] airport blockout into a photorealistic
+[08:21] cinematic aerial shot of a modern
+[08:23] international airport during golden
+[08:24] hour. So, preserve the original camera
+[08:26] angle, the layout, the positions, all
+[08:28] that stuff. So, I'm going to configure
+[08:29] the generation settings, make sure our
+[08:31] blockout is being used as a reference
+[08:33] here, and then we're going to send it
+[08:34] over to H3. So, this might take a while,
+[08:35] so we'll just skip ahead to the finished
+[08:37] result. All right, so here's the result.
+[08:38] The biggest thing I'm looking for is to
+[08:40] show how closely H3 follows the original
+[08:42] blockout. So, you can still see it's
+[08:44] following the same camera angles. The
+[08:46] runway follows the same direction. All
+[08:48] the buildings, like the control tower,
+[08:49] remains visible. You know, we have the
+[08:51] aircraft positioned around the terminal.
+[08:53] H3 has taken that basic reference and
+[08:55] added most of the visual detail that was
+[08:56] missing from Blender. We now have things
+[08:58] like realistic materials, windows,
+[09:00] runway markings, atmospheric lighting,
+[09:02] reflections, and just more detail
+[09:04] throughout the environment. And when you
+[09:05] put these side by side, you can really
+[09:07] see what each part of the workflow is
+[09:08] doing. Our initial tools inside of Mini
+[09:10] Max Design helped us plan and organize
+[09:12] the idea. Astra and Blender connector
+[09:14] gave us more direct control over the 3D
+[09:16] composition and layout, and then Mini
+[09:18] Max H3 gave us the final visual detail
+[09:20] and realism. And of course, Mini Max
+[09:22] Design has been the central workspace
+[09:24] connecting all these tools. Having Mini
+[09:26] Max H3 available as part as the same MMD
+[09:29] workflow means we can take the
+[09:30] controlled 3D blockout and use it as a
+[09:33] foundation for a much realistic final
+[09:34] video. So, instead of relying on a text
+[09:37] to video and hoping that the AI creates
+[09:39] a scene that we had in mind, we can
+[09:41] actually plan out the idea, build and
+[09:43] control the layout in 3D, generate the
+[09:45] final visualization, and even start
+[09:47] post-production as part of the connected
+[09:49] workflow. And one more thing worth
+[09:50] mentioning, right now using Astra inside
+[09:52] of Minima Design is 92% off compared to
+[09:55] official GBT pricing, which can make a
+[09:58] pretty big difference if you're using it
+[09:59] regularly for game development, 3D work,
+[10:01] or workflows like the one we tested
+[10:03] today. So, I'll leave the link in the
+[10:05] details down below if you want to check
+[10:06] it out. In a future video, I want to
+[10:07] test Unreal Engine connector and see how
+[10:09] much of this workflow can actually
+[10:11] happen directly inside of a UE5 project.
+[10:13] But, let me know what you guys think
+[10:14] about the final result and what type of
+[10:16] environment we should try creating next.
+[10:17] But, that's pretty much it for this
+[10:18] video. So, thank you guys for watching
+[10:20] and I'll see you guys in the next one.

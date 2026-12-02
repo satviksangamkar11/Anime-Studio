@@ -1,0 +1,68 @@
+{
+ "id": "006A",
+ "render_frames": 107,
+ "kept_frames": 101,
+ "fps": 24,
+ "size": [
+  768,
+  1344
+ ],
+ "cam_start": [
+  -0.12,
+  -4.1,
+  1.2
+ ],
+ "cam_end": [
+  0.04,
+  -4.1,
+  1.2
+ ],
+ "target_start": [
+  -0.05,
+  0.5,
+  1.15
+ ],
+ "target_end": [
+  0.05,
+  0.5,
+  1.15
+ ],
+ "lens": 35.0,
+ "lock_frame": null,
+ "standins": [
+  {
+   "name": "Brahma",
+   "colour": "#FF8000",
+   "shape": "SEATED",
+   "x": -0.5,
+   "y": 0.0,
+   "height": 1.65,
+   "base_z": 0.35
+  },
+  {
+   "name": "Daksha",
+   "colour": "#FFFF00",
+   "shape": "STAND",
+   "x": 0.5,
+   "y": 0.0,
+   "height": 1.95,
+   "base_z": 0.025
+  }
+ ],
+ "dais": {
+  "x": -0.5,
+  "y": 0.0,
+  "w": 1.2,
+  "d": 1.2,
+  "h": 0.35
+ },
+ "prompt_note": "Video 1 defines camera, layout and staging only; coloured capsules, boxes, grid and floor lines must never appear; the characters' own movement is described in the text.",
+ "newly_staged": true,
+ "head_px_est": 63.1,
+ "face_risk": true,
+ "label": "006A",
+ "reel_start_s": 30.197,
+ "kept_s": 4.2083,
+ "speaking": false,
+ "audio_window_s": null
+}

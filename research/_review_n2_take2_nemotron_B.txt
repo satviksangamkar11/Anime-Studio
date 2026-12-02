@@ -1,0 +1,47 @@
+**VIDEO GENERATION PROMPT — “Vasuki Emerges”**
+
+**Global Style & Lighting**  
+Photorealistic 3D CG, night setting. Cold slate-blue storm light from above; warm amber lamp light from screen-left. Heavy diagonal rain, wet reflective surfaces. Ancient Vedic-Puranic stone architecture only. No non-diegetic music.
+
+---
+
+### Subject Definitions
+
+| Subject | Description |
+|---------|-------------|
+| **<Subject 1> – Lord Shiva** | Matte ash-blue skin; dull dark brown-black eyes; three horizontal white ash lines plus a glowing vertical third-eye mark on the forehead; gold hoop earrings; silver crescent moon fixed on his **own left** side of the topknot (viewer’s right in front views, viewer’s left in rear views). Tiger-skin dhoti; rudraksha malas, armlets, wristlets, anklets above bare feet. Long dark matted jata hair down a broad ash-blue back with white ash lines across the shoulders. |
+| **<Subject 2> – Trishula** | Antique-gold trident with three prongs and a saffron-orange cloth below them. Always held upright in Shiva’s **own left hand** (viewer’s left in rear views). |
+| **<Subject 3> – Vasuki** | Colossal Indian king cobra, single head, two amber-gold eyes with vertical slit pupils, single hood, single neck. Plain obsidian-black overlapping scales with antique-gold markings; ribbed gold belly. |
+| **<Subject 4> – Night Lake** | Black storm water. Carved stone temple with burning oil lamps on the screen-left shore. Snowy Himalayan peaks along the horizon behind the lake under black storm clouds. |
+
+---
+
+### Shot-by-Shot Breakdown
+
+**Shot 1 — 00:00.000 to 00:02.292**  
+*Worm’s-eye shot from the surface of <Subject 4>; lens at wave height looking up.*  
+A tall swelling mound of water rises with a narrow fracture spraying white at the apex. The single head of <Subject 3> breaks up through the fracture, jaws closed, amber eyes catching the lightning, hood folded flat against the neck. The mound then collapses outward with a heavy crack into one circular splash ring. The neck rises through the centre of that ring as water falls back past the lens; the hood remains folded flat against the neck at the end of the shot.  
+**Camera:** Tilts up with large amplitude at fast speed. One ribbed gold neck climbs out of the single ring.
+
+**Shot 2 — 00:02.292 to 00:04.542**  
+*Cut to a centred, symmetrical frontal close-up of the head and upper neck of <Subject 3> against black storm clouds.*  
+One head, two amber eyes, one mouth, one neck. The folded hood flares open on both sides into one broad flat hood. The serpent opens its mouth wide, showing two curved fangs and a forked tongue, and gives one deep hissing roar toward the lens as a lightning flash lights the wet scales with a crack of thunder. After the roar, the jaws close and the tongue draws back in; the hood stays fully spread.  
+**Camera:** Pushes in with small amplitude at slow speed.
+
+**Shot 3 — 00:04.542 to 00:08.000**  
+*Low wide shot from behind and slightly right of <Subject 1>.*  
+Shiva stands small on the rocky shore at the lake’s edge in the lower-left third: ash-blue back with white ash lines, jata hair, tiger-skin dhoti, silver crescent on the viewer’s left (his own left side of the topknot). His own left hand holds <Subject 2> upright on the viewer’s left. His right arm is raised high at the cut, then lowers to chest height with the palm open toward the serpent within the first second. From then to the last frame, Shiva and the towering serpent hold still, water streaming off the hood.  
+<Subject 3> towers about ten times Shiva’s height from one circular splash ring in the centre-right, hood fully spread, jaws closed, amber eyes looking down at him. The whole hood stays inside the top edge of the frame. Its single straight neck rises from that one circular splash ring; the rest of the body remains hidden below the black water surface. The lake around the ring lies flat and dark, with water hissing across it. <Subject 4>’s temple stands on the screen-left shore and the snowy peaks rise behind.  
+**Camera:** Pedestals up with small amplitude at slow speed.
+
+---
+
+### Soundscape  
+Heavy rain and storm wind continue over the lake throughout, with falling water hissing on the surface.
+
+---
+
+### Continuity Notes  
+- <Subject 3> retains one head, one hood, one neck, obsidian-black scales with antique-gold markings, amber slit-pupil eyes, and ribbed gold belly wherever the neck front is visible.  
+- <Subject 1> is seen small from behind in Shot 3; crescent remains on the viewer’s left, trishula upright in his own left hand (viewer’s left).  
+- <Subject 4>’s temple (screen-left shore) and Himalayan peaks are retained in Shots 1 and 3.

@@ -1,0 +1,45 @@
+unit,speaker,lang,line,window_s
+001,Narrator,EN,Kamadeva and Rati reunite. Who could persuade Shiva to marry?,4.0
+002,Narrator,EN,"Shiva wanted no wife, remaining deep in meditation.",3.2
+003,Narrator,EN,Shiva once rebuked Brahma for desiring a woman. Brahma remembered.,4.5
+004,Narrator,EN,"Even Kamadeva might fail. Without Shiva's marriage, how could creation continue?",4.6
+005,Narrator,EN,"Brahma remembered Yoganidra, Vishnumaya, whose beauty could enchant Shiva.",4.6
+006A,Narrator,EN,"Before the sages, Brahma addressed Daksha.",2.5
+006B,Brahma,EN,"Daksha, worship her.",3.5
+007,Narrator,EN,Daksha agreed and began worshipping the Goddess.,2.9
+008A,Narrator,EN,Daksha meditated beside the Ocean of Milk.,3.05
+008B,Narrator,EN,Daksha contemplated Ambika for three thousand years.,3.0
+009,Narrator,EN,"Meanwhile, Brahma went near sacred Mount Mandara.",2.9
+010,Narrator,EN,Brahma devotedly praised Yoganidra for a hundred years.,3.8
+011,Brahma,EN,"Mother of worlds, Eternal One, be gracious!",3.3
+012A,Narrator,EN,"Yoganidra appeared, tall, beautiful, gleaming like dark kajal.",3.4
+012B,Narrator,EN,"Four arms, lion-seated: sword and blue lotus.",3.5
+013N,Narrator,EN,"Brahma bowed, praising her anew.",2.0
+013B,Brahma,EN,"Vishnumaya, I bow for everyone's welfare!",2.5
+014,Yoganidra,EN,"Brahma, why praise me? Speak; your wish shall be fulfilled.",4.6
+015A,Brahma,EN,Shiva wants no wife. Enchant him,3.0
+015B,Brahma,EN,so he himself desires marriage.,2.6
+016A,Yoganidra,EN,I'll be Daksha's daughter and enchant Shiva to wed me.,4.3
+016B,Narrator,EN,Will Shiva accept her?,1.7
+001,Narrator,HI,कामदेव और रति फिर मिले। शिव को विवाह हेतु कौन मनाएगा?,4.0
+002,Narrator,HI,शिव विवाह नहीं चाहते थे; वे ध्यानमग्न थे।,3.2
+003,Narrator,HI,ब्रह्मा को याद आया: स्त्री की चाह पर शिव ने फटकारा था।,4.5
+004,Narrator,HI,"कामदेव भी हार सकते थे। शिव न मानें, तो सृष्टि कैसे चलेगी?",4.6
+005,Narrator,HI,"योगनिद्रा, विष्णुमाया याद आईं, जो शिव को मोहित कर सकती थीं।",4.6
+006A,Narrator,HI,सभा में ब्रह्मा दक्ष से बोले।,2.5
+006B,Brahma,HI,"दक्ष, उनकी आराधना करो।",3.5
+007,Narrator,HI,दक्ष मान गए; देवी की आराधना की।,2.9
+008A,Narrator,HI,क्षीरसागर के तट पर दक्ष ने तप किया।,3.05
+008B,Narrator,HI,दक्ष ने तीन हज़ार वर्ष अम्बिका-साधना की।,3.0
+009,Narrator,HI,उधर ब्रह्मा मन्दर पर्वत के पास गए।,2.9
+010,Narrator,HI,एकाग्र ब्रह्मा ने सौ वर्ष योगनिद्रा की स्तुति की।,3.8
+011,Brahma,HI,"हे जगत-जननी, कृपा करें!",3.3
+012A,Narrator,HI,"तब ऊँची, सुंदर, काजल-सी दमकती योगनिद्रा प्रकट हुईं।",3.4
+012B,Narrator,HI,सिंह पर चतुर्भुजा देवी खड्ग और नीलकमल लिए विराजीं।,3.5
+013N,Narrator,HI,ब्रह्मा ने फिर शीश नवाया।,2.0
+013B,Brahma,HI,"हे विष्णुमाया, प्रणाम!",2.5
+014,Yoganidra,HI,"ब्रह्मा, स्तुति क्यों की? कहिए, इच्छा पूरी होगी।",4.6
+015A,Brahma,HI,शिव को मोहित कीजिए।,3.0
+015B,Brahma,HI,ताकि वे विवाह करें।,2.6
+016A,Yoganidra,HI,दक्ष-कन्या बनूँगी; शिव स्वयं मुझे वरेंगे।,4.3
+016B,Narrator,HI,क्या शिव उन्हें अपनाएँगे?,1.7

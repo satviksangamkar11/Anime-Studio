@@ -1,0 +1,5 @@
+# SHOT-001 (scene 1) FROZEN by owner order 2026-11-17: Flow take 2
+File: SHOT-001_V1_take2_FROZEN_2026-11-17.mp4 (720x1280, 24 fps, 8.0 s, Omni 1.2 Flash, Frames, start frame V-001-START, prompt V1 in research/FLOW_VIDEO_JOBS_FINAL_2026-11-17.md). Shared link (owner): https://labs.google/fx/tools/flow/shared/video/aff6c904-e482-4b5d-a90a-2139dac13a6f
+Take 1 (backup, not frozen): flow_videos/V1_take1_720p.mp4. Still open for this clip: Flow sparkle watermark in the bottom right from ~5 s (remove with director/watermark_video.py when finishing), optional 1080p upscale.
+## Lesson from this clip (owner): the V1 prompt never said what happens to Kamadeva's flower bow/arrow. The start frame has it on his back, the clip moves it in front of him and then it vanishes. Accepted for this clip only.
+Rule for every next prompt: list EVERY object in the start frame and say what it does ("the bow stays slung on his back and does not move", "the scroll stays in his right hand"). Same for the end frame (every object present there must be reachable). An object not mentioned may move, change or vanish.

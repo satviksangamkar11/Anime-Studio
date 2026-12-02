@@ -1,0 +1,16 @@
+Each file plays the lines in script order with 0.8 s gaps. Voice = saved voice via Multilingual v2 at speed 1.15; best take per line (a take that fits its window if one exists).
+
+EN 006B brahma at 0.0s length 1.07s (window 3.5s) 006B_s1.15_t1.mp3
+EN 011 brahma at 1.9s length 2.37s (window 3.3s) 011_s1.15_t1.mp3
+EN 013B brahma at 5.0s length 2.41s (window 2.5s) 013B_s1.15_t1.mp3
+EN 014 yoganidra at 8.3s length 3.81s (window 4.6s) 014_s1.15_t1.mp3
+EN 015A brahma at 12.9s length 2.00s (window 3.0s) 015A_s1.15_t1.mp3
+EN 015B brahma at 15.7s length 2.46s (window 2.6s) 015B_s1.15_t1.mp3
+EN 016A yoganidra at 18.9s length 3.53s (window 4.3s) 016A_s1.15_t1.mp3
+HI 006B brahma at 0.0s length 1.63s (window 3.5s) 006B_s1.15_t1.mp3
+HI 011 brahma at 2.4s length 1.72s (window 3.3s) 011_s1.15_t1.mp3
+HI 013B brahma at 4.9s length 2.14s (window 2.5s) 013B_s1.15_t1.mp3
+HI 014 yoganidra at 7.9s length 3.76s (window 4.6s) 014_s1.15_t1.mp3
+HI 015A brahma at 12.4s length 2.83s (window 3.0s) 015A_s1.15_t1.mp3
+HI 015B brahma at 16.1s length 1.81s (window 2.6s) 015B_s1.15_t1.mp3
+HI 016A yoganidra at 18.7s length 2.69s (window 4.3s) 016A_s1.15_t1.mp3

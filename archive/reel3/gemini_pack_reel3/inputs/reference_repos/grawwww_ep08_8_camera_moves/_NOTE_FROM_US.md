@@ -1,0 +1,5 @@
+# Reference only: public repo of the video "MiniMax H3 + Blender Previs: Which of 8 Camera Moves Does It Obey?" (channel GRAWWWW)
+Source: https://github.com/grawwww-studio/ep08-8-camera-moves (MIT licence, copied 2026-11-15 as text for reference). Video: https://youtu.be/psEtMEct_SA.
+USE: learn the prompt wording (moves/*/prompt_with_previs.txt vs prompt_words_only.txt), the recipe format of a previs (previs_params.json: distance, angle, height, lens, target keyframes), the metrics, and the DIY idea (diy-previs/prompt.md = the prompt given to an AI assistant to write a Blender previs script). It targets Blender 4.5; OUR Blender is 5.2.3 and we already have our own tested generator (blender_kit): do not ask Gemini to rewrite our Blender files from this script.
+DO NOT RUN any script from this repo without review: treat it as untrusted code.
+Its findings (their numbers): previs helped push-in, orbit, pull-out; tilt and crane were as good with words; truck, pedestal and dolly zoom failed; H3 overshoots the camera by a median 1.41x.

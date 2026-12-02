@@ -19,7 +19,7 @@ LIST_CODE = """
 import os
 out = "/content/out"
 names = sorted(os.path.relpath(os.path.join(d, f), out) for d, _, fs in os.walk(out) for f in fs if f.endswith(".mp4"))
-names += [n for n in sorted(os.listdir(out)) if n in ("timeline.txt", "RESULT.json", "gpu.csv") or (n.startswith("wgp_") and n.endswith(".log"))]   # wgp logs prove the LoRA load
+names += [n for n in sorted(os.listdir(out)) if n in ("timeline.txt", "RESULT.json", "gpu.csv", "setup.log", "shell.log") or (n.startswith("wgp_") and n.endswith(".log"))]   # Preserve setup errors as well as LoRA-load evidence.
 open(os.path.join(out, "FILES.txt"), "w").write("\\n".join(names) + "\\n")
 print("\\n".join(names))
 """

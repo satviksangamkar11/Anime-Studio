@@ -1,0 +1,50 @@
+[
+ {
+  "id": "SHOT-902",
+  "label": "SSV-C2",
+  "prompt": "CLIP2_PROMPT.txt",
+  "frames": 124,
+  "seed": 4242,
+  "start": "F2_START.png",
+  "end": "F3_END_START.png",
+  "refs": [
+   "refs/S1_SHIVA_FACE.png",
+   "refs/S2_SHIVA_FRONT.png",
+   "refs/S3_SHIVA_BACK.png",
+   "refs/V1_VASUKI_HOOD_F3.png",
+   "refs/V2_VASUKI_HEAD_SIDE.png",
+   "refs/V3_VASUKI_BODY_SIDE.png"
+  ]
+ },
+ {
+  "id": "SHOT-901",
+  "label": "SSV-C1",
+  "prompt": "CLIP1_PROMPT.txt",
+  "frames": 107,
+  "seed": 4141,
+  "start": "F1_START.png",
+  "end": null,
+  "refs": [
+   "refs/S1_SHIVA_FACE.png",
+   "refs/S2_SHIVA_FRONT.png",
+   "refs/S3_SHIVA_BACK.png"
+  ]
+ },
+ {
+  "id": "SHOT-903",
+  "label": "SSV-C3",
+  "prompt": "CLIP3_PROMPT.txt",
+  "frames": 124,
+  "seed": 4343,
+  "start": "F3_END_START.png",
+  "end": "F4_END.png",
+  "refs": [
+   "refs/S1_SHIVA_FACE.png",
+   "refs/S2_SHIVA_FRONT.png",
+   "refs/S3_SHIVA_BACK.png",
+   "refs/V1_VASUKI_HOOD_F3.png",
+   "refs/V2_VASUKI_HEAD_SIDE.png",
+   "refs/V3_VASUKI_BODY_SIDE.png"
+  ]
+ }
+]

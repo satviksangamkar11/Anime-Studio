@@ -1,0 +1,15 @@
+SHEET_BRAHMA_BODY_native__final.png
+SHEET_BRAHMA_HEAD_EXPR_native__final.png
+SHEET_BRAHMA_HEAD_PROPS_native__final.png
+SHEET_DAKSHA_BODY_native__final.png
+SHEET_DAKSHA_FACE_PROPS_native__final.png
+SHEET_MARICHI_BODY_native__final.png
+SHEET_MARICHI_FACE_PROPS_native__final.png
+SHEET_RATI_BODY_native__final.png
+SHEET_RATI_FACE_PROPS_native__final.png
+SHEET_SAGES_GROUP_native__final.png
+SHEET_SHIVA_BODY_2K__final.png
+SHEET_SHIVA_FACE_PROPS_native__final.png
+YOGANIDRA_MASTER_FROZEN_v2__final.png (1536x2752, in yoganidra_clean)
+KAMADEVA_FROZEN_owner_sheet_2026-11-14.jpg
+SHEET_SHIVA_BODY_2K__final.png (Shiva body 2752x1536)

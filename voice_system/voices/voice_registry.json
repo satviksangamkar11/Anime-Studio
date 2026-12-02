@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "note": "Voice registry for the Anime-Studio series. Pace is measured per voice AND per language.",
+  "voices": {
+    "narrator": {
+      "en": {
+        "voice_id": "XTdzBt8oIEvodkwhxeA0",
+        "generated_voice_id": null,
+        "source": "reel2",
+        "source_preview": null,
+        "status": "frozen",
+        "model_id": "eleven_v3",
+        "guidance": null,
+        "prompt_version": null,
+        "prompt": null,
+        "pace": {
+          "net_words_per_s": 2.7,
+          "n_clips": 3,
+          "measured_on": "2026-11-15",
+          "note": "Reel 2 narrator lines from voice_manifest wavs (3 lines each language, net of silences; per-line range EN 2.26-3.30, HI 2.77-3.25); low n, recalibrate on Reel 3 lines"
+        },
+        "tts": {
+          "model_id": "eleven_v4",
+          "language_code": "en",
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0,
+          "use_speaker_boost": true,
+          "speed": "default (v4 ignores it)",
+          "status": "frozen-by-ear",
+          "note": "OWNER FROZE 2026-11-15: Reel 2 narrator on eleven_v4 (same as Reel 2); RELOCK narrator_v4 tracks; reel runs longer (EN 102.6 s, HI 99.5 s, combined timeline for one picture)"
+        }
+      },
+      "hi": {
+        "voice_id": "kZKm3BYbXfahOLAxYZG0",
+        "generated_voice_id": null,
+        "source": "reel2",
+        "source_preview": null,
+        "status": "frozen",
+        "model_id": "eleven_v3",
+        "guidance": null,
+        "prompt_version": null,
+        "prompt": null,
+        "pace": {
+          "net_words_per_s": 2.9,
+          "n_clips": 3,
+          "measured_on": "2026-11-15",
+          "note": "Reel 2 narrator lines from voice_manifest wavs (3 lines each language, net of silences; per-line range EN 2.26-3.30, HI 2.77-3.25); low n, recalibrate on Reel 3 lines"
+        },
+        "tts": {
+          "model_id": "eleven_v4",
+          "language_code": "hi",
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0,
+          "use_speaker_boost": true,
+          "speed": "default (v4 ignores it)",
+          "status": "frozen-by-ear",
+          "note": "OWNER FROZE 2026-11-15: Reel 2 narrator on eleven_v4 (same as Reel 2); RELOCK narrator_v4 tracks; reel runs longer (EN 102.6 s, HI 99.5 s, combined timeline for one picture)"
+        }
+      }
+    },
+    "brahma": {
+      "en": {
+        "voice_id": "TJsu61TYSbb2hrtPp7TL",
+        "generated_voice_id": "TJsu61TYSbb2hrtPp7TL",
+        "source": "preview",
+        "source_preview": "en_A_g33_3",
+        "status": "saved",
+        "model_id": "eleven_v3",
+        "guidance": 33,
+        "prompt_version": "A",
+        "prompt": "Native English, neutral American accent. Male, 60-70. Very good quality. Persona: ancient godlike being. Emotion: grave, regal, controlled. Deep, low-pitched, resonant voice with a rich, smooth tone, speaking slowly with deliberate and measured pacing. He never shouts; the weight falls on key words, with a long pause before them.",
+        "pace": {
+          "net_words_per_s": 2.69,
+          "n_clips": 5,
+          "measured_on": "2026-11-15",
+          "note": "saved voice, real owner-final lines at speed 1.0 (eleven_v3), trimmed seconds; speed setting 1.15 had no consistent effect on v3"
+        },
+        "saved_on": "2026-11-15",
+        "tts": {
+          "model_id": "eleven_multilingual_v2",
+          "speed": 1.0,
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0,
+          "use_speaker_boost": true,
+          "note": "OWNER FROZE 2026-11-15 (A/B ear test: rendering B = Multilingual v2 at speed 1.0 sounds human). Speed 1.15 ONLY for the listed units that overrun their window at 1.0. v3 speed unreliable, v4 ignores speed.",
+          "speed_override_1_15_units": [
+            "011",
+            "013B"
+          ],
+          "status": "frozen-by-ear"
+        }
+      },
+      "hi": {
+        "voice_id": "EJMih4h81enXY1ILzKCL",
+        "generated_voice_id": "EJMih4h81enXY1ILzKCL",
+        "source": "preview",
+        "source_preview": "hi_A_g33_1",
+        "status": "saved",
+        "model_id": "eleven_v3",
+        "guidance": 33,
+        "prompt_version": "A",
+        "prompt": "Native Hindi, standard North Indian intonation. Male, 60-70. Very good quality. Persona: ancient godlike being. Emotion: grave, regal, controlled. Deep, low-pitched, resonant voice with a rich, smooth tone, speaking slowly with deliberate and measured pacing. He never shouts; the weight falls on key words, with a long pause before them.",
+        "pace": {
+          "net_words_per_s": 1.57,
+          "n_clips": 5,
+          "measured_on": "2026-11-15",
+          "note": "saved voice, real owner-final lines at speed 1.0 (eleven_v3), trimmed seconds; speed setting 1.15 had no consistent effect on v3"
+        },
+        "saved_on": "2026-11-15",
+        "tts": {
+          "model_id": "eleven_multilingual_v2",
+          "speed": 1.0,
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0,
+          "use_speaker_boost": true,
+          "note": "OWNER FROZE 2026-11-15 (A/B ear test: rendering B = Multilingual v2 at speed 1.0 sounds human). Speed 1.15 ONLY for the listed units that overrun their window at 1.0. v3 speed unreliable, v4 ignores speed.",
+          "speed_override_1_15_units": [
+            "013B"
+          ],
+          "status": "frozen-by-ear"
+        }
+      }
+    },
+    "yoganidra": {
+      "en": {
+        "voice_id": "VeV8IoxbADc8xj3peM80",
+        "generated_voice_id": "VeV8IoxbADc8xj3peM80",
+        "source": "preview",
+        "source_preview": "en_P_g35_1.mp3",
+        "status": "saved",
+        "model_id": "eleven_v3",
+        "guidance": 35,
+        "prompt_version": "pace2-P",
+        "prompt": "Native English, neutral American accent. Female, 40-50. Very good quality. Persona: godlike cosmic mother. Emotion: serene, majestic, compassionate. Deep, resonant, low-pitched female voice, smooth and warm, speaking at a normal conversational pace with only brief calm pauses; quiet authority, never raised in volume.",
+        "pace": {
+          "net_words_per_s": 2.48,
+          "n_clips": 2,
+          "measured_on": "2026-11-15",
+          "note": "saved voice, real owner-final lines at speed 1.0 (eleven_v3), trimmed seconds; speed setting 1.15 had no consistent effect on v3"
+        },
+        "saved_on": "2026-11-15",
+        "tts": {
+          "model_id": "eleven_multilingual_v2",
+          "speed": 1.0,
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0,
+          "use_speaker_boost": true,
+          "note": "OWNER FROZE 2026-11-15 (A/B ear test: rendering B = Multilingual v2 at speed 1.0 sounds human). Speed 1.15 ONLY for the listed units that overrun their window at 1.0. v3 speed unreliable, v4 ignores speed.",
+          "speed_override_1_15_units": [],
+          "status": "frozen-by-ear"
+        }
+      },
+      "hi": {
+        "voice_id": "qLAlclTMbzo2SuZRQNBZ",
+        "generated_voice_id": "qLAlclTMbzo2SuZRQNBZ",
+        "source": "preview",
+        "source_preview": "hi_Q_g35_3.mp3",
+        "status": "saved",
+        "model_id": "eleven_v3",
+        "guidance": 35,
+        "prompt_version": "pace2-Q",
+        "prompt": "Native Hindi, standard North Indian intonation. Female, 40-50. Very good quality. Persona: godlike cosmic mother. Emotion: serene, majestic, compassionate. Deep, resonant, low-pitched female voice, smooth and warm, speaking at a fairly quick, steady pace with only brief pauses; quiet authority from a low pitch and firm emphasis, never from speaking slowly.",
+        "pace": {
+          "net_words_per_s": 1.93,
+          "n_clips": 2,
+          "measured_on": "2026-11-15",
+          "note": "saved voice, real owner-final lines at speed 1.0 (eleven_v3), trimmed seconds; speed setting 1.15 had no consistent effect on v3"
+        },
+        "saved_on": "2026-11-15",
+        "tts": {
+          "model_id": "eleven_multilingual_v2",
+          "speed": 1.0,
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0,
+          "use_speaker_boost": true,
+          "note": "OWNER FROZE 2026-11-15 (A/B ear test: rendering B = Multilingual v2 at speed 1.0 sounds human). Speed 1.15 ONLY for the listed units that overrun their window at 1.0. v3 speed unreliable, v4 ignores speed.",
+          "speed_override_1_15_units": [],
+          "status": "frozen-by-ear"
+        }
+      }
+    }
+  }
+}

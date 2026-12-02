@@ -1,0 +1,161 @@
+[00:00] I opened Minimax design, generated this
+[00:02] entire Japanese temple inside Blender
+[00:04] using GPT Astra 6, and here's what I
+[00:07] ended up with inside Unreal Engine.
+[00:20] I wanted to see how reliable GPT Astra 6
+[00:23] is at [music] modeling. So, I decided to
+[00:25] use Minimax design to model a Japanese
+[00:27] temple [music] inside Blender, and just
+[00:30] wanted to know how much we can push it
+[00:33] to create a cinematic shot inside Unreal
+[00:35] Engine using those models. So, [music]
+[00:37] let's get started. I opened the Minimax
+[00:39] design on my desktop and headed over to
+[00:41] the skill and connector tab. From there,
+[00:44] I went [music] to the Blender section
+[00:46] and clicked install connector. It asked
+[00:48] me to confirm the install location and
+[00:50] Blender version.
+[00:51] >> [music]
+[00:51] >> And it usually detects the location
+[00:54] automatically, so I just selected my
+[00:56] version, which in this case is 5.2,
+[00:58] [music]
+[00:59] and clicked install connector. Once
+[01:01] that's done, you're all set to go. Next,
+[01:04] I asked [music] AI assistant inside
+[01:05] Minimax design to generate some
+[01:07] reference images.
+[01:08] I simply typed generate some reference
+[01:10] images of a traditional Japanese temple
+[01:13] gate, irimoya style. It then asked me a
+[01:15] few questions, how many images I wanted
+[01:18] and the aspect ratio and etc. I answered
+[01:21] those and it come back with the
+[01:22] reference images
+[01:23] >> [music]
+[01:23] >> ready to go. Once I had the reference
+[01:25] images, I asked the assistant to give me
+[01:28] a prompt for generating the irimoya
+[01:30] building specifically inside Blender.
+[01:33] And I made sure to specify I only wanted
+[01:36] the building [music] itself, not the
+[01:38] environment and the nature and
+[01:39] landscape. It gave me back a
+[01:41] ready-to-use Blender generation prompt.
+[01:44] To use [music] it, I typed /blender
+[01:47] workflow first. That's a built-in skill
+[01:49] that tells the agent exactly [music]
+[01:52] how to handle Blender tasks. Then pasted
+[01:54] the prompt right after it. And with
+[01:56] that, it got straight to work inside
+[01:59] Blender. While it was generating, I
+[02:01] switched over to my Blender project to
+[02:03] watch the model start [music]
+[02:04] taking shape in real time. And honestly,
+[02:07] it didn't take that long at all. The
+[02:09] first structure came together in around
+[02:12] 10 minutes. Alongside that, it also gave
+[02:14] me a render of the generated model and
+[02:17] then brought it right into the canvas
+[02:19] inside Minimax Design, so I could get a
+[02:22] clear look at what was happening inside
+[02:25] my Blender project. I checked out the
+[02:27] model inside Blender itself, too. And
+[02:30] honestly, it turned out really good.
+[02:32] From there, I [music] asked Minimax to
+[02:34] extend the project into a full temple. I
+[02:36] requested a three-floor temple, a torii
+[02:39] gate, [music] and a surrounding wall,
+[02:41] and it generated the whole complex in
+[02:44] one go. I then took the gate
+[02:46] specifically and exported it into Unreal
+[02:49] Engine, where I started downloading
+[02:51] materials from Quixel Bridge, [music]
+[02:53] starting with the roof tiles. That's
+[02:55] when I noticed the UVs of the generated
+[02:57] models weren't [music] quite right. So,
+[03:00] I jumped into the modeling mode inside
+[03:02] Unreal Engine and corrected the UV
+[03:05] projection on the tiles. [music] It
+[03:07] didn't take long, and honestly, the
+[03:09] result held up really well. Now, I'll be
+[03:12] upfront. This isn't perfectly clean up
+[03:14] unwrap. The proper way would involve
+[03:17] [music] much more effort and detailed UV
+[03:20] correction. But the goal here was speed,
+[03:23] getting a fast reasonable result that
+[03:25] still looks acceptable. And I think this
+[03:28] roof proves that approach works. I
+[03:30] followed the same approach for the
+[03:32] wooden parts of the gate, quickly
+[03:34] assigning materials and adjusting the
+[03:36] UVs where needed. And just like the
+[03:38] roof, the result turned out good. Before
+[03:41] assigning materials to the temple, I
+[03:43] used a handy trick in Blender, selecting
+[03:45] all the objects that share the same
+[03:48] material and linking them together. That
+[03:50] way, assigning materials to the matching
+[03:52] parts becomes much faster and easier.
+[03:56] With that sorted, I started building out
+[03:58] a very basic environment, essentially a
+[04:01] rough blockout to preview [music] the
+[04:03] scene. I brought in the temple and the
+[04:05] torii and worked through their
+[04:07] materials, testing different looks until
+[04:10] I was happy. From there, I started
+[04:12] dressing the scene using assets from
+[04:14] Quixel Bridge, things like stairs,
+[04:16] rocks, and boulders. Next, [music] I
+[04:19] brought in the Ultra Dynamic Sky
+[04:21] Blueprint to get the lighting I was
+[04:23] after for and placed my character in a
+[04:25] simple A pose just to get a sense of
+[04:28] scale and composition. After that, I
+[04:30] moved on to creating the landscape
+[04:32] itself and once that was in place, I
+[04:35] used the Dash plugin to scatter
+[04:37] vegetation and trees [music]
+[04:39] across it. Along with vegetation on the
+[04:41] rocks, Dash's masking feature came in
+[04:44] handy here, letting me control exactly
+[04:47] where the scattering happens. And by the
+[04:49] way, I'll drop links to all the
+[04:51] characters and plugins I used down in
+[04:53] the description, so you can grab them
+[04:55] yourself. [music]
+[04:56] Next, I brought in some animations and
+[04:58] used the retargeting feature inside the
+[05:00] Unreal Engine to apply those animations
+[05:01] to my character. And then, I brought in
+[05:04] a second character and retargeted a
+[05:06] separate animation for that one, too.
+[05:08] From there, I focused on the details. I
+[05:10] also used the Blackeye camera plugin
+[05:13] inside the sequencer and testing [music]
+[05:16] different compositions. I also brought
+[05:18] in a katana sword and constrained it to
+[05:21] the character's hand for a more dynamic
+[05:24] pose. And using DLSS 5 to keep
+[05:27] everything running smoothly and high
+[05:29] quality. And honestly, looking at the
+[05:32] whole scene together, the temple, the
+[05:34] gate, [music] the torii, everything
+[05:37] generated through this AI pipeline is
+[05:40] holding up really, really well. And
+[05:43] that's really the core takeaway here,
+[05:45] going from a single [music] text prompt
+[05:48] to a fully realized animated cinematic
+[05:50] environment, all built inside Blender
+[05:54] and Unreal Engine with Mini Max handling
+[05:56] the heavy lifting on modeling. It shows
+[05:59] just how far this kind of AI assisted
+[06:01] workflows has [music] come. So, if you
+[06:03] want to try it yourself, Mini Max Design
+[06:05] is linked in the description along with
+[06:07] all the assets and plugins I used. If
+[06:10] this pipeline was useful, drop a like
+[06:12] and subscribe for more AI and 3D
+[06:15] workflow breakdowns, and I'll see you in
+[06:17] the next one.

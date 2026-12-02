@@ -1,0 +1,129 @@
+{
+ "SHOT-01": {
+  "folder": "S1",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_1a_wide_hall_768x1376.jpg",
+   "Picture2_02_hiranyakashipu_4view_1376x768.jpg"
+  ],
+  "prompt_chars": 4672,
+  "audio": true
+ },
+ "SHOT-02": {
+  "folder": "S2",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_1c_hall_85mm_bokeh_768x1376.jpg",
+   "Picture2_03_bhakta_prahlad_4view_1376x768.jpg"
+  ],
+  "prompt_chars": 3935,
+  "audio": true
+ },
+ "SHOT-03": {
+  "folder": "S3",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_2a_intact_pillar_768x1376.jpg",
+   "Picture2_01_narasimha_4view_1376x768.jpg",
+   "Picture3_02_hiranyakashipu_4view_1376x768.jpg"
+  ],
+  "prompt_chars": 5369,
+  "audio": true
+ },
+ "SHOT-04": {
+  "folder": "S4",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_2b_shattered_pillar_toppled_brazier_768x1376.jpg",
+   "Picture2_01_narasimha_4view_1376x768.jpg",
+   "Picture3_02_hiranyakashipu_4view_1376x768.jpg"
+  ],
+  "prompt_chars": 4945,
+  "audio": true
+ },
+ "SHOT-05": {
+  "folder": "S5",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_1a_wide_hall_768x1376.jpg",
+   "Picture2_03_bhakta_prahlad_4view_1376x768.jpg",
+   "Picture3_03b_bhakta_prahlad_standing_namaskar_768x1376.jpg"
+  ],
+  "prompt_chars": 4098,
+  "audio": true
+ },
+ "SHOT-06": {
+  "folder": "S6",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_1b_ground_diagonal_768x1376.jpg",
+   "Picture2_01_narasimha_4view_1376x768.jpg",
+   "Picture3_02_hiranyakashipu_4view_1376x768.jpg"
+  ],
+  "prompt_chars": 4848,
+  "audio": true
+ },
+ "SHOT-07A": {
+  "folder": "S7A",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_3a_doorway_front_768x1376.jpg",
+   "Picture2_04_sheshnag_5head_throne_768x1376.jpg"
+  ],
+  "prompt_chars": 3752,
+  "audio": true
+ },
+ "SHOT-07B": {
+  "folder": "S7B",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_3b_doorway_3q_768x1376.jpg",
+   "Picture2_01_narasimha_4view_1376x768.jpg",
+   "Picture3_02_hiranyakashipu_4view_1376x768.jpg",
+   "Picture4_04_sheshnag_5head_throne_768x1376.jpg"
+  ],
+  "prompt_chars": 5750,
+  "audio": true
+ },
+ "SHOT-08A": {
+  "folder": "S8A",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_bg_plate_3c_doorway_3q_punchin_768x1376.jpg",
+   "Picture2_01_narasimha_4view_1376x768.jpg",
+   "Picture3_02_hiranyakashipu_4view_1376x768.jpg",
+   "Picture4_04_sheshnag_5head_throne_768x1376.jpg"
+  ],
+  "prompt_chars": 5536,
+  "audio": true
+ },
+ "SHOT-08B": {
+  "folder": "S8B",
+  "size": "768x1344",
+  "frames": 124,
+  "fps": 24,
+  "slots": [
+   "Picture1_shot8_4arm_narasimha_sheshnag_768x1376.jpg"
+  ],
+  "prompt_chars": 4223,
+  "audio": true
+ }
+}

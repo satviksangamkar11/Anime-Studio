@@ -1,0 +1,1178 @@
+{
+  "version": "r3_v4.4.2",
+  "repository_target": "stories/kalika_puran_bhag1/pack_reel3_v442/score_plan_r3_v1.json",
+  "duration_sec": 90.0,
+  "fps": 24,
+  "frame_interval_convention": "zero_based_half_open_[start,end)",
+  "total_frames": [
+    0,
+    2160
+  ],
+  "loudness_target": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.5,
+    "dialogue_ducking_db": -5.5
+  },
+  "spatial_rules": {
+    "bass_mono_below_hz": 150,
+    "max_width_under_voice_pct": 80,
+    "max_width_in_gaps_pct": 120,
+    "haas_delay_enabled": false,
+    "mid_eq_carve_under_voice": {
+      "freq_hz": 2400,
+      "gain_db": -3.0,
+      "q": 1.2
+    }
+  },
+  "identities": {
+    "RATI_KAMADEVA_RECAP": {
+      "role": "indian_lead",
+      "pitches": [
+        "F4",
+        "A4",
+        "E5",
+        "D5",
+        "F#5",
+        "A5"
+      ],
+      "mode": "Dm_add9_to_D_Lydian",
+      "instruments": [
+        "bansuri",
+        "santoor"
+      ]
+    },
+    "SHIVA": {
+      "role": "horn",
+      "pitches": [
+        "D3",
+        "Eb3",
+        "D4",
+        "Eb4"
+      ],
+      "mode": "D_Phrygian",
+      "instruments": [
+        "shankh_horn"
+      ]
+    },
+    "MAIN": {
+      "role": "indian_lead",
+      "pitches": [
+        "D4",
+        "A4",
+        "Bb4",
+        "A4",
+        "E5",
+        "F#5"
+      ],
+      "mode": "D_Phrygian_to_D_add9",
+      "instruments": [
+        "bansuri",
+        "sitar"
+      ]
+    },
+    "DAKSHA_TAPAS": {
+      "role": "pluck",
+      "pitches": [
+        "D4",
+        "E4",
+        "A4",
+        "C5",
+        "A4"
+      ],
+      "mode": "D_Mixolydian",
+      "instruments": [
+        "santoor",
+        "tanpura",
+        "bansuri"
+      ]
+    },
+    "YOGANIDRA_SOVEREIGN": {
+      "role": "indian_lead",
+      "pitches": [
+        "D5",
+        "A4",
+        "F#4",
+        "E4",
+        "F#4",
+        "A4",
+        "D5"
+      ],
+      "mode": "D_Lydian_Mixolydian",
+      "instruments": [
+        "bansuri",
+        "sitar",
+        "santoor",
+        "shankh_horn"
+      ]
+    }
+  },
+  "macro_arcs": [
+    {
+      "arc_id": "S1_HOOK",
+      "global_time_s": [
+        0.0,
+        5.0
+      ],
+      "global_frames": [
+        0,
+        120
+      ],
+      "bpm": 60,
+      "identity": "RATI_KAMADEVA_RECAP"
+    },
+    {
+      "arc_id": "S2_SHIVA_WALL",
+      "global_time_s": [
+        5.0,
+        9.0
+      ],
+      "global_frames": [
+        120,
+        216
+      ],
+      "bpm": 60,
+      "identity": "SHIVA"
+    },
+    {
+      "arc_id": "S3_BRAHMA_COUNSEL",
+      "global_time_s": [
+        9.0,
+        36.0
+      ],
+      "global_frames": [
+        216,
+        864
+      ],
+      "bpm": 75,
+      "identity": "MAIN"
+    },
+    {
+      "arc_id": "S4_MILK_OCEAN",
+      "global_time_s": [
+        36.0,
+        42.5
+      ],
+      "global_frames": [
+        864,
+        1020
+      ],
+      "bpm": 60,
+      "identity": "DAKSHA_TAPAS"
+    },
+    {
+      "arc_id": "S5_MANDARA_STOTRA",
+      "global_time_s": [
+        42.5,
+        56.0
+      ],
+      "global_frames": [
+        1020,
+        1344
+      ],
+      "bpm": 92,
+      "identity": "MAIN",
+      "ma_silence_global_frames": [
+        1322,
+        1332
+      ],
+      "ma_silence_s": [
+        55.0833,
+        55.5
+      ],
+      "pre_reveal_harmonic_global_frames": [
+        1332,
+        1344
+      ],
+      "pre_reveal_harmonic_s": [
+        55.5,
+        56.0
+      ]
+    },
+    {
+      "arc_id": "S6_YOGANIDRA_VOW",
+      "global_time_s": [
+        56.0,
+        86.5
+      ],
+      "global_frames": [
+        1344,
+        2076
+      ],
+      "bpm": 72,
+      "identity": "YOGANIDRA_SOVEREIGN"
+    },
+    {
+      "arc_id": "S7_SHIVA_CLIFFHANGER",
+      "global_time_s": [
+        86.5,
+        90.0
+      ],
+      "global_frames": [
+        2076,
+        2160
+      ],
+      "bpm": 60,
+      "identity": "SHIVA"
+    }
+  ],
+  "unit_audio_windows": [
+    {
+      "unit_id": "001",
+      "global_time_s": [
+        0.0,
+        5.0
+      ],
+      "global_frames": [
+        0,
+        120
+      ],
+      "local_frames": [
+        0,
+        120
+      ],
+      "speech_window_local_s": [
+        0.4,
+        4.4
+      ],
+      "speech_window_global_s": [
+        0.4,
+        4.4
+      ],
+      "speech_local_frames": [
+        10,
+        106
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "002",
+      "global_time_s": [
+        5.0,
+        9.0
+      ],
+      "global_frames": [
+        120,
+        216
+      ],
+      "local_frames": [
+        0,
+        96
+      ],
+      "speech_window_local_s": [
+        0.3,
+        3.5
+      ],
+      "speech_window_global_s": [
+        5.3,
+        8.5
+      ],
+      "speech_local_frames": [
+        7,
+        84
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "003",
+      "global_time_s": [
+        9.0,
+        14.5
+      ],
+      "global_frames": [
+        216,
+        348
+      ],
+      "local_frames": [
+        0,
+        132
+      ],
+      "speech_window_local_s": [
+        0.4,
+        4.9
+      ],
+      "speech_window_global_s": [
+        9.4,
+        13.9
+      ],
+      "speech_local_frames": [
+        10,
+        118
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "004",
+      "global_time_s": [
+        14.5,
+        20.0
+      ],
+      "global_frames": [
+        348,
+        480
+      ],
+      "local_frames": [
+        0,
+        132
+      ],
+      "speech_window_local_s": [
+        0.4,
+        5.0
+      ],
+      "speech_window_global_s": [
+        14.9,
+        19.5
+      ],
+      "speech_local_frames": [
+        10,
+        120
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "005",
+      "global_time_s": [
+        20.0,
+        25.5
+      ],
+      "global_frames": [
+        480,
+        612
+      ],
+      "local_frames": [
+        0,
+        132
+      ],
+      "speech_window_local_s": [
+        0.4,
+        5.0
+      ],
+      "speech_window_global_s": [
+        20.4,
+        25.0
+      ],
+      "speech_local_frames": [
+        10,
+        120
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "006A",
+      "global_time_s": [
+        25.5,
+        28.5
+      ],
+      "global_frames": [
+        612,
+        684
+      ],
+      "local_frames": [
+        0,
+        72
+      ],
+      "speech_window_local_s": [
+        0.2,
+        2.7
+      ],
+      "speech_window_global_s": [
+        25.7,
+        28.2
+      ],
+      "speech_local_frames": [
+        5,
+        65
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "006B",
+      "global_time_s": [
+        28.5,
+        32.5
+      ],
+      "global_frames": [
+        684,
+        780
+      ],
+      "local_frames": [
+        0,
+        96
+      ],
+      "speech_window_local_s": [
+        0.2,
+        3.7
+      ],
+      "speech_window_global_s": [
+        28.7,
+        32.2
+      ],
+      "speech_local_frames": [
+        5,
+        89
+      ],
+      "mouth_mode": "OTS_LISTENER_CLOSED"
+    },
+    {
+      "unit_id": "007",
+      "global_time_s": [
+        32.5,
+        36.0
+      ],
+      "global_frames": [
+        780,
+        864
+      ],
+      "local_frames": [
+        0,
+        84
+      ],
+      "speech_window_local_s": [
+        0.3,
+        3.2
+      ],
+      "speech_window_global_s": [
+        32.8,
+        35.7
+      ],
+      "speech_local_frames": [
+        7,
+        77
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "008A",
+      "global_time_s": [
+        36.0,
+        39.25
+      ],
+      "global_frames": [
+        864,
+        942
+      ],
+      "local_frames": [
+        0,
+        78
+      ],
+      "speech_window_local_s": [
+        0.2,
+        3.0
+      ],
+      "speech_window_global_s": [
+        36.2,
+        39.0
+      ],
+      "speech_local_frames": [
+        5,
+        72
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "008B",
+      "global_time_s": [
+        39.25,
+        42.5
+      ],
+      "global_frames": [
+        942,
+        1020
+      ],
+      "local_frames": [
+        0,
+        78
+      ],
+      "speech_window_local_s": [
+        0.0,
+        3.0
+      ],
+      "speech_window_global_s": [
+        39.25,
+        42.25
+      ],
+      "speech_local_frames": [
+        0,
+        72
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "009",
+      "global_time_s": [
+        42.5,
+        46.0
+      ],
+      "global_frames": [
+        1020,
+        1104
+      ],
+      "local_frames": [
+        0,
+        84
+      ],
+      "speech_window_local_s": [
+        0.3,
+        3.2
+      ],
+      "speech_window_global_s": [
+        42.8,
+        45.7
+      ],
+      "speech_local_frames": [
+        7,
+        77
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "010",
+      "global_time_s": [
+        46.0,
+        51.5
+      ],
+      "global_frames": [
+        1104,
+        1236
+      ],
+      "local_frames": [
+        0,
+        132
+      ],
+      "speech_window_local_s": [
+        0.3,
+        4.1
+      ],
+      "speech_window_global_s": [
+        46.3,
+        50.1
+      ],
+      "speech_local_frames": [
+        7,
+        98
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "011",
+      "global_time_s": [
+        51.5,
+        56.0
+      ],
+      "global_frames": [
+        1236,
+        1344
+      ],
+      "local_frames": [
+        0,
+        108
+      ],
+      "speech_window_local_s": [
+        0.2,
+        3.5
+      ],
+      "speech_window_global_s": [
+        51.7,
+        55.0
+      ],
+      "speech_local_frames": [
+        5,
+        84
+      ],
+      "mouth_mode": "PHONEME_ALIGNED_BRAHMA"
+    },
+    {
+      "unit_id": "012A",
+      "global_time_s": [
+        56.0,
+        60.0
+      ],
+      "global_frames": [
+        1344,
+        1440
+      ],
+      "local_frames": [
+        0,
+        96
+      ],
+      "speech_window_local_s": [
+        0.3,
+        3.7
+      ],
+      "speech_window_global_s": [
+        56.3,
+        59.7
+      ],
+      "speech_local_frames": [
+        7,
+        89
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "012B",
+      "global_time_s": [
+        60.0,
+        64.0
+      ],
+      "global_frames": [
+        1440,
+        1536
+      ],
+      "local_frames": [
+        0,
+        96
+      ],
+      "speech_window_local_s": [
+        0.2,
+        3.7
+      ],
+      "speech_window_global_s": [
+        60.2,
+        63.7
+      ],
+      "speech_local_frames": [
+        5,
+        89
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    },
+    {
+      "unit_id": "013",
+      "global_time_s": [
+        64.0,
+        69.5
+      ],
+      "global_frames": [
+        1536,
+        1668
+      ],
+      "local_frames": [
+        0,
+        132
+      ],
+      "speech_window_local_s": [
+        0.2,
+        5.0
+      ],
+      "speech_window_global_s": [
+        64.2,
+        69.0
+      ],
+      "speech_local_frames": [
+        5,
+        120
+      ],
+      "mouth_mode": "PHONEME_ALIGNED_BRAHMA_60_120"
+    },
+    {
+      "unit_id": "014",
+      "global_time_s": [
+        69.5,
+        75.0
+      ],
+      "global_frames": [
+        1668,
+        1800
+      ],
+      "local_frames": [
+        0,
+        132
+      ],
+      "speech_window_local_s": [
+        0.4,
+        5.0
+      ],
+      "speech_window_global_s": [
+        69.9,
+        74.5
+      ],
+      "speech_local_frames": [
+        10,
+        120
+      ],
+      "mouth_mode": "PHONEME_ALIGNED_YOGANIDRA"
+    },
+    {
+      "unit_id": "015A",
+      "global_time_s": [
+        75.0,
+        78.5
+      ],
+      "global_frames": [
+        1800,
+        1884
+      ],
+      "local_frames": [
+        0,
+        84
+      ],
+      "speech_window_local_s": [
+        0.2,
+        3.2
+      ],
+      "speech_window_global_s": [
+        75.2,
+        78.2
+      ],
+      "speech_local_frames": [
+        5,
+        77
+      ],
+      "mouth_mode": "PHONEME_ALIGNED_BRAHMA"
+    },
+    {
+      "unit_id": "015B",
+      "global_time_s": [
+        78.5,
+        81.5
+      ],
+      "global_frames": [
+        1884,
+        1956
+      ],
+      "local_frames": [
+        0,
+        72
+      ],
+      "speech_window_local_s": [
+        0.2,
+        2.8
+      ],
+      "speech_window_global_s": [
+        78.7,
+        81.3
+      ],
+      "speech_local_frames": [
+        5,
+        67
+      ],
+      "mouth_mode": "OTS_LISTENER_CLOSED"
+    },
+    {
+      "unit_id": "016A",
+      "global_time_s": [
+        81.5,
+        86.5
+      ],
+      "global_frames": [
+        1956,
+        2076
+      ],
+      "local_frames": [
+        0,
+        120
+      ],
+      "speech_window_local_s": [
+        0.3,
+        4.6
+      ],
+      "speech_window_global_s": [
+        81.8,
+        86.1
+      ],
+      "speech_local_frames": [
+        7,
+        110
+      ],
+      "mouth_mode": "PHONEME_ALIGNED_YOGANIDRA"
+    },
+    {
+      "unit_id": "016B",
+      "global_time_s": [
+        86.5,
+        90.0
+      ],
+      "global_frames": [
+        2076,
+        2160
+      ],
+      "local_frames": [
+        0,
+        84
+      ],
+      "speech_window_local_s": [
+        0.3,
+        2.0
+      ],
+      "speech_window_global_s": [
+        86.8,
+        88.5
+      ],
+      "speech_local_frames": [
+        7,
+        48
+      ],
+      "mouth_mode": "LOCKED_CLOSED"
+    }
+  ],
+  "seam_bridges": [
+    {
+      "seam_index": 1,
+      "from_unit": "001",
+      "to_unit": "002",
+      "cut_time_s": 5.0,
+      "cut_global_frame": 120,
+      "mechanism": "THERMAL_J_CUT_SUB_DROP",
+      "prev_speech_end_s": 4.4,
+      "bridge_window_s": [
+        4.8,
+        5.0
+      ],
+      "bridge_global_frames": [
+        115,
+        120
+      ],
+      "action": "<250 Hz KSHMR Impact Low + icy wind J-cut starts 200ms pre-cut and lands on SHIVA D3/D4 shankh-horn."
+    },
+    {
+      "seam_index": 2,
+      "from_unit": "002",
+      "to_unit": "003",
+      "cut_time_s": 9.0,
+      "cut_global_frame": 216,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 8.5,
+      "bridge_window_s": [
+        8.7,
+        9.15
+      ],
+      "bridge_global_frames": [
+        209,
+        220
+      ],
+      "action": "SHIVA Eb3/Eb4 horn slides via low bansuri meend into MAIN (D-A-Bb-A) across frame 216."
+    },
+    {
+      "seam_index": 3,
+      "from_unit": "003",
+      "to_unit": "004",
+      "cut_time_s": 14.5,
+      "cut_global_frame": 348,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 13.9,
+      "bridge_window_s": [
+        14.2,
+        14.65
+      ],
+      "bridge_global_frames": [
+        341,
+        352
+      ],
+      "action": "Solo sitar 2-note descending meend bridges from Brahma's remorse into the freezing lotus vision."
+    },
+    {
+      "seam_index": 4,
+      "from_unit": "004",
+      "to_unit": "005",
+      "cut_time_s": 20.0,
+      "cut_global_frame": 480,
+      "mechanism": "GAP_LOCKED_REVERSE_SWELL",
+      "prev_speech_end_s": 19.5,
+      "bridge_window_s": [
+        19.5,
+        20.0
+      ],
+      "bridge_global_frames": [
+        468,
+        480
+      ],
+      "action": "Reverse santoor harmonic swell fires strictly after speech ends at 19.50s and peaks at 20.00s into D(add9) bloom."
+    },
+    {
+      "seam_index": 5,
+      "from_unit": "005",
+      "to_unit": "006A",
+      "cut_time_s": 25.5,
+      "cut_global_frame": 612,
+      "mechanism": "CC11_BEVEL_RHYTHM_PIVOT",
+      "prev_speech_end_s": 25.0,
+      "bridge_window_s": [
+        25.15,
+        25.5
+      ],
+      "bridge_global_frames": [
+        604,
+        612
+      ],
+      "action": "350ms CC11 bevel + pakhawaj pickup at 25.35s lands on 75 BPM Beat 1 of Brahmaloka council."
+    },
+    {
+      "seam_index": 6,
+      "from_unit": "006A",
+      "to_unit": "006B",
+      "cut_time_s": 28.5,
+      "cut_global_frame": 684,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 28.2,
+      "bridge_window_s": [
+        28.25,
+        28.65
+      ],
+      "bridge_global_frames": [
+        678,
+        688
+      ],
+      "action": "Warm sitar fifth (A3-E4) glides across the OTS cut onto listening Daksha."
+    },
+    {
+      "seam_index": 7,
+      "from_unit": "006B",
+      "to_unit": "007",
+      "cut_time_s": 32.5,
+      "cut_global_frame": 780,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 32.2,
+      "bridge_window_s": [
+        32.25,
+        32.65
+      ],
+      "bridge_global_frames": [
+        774,
+        784
+      ],
+      "action": "Santoor chord affirms Brahma's decree and sustains across 32.50s."
+    },
+    {
+      "seam_index": 8,
+      "from_unit": "007",
+      "to_unit": "008A",
+      "cut_time_s": 36.0,
+      "cut_global_frame": 864,
+      "mechanism": "GAP_LOCKED_REVERSE_SWELL",
+      "prev_speech_end_s": 35.7,
+      "bridge_window_s": [
+        35.7,
+        36.0
+      ],
+      "bridge_global_frames": [
+        857,
+        864
+      ],
+      "action": "Reverse opalescent bansuri/santoor swell fires strictly after 35.70s speech end into Kshirasagara dawn."
+    },
+    {
+      "seam_index": 9,
+      "from_unit": "008A",
+      "to_unit": "008B",
+      "cut_time_s": 39.25,
+      "cut_global_frame": 942,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 39.0,
+      "bridge_window_s": [
+        39.0,
+        39.25
+      ],
+      "bridge_global_frames": [
+        936,
+        942
+      ],
+      "action": "Bansuri meend bridges in the 250ms voice-free gap [39.00, 39.25) before 008B speech begins."
+    },
+    {
+      "seam_index": 10,
+      "from_unit": "008B",
+      "to_unit": "009",
+      "cut_time_s": 42.5,
+      "cut_global_frame": 1020,
+      "mechanism": "GAP_LOCKED_REVERSE_SWELL",
+      "prev_speech_end_s": 42.25,
+      "bridge_window_s": [
+        42.25,
+        42.5
+      ],
+      "bridge_global_frames": [
+        1014,
+        1020
+      ],
+      "action": "250ms santoor taper + deep rudra veena D2 slide lands on Mount Mandara."
+    },
+    {
+      "seam_index": 11,
+      "from_unit": "009",
+      "to_unit": "010",
+      "cut_time_s": 46.0,
+      "cut_global_frame": 1104,
+      "mechanism": "CC11_BEVEL_RHYTHM_PIVOT",
+      "prev_speech_end_s": 45.7,
+      "bridge_window_s": [
+        45.7,
+        46.0
+      ],
+      "bridge_global_frames": [
+        1097,
+        1104
+      ],
+      "action": "Soft tabla pickup starts strictly at 45.70s after narration ends, landing on 92 BPM."
+    },
+    {
+      "seam_index": 12,
+      "from_unit": "010",
+      "to_unit": "011",
+      "cut_time_s": 51.5,
+      "cut_global_frame": 1236,
+      "mechanism": "STOTRA_FINAL_ASCENT",
+      "prev_speech_end_s": 50.1,
+      "bridge_window_s": [
+        50.1,
+        51.5
+      ],
+      "bridge_global_frames": [
+        1202,
+        1236
+      ],
+      "action": "1.40s voice-free devotional ascent: rising bansuri octave + santoor shimmer + 92 BPM pakhawaj into Stotra climax."
+    },
+    {
+      "seam_index": 13,
+      "from_unit": "011",
+      "to_unit": "012A",
+      "cut_time_s": 56.0,
+      "cut_global_frame": 1344,
+      "mechanism": "MA_VACUUM_PRE_REVEAL",
+      "prev_speech_end_s": 55.0,
+      "bridge_window_s": [
+        55.0833,
+        56.0
+      ],
+      "bridge_global_frames": [
+        1322,
+        1344
+      ],
+      "ma_silence_global_frames": [
+        1322,
+        1332
+      ],
+      "reverse_harmonic_global_frames": [
+        1332,
+        1344
+      ],
+      "action": "Phase 1 [1322, 1332) (55.0833-55.5000s): 100% silence (-inf dB); Phase 2 [1332, 1344) (55.5000-56.0000s): -18 dB reverse glass-santoor harmonic."
+    },
+    {
+      "seam_index": 14,
+      "from_unit": "012A",
+      "to_unit": "012B",
+      "cut_time_s": 60.0,
+      "cut_global_frame": 1440,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 59.7,
+      "bridge_window_s": [
+        59.7,
+        60.15
+      ],
+      "bridge_global_frames": [
+        1433,
+        1444
+      ],
+      "action": "Octave bansuri phrase of YOGANIDRA_SOVEREIGN glides unbroken across 60.00s."
+    },
+    {
+      "seam_index": 15,
+      "from_unit": "012B",
+      "to_unit": "013",
+      "cut_time_s": 64.0,
+      "cut_global_frame": 1536,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 63.7,
+      "bridge_window_s": [
+        63.7,
+        64.15
+      ],
+      "bridge_global_frames": [
+        1529,
+        1540
+      ],
+      "action": "Hero percussion softens via 300ms bevel into reverent sitar cadence at 64.00s."
+    },
+    {
+      "seam_index": 16,
+      "from_unit": "013",
+      "to_unit": "014",
+      "cut_time_s": 69.5,
+      "cut_global_frame": 1668,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 69.0,
+      "bridge_window_s": [
+        69.0,
+        69.5
+      ],
+      "bridge_global_frames": [
+        1656,
+        1668
+      ],
+      "action": "Mid-layers gate out in the 500ms gap, leaving a velvet D2/A2 tanpura bed for Yoganidra's voice."
+    },
+    {
+      "seam_index": 17,
+      "from_unit": "014",
+      "to_unit": "015A",
+      "cut_time_s": 75.0,
+      "cut_global_frame": 1800,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 74.5,
+      "bridge_window_s": [
+        74.65,
+        75.15
+      ],
+      "bridge_global_frames": [
+        1792,
+        1804
+      ],
+      "action": "Soft sitar counter-line enters at 74.65s and carries into Brahma's plea."
+    },
+    {
+      "seam_index": 18,
+      "from_unit": "015A",
+      "to_unit": "015B",
+      "cut_time_s": 78.5,
+      "cut_global_frame": 1884,
+      "mechanism": "LEGATO_MEEND_CARRYOVER",
+      "prev_speech_end_s": 78.2,
+      "bridge_window_s": [
+        78.2,
+        78.65
+      ],
+      "bridge_global_frames": [
+        1877,
+        1888
+      ],
+      "action": "Rising sitar and low strings glide across the reverse cut to Yoganidra listening."
+    },
+    {
+      "seam_index": 19,
+      "from_unit": "015B",
+      "to_unit": "016A",
+      "cut_time_s": 81.5,
+      "cut_global_frame": 1956,
+      "mechanism": "GAP_LOCKED_REVERSE_SWELL",
+      "prev_speech_end_s": 81.3,
+      "bridge_window_s": [
+        81.3,
+        81.5
+      ],
+      "bridge_global_frames": [
+        1951,
+        1956
+      ],
+      "action": "Sapphire santoor reverse swell fires strictly after 81.30s speech end into 016A sovereign vow."
+    },
+    {
+      "seam_index": 20,
+      "from_unit": "016A",
+      "to_unit": "016B",
+      "cut_time_s": 86.5,
+      "cut_global_frame": 2076,
+      "mechanism": "THERMAL_J_CUT_SUB_DROP",
+      "prev_speech_end_s": 86.1,
+      "bridge_window_s": [
+        86.35,
+        86.5
+      ],
+      "bridge_global_frames": [
+        2072,
+        2076
+      ],
+      "action": "<250 Hz glacial sub-drop J-cut at 86.35s cuts all warm music into SHIVA D->Eb shankh-horn."
+    }
+  ]
+}
