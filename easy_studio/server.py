@@ -107,6 +107,20 @@ def all_2k_approved(reel: dict[str, Any]) -> bool:
     return bool(reel.get("clips"))
 
 
+def _has_traversal(token: str) -> bool:
+    return not token or "/" in token or "\\" in token or ".." in token
+
+
+def _make_safe_reel_name(template_key: str) -> str:
+    """Create a safe folder name from an allowlisted template key (or 'reel') + date + hex."""
+    slug = re.sub(r"[^a-z0-9_]+", "_", (template_key or "").lower()).strip("_")[:24]
+    if not slug:
+        slug = "reel"
+    date_part = datetime.date.today().strftime("%Y%m%d")
+    suffix = uuid.uuid4().hex[:6]
+    return f"{slug}_{date_part}_{suffix}"
+
+
 class StudioContext:
     """Holds injected paths and shared STATE_LOCK accessors for the HTTP server."""
 
@@ -120,6 +134,8 @@ class StudioContext:
         picture_root: Path | None = None,
         outputs_dir: Path | None = None,
         config_path: Path = ledger_mod.CONFIG_PATH,
+        templates_path: Path = DEFAULT_TEMPLATES_PATH,
+        music_catalog_path: Path = final_reel.DEFAULT_MUSIC_CATALOG,
         disk_usage_fn: Callable[[str | Path], Any] = shutil.disk_usage,
         change_runner: change.ChangeRunner | None = None,
         login_run_fn: Callable[[list[str]], tuple[int, str]] | None = None,
@@ -131,6 +147,8 @@ class StudioContext:
         self.ui_dir = Path(ui_dir).resolve()
         self.log_path = Path(log_path)
         self.config_path = Path(config_path)
+        self.templates_path = Path(templates_path)
+        self.music_catalog_path = Path(music_catalog_path)
         self.picture_root = (
             Path(picture_root).resolve()
             if picture_root is not None
@@ -166,7 +184,7 @@ class StudioContext:
                 pass
 
     def reel_path_by_name(self, name: str) -> Path | None:
-        if not name or "/" in name or "\\" in name or ".." in name:
+        if _has_traversal(name):
             return None
         candidate = self.reels_dir / name / "reel.json"
         return candidate if candidate.is_file() else None
@@ -189,6 +207,38 @@ class StudioContext:
             return None
         with locks.STATE_LOCK:
             return reel_mod.load(candidate)
+
+    def load_templates(self) -> list[dict[str, Any]]:
+        if not self.templates_path.is_file():
+            return []
+        try:
+            data = json.loads(self.templates_path.read_text(encoding="utf-8"))
+            return list(data.get("templates", []))
+        except Exception:
+            return []
+
+    def load_moods(self) -> list[dict[str, Any]]:
+        if not self.music_catalog_path.is_file():
+            return []
+        try:
+            data = json.loads(self.music_catalog_path.read_text(encoding="utf-8"))
+            return list(data.get("moods", []))
+        except Exception:
+            return []
+
+    def load_library(self) -> list[dict[str, Any]]:
+        """Collect unique library characters across reels (preserving first-seen order)."""
+        seen: dict[str, dict[str, Any]] = {}
+        for r in self.load_all_reels():
+            for ch in r.get("characters", []):
+                key = ch.get("key")
+                if key and key not in seen:
+                    seen[key] = {
+                        "key": key,
+                        "label_hi": ch.get("label_hi", key),
+                        "picture": ch.get("picture", ""),
+                    }
+        return list(seen.values())
 
     def load_jobs(self) -> list[dict[str, Any]]:
         with locks.STATE_LOCK:
@@ -237,7 +287,7 @@ class StudioContext:
             return job
 
     def resume_waiting_login_jobs(self) -> list[str]:
-        """Re-check logins and move any waiting_login jobs whose account is now logged in back to queued."""
+        """Re-check logins and move waiting_login jobs whose account is now logged in back to queued."""
         resumed: list[str] = []
         with locks.STATE_LOCK:
             jobs = self.load_jobs()
@@ -469,26 +519,92 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
             return
 
         if route == "/api/templates":
-            data = (
-                json.loads(DEFAULT_TEMPLATES_PATH.read_text(encoding="utf-8"))
-                if DEFAULT_TEMPLATES_PATH.is_file()
-                else {"templates": []}
-            )
-            moods = (
-                json.loads(final_reel.DEFAULT_MUSIC_CATALOG.read_text(encoding="utf-8"))
-                if final_reel.DEFAULT_MUSIC_CATALOG.is_file()
-                else {"moods": []}
-            )
             self._send_json(
-                {"templates": data.get("templates", []), "moods": moods.get("moods", [])},
+                {"templates": ctx.load_templates(), "moods": ctx.load_moods()},
                 log_result="OK",
             )
             return
 
+        if route == "/api/library":
+            items = [
+                {
+                    "key": ch["key"],
+                    "label_hi": ch["label_hi"],
+                    "picture": f"/api/library_picture?key={urllib.parse.quote(ch['key'])}",
+                }
+                for ch in ctx.load_library()
+            ]
+            self._send_json(items, log_result=f"OK ({len(items)} library)")
+            return
+
+        if route == "/api/library_picture":
+            key = (qs.get("key") or [""])[0]
+            if _has_traversal(key):
+                self._send_json(
+                    {"error": "invalid key"},
+                    status=HTTPStatus.FORBIDDEN,
+                    log_result="REFUSED library_picture traversal",
+                )
+                return
+            entry = next((c for c in ctx.load_library() if c["key"] == key), None)
+            if entry is None:
+                self._send_not_found("unknown library key")
+                return
+            try:
+                pic_path = (ctx.picture_root / entry["picture"]).resolve()
+                pic_path.relative_to(ctx.picture_root)
+            except ValueError:
+                self._send_json(
+                    {"error": "invalid picture path"},
+                    status=HTTPStatus.FORBIDDEN,
+                    log_result="REFUSED library_picture outside root",
+                )
+                return
+            if not pic_path.is_file() or pic_path.suffix.lower() not in ALLOWED_IMAGE_SUFFIXES:
+                self._send_not_found("picture missing")
+                return
+            ctype = "image/png" if pic_path.suffix.lower() == ".png" else "image/jpeg"
+            self._send_file(pic_path, ctype)
+            return
+
+        if route == "/api/still":
+            reel_name = (qs.get("reel") or [""])[0]
+            clip_id = (qs.get("clip") or [""])[0]
+            idx_raw = (qs.get("i") or [""])[0]
+            if _has_traversal(reel_name) or not re.fullmatch(r"[A-Z]", clip_id) or idx_raw not in ("0", "1", "2"):
+                self._send_json(
+                    {"error": "invalid still params"},
+                    status=HTTPStatus.FORBIDDEN,
+                    log_result="REFUSED invalid still params",
+                )
+                return
+            reel_path = ctx.reel_path_by_name(reel_name)
+            if reel_path is None:
+                self._send_not_found("unknown reel")
+                return
+            previs_dir = (reel_path.parent / "previs").resolve()
+            try:
+                target = (previs_dir / f"clip_{clip_id}_still_{idx_raw}.jpg").resolve()
+                target.relative_to(previs_dir)
+            except ValueError:
+                self._send_json(
+                    {"error": "invalid still path"},
+                    status=HTTPStatus.FORBIDDEN,
+                    log_result="REFUSED still traversal",
+                )
+                return
+            if not target.is_file():
+                self._send_not_found("still missing")
+                return
+            self._send_file(target, "image/jpeg")
+            return
+
         if route == "/api/reels":
             out_dir = ctx.outputs_dir().resolve()
+            all_jobs = ctx.load_jobs()
             cards: list[dict[str, Any]] = []
             for r in ctx.load_all_reels():
+                reel_dir = ctx.reels_dir / r["name"]
                 first_key = r["characters"][0]["key"] if r.get("characters") else ""
                 pic_url = (
                     f"/api/picture?reel={urllib.parse.quote(r['name'])}&key={urllib.parse.quote(first_key)}"
@@ -496,6 +612,8 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                     else ""
                 )
                 clip_items: list[dict[str, Any]] = []
+                stills_map: dict[str, list[int]] = {}
+                previs_dir = reel_dir / "previs"
                 for clip in r["clips"]:
                     cid = clip["id"]
                     d_aid = f"draft_{cid}"
@@ -504,6 +622,11 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                     f_art = r["artefacts"].get(f_aid, {})
                     d_path = d_art.get("path")
                     f_path = f_art.get("path")
+                    stills_map[cid] = [
+                        i
+                        for i in range(3)
+                        if (previs_dir / f"clip_{cid}_still_{i}.jpg").is_file()
+                    ]
                     clip_items.append(
                         {
                             "id": cid,
@@ -522,6 +645,27 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                             "finish_checks": f_art.get("checks"),
                         }
                     )
+
+                script_file = reel_dir / "script.md"
+                script_text = (
+                    script_file.read_text(encoding="utf-8")
+                    if script_file.is_file()
+                    else ""
+                )
+                done_story_jobs = [
+                    j
+                    for j in all_jobs
+                    if j.get("reel") == r["name"]
+                    and j.get("kind") == "story"
+                    and j.get("state") == "done"
+                ]
+                clip_lines_hi: list[str] = []
+                if done_story_jobs:
+                    res = done_story_jobs[-1].get("result") or {}
+                    if isinstance(res.get("clip_lines_hi"), list):
+                        clip_lines_hi = [str(x) for x in res["clip_lines_hi"]]
+
+                script_art = r.get("artefacts", {}).get("script", {})
                 phone_mp4 = final_reel.final_phone_path(out_dir, r["name"])
                 cards.append(
                     {
@@ -531,6 +675,13 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                         "step": compute_step(r),
                         "clips": [c["id"] for c in r["clips"]],
                         "clip_items": clip_items,
+                        "story_view": {
+                            "script_text": script_text,
+                            "clip_lines_hi": clip_lines_hi,
+                            "stills": stills_map,
+                            "script_approved": script_art.get("approved") is not None
+                            and not script_art.get("stale", False),
+                        },
                         "drafts_approved": drafts_approved(r),
                         "all_2k_approved": all_2k_approved(r),
                         "final_phone_ready": phone_mp4.is_file() and phone_mp4.stat().st_size > 0,
@@ -754,6 +905,153 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
         parsed = urllib.parse.urlsplit(self.path)
         route = parsed.path
         ctx = self.server.ctx
+
+        if route == "/api/new_reel":
+            template_key = str(body.get("template") or "").strip()
+            raw_text = str(body.get("text") or "").strip()
+            char_keys = body.get("characters")
+            music_mood = str(body.get("music_mood") or "").strip()
+
+            templates = {t["key"]: t for t in ctx.load_templates()}
+            if template_key and template_key not in templates:
+                self._send_json(
+                    {"ok": False, "reason_hi": "कहानी का विकल्प सही नहीं है।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED unknown template",
+                )
+                return
+
+            story_text = raw_text or (templates[template_key]["seed_text"] if template_key else "")
+            if not story_text:
+                self._send_json(
+                    {"ok": False, "reason_hi": "कृपया कहानी चुनें या लिखें।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED empty story",
+                )
+                return
+
+            library = {c["key"]: c for c in ctx.load_library()}
+            if not isinstance(char_keys, list) or not char_keys:
+                self._send_json(
+                    {"ok": False, "reason_hi": "कृपया कम से कम एक पात्र चुनें।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED empty characters",
+                )
+                return
+
+            selected_chars: list[dict[str, Any]] = []
+            seen_keys: set[str] = set()
+            for ck in char_keys:
+                if not isinstance(ck, str) or ck not in library:
+                    self._send_json(
+                        {"ok": False, "reason_hi": "चुने गए पात्र सही नहीं हैं।"},
+                        status=HTTPStatus.BAD_REQUEST,
+                        log_result="REFUSED unknown character",
+                    )
+                    return
+                if ck not in seen_keys:
+                    seen_keys.add(ck)
+                    selected_chars.append(dict(library[ck]))
+
+            valid_moods = {m["key"] for m in ctx.load_moods()}
+            if music_mood not in valid_moods:
+                self._send_json(
+                    {"ok": False, "reason_hi": "संगीत का विकल्प सही नहीं है।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED unknown mood",
+                )
+                return
+
+            reel_name = _make_safe_reel_name(template_key)
+            seed = int(datetime.date.today().strftime("%Y%m%d"))
+            pic_keys = [c["key"] for c in selected_chars]
+
+            clips = [
+                {
+                    "id": cid,
+                    "render_frames": 141,
+                    "pictures": list(pic_keys),
+                    "subject_pictures": [1],
+                    "previs": f"previs/clip_{cid}_previs.mp4",
+                    "prompt_file": "prompts.md",
+                    "prompt_block": idx,
+                    "crop": None,
+                    "versions": {"previs": 0, "prompt": 0},
+                }
+                for idx, cid in enumerate(("A", "B", "C"))
+            ]
+
+            artefacts: dict[str, Any] = {
+                "script": {
+                    "kind": "script",
+                    "version": 1,
+                    "made_from": [],
+                    "path": "script.md",
+                    "approved": None,
+                    "stale": False,
+                }
+            }
+            for cid in ("A", "B", "C"):
+                artefacts[f"previs_{cid}"] = {
+                    "kind": "previs",
+                    "version": 0,
+                    "made_from": ["script"],
+                    "path": None,
+                    "approved": None,
+                    "stale": False,
+                }
+                artefacts[f"prompt_{cid}"] = {
+                    "kind": "prompt",
+                    "version": 0,
+                    "made_from": ["script", f"previs_{cid}"],
+                    "path": None,
+                    "approved": None,
+                    "stale": False,
+                }
+                artefacts[f"draft_{cid}"] = {
+                    "kind": "draft",
+                    "version": 0,
+                    "made_from": [f"previs_{cid}", f"prompt_{cid}"],
+                    "path": None,
+                    "approved": None,
+                    "stale": False,
+                }
+                artefacts[f"2k_{cid}"] = {
+                    "kind": "2k",
+                    "version": 0,
+                    "made_from": [f"draft_{cid}"],
+                    "path": None,
+                    "approved": None,
+                    "stale": False,
+                }
+
+            new_reel = {
+                "name": reel_name,
+                "story": {
+                    "template": template_key or "custom",
+                    "text": story_text,
+                    "script": "script.md",
+                },
+                "characters": selected_chars,
+                "music_mood": music_mood,
+                "seed": seed,
+                "clips": clips,
+                "artefacts": artefacts,
+                "run_state": None,
+                "spend": {"reservations": [], "actual": []},
+            }
+
+            with locks.STATE_LOCK:
+                reel_path = ctx.reels_dir / reel_name / "reel.json"
+                reel_mod.save(new_reel, reel_path)
+                job = ctx.append_job(reel_name, "story", ["A", "B", "C"], kind="story")
+
+            self._send_json(
+                {"ok": True, "reel": reel_name, "job_id": job["id"]},
+                status=HTTPStatus.OK,
+                log_result=f"NEW_REEL {reel_name} job={job['id']}",
+            )
+            return
 
         if route == "/api/login_open":
             account = str(body.get("account") or "")
@@ -1105,6 +1403,8 @@ def make_server(
     picture_root: str | Path | None = None,
     outputs_dir: str | Path | None = None,
     config_path: str | Path = ledger_mod.CONFIG_PATH,
+    templates_path: str | Path = DEFAULT_TEMPLATES_PATH,
+    music_catalog_path: str | Path = final_reel.DEFAULT_MUSIC_CATALOG,
     disk_usage_fn: Callable[[str | Path], Any] = shutil.disk_usage,
     change_runner: change.ChangeRunner | None = None,
     login_run_fn: Callable[[list[str]], tuple[int, str]] | None = None,
@@ -1120,6 +1420,8 @@ def make_server(
         picture_root=Path(picture_root) if picture_root is not None else None,
         outputs_dir=Path(outputs_dir) if outputs_dir is not None else None,
         config_path=Path(config_path),
+        templates_path=Path(templates_path),
+        music_catalog_path=Path(music_catalog_path),
         disk_usage_fn=disk_usage_fn,
         change_runner=change_runner,
         login_run_fn=login_run_fn,
