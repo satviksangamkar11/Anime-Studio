@@ -89,3 +89,6 @@ research/sample_index_reel_libs_r3.json
 
 # third-party repos cloned for reading (not ours)
 research/ace_studio/docs_full/repos/
+
+# Easy Studio runtime state (ledger, jobs, proposals, pin lock)
+easy_studio/state/
