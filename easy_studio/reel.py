@@ -64,14 +64,48 @@ def validate(reel: dict[str, Any]) -> dict[str, Any]:
                     f"Clip {cid}: subject_pictures index {idx} out of range 1..{max_pic}"
                 )
 
+        keep = clip.get("keep")
+        if keep is not None:
+            ka, kb = keep
+            if ka < 0 or kb <= ka or kb > n:
+                raise ReelValidationError(
+                    f"Clip {cid}: keep={keep} must satisfy 0 <= a < b <= {n}"
+                )
+
+        light_shots = clip.get("light_shots")
+        if light_shots is not None:
+            for rng in light_shots:
+                la, lb = rng
+                if la < 0 or lb <= la or lb > n:
+                    raise ReelValidationError(
+                        f"Clip {cid}: light_shots range {rng} out of bounds for {n} frames"
+                    )
+
         crop = clip["crop"]
         if crop is not None:
-            for field in ("w", "h", "x", "y", "pan"):
+            if crop["a"] >= crop["b"]:
+                raise ReelValidationError(
+                    f"Clip {cid}: crop a={crop['a']} must be less than b={crop['b']}"
+                )
+            for field in ("w", "h", "y", "x"):
                 val = crop[field]
                 if not (0.0 <= val <= 1.0):
                     raise ReelValidationError(
                         f"Clip {cid}: crop.{field}={val} must be in [0, 1]"
                     )
+            if crop["x2"] is not None and not (0.0 <= crop["x2"] <= 1.0):
+                raise ReelValidationError(
+                    f"Clip {cid}: crop.x2={crop['x2']} must be in [0, 1]"
+                )
+            pan_a, pan_b = crop["pan_a"], crop["pan_b"]
+            if (pan_a is None) != (pan_b is None):
+                raise ReelValidationError(
+                    f"Clip {cid}: crop.pan_a and crop.pan_b must both be set or both null"
+                )
+            if pan_a is not None and pan_b is not None and pan_a >= pan_b:
+                raise ReelValidationError(
+                    f"Clip {cid}: crop.pan_a={pan_a} must be less than crop.pan_b={pan_b}"
+                )
 
     artefacts = reel["artefacts"]
     for aid, art in artefacts.items():
@@ -124,14 +158,12 @@ def bump(reel: dict[str, Any], artefact_id: str) -> int:
     art["approved"] = None
     art["stale"] = False
 
-    # Build reverse dependency graph: parent -> direct children
     children: dict[str, list[str]] = {aid: [] for aid in artefacts}
     for aid, entry in artefacts.items():
         for parent in entry["made_from"]:
             if parent in children:
                 children[parent].append(aid)
 
-    # BFS for all transitive downstream artefacts
     stack = list(children[artefact_id])
     visited: set[str] = set()
     while stack:

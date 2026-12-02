@@ -5,7 +5,9 @@ import datetime
 import json
 import mimetypes
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -23,7 +25,7 @@ _BUILDER_DIR = str(REPO_ROOT / "director" / "colab_batches" / "narasimha_v1")
 if _BUILDER_DIR not in sys.path:
     sys.path.insert(0, _BUILDER_DIR)
 
-from easy_studio import ledger as ledger_mod, reel as reel_mod, render_reel
+from easy_studio import final_reel, ledger as ledger_mod, reel as reel_mod, render_reel
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8790
@@ -87,6 +89,15 @@ def drafts_approved(reel: dict[str, Any]) -> bool:
     return _artefacts_approved(reel.get("artefacts", {}), ("draft",))
 
 
+def all_2k_approved(reel: dict[str, Any]) -> bool:
+    artefacts = reel.get("artefacts", {})
+    for clip in reel.get("clips", []):
+        art = artefacts.get(f"2k_{clip['id']}")
+        if not art or art.get("approved") is None or art.get("stale", False):
+            return False
+    return bool(reel.get("clips"))
+
+
 class StudioContext:
     """Holds injected paths and locks for the HTTP server."""
 
@@ -137,6 +148,12 @@ class StudioContext:
             except OSError:
                 pass
 
+    def reel_path_by_name(self, name: str) -> Path | None:
+        if not name or "/" in name or "\\" in name or ".." in name:
+            return None
+        candidate = self.reels_dir / name / "reel.json"
+        return candidate if candidate.is_file() else None
+
     def load_all_reels(self) -> list[dict[str, Any]]:
         reels: list[dict[str, Any]] = []
         if not self.reels_dir.is_dir():
@@ -149,26 +166,37 @@ class StudioContext:
         return reels
 
     def load_reel_by_name(self, name: str) -> dict[str, Any] | None:
-        if not name or "/" in name or "\\" in name or ".." in name:
-            return None
-        candidate = self.reels_dir / name / "reel.json"
-        if not candidate.is_file():
+        candidate = self.reel_path_by_name(name)
+        if candidate is None:
             return None
         return reel_mod.load(candidate)
 
-    def is_busy(self) -> bool:
-        return any(r.get("run_state") is not None for r in self.load_all_reels())
+    def load_jobs(self) -> list[dict[str, Any]]:
+        if not self.jobs_path.is_file():
+            return []
+        try:
+            return json.loads(self.jobs_path.read_text(encoding="utf-8"))
+        except Exception:
+            return []
 
-    def append_job(self, reel_name: str, stage: str, clips: list[str]) -> dict[str, Any]:
+    def is_busy(self) -> bool:
+        if any(r.get("run_state") is not None for r in self.load_all_reels()):
+            return True
+        return any(j.get("state") in ("queued", "running") for j in self.load_jobs())
+
+    def append_job(
+        self,
+        reel_name: str,
+        stage: str,
+        clips: list[str],
+        *,
+        kind: str = "render",
+    ) -> dict[str, Any]:
         with self._lock:
-            jobs: list[dict[str, Any]] = []
-            if self.jobs_path.is_file():
-                try:
-                    jobs = json.loads(self.jobs_path.read_text(encoding="utf-8"))
-                except Exception:
-                    jobs = []
+            jobs = self.load_jobs()
             job = {
                 "id": f"job_{uuid.uuid4().hex[:8]}",
+                "kind": kind,
                 "reel": reel_name,
                 "stage": stage,
                 "clips": clips,
@@ -192,7 +220,6 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
     server: EasyStudioServer
 
     def log_message(self, format: str, *args: Any) -> None:
-        # Suppress default stderr noise; API requests are logged to PROJECT_LOG.md
         return
 
     def _should_log(self) -> bool:
@@ -215,29 +242,131 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
         port = self.server.server_address[1]
         return origin.strip() in (f"http://127.0.0.1:{port}", f"http://localhost:{port}")
 
-    def _send_json(self, payload: Any, status: int = HTTPStatus.OK, log_result: str | None = None) -> None:
+    def _send_json(
+        self, payload: Any, status: int = HTTPStatus.OK, log_result: str | None = None
+    ) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        if self._should_log():
+            self.server.ctx.log_cmd(self.path, log_result or f"HTTP {int(status)}")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
-        if self._should_log():
-            self.server.ctx.log_cmd(self.path, log_result or f"HTTP {int(status)}")
         self.end_headers()
         self.wfile.write(raw)
 
     def _send_file(self, file_path: Path, content_type: str) -> None:
         raw = file_path.read_bytes()
+        if self._should_log():
+            self.server.ctx.log_cmd(self.path, "OK")
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(raw)))
-        if self._should_log():
-            self.server.ctx.log_cmd(self.path, "OK")
         self.end_headers()
         self.wfile.write(raw)
 
+    def _send_video_range(self, file_path: Path) -> None:
+        size = file_path.stat().st_size
+        range_hdr = (self.headers.get("Range") or "").strip()
+        if not range_hdr:
+            if self._should_log():
+                self.server.ctx.log_cmd(self.path, "OK 200")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(size))
+            self.end_headers()
+            with file_path.open("rb") as fh:
+                shutil.copyfileobj(fh, self.wfile)
+            return
+
+        m = re.match(r"^bytes=(\d*)-(\d*)$", range_hdr)
+        if not m or (m.group(1) == "" and m.group(2) == ""):
+            self._send_json(
+                {"error": "invalid range"},
+                status=HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE,
+                log_result="416 invalid range",
+            )
+            return
+
+        if m.group(1) == "":
+            suffix_len = int(m.group(2))
+            start = max(0, size - suffix_len)
+            end = size - 1
+        else:
+            start = int(m.group(1))
+            end = int(m.group(2)) if m.group(2) else size - 1
+
+        if start >= size or end < start:
+            self._send_json(
+                {"error": "range out of bounds"},
+                status=HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE,
+                log_result="416 out of bounds",
+            )
+            return
+        end = min(end, size - 1)
+        length = end - start + 1
+
+        if self._should_log():
+            self.server.ctx.log_cmd(self.path, f"206 {start}-{end}/{size}")
+        self.send_response(HTTPStatus.PARTIAL_CONTENT)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(length))
+        self.end_headers()
+        with file_path.open("rb") as fh:
+            fh.seek(start)
+            remaining = length
+            while remaining > 0:
+                chunk = fh.read(min(65536, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+
     def _send_not_found(self, reason: str = "not found") -> None:
         self._send_json({"error": reason}, status=HTTPStatus.NOT_FOUND, log_result=f"404 {reason}")
+
+    def _read_post_json(self) -> dict[str, Any] | None:
+        ctype = (self.headers.get("Content-Type") or "").strip().lower()
+        if (
+            not ctype.startswith("application/json")
+            or not self._valid_host()
+            or not self._valid_origin()
+        ):
+            self._send_json(
+                {"queued": False, "reason_hi": "यह अनुरोध स्वीकार नहीं किया जा सकता।"},
+                status=HTTPStatus.FORBIDDEN,
+                log_result="REFUSED csrf/host/origin",
+            )
+            return None
+
+        try:
+            length = int(self.headers.get("Content-Length", "0") or "0")
+        except ValueError:
+            length = 0
+        if length > MAX_BODY_BYTES:
+            self._send_json(
+                {"queued": False, "reason_hi": "अनुरोध बहुत बड़ा है।"},
+                status=HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+                log_result="REFUSED body too large",
+            )
+            return None
+
+        raw = self.rfile.read(length) if length > 0 else b"{}"
+        try:
+            body = json.loads(raw.decode("utf-8"))
+            if not isinstance(body, dict):
+                raise ValueError("body must be object")
+            return body
+        except Exception:
+            self._send_json(
+                {"error": "invalid body"},
+                status=HTTPStatus.BAD_REQUEST,
+                log_result="REFUSED invalid json",
+            )
+            return None
 
     def do_GET(self) -> None:
         if not self._valid_host():
@@ -285,6 +414,7 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
             return
 
         if route == "/api/reels":
+            out_dir = ctx.outputs_dir().resolve()
             cards: list[dict[str, Any]] = []
             for r in ctx.load_all_reels():
                 first_key = r["characters"][0]["key"] if r.get("characters") else ""
@@ -293,6 +423,32 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                     if first_key
                     else ""
                 )
+                clip_items: list[dict[str, Any]] = []
+                for clip in r["clips"]:
+                    cid = clip["id"]
+                    d_aid = f"draft_{cid}"
+                    f_aid = f"2k_{cid}"
+                    d_art = r["artefacts"].get(d_aid, {})
+                    f_art = r["artefacts"].get(f_aid, {})
+                    d_path = d_art.get("path")
+                    f_path = f_art.get("path")
+                    clip_items.append(
+                        {
+                            "id": cid,
+                            "draft_artefact": d_aid,
+                            "draft_ready": bool(d_path and Path(d_path).is_file()),
+                            "draft_approved": d_art.get("approved") is not None and not d_art.get("stale", False),
+                            "draft_decision": d_art.get("decision"),
+                            "draft_note": d_art.get("note") or "",
+                            "needs_crop": bool(clip.get("needs_crop", False)),
+                            "finish_artefact": f_aid,
+                            "finish_ready": bool(f_path and Path(f_path).is_file()),
+                            "finish_approved": f_art.get("approved") is not None and not f_art.get("stale", False),
+                            "finish_decision": f_art.get("decision"),
+                            "finish_note": f_art.get("note") or "",
+                        }
+                    )
+                phone_mp4 = final_reel.final_phone_path(out_dir, r["name"])
                 cards.append(
                     {
                         "name": r["name"],
@@ -300,7 +456,10 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                         "picture": pic_url,
                         "step": compute_step(r),
                         "clips": [c["id"] for c in r["clips"]],
+                        "clip_items": clip_items,
                         "drafts_approved": drafts_approved(r),
+                        "all_2k_approved": all_2k_approved(r),
+                        "final_phone_ready": phone_mp4.is_file() and phone_mp4.stat().st_size > 0,
                     }
                 )
             self._send_json(cards, log_result=f"OK ({len(cards)} reels)")
@@ -328,6 +487,59 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
                 return
             ctype = "image/png" if pic_path.suffix.lower() == ".png" else "image/jpeg"
             self._send_file(pic_path, ctype)
+            return
+
+        if route == "/api/clip":
+            reel_name = (qs.get("reel") or [""])[0]
+            artefact_id = (qs.get("artefact") or [""])[0]
+            r = ctx.load_reel_by_name(reel_name)
+            if r is None:
+                self._send_not_found("unknown reel")
+                return
+            out_dir = ctx.outputs_dir().resolve()
+            if artefact_id == "final_phone":
+                raw_path = str(final_reel.final_phone_path(out_dir, r["name"]))
+            else:
+                art = r.get("artefacts", {}).get(artefact_id)
+                if not art or not art.get("path"):
+                    self._send_not_found("artefact missing")
+                    return
+                raw_path = art["path"]
+
+            try:
+                clip_path = Path(raw_path).resolve()
+                clip_path.relative_to(out_dir)
+            except ValueError:
+                self._send_json(
+                    {"error": "path outside outputs_dir"},
+                    status=HTTPStatus.FORBIDDEN,
+                    log_result="REFUSED clip outside outputs_dir",
+                )
+                return
+
+            if not clip_path.is_file() or clip_path.suffix.lower() != ".mp4":
+                self._send_not_found("clip file missing")
+                return
+            self._send_video_range(clip_path)
+            return
+
+        if route == "/api/jobs":
+            reel_filter = (qs.get("reel") or [""])[0]
+            cfg = ctx.config()
+            jobs = ctx.load_jobs()
+            if reel_filter:
+                jobs = [j for j in jobs if j.get("reel") == reel_filter]
+            enriched: list[dict[str, Any]] = []
+            for j in jobs:
+                item = dict(j)
+                stage = j.get("stage")
+                if stage in ("draft", "finish"):
+                    est = render_reel.estimate(cfg, max(1, len(j.get("clips") or [])), stage)
+                    item["expected_minutes"] = est["minutes"]
+                else:
+                    item["expected_minutes"] = 2
+                enriched.append(item)
+            self._send_json(enriched, log_result=f"OK ({len(enriched)} jobs)")
             return
 
         if route == "/api/status":
@@ -375,7 +587,6 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
             else:
                 selected = list(clip_order)
 
-            # Skip clips already done (same resume rule as render_reel.render)
             out_dir = ctx.outputs_dir()
             seed = r["seed"]
             todo: list[str] = []
@@ -420,97 +631,190 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
         self._send_not_found("unknown route")
 
     def do_POST(self) -> None:
-        ctype = (self.headers.get("Content-Type") or "").strip().lower()
-        if (
-            not ctype.startswith("application/json")
-            or not self._valid_host()
-            or not self._valid_origin()
-        ):
-            self._send_json(
-                {"queued": False, "reason_hi": "यह अनुरोध स्वीकार नहीं किया जा सकता।"},
-                status=HTTPStatus.FORBIDDEN,
-                log_result="REFUSED csrf/host/origin",
-            )
-            return
-
-        try:
-            length = int(self.headers.get("Content-Length", "0") or "0")
-        except ValueError:
-            length = 0
-        if length > MAX_BODY_BYTES:
-            self._send_json(
-                {"queued": False, "reason_hi": "अनुरोध बहुत बड़ा है।"},
-                status=HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
-                log_result="REFUSED body too large",
-            )
+        body = self._read_post_json()
+        if body is None:
             return
 
         parsed = urllib.parse.urlsplit(self.path)
         route = parsed.path
         ctx = self.server.ctx
 
-        if route != "/api/start":
-            self._send_not_found("unknown route")
-            return
-
-        raw = self.rfile.read(length) if length > 0 else b"{}"
-        try:
-            body = json.loads(raw.decode("utf-8"))
-        except Exception:
-            self._send_json(
-                {"error": "invalid body"},
-                status=HTTPStatus.BAD_REQUEST,
-                log_result="REFUSED invalid json",
-            )
-            return
-
-        if body.get("confirm") is not True:
-            self._send_json(
-                {"queued": False, "reason_hi": "शुरू करने से पहले मंज़ूरी ज़रूरी है।"},
-                status=HTTPStatus.BAD_REQUEST,
-                log_result="REFUSED missing confirm",
-            )
-            return
-
-        if ctx.is_busy():
-            self._send_json(
-                {"queued": False, "reason_hi": "अभी एक वीडियो बन रहा है। कृपया इंतज़ार करें।"},
-                status=HTTPStatus.CONFLICT,
-                log_result="REFUSED busy",
-            )
-            return
-
-        reel_name = str(body.get("reel") or "")
-        stage = str(body.get("stage") or "")
-        clips = body.get("clips")
-        r = ctx.load_reel_by_name(reel_name)
-        if r is None or stage not in ("draft", "finish"):
-            self._send_json(
-                {"queued": False, "reason_hi": "रील की जानकारी सही नहीं है।"},
-                status=HTTPStatus.BAD_REQUEST,
-                log_result="REFUSED bad reel/stage",
-            )
-            return
-
-        clip_order = [c["id"] for c in r["clips"]]
-        if not clips:
-            clip_list = list(clip_order)
-        else:
-            clip_list = [str(c) for c in clips]
-            if any(c not in clip_order for c in clip_list):
+        if route == "/api/start":
+            if body.get("confirm") is not True:
                 self._send_json(
-                    {"queued": False, "reason_hi": "हिस्से की जानकारी सही नहीं है।"},
+                    {"queued": False, "reason_hi": "शुरू करने से पहले मंज़ूरी ज़रूरी है।"},
                     status=HTTPStatus.BAD_REQUEST,
-                    log_result="REFUSED bad clips",
+                    log_result="REFUSED missing confirm",
                 )
                 return
 
-        job = ctx.append_job(reel_name, stage, clip_list)
-        self._send_json(
-            {"queued": True, "id": job["id"]},
-            status=HTTPStatus.OK,
-            log_result=f"QUEUED {job['id']}",
-        )
+            if ctx.is_busy():
+                self._send_json(
+                    {"queued": False, "reason_hi": "अभी एक वीडियो बन रहा है। कृपया इंतज़ार करें।"},
+                    status=HTTPStatus.CONFLICT,
+                    log_result="REFUSED busy",
+                )
+                return
+
+            reel_name = str(body.get("reel") or "")
+            stage = str(body.get("stage") or "")
+            clips = body.get("clips")
+            r = ctx.load_reel_by_name(reel_name)
+            if r is None or stage not in ("draft", "finish"):
+                self._send_json(
+                    {"queued": False, "reason_hi": "रील की जानकारी सही नहीं है।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED bad reel/stage",
+                )
+                return
+
+            clip_order = [c["id"] for c in r["clips"]]
+            if not clips:
+                clip_list = list(clip_order)
+            else:
+                clip_list = [str(c) for c in clips]
+                if any(c not in clip_order for c in clip_list):
+                    self._send_json(
+                        {"queued": False, "reason_hi": "हिस्से की जानकारी सही नहीं है।"},
+                        status=HTTPStatus.BAD_REQUEST,
+                        log_result="REFUSED bad clips",
+                    )
+                    return
+
+            job = ctx.append_job(reel_name, stage, clip_list, kind="render")
+            self._send_json(
+                {"queued": True, "id": job["id"]},
+                status=HTTPStatus.OK,
+                log_result=f"QUEUED {job['id']}",
+            )
+            return
+
+        if route == "/api/decision":
+            reel_name = str(body.get("reel") or "")
+            artefact_id = str(body.get("artefact") or "")
+            choice = str(body.get("choice") or "")
+            note = str(body.get("note") or "").strip()
+
+            reel_path = ctx.reel_path_by_name(reel_name)
+            if reel_path is None or choice not in ("good", "change", "crop_later"):
+                self._send_json(
+                    {"ok": False, "reason_hi": "जानकारी सही नहीं है।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED bad decision params",
+                )
+                return
+
+            r = reel_mod.load(reel_path)
+            if artefact_id not in r["artefacts"]:
+                self._send_not_found("unknown artefact")
+                return
+
+            art = r["artefacts"][artefact_id]
+            if choice in ("good", "crop_later"):
+                try:
+                    reel_mod.approve(r, artefact_id)
+                except ValueError:
+                    self._send_json(
+                        {"ok": False, "reason_hi": "यह पुराना हो गया है, पहले नया वीडियो बनाएं।"},
+                        status=HTTPStatus.CONFLICT,
+                        log_result=f"REFUSED stale {artefact_id}",
+                    )
+                    return
+                art["decision"] = choice
+                if note:
+                    art["note"] = note
+                if choice == "crop_later" and "_" in artefact_id:
+                    cid = artefact_id.split("_", 1)[1]
+                    for clip in r["clips"]:
+                        if clip["id"] == cid:
+                            clip["needs_crop"] = True
+                            break
+            else:
+                art["approved"] = None
+                art["decision"] = "change"
+                art["note"] = note
+
+            reel_mod.save(r, reel_path)
+            self._send_json(
+                {"ok": True, "artefact": art, "step": compute_step(r)},
+                status=HTTPStatus.OK,
+                log_result=f"DECISION {artefact_id}={choice}",
+            )
+            return
+
+        if route == "/api/final":
+            reel_name = str(body.get("reel") or "")
+            r = ctx.load_reel_by_name(reel_name)
+            if r is None:
+                self._send_json(
+                    {"queued": False, "reason_hi": "रील नहीं मिली।"},
+                    status=HTTPStatus.BAD_REQUEST,
+                    log_result="REFUSED unknown reel",
+                )
+                return
+            if ctx.is_busy():
+                self._send_json(
+                    {"queued": False, "reason_hi": "अभी एक वीडियो बन रहा है। कृपया इंतज़ार करें।"},
+                    status=HTTPStatus.CONFLICT,
+                    log_result="REFUSED busy",
+                )
+                return
+            if not all_2k_approved(r):
+                self._send_json(
+                    {
+                        "queued": False,
+                        "reason_hi": "पहले सभी बड़े वीडियो देखकर मंज़ूर करें, फिर पूरी रील बनाएं।",
+                    },
+                    status=HTTPStatus.CONFLICT,
+                    log_result="REFUSED 2k not approved",
+                )
+                return
+
+            job = ctx.append_job(
+                reel_name,
+                "final",
+                [c["id"] for c in r["clips"]],
+                kind="final",
+            )
+            self._send_json(
+                {"queued": True, "id": job["id"]},
+                status=HTTPStatus.OK,
+                log_result=f"QUEUED final {job['id']}",
+            )
+            return
+
+        if route == "/api/open_folder":
+            reel_name = str(body.get("reel") or "")
+            r = ctx.load_reel_by_name(reel_name)
+            if r is None:
+                self._send_not_found("unknown reel")
+                return
+            out_dir = ctx.outputs_dir().resolve()
+            phone = final_reel.final_phone_path(out_dir, r["name"]).resolve()
+            try:
+                phone.relative_to(out_dir)
+            except ValueError:
+                self._send_json(
+                    {"opened": False},
+                    status=HTTPStatus.FORBIDDEN,
+                    log_result="REFUSED invalid path",
+                )
+                return
+            if not phone.is_file():
+                self._send_not_found("final phone video missing")
+                return
+            opened = False
+            if sys.platform == "win32":
+                subprocess.Popen(["explorer", f"/select,{phone}"])
+                opened = True
+            self._send_json(
+                {"opened": opened},
+                status=HTTPStatus.OK,
+                log_result=f"OPEN_FOLDER {reel_name}",
+            )
+            return
+
+        self._send_not_found("unknown route")
 
 
 def make_server(

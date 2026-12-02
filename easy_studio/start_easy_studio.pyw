@@ -15,7 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from easy_studio import ledger as ledger_mod, render_reel, server
+from easy_studio import ledger as ledger_mod, render_reel, server, worker
 
 URL = f"http://{server.DEFAULT_HOST}:{server.DEFAULT_PORT}/"
 HEALTH_URL = f"{URL}health"
@@ -50,10 +50,9 @@ def _open_browser() -> None:
     webbrowser.open(URL)
 
 
-def _run_recovery() -> None:
+def _run_recovery(backend: render_reel.RealBackend) -> None:
     try:
         reel_paths = sorted(server.DEFAULT_REELS_DIR.glob("*/reel.json"))
-        backend = render_reel.RealBackend(REPO_ROOT)
         led = ledger_mod.Ledger(server.DEFAULT_STATE_DIR / "ledger.json")
         report = render_reel.recover(reel_paths, backend, led)
         if report:
@@ -67,11 +66,25 @@ def main() -> int:
         _open_browser()
         return 0
 
-    _run_recovery()
+    backend = render_reel.RealBackend(REPO_ROOT)
+    _run_recovery(backend)
+
+    stop_event = threading.Event()
+    job_worker = worker.JobWorker(
+        reels_dir=server.DEFAULT_REELS_DIR,
+        state_dir=server.DEFAULT_STATE_DIR,
+        log_path=server.DEFAULT_LOG_PATH,
+    )
+    worker_thread = threading.Thread(
+        target=job_worker.loop,
+        args=(backend, stop_event),
+        daemon=True,
+    )
+    worker_thread.start()
 
     srv = server.make_server(server.DEFAULT_HOST, server.DEFAULT_PORT)
-    thread = threading.Thread(target=srv.serve_forever, daemon=True)
-    thread.start()
+    server_thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    server_thread.start()
 
     deadline = time.time() + 20.0
     while time.time() < deadline:
@@ -82,10 +95,12 @@ def main() -> int:
     _open_browser()
 
     try:
-        thread.join()
+        server_thread.join()
     except KeyboardInterrupt:
+        stop_event.set()
         srv.shutdown()
     finally:
+        stop_event.set()
         srv.server_close()
     return 0
 

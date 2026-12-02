@@ -1,0 +1,10 @@
+{
+  "moods": [
+    {
+      "key": "bhakti_tense",
+      "label_hi": "भक्ति (गंभीर)",
+      "file": "research/kala_bhairav/lost_child/blender/neon/ref_videos/LC_previs_v16_9x16_audio.mp4",
+      "volume": 0.85
+    }
+  ]
+}

@@ -48,7 +48,17 @@ def test_schema_rejects_subject_index_out_of_range():
 def test_schema_rejects_crop_fraction_gt_one():
     data = reel_mod.load(LOST_CHILD_REEL)
     bad = copy.deepcopy(data)
-    bad["clips"][0]["crop"] = {"w": 1.2, "h": 0.5, "x": 0.0, "y": 0.0, "pan": 0.0}
+    bad["clips"][0]["crop"] = {
+        "a": 0,
+        "b": 10,
+        "w": 1.2,
+        "h": 0.5,
+        "y": 0.0,
+        "x": 0.0,
+        "x2": None,
+        "pan_a": None,
+        "pan_b": None,
+    }
     with pytest.raises(reel_mod.ReelValidationError):
         reel_mod.validate(bad)
 
@@ -69,20 +79,16 @@ def test_bump_marks_downstream_stale_and_approve_refuses_stale():
     assert data["artefacts"]["previs_A"]["stale"] is False
     assert data["artefacts"]["previs_A"]["approved"] is None
 
-    # Direct and transitive downstream of previs_A: prompt_A -> draft_A -> 2k_A
     for aid in ("prompt_A", "draft_A", "2k_A"):
         assert data["artefacts"][aid]["stale"] is True
         assert data["artefacts"][aid]["approved"] is None
 
-    # Unrelated artefacts remain untouched
     assert data["artefacts"]["previs_C"]["stale"] is False
     assert data["artefacts"]["previs_C"]["approved"] == "2026-12-01"
 
-    # Approving a stale artefact must fail
     with pytest.raises(ValueError, match="stale"):
         reel_mod.approve(data, "draft_A")
 
-    # Approving a non-stale artefact succeeds
     approved_date = reel_mod.approve(data, "previs_A", date="2026-12-03")
     assert approved_date == "2026-12-03"
     assert data["artefacts"]["previs_A"]["approved"] == "2026-12-03"
