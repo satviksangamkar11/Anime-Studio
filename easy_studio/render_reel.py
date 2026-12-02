@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import ctypes
 import datetime
+import math
 import re
 import shutil
 import subprocess
@@ -385,7 +386,33 @@ def race(
         sleep(poll_interval_s)
 
 
-def _clip_output_path(
+def estimate(cfg: dict[str, Any], n_clips: int, stage: str) -> dict[str, Any]:
+    """Shared worst-case time, units, and rupees estimate for n_clips at stage."""
+    if stage not in ("draft", "finish"):
+        raise ValueError(f"Invalid stage {stage!r}; expected 'draft' or 'finish'")
+    if n_clips <= 0:
+        return {"minutes": 0, "units": 0.0, "rupees": 0.0}
+
+    rates = cfg["rates_units_per_hour"]
+    rpu = float(cfg["rupees_per_unit"])
+    loser_h = float(cfg["loser_stop_timeout_s"]) / 3600.0
+    expected_s_total = n_clips * float(cfg["expected_s"][stage])
+    expected_h = expected_s_total / 3600.0
+    max_winner_rate = max(float(rates["A100"]), float(rates["G4"]))
+    worst_units = (
+        (float(rates["A100"]) + float(rates["G4"])) * loser_h
+        + max_winner_rate * expected_h
+    )
+    worst_rupees = round(worst_units * rpu, 2)
+    minutes = int(math.ceil(expected_s_total / 60.0))
+    return {
+        "minutes": minutes,
+        "units": round(worst_units, 4),
+        "rupees": worst_rupees,
+    }
+
+
+def clip_output_path(
     outputs_dir: Path, reel_name: str, stage: str, shot_num: int, seed: int
 ) -> Path:
     shot_id = f"SHOT-{shot_num:02d}-D{seed}" if stage == "draft" else f"SHOT-{shot_num:02d}"
@@ -433,7 +460,7 @@ def render(
     todo: list[str] = []
     for cid in selected:
         shot_num = 1 + clip_order.index(cid)
-        mp4 = _clip_output_path(out_root, reel["name"], stage, shot_num, seed)
+        mp4 = clip_output_path(out_root, reel["name"], stage, shot_num, seed)
         if mp4.is_file() and mp4.stat().st_size > 0:
             skipped.append(cid)
         else:
@@ -467,14 +494,10 @@ def render(
     # (d) Worst-case spend reservation BEFORE start
     rates = cfg["rates_units_per_hour"]
     rpu = float(cfg["rupees_per_unit"])
-    loser_h = float(cfg["loser_stop_timeout_s"]) / 3600.0
-    expected_h = (len(todo) * float(cfg["expected_s"][stage])) / 3600.0
-    max_winner_rate = max(float(rates["A100"]), float(rates["G4"]))
-    worst_units = (float(rates["A100"]) + float(rates["G4"])) * loser_h + max_winner_rate * expected_h
-    worst_rupees = round(worst_units * rpu, 2)
+    est = estimate(cfg, len(todo), stage)
 
     op_id = f"{reel['name']}_{stage}_{uuid.uuid4().hex[:8]}"
-    led.reserve(op_id, reel["name"], worst_rupees, caps=cfg)
+    led.reserve(op_id, reel["name"], est["rupees"], caps=cfg)
 
     a100_sess = session_name_for_batch(batch_name_for_gpu(base_batch, "A100"))
     g4_sess = session_name_for_batch(batch_name_for_gpu(base_batch, "G4"))

@@ -83,14 +83,13 @@ class Ledger:
         )
         return actual + reserved
 
-    def reserve(
+    def cap_problem(
         self,
-        op_id: str,
         reel: str,
         rupees: float,
         caps: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        """Reserve worst-case spend before a run; refuse if daily or reel cap would break."""
+    ) -> str | None:
+        """Return a plain Hindi cap-limit reason if reserving rupees would break a cap, else None."""
         cfg_caps = caps if caps is not None else load_config()
         cap_day = float(cfg_caps["cap_rupees_per_day"])
         cap_reel = float(cfg_caps["cap_rupees_per_reel"])
@@ -99,15 +98,27 @@ class Ledger:
         today = self._today_fn()
 
         if self._today_total(data, today) + rupees > cap_day:
-            raise CapError(
-                "आज की खर्च सीमा पूरी हो गई है। आज इससे ज़्यादा खर्च नहीं किया जा सकता।"
-            )
+            return "आज की खर्च सीमा पूरी हो गई है। आज इससे ज़्यादा खर्च नहीं किया जा सकता।"
 
         if self._reel_total(data, reel) + rupees > cap_reel:
-            raise CapError(
-                "इस रील की खर्च सीमा पूरी हो गई है। इस रील पर और खर्च नहीं किया जा सकता।"
-            )
+            return "इस रील की खर्च सीमा पूरी हो गई है। इस रील पर और खर्च नहीं किया जा सकता।"
 
+        return None
+
+    def reserve(
+        self,
+        op_id: str,
+        reel: str,
+        rupees: float,
+        caps: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Reserve worst-case spend before a run; refuse if daily or reel cap would break."""
+        msg = self.cap_problem(reel, rupees, caps=caps)
+        if msg is not None:
+            raise CapError(msg)
+
+        data = self._load()
+        today = self._today_fn()
         entry = {
             "op_id": op_id,
             "reel": reel,

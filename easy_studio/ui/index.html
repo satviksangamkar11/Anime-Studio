@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ईज़ी स्टूडियो</title>
+  <link rel="stylesheet" href="/ui/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="homeBtn" class="btn btn-soft hidden" type="button"></button>
+      <div id="reelTitleBar" class="brand-title"></div>
+    </div>
+
+    <nav id="stepPills" class="step-pills hidden" aria-label="कदम">
+      <span class="pill" data-step="kahani"></span>
+      <span class="pill" data-step="tasveeren"></span>
+      <span class="pill" data-step="chhota"></span>
+      <span class="pill" data-step="bada"></span>
+    </nav>
+
+    <div class="topbar-right">
+      <div id="leftTodayPill" class="status-pill"></div>
+      <div id="diskWarnPill" class="warn-pill hidden"></div>
+      <button id="langBtn" class="btn btn-soft" type="button">English</button>
+      <button id="helpBtn" class="btn btn-help" type="button"></button>
+    </div>
+  </header>
+
+  <main id="mainArea" class="main-area"></main>
+
+  <div id="moneyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <p id="moneyMessage" class="modal-text"></p>
+      <div id="moneyActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>
