@@ -1,0 +1,295 @@
+{
+  "name": "lost_child_v29",
+  "story": {
+    "template": "bhairava_reel",
+    "text": "Lost Child (Batuk Bhairav, Bhairava reel 2)",
+    "script": "research/kala_bhairav/lost_child/H3_PROMPTS_v29.md"
+  },
+  "characters": [
+    {
+      "key": "girl",
+      "label_hi": "बच्ची",
+      "picture": "research/kala_bhairav/lost_child/sheets/girl_real_clean.png"
+    },
+    {
+      "key": "batuk",
+      "label_hi": "बटुक भैरव",
+      "picture": "research/kala_bhairav/lost_child/sheets/batuk_v2/batuk_FINAL_v4_owner.png"
+    },
+    {
+      "key": "puppy",
+      "label_hi": "पिल्ला",
+      "picture": "research/kala_bhairav/lost_child/sheets/puppy_sheet.png"
+    },
+    {
+      "key": "wolves",
+      "label_hi": "भेड़िये",
+      "picture": "research/kala_bhairav/lost_child/sheets/world_v2/W2_three_wolves.png"
+    },
+    {
+      "key": "forest",
+      "label_hi": "जंगल",
+      "picture": "research/kala_bhairav/lost_child/sheets/world_v2/W1_forest_plate.png"
+    },
+    {
+      "key": "trishul",
+      "label_hi": "त्रिशूल",
+      "picture": "research/kala_bhairav/lost_child/sheets/trishul_sheet_clean.png"
+    },
+    {
+      "key": "dust",
+      "label_hi": "धूल",
+      "picture": "research/kala_bhairav/lost_child/sheets/world_v2/W4n_dust_night.png"
+    },
+    {
+      "key": "mother",
+      "label_hi": "माँ",
+      "picture": "research/kala_bhairav/lost_child/sheets/mother_real_clean.png"
+    },
+    {
+      "key": "village",
+      "label_hi": "गाँव",
+      "picture": "research/kala_bhairav/lost_child/sheets/world_v2/W3_village_edge.png"
+    },
+    {
+      "key": "contA",
+      "label_hi": "क्लिप A निरंतरता",
+      "picture": "research/kala_bhairav/lost_child/sheets/continuity/A_draft_f244.png"
+    }
+  ],
+  "music_mood": "devotional_tense",
+  "seed": 20261201,
+  "clips": [
+    {
+      "id": "A",
+      "render_frames": 311,
+      "pictures": [
+        "girl",
+        "batuk",
+        "puppy",
+        "wolves",
+        "forest",
+        "trishul",
+        "dust"
+      ],
+      "subject_pictures": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "previs": "research/kala_bhairav/lost_child/blender/neon/ref_videos/LC_ref_clipA_v16p.mp4",
+      "prompt_file": "research/kala_bhairav/lost_child/H3_PROMPTS_v29.md",
+      "prompt_block": 0,
+      "crop": null,
+      "versions": {
+        "previs": 16,
+        "prompt": 29
+      }
+    },
+    {
+      "id": "B",
+      "render_frames": 175,
+      "pictures": [
+        "girl",
+        "batuk",
+        "puppy",
+        "wolves",
+        "forest",
+        "trishul",
+        "dust",
+        "village",
+        "contA"
+      ],
+      "subject_pictures": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "previs": "research/kala_bhairav/lost_child/blender/neon/ref_videos/LC_ref_clipB_v17p.mp4",
+      "prompt_file": "research/kala_bhairav/lost_child/H3_PROMPTS_v29.md",
+      "prompt_block": 1,
+      "crop": null,
+      "versions": {
+        "previs": 17,
+        "prompt": 29
+      }
+    },
+    {
+      "id": "C",
+      "render_frames": 141,
+      "pictures": [
+        "girl",
+        "batuk",
+        "puppy",
+        "mother",
+        "village",
+        "trishul",
+        "forest"
+      ],
+      "subject_pictures": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "previs": "research/kala_bhairav/lost_child/blender/neon/ref_videos/LC_ref_clipC_v16p.mp4",
+      "prompt_file": "research/kala_bhairav/lost_child/H3_PROMPTS_v29.md",
+      "prompt_block": 2,
+      "crop": null,
+      "versions": {
+        "previs": 16,
+        "prompt": 29
+      }
+    }
+  ],
+  "artefacts": {
+    "script": {
+      "kind": "script",
+      "version": 1,
+      "made_from": [],
+      "path": "research/kala_bhairav/lost_child/H3_PROMPTS_v29.md",
+      "approved": "2026-12-01",
+      "stale": false
+    },
+    "previs_A": {
+      "kind": "previs",
+      "version": 16,
+      "made_from": [
+        "script"
+      ],
+      "path": "research/kala_bhairav/lost_child/blender/neon/ref_videos/LC_ref_clipA_v16p.mp4",
+      "approved": "2026-12-01",
+      "stale": false
+    },
+    "prompt_A": {
+      "kind": "prompt",
+      "version": 29,
+      "made_from": [
+        "script",
+        "previs_A"
+      ],
+      "path": "research/kala_bhairav/lost_child/H3_PROMPTS_v29.md",
+      "approved": "2026-12-01",
+      "stale": false
+    },
+    "draft_A": {
+      "kind": "draft",
+      "version": 1,
+      "made_from": [
+        "previs_A",
+        "prompt_A"
+      ],
+      "path": null,
+      "approved": "2026-12-02",
+      "stale": false
+    },
+    "2k_A": {
+      "kind": "2k",
+      "version": 1,
+      "made_from": [
+        "draft_A"
+      ],
+      "path": null,
+      "approved": null,
+      "stale": false
+    },
+    "previs_B": {
+      "kind": "previs",
+      "version": 17,
+      "made_from": [
+        "script"
+      ],
+      "path": "research/kala_bhairav/lost_child/blender/neon/ref_videos/LC_ref_clipB_v17p.mp4",
+      "approved": null,
+      "stale": false
+    },
+    "prompt_B": {
+      "kind": "prompt",
+      "version": 29,
+      "made_from": [
+        "script",
+        "previs_B"
+      ],
+      "path": "research/kala_bhairav/lost_child/H3_PROMPTS_v29.md",
+      "approved": null,
+      "stale": false
+    },
+    "draft_B": {
+      "kind": "draft",
+      "version": 1,
+      "made_from": [
+        "previs_B",
+        "prompt_B"
+      ],
+      "path": null,
+      "approved": null,
+      "stale": false
+    },
+    "2k_B": {
+      "kind": "2k",
+      "version": 1,
+      "made_from": [
+        "draft_B"
+      ],
+      "path": null,
+      "approved": null,
+      "stale": false
+    },
+    "previs_C": {
+      "kind": "previs",
+      "version": 16,
+      "made_from": [
+        "script"
+      ],
+      "path": "research/kala_bhairav/lost_child/blender/neon/ref_videos/LC_ref_clipC_v16p.mp4",
+      "approved": "2026-12-01",
+      "stale": false
+    },
+    "prompt_C": {
+      "kind": "prompt",
+      "version": 29,
+      "made_from": [
+        "script",
+        "previs_C"
+      ],
+      "path": "research/kala_bhairav/lost_child/H3_PROMPTS_v29.md",
+      "approved": "2026-12-01",
+      "stale": false
+    },
+    "draft_C": {
+      "kind": "draft",
+      "version": 1,
+      "made_from": [
+        "previs_C",
+        "prompt_C"
+      ],
+      "path": null,
+      "approved": null,
+      "stale": false
+    },
+    "2k_C": {
+      "kind": "2k",
+      "version": 1,
+      "made_from": [
+        "draft_C"
+      ],
+      "path": null,
+      "approved": null,
+      "stale": false
+    }
+  },
+  "run_state": null,
+  "spend": {
+    "reservations": [],
+    "actual": []
+  }
+}
