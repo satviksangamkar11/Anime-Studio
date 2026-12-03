@@ -81,12 +81,10 @@ def _artefacts_approved(artefacts: dict[str, Any], kinds: tuple[str, ...]) -> bo
 
 
 def compute_step(reel: dict[str, Any]) -> str:
-    """Compute UI step: kahani | tasveeren | chhota | bada | final."""
+    """Compute UI step: kahani | chhota | bada | final (previs/prompt are internal)."""
     artefacts = reel.get("artefacts", {})
     if not _artefacts_approved(artefacts, ("script",)):
         return "kahani"
-    if not _artefacts_approved(artefacts, ("previs", "prompt")):
-        return "tasveeren"
     if not _artefacts_approved(artefacts, ("draft",)):
         return "chhota"
     if not _artefacts_approved(artefacts, ("2k",)):
@@ -309,7 +307,7 @@ class StudioContext:
 
 
 class EasyStudioServer(ThreadingHTTPServer):
-    allow_reuse_address = True
+    allow_reuse_address = False
 
     def __init__(self, server_address: tuple[str, int], ctx: StudioContext) -> None:
         self.ctx = ctx
@@ -859,7 +857,10 @@ class EasyStudioHandler(BaseHTTPRequestHandler):
             todo: list[str] = []
             for cid in selected:
                 shot_num = 1 + clip_order.index(cid)
-                mp4 = render_reel.clip_output_path(out_dir, r["name"], stage, shot_num, seed)
+                pver = render_reel.clip_prompt_version(r, cid)
+                mp4 = render_reel.clip_output_path(
+                    out_dir, r["name"], stage, shot_num, seed, pver
+                )
                 if not (mp4.is_file() and mp4.stat().st_size > 0):
                     todo.append(cid)
 

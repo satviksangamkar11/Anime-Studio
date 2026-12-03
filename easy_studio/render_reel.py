@@ -54,6 +54,32 @@ def session_name_for_batch(batch: str) -> str:
     return batch.replace("_", "-")
 
 
+def estimate(cfg: dict[str, Any], n_clips: int, stage: str) -> dict[str, Any]:
+    """Shared worst-case time, units, and rupees estimate for n_clips at stage."""
+    if stage not in ("draft", "finish"):
+        raise ValueError(f"Invalid stage {stage!r}; expected 'draft' or 'finish'")
+    if n_clips <= 0:
+        return {"minutes": 0, "units": 0.0, "rupees": 0.0}
+
+    rates = cfg["rates_units_per_hour"]
+    rpu = float(cfg["rupees_per_unit"])
+    loser_h = float(cfg["loser_stop_timeout_s"]) / 3600.0
+    expected_s_total = n_clips * float(cfg["expected_s"][stage])
+    expected_h = expected_s_total / 3600.0
+    max_winner_rate = max(float(rates["A100"]), float(rates["G4"]))
+    worst_units = (
+        (float(rates["A100"]) + float(rates["G4"])) * loser_h
+        + max_winner_rate * expected_h
+    )
+    worst_rupees = round(worst_units * rpu, 2)
+    minutes = int(math.ceil(expected_s_total / 60.0))
+    return {
+        "minutes": minutes,
+        "units": round(worst_units, 4),
+        "rupees": worst_rupees,
+    }
+
+
 def _default_builder(
     reel: dict[str, Any],
     root: Path,
@@ -285,17 +311,13 @@ def race(
     while True:
         t = now()
 
-        # Poll active GPUs (G4 first so if both become ready simultaneously, G4 claims first)
-        statuses: dict[str, str] = {}
         for gpu in ("G4", "A100"):
             st = states[gpu]
             if not st.active or st.handle is None:
                 continue
             status = backend.poll(st.handle)
-            statuses[gpu] = status
 
             if status == "no_gpu":
-                # Retry on no_gpu only if this GPU can still win
                 can_retry = (
                     winner is None
                     or (
@@ -330,7 +352,6 @@ def race(
                         and (t - claim_time) < loser_stop_timeout_s
                         and not g4_took_over
                     ):
-                        # G4 takes over a young A100 claim
                         g4_took_over = True
                         winner = "G4"
                         claim_time = t
@@ -365,7 +386,6 @@ def race(
                         alert=alert,
                     )
 
-        # If A100 has held the claim past loser_stop_timeout_s, stop G4 from retrying
         if (
             winner == "A100"
             and claim_time is not None
@@ -386,37 +406,32 @@ def race(
         sleep(poll_interval_s)
 
 
-def estimate(cfg: dict[str, Any], n_clips: int, stage: str) -> dict[str, Any]:
-    """Shared worst-case time, units, and rupees estimate for n_clips at stage."""
-    if stage not in ("draft", "finish"):
-        raise ValueError(f"Invalid stage {stage!r}; expected 'draft' or 'finish'")
-    if n_clips <= 0:
-        return {"minutes": 0, "units": 0.0, "rupees": 0.0}
-
-    rates = cfg["rates_units_per_hour"]
-    rpu = float(cfg["rupees_per_unit"])
-    loser_h = float(cfg["loser_stop_timeout_s"]) / 3600.0
-    expected_s_total = n_clips * float(cfg["expected_s"][stage])
-    expected_h = expected_s_total / 3600.0
-    max_winner_rate = max(float(rates["A100"]), float(rates["G4"]))
-    worst_units = (
-        (float(rates["A100"]) + float(rates["G4"])) * loser_h
-        + max_winner_rate * expected_h
-    )
-    worst_rupees = round(worst_units * rpu, 2)
-    minutes = int(math.ceil(expected_s_total / 60.0))
-    return {
-        "minutes": minutes,
-        "units": round(worst_units, 4),
-        "rupees": worst_rupees,
-    }
+def clip_prompt_version(reel: dict[str, Any], clip_id: str) -> int:
+    """Return the current prompt version for clip_id (0 if unset)."""
+    art = reel.get("artefacts", {}).get(f"prompt_{clip_id}")
+    if art is not None and "version" in art:
+        return int(art["version"])
+    for clip in reel.get("clips", []):
+        if clip.get("id") == clip_id:
+            return int((clip.get("versions") or {}).get("prompt", 0))
+    return 0
 
 
 def clip_output_path(
-    outputs_dir: Path, reel_name: str, stage: str, shot_num: int, seed: int
+    outputs_dir: Path,
+    reel_name: str,
+    stage: str,
+    shot_num: int,
+    seed: int,
+    prompt_version: int = 0,
 ) -> Path:
-    shot_id = f"SHOT-{shot_num:02d}-D{seed}" if stage == "draft" else f"SHOT-{shot_num:02d}"
-    return outputs_dir / reel_name / stage / shot_id / f"{shot_id}.mp4"
+    """Versioned clip output path: SHOT-0N-D<seed>-P<ver> (draft) or SHOT-0N-P<ver> (2K); no -P for version 0."""
+    base_id = f"SHOT-{shot_num:02d}-D{seed}" if stage == "draft" else f"SHOT-{shot_num:02d}"
+    folder = base_id if prompt_version == 0 else f"{base_id}-P{prompt_version}"
+    return outputs_dir / reel_name / stage / folder / f"{base_id}.mp4"
+
+
+_clip_output_path = clip_output_path
 
 
 def render(
@@ -434,7 +449,7 @@ def render(
     now: Callable[[], float] = time.time,
     sleep: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
-    """Render selected clips for a reel with resume, disk/spend preflight, and run_state."""
+    """Render selected clips for a reel with versioned resume, disk/spend preflight, and safe run_state."""
     if stage not in ("draft", "finish"):
         raise ValueError(f"Invalid stage {stage!r}; expected 'draft' or 'finish'")
 
@@ -455,12 +470,13 @@ def render(
     selected = list(clip_ids) if clip_ids is not None else clip_order
     seed = reel["seed"]
 
-    # (a) Clip-level resume
+    # (a) Clip-level resume: only skip when the file exists for the CURRENT prompt version
     skipped: list[str] = []
     todo: list[str] = []
     for cid in selected:
         shot_num = 1 + clip_order.index(cid)
-        mp4 = clip_output_path(out_root, reel["name"], stage, shot_num, seed)
+        pver = clip_prompt_version(reel, cid)
+        mp4 = clip_output_path(out_root, reel["name"], stage, shot_num, seed, pver)
         if mp4.is_file() and mp4.stat().st_size > 0:
             skipped.append(cid)
         else:
@@ -502,7 +518,7 @@ def render(
     a100_sess = session_name_for_batch(batch_name_for_gpu(base_batch, "A100"))
     g4_sess = session_name_for_batch(batch_name_for_gpu(base_batch, "G4"))
 
-    # (d) Record run_state before race and clear it after
+    # (e) Record run_state before race
     reel["run_state"] = {
         "op": op_id,
         "sessions": [
@@ -526,17 +542,34 @@ def render(
                 sleep=sleep,
             )
     finally:
-        # (f) Settle ledger with actual wall-time units for every session that ran
-        actual_units = 0.0
-        if race_res is not None:
+        # B4: on exception (race_res is None) or alert, stop_and_prove both sessions
+        unstopped: list[str] = []
+        if race_res is None or race_res.alert:
+            for sess_id in (a100_sess, g4_sess):
+                try:
+                    proven = stop_and_prove(backend, sess_id, sleep=sleep)
+                except Exception:
+                    proven = False
+                if not proven:
+                    unstopped.append(sess_id)
+
+        # Settle full reservation on exception; otherwise settle actual billed wall time
+        if race_res is None:
+            actual_units = float(est["rupees"]) / rpu
+        else:
+            actual_units = 0.0
             for gpu, t_start, t_end in race_res.sessions_billed:
                 elapsed_h = max(0.0, (t_end - t_start) / 3600.0)
                 actual_units += elapsed_h * float(rates[gpu])
         settled = led.settle(op_id, actual_units, rpu)
 
-        # Clear run_state
-        reel["run_state"] = None
-        reel_mod.save(reel, reel_file)
+        # Keep run_state with unstopped ids if any stop could not be proven
+        if unstopped:
+            reel["run_state"]["unstopped"] = unstopped
+            reel_mod.save(reel, reel_file)
+        else:
+            reel["run_state"] = None
+            reel_mod.save(reel, reel_file)
 
     return {
         "status": race_res.status if race_res else "failed",

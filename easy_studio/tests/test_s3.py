@@ -21,7 +21,6 @@ from easy_studio import ledger as ledger_mod, reel as reel_mod, render_reel, ser
 LOST_CHILD_REEL = REPO_ROOT / "easy_studio" / "reels" / "lost_child_v29" / "reel.json"
 DiskUsage = namedtuple("DiskUsage", ["total", "used", "free"])
 
-# Minimal valid 1x1 PNG bytes
 TINY_PNG = (
     b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
     b"\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc`\x00\x00"
@@ -48,12 +47,10 @@ def studio_env(tmp_path: Path):
     outputs_dir = tmp_path / "outputs"
     log_path = tmp_path / "PROJECT_LOG.md"
 
-    # Copy Lost Child reel into temp reels_dir
     data = reel_mod.load(LOST_CHILD_REEL)
     reel_path = reels_dir / "lost_child_v29" / "reel.json"
     reel_mod.save(data, reel_path)
 
-    # Create a real PNG for the first character ("girl")
     girl_pic = pic_root / data["characters"][0]["picture"]
     girl_pic.parent.mkdir(parents=True, exist_ok=True)
     girl_pic.write_bytes(TINY_PNG)
@@ -110,16 +107,14 @@ def test_reels_and_picture_routes(studio_env):
     assert len(reels) == 1
     card = reels[0]
     assert card["name"] == "lost_child_v29"
-    assert card["step"] == "tasveeren"
+    assert card["step"] == "chhota"
     assert card["picture"].startswith("/api/picture?")
 
-    # Valid character key
     code, raw, ctype = _req(base, card["picture"])
     assert code == 200
     assert ctype == "image/png"
     assert raw == TINY_PNG
 
-    # Unknown character key refused
     code, _, _ = _req(base, "/api/picture?reel=lost_child_v29&key=not_a_character")
     assert code == 404
 
@@ -136,7 +131,6 @@ def test_status_and_money_box(studio_env):
     assert st["disk_low"] is False
     assert st["busy"] is False
 
-    # Money box for 2 draft clips must equal render_reel.estimate(cfg, 2, "draft")
     code, raw, _ = _req(base, "/api/money_box?reel=lost_child_v29&stage=draft&clips=A,B")
     assert code == 200
     mb = json.loads(raw)
@@ -146,12 +140,12 @@ def test_status_and_money_box(studio_env):
     assert mb["units"] == expected["units"]
     assert mb["allowed"] is True
 
-    # Already-done clip A is not counted
+    # Already-done clip A at prompt version 29 is not counted
     shot1 = (
         studio_env["outputs_dir"]
         / "lost_child_v29"
         / "draft"
-        / "SHOT-01-D20261201"
+        / "SHOT-01-D20261201-P29"
         / "SHOT-01-D20261201.mp4"
     )
     shot1.parent.mkdir(parents=True, exist_ok=True)
@@ -169,7 +163,6 @@ def test_start_refuses_without_confirm_and_when_busy_and_queues_with_confirm(stu
     base = studio_env["base_url"]
     reel_path = studio_env["reel_path"]
 
-    # Refuses without confirm:true
     code, raw, _ = _req(
         base,
         "/api/start",
@@ -179,7 +172,6 @@ def test_start_refuses_without_confirm_and_when_busy_and_queues_with_confirm(stu
     assert code == 400
     assert json.loads(raw)["queued"] is False
 
-    # Refuses when busy
     data = reel_mod.load(reel_path)
     data["run_state"] = {
         "op": "op_busy",
@@ -197,7 +189,6 @@ def test_start_refuses_without_confirm_and_when_busy_and_queues_with_confirm(stu
     assert code == 409
     assert json.loads(raw)["queued"] is False
 
-    # Clear busy, then confirm:true queues into jobs.json
     data["run_state"] = None
     reel_mod.save(data, reel_path)
 
@@ -220,6 +211,5 @@ def test_start_refuses_without_confirm_and_when_busy_and_queues_with_confirm(stu
     assert jobs[0]["clips"] == ["A", "B"]
     assert jobs[0]["state"] == "queued"
 
-    # Log file received CMD lines
     log_text = studio_env["log_path"].read_text(encoding="utf-8")
     assert "| easy-studio | CMD |" in log_text

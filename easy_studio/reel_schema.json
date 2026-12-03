@@ -248,7 +248,11 @@
                 }
               }
             },
-            "started": { "type": "string", "minLength": 1 }
+            "started": { "type": "string", "minLength": 1 },
+            "unstopped": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
           }
         }
       ]

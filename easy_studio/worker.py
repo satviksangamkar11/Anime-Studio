@@ -200,7 +200,10 @@ class JobWorker:
                     if aid not in reel["artefacts"]:
                         continue
                     shot_num = 1 + clip_order.index(cid)
-                    mp4 = render_reel.clip_output_path(out_dir, reel["name"], stage, shot_num, reel["seed"])
+                    pver = render_reel.clip_prompt_version(reel, cid)
+                    mp4 = render_reel.clip_output_path(
+                        out_dir, reel["name"], stage, shot_num, reel["seed"], pver
+                    )
                     reel_mod.bump(reel, aid)
                     reel["artefacts"][aid]["path"] = str(mp4)
                     to_check.append((aid, mp4, clips_by_id[cid]))

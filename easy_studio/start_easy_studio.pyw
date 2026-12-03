@@ -10,6 +10,7 @@ import time
 import urllib.request
 import webbrowser
 from pathlib import Path
+from typing import IO, Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -19,6 +20,7 @@ from easy_studio import ledger as ledger_mod, render_reel, server, worker
 
 URL = f"http://{server.DEFAULT_HOST}:{server.DEFAULT_PORT}/"
 HEALTH_URL = f"{URL}health"
+DEFAULT_LOCK_PATH = server.DEFAULT_STATE_DIR / "app.lock"
 
 
 def _log(msg: str) -> None:
@@ -30,6 +32,49 @@ def _log(msg: str) -> None:
             fh.write(line)
     except OSError:
         pass
+
+
+def acquire_instance_lock(lock_path: Path = DEFAULT_LOCK_PATH) -> IO[Any] | None:
+    """Acquire an exclusive non-blocking process lock; returns open file handle or None."""
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fh = lock_path.open("a+b")
+    try:
+        fh.seek(0)
+        if fh.tell() == 0:
+            fh.write(b"1")
+            fh.flush()
+            fh.seek(0)
+        if sys.platform == "win32":
+            import msvcrt
+
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return fh
+    except OSError:
+        fh.close()
+        return None
+
+
+def release_instance_lock(fh: IO[Any] | None) -> None:
+    if fh is None:
+        return
+    try:
+        fh.seek(0)
+        if sys.platform == "win32":
+            import msvcrt
+
+            msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+    except OSError:
+        pass
+    finally:
+        fh.close()
 
 
 def _health_ok(timeout: float = 1.0) -> bool:
@@ -62,46 +107,54 @@ def _run_recovery(backend: render_reel.RealBackend) -> None:
 
 
 def main() -> int:
-    if _health_ok():
+    lock_fh = acquire_instance_lock(DEFAULT_LOCK_PATH)
+    if lock_fh is None:
         _open_browser()
         return 0
 
-    backend = render_reel.RealBackend(REPO_ROOT)
-    _run_recovery(backend)
-
     stop_event = threading.Event()
-    job_worker = worker.JobWorker(
-        reels_dir=server.DEFAULT_REELS_DIR,
-        state_dir=server.DEFAULT_STATE_DIR,
-        log_path=server.DEFAULT_LOG_PATH,
-    )
-    worker_thread = threading.Thread(
-        target=job_worker.loop,
-        args=(backend, stop_event),
-        daemon=True,
-    )
-    worker_thread.start()
-
-    srv = server.make_server(server.DEFAULT_HOST, server.DEFAULT_PORT)
-    server_thread = threading.Thread(target=srv.serve_forever, daemon=True)
-    server_thread.start()
-
-    deadline = time.time() + 20.0
-    while time.time() < deadline:
-        if _health_ok(timeout=0.5):
-            break
-        time.sleep(0.25)
-
-    _open_browser()
-
+    srv = None
     try:
+        if _health_ok():
+            _open_browser()
+            return 0
+
+        backend = render_reel.RealBackend(REPO_ROOT)
+        _run_recovery(backend)
+
+        job_worker = worker.JobWorker(
+            reels_dir=server.DEFAULT_REELS_DIR,
+            state_dir=server.DEFAULT_STATE_DIR,
+            log_path=server.DEFAULT_LOG_PATH,
+        )
+        worker_thread = threading.Thread(
+            target=job_worker.loop,
+            args=(backend, stop_event),
+            daemon=True,
+        )
+        worker_thread.start()
+
+        srv = server.make_server(server.DEFAULT_HOST, server.DEFAULT_PORT)
+        server_thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        server_thread.start()
+
+        deadline = time.time() + 20.0
+        while time.time() < deadline:
+            if _health_ok(timeout=0.5):
+                break
+            time.sleep(0.25)
+
+        _open_browser()
         server_thread.join()
     except KeyboardInterrupt:
         stop_event.set()
-        srv.shutdown()
+        if srv is not None:
+            srv.shutdown()
     finally:
         stop_event.set()
-        srv.server_close()
+        if srv is not None:
+            srv.server_close()
+        release_instance_lock(lock_fh)
     return 0
 
 
